@@ -116,3 +116,12 @@ point "edge" in the close-to-close daily backtest does not survive the close-to-
 Nothing tested has a positive edge after costs on held-out days. More variants on the SAME 60 sessions would
 mostly find luck (data snooping), so the loop now waits for NEW data: forward grades every day (tools/routine.py
 close), the Upstox token's history back to 2022 (several market regimes), and the headline archive.
+
+## EXP-8 Mirror diagnostic: breakdowns short (information only; the toolkit stays long-only)  [registered 2026-10-24]
+- Rule: the first 5-minute bar after the 15-minute range that CLOSES below the range low, closing 09:30-14:30;
+  stop at the range midpoint rounded UP to the tick, target 2R below, out at 15:05; same charges and slippage
+  model mirrored (market sell entry, SL-M buy stop, limit buy target); same max-loss sizing.
+- Question: is the long breakout's loss a property of breakouts after costs (then shorts lose too), or of going long
+  in a falling market (then shorts win in this window, which would be a regime effect, not a durable rule)?
+- Metric: average R after costs, development / held-out, trade-level and day-clustered intervals.
+- Decision: none; reported as evidence for Utkarsh. A short side would need his decision and its own forward test.
