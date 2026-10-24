@@ -28,6 +28,7 @@ import argparse
 import datetime
 import json
 import re
+import urllib.parse
 import xml.etree.ElementTree as ET
 
 import _boot  # noqa: F401
@@ -126,7 +127,8 @@ def parse_xbrl(raw):
 def filings(sym, pages=3):
     out = []
     for page in range(1, pages + 1):
-        path = "integrated-filing-results?index=equities&symbol=%s&type=Integrated%%20Filing-%%20Financials" % sym
+        path = ("integrated-filing-results?index=equities&symbol=%s&type=Integrated%%20Filing-%%20Financials"
+                % urllib.parse.quote(sym))
         if page > 1:
             path += "&page=%d" % page
         doc = net.nse().api(path, REF)
@@ -223,7 +225,7 @@ def _shift_quarter(d, n):
 
 def next_results(sym):
     try:
-        data = net.nse().api("event-calendar?index=equities&symbol=%s" % sym,
+        data = net.nse().api("event-calendar?index=equities&symbol=%s" % urllib.parse.quote(sym),
                              "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar")
     except NDTError:
         return None

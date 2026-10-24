@@ -581,3 +581,15 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   data/watchlist.json" even when --write/--out name another path; scan daily prints "... more in
   data/watchlist.json" under --no-write; unused imports in size/timemachine/ticket/scan. All offline tests:
   `python3 -m unittest discover -s tests` (70 tests, Python 3.13 and 3.9, about 10 s, no network).
+- 2026-10-24 (step 1, fix): **"&" in symbols broke whole Yahoo batches.** `yahoo.spark()` put M&M, J&KBANK,
+  S&SPOWER, ARE&M, GMRP&UI, GVT&D, SURANAT&P, M&MFIN unencoded into `?symbols=`, so the "&" ended the query and
+  every symbol in that 20-symbol batch came back "no data" (83 universe stocks silently missing from every scan,
+  incl. M&M, HAL, SAIL, GNFC). Now each symbol is URL-encoded (%26): 2,361 of 2,361 fetched. results.py had the same
+  bug in `integrated-filing-results` and `event-calendar` (NSE would read symbol=M); fixed with urllib.parse.quote.
+  news.py and insider.py already encoded. The chart endpoint accepts a raw "&" in the path (tested), left as is.
+  Tests: tests/test_step1_fixes.py.
+- 2026-10-24 (step 1, checked OK): scan.py universe 2,361; clock correct for weekend, Dussehra 2026-10-20, pre-open,
+  after-close and the 2026-11-08 Muhurat session (14:20-15:30, "OPEN" in the clock, still not planned by the tools);
+  daily scan setups re-computed by hand from the chart endpoint for TCS, SWIGGY, CYIENT, INFY, SSWL: all match
+  (RSI within 0.1, different warm-up length). SWIGGY -17% on 23 Oct on 137 M shares is a real move (no corporate
+  action on NSE).

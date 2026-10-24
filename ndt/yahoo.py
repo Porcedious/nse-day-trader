@@ -18,6 +18,7 @@ for range=3mo), so a previous close is only taken from a 1-day chart.
 """
 
 import json
+import urllib.parse
 
 from . import net
 from .clock import ist_of_ts
@@ -116,8 +117,9 @@ def spark(symbols, rng="3mo", interval="1d", text=None):
     if text is None:
         if len(symbols) > SPARK_MAX:
             raise NDTError("spark takes at most %d symbols" % SPARK_MAX)
+        # "&" in a symbol (M&M, J&KBANK) must be %26, or it ends the query and the whole batch fails
         text = _get("/v7/finance/spark?symbols=%s&range=%s&interval=%s" % (
-            ",".join(ysym(s) for s in symbols), rng, interval))
+            ",".join(urllib.parse.quote(ysym(s), safe=".") for s in symbols), rng, interval))
     doc = json.loads(text.decode("utf-8") if isinstance(text, bytes) else text)
     sp = doc.get("spark") if isinstance(doc, dict) else None
     if not isinstance(sp, dict):
