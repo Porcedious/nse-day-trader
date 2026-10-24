@@ -563,3 +563,21 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   line says why). Nothing filters on it. journal.record_suggestion no longer lets a replay's null erase a live run's
   stored market (a newer live value still replaces it). Tests: tests/test_p6_market.py (fixture
   nse_allindices.json). Live: "NIFTY 50 22,600.00 (-0.39%), India VIX 16.76 (+6.32%), NSE 23-Oct-2026 15:30".
+- 2026-10-24 (P4, approved): **Time Machine uncertainty.** `wilson()` 95% interval; doc["evidence"] = {history
+  {target, hit_a_side, triggered, share, low, high}, mc_rough {share, n_sessions, low, high, label "rough"},
+  break_even_share, enough, why}. **Interpretation to confirm:** the spec said history n = "trades actually
+  triggered, not sessions". The interval is for the target's share of the triggered trades that HIT A SIDE
+  (n = target + stop), because the break-even share it is compared with is defined over outcomes that hit a side
+  (replays that hit neither are excluded the same way). Counting the flat-by trades as non-targets would bias the
+  check toward "stop". The report prints both counts ("9 of 21 that hit a side; 6 of 27 triggered were still
+  open"). Switching to n = triggered is a one-line change in evidence_view() if wanted. Break-even inside the
+  interval, or no such trades -> verdict starts "Not enough evidence: ...", then the unchanged replay sentence.
+  MC interval: Wilson with n = pool sessions, labelled ROUGH. Optional flags, off by default:
+  `--block-bootstrap N` (runs of N consecutive bars from one past session) and `--scale-or` (moves times today's
+  OR range / pool median, clamped 0.5-2.0). Default-mode numbers equal the pre-change code (regression test).
+  Tests: tests/test_p4_timemachine.py. Live: RELIANCE plan 1,196.50/1,192.30/1,204.90 -> history 24%-63%, break-even
+  46% -> "Not enough evidence".
+- 2026-10-24 noticed, NOT changed (outside P1-P6): exit.py prints "Wrote data/plan.json." and scan.py prints "Wrote
+  data/watchlist.json" even when --write/--out name another path; scan daily prints "... more in
+  data/watchlist.json" under --no-write; unused imports in size/timemachine/ticket/scan. All offline tests:
+  `python3 -m unittest discover -s tests` (70 tests, Python 3.13 and 3.9, about 10 s, no network).

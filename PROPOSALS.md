@@ -1,4 +1,7 @@
-# Accuracy proposals (2026-10-24, Claude Code session) — waiting for approval
+# Accuracy proposals (2026-10-24, Claude Code session) — APPROVED and built
+
+Approved with changes and built in order P1 -> P3 -> P2 -> P5 -> P6 -> P4 (one commit each; details and the
+exact rules as built are in HANDOFF.md section 8). The text below is the original proposal.
 
 Every proposal adds to the existing pipeline; none changes its design. Endpoints were tested from Utkarsh's Mac at
 17:30 IST on 2026-10-24.
