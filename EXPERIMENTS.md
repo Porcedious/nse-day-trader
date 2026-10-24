@@ -156,3 +156,12 @@ per half, so no verdict. Re-run on the Upstox history (2022 onward, ~16 results 
 - Decision: adopt w and k in the Time Machine's printed odds/bands (as "calibrated", next to the raw numbers) only if
   on HELD-OUT days the calibrated Brier is below both the raw Brier and the baseline, and the 90% band holds
   85-95%. Otherwise report and keep the raw numbers.
+
+## EXP-2 result (run 2026-10-24 19:58-20:04): DIRECTION NO SKILL; RANGES ROUGHLY HONEST
+15,993 forecasts (40 sessions, 10 cutoffs, 40 F&O stocks each; split 2026-09-24). "Higher in H minutes", held-out
+Brier: 15 min 0.2507 (default) / 0.2534 (block6); 30 min 0.2500 / 0.2518; 60 min 0.2502 / 0.2494; coin 0.2500;
+earlier-days base rate 0.2484 / 0.2472 / 0.2460. No mode beats either baseline: no directional skill at 15-60 minutes
+from price patterns. Bands (default): 90% band 90.4-90.9% on development, 84.6-85.1% on held-out; 50% band 54-55% /
+45-47%. block6 is narrower and worse (81-82% held-out). Reliability (30 min default, held-out): almost every forecast
+sits at 40-60% up and 44% went up. Decision: no short-horizon direction forecast is shown as a prediction; the
+default mode's ranges are usable as risk estimates (slightly narrow: EXP-10 tests a widening factor).
