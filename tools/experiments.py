@@ -30,6 +30,7 @@ from ndt.util import DISCLAIMER, NDTError, cache_path, data_path, read_json, wri
 
 import backtest as BT
 import news as NW
+import scan as SC
 import timemachine as TM
 
 OUT = data_path("experiments")
@@ -376,17 +377,159 @@ def cmd_exp2(a):
     return 0
 
 
+# ---------------------------------------------------------------- EXP-5, EXP-6, EXP-7
+
+def clustered(rows, key="r"):
+    """95% interval across DAYS (each day's average), robust to trades on one day moving together."""
+    by = {}
+    for r in rows:
+        if r.get(key) is not None:
+            by.setdefault(r["date"], []).append(r[key])
+    return stats([sum(v) / len(v) for v in by.values()])
+
+
+def separate(x, y):
+    return bool(x and y and x["ci"] and y["ci"] and (x["ci"][0] > y["ci"][1] or x["ci"][1] < y["ci"][0]))
+
+
+def daily_book(created, syms):
+    out = {}
+    for s in syms:
+        try:
+            out[s] = sorted(BT.fetch(s, "1y", "1d", created), key=lambda b: b["t"])
+        except NDTError:
+            continue
+    return out
+
+
+def group_report(title, groups, mid, ref, test):
+    """groups: {name: [rows with date, r]}; ref/test: group names compared by the registered rule."""
+    res = {}
+    for g, rows in groups.items():
+        res[g] = {h: {"trades": stats([r["r"] for r in rows if (r["date"] < mid) == (h == "dev")]),
+                      "days": clustered([r for r in rows if (r["date"] < mid) == (h == "dev")])}
+                  for h in ("dev", "held")}
+    print(title)
+    for g, v in res.items():
+        print("  %-34s dev %-36s held-out %-36s held-out by day %s" % (g, fmt(v["dev"]["trades"]), fmt(v["held"]["trades"]),
+                                                                      fmt(v["held"]["days"])))
+    ok = all(separate(res[test][h]["days"], res[ref][h]["days"]) and res[test][h]["days"]["avg"] > res[ref][h]["days"]["avg"]
+             for h in ("dev", "held")) and res[test]["held"]["days"]["ci"] and res[test]["held"]["days"]["ci"][0] > 0
+    return res, ("PROPOSE for a forward paper test" if ok else
+                 "no: %s does not beat %s with separate day-clustered intervals in both halves while positive after costs"
+                 % (test, ref))
+
+
+def cmd_exp5(a):
+    doc, trades, mid, created = load_trades()
+    book = daily_book(created, sorted({t["symbol"] for t in trades}))
+    groups = {"no daily setup the evening before": [], "any daily setup the evening before": [],
+              "bull flag or oversold the evening before": []}
+    for t in trades:
+        bars = book.get(t["symbol"])
+        if not bars or t.get("r_net") is None:
+            continue
+        closes = [b["c"] for b in bars if b["t"].date().isoformat() < t["date"]]
+        if len(closes) < 30:
+            continue
+        tags, _ = SC.find_setups(closes)
+        row = {"date": t["date"], "r": t["r_net"]}
+        if tags:
+            groups["any daily setup the evening before"].append(row)
+            if {"bull_flag", "oversold"} & set(tags):
+                groups["bull flag or oversold the evening before"].append(row)
+        else:
+            groups["no daily setup the evening before"].append(row)
+    res, d1 = group_report("EXP-5 confluence (ORB triggers; average R after costs; split %s):" % mid, groups, mid,
+                           "no daily setup the evening before", "bull flag or oversold the evening before")
+    d2 = group_report("", {k: groups[k] for k in groups}, mid, "no daily setup the evening before",
+                      "any daily setup the evening before")[1]
+    out = {"exp": "EXP-5", "split_date": mid, "groups": res,
+           "decisions": {"bull flag or oversold": d1, "any setup": d2}}
+    write_json(os.path.join(OUT, "exp5.json"), out)
+    print("  bull flag or oversold: %s\n  any setup: %s\n%s" % (d1, d2, DISCLAIMER))
+    return 0
+
+
+def cmd_exp6(a):
+    doc, trades, mid, created = load_trades()
+    book = daily_book(created, sorted({t["symbol"] for t in trades}))
+    rows = []
+    for t in trades:
+        bars = book.get(t["symbol"])
+        if not bars or t.get("r_net") is None or t.get("nifty_pct") is None:
+            continue
+        prev = [b["c"] for b in bars if b["t"].date().isoformat() < t["date"]]
+        if not prev:
+            continue
+        rows.append({"date": t["date"], "r": t["r_net"], "rs": 100 * (t["entry"] / prev[-1] - 1) - t["nifty_pct"]})
+    dev = sorted(r["rs"] for r in rows if r["date"] < mid)
+    lo, hi = dev[len(dev) // 3], dev[2 * len(dev) // 3]          # boundaries from DEVELOPMENT only
+    groups = {"weak vs NIFTY (< %+.2f pts)" % lo: [r for r in rows if r["rs"] < lo],
+              "middle": [r for r in rows if lo <= r["rs"] < hi],
+              "strong vs NIFTY (>= %+.2f pts)" % hi: [r for r in rows if r["rs"] >= hi]}
+    names = list(groups)
+    res, d = group_report("EXP-6 relative strength at the trigger (boundaries from development; split %s):" % mid,
+                          groups, mid, names[0], names[2])
+    write_json(os.path.join(OUT, "exp6.json"), {"exp": "EXP-6", "split_date": mid, "bounds": [lo, hi], "groups": res,
+                                                 "decision": d})
+    print("  %s\n%s" % (d, DISCLAIMER))
+    return 0
+
+
+def cmd_exp7(a):
+    doc, _, _, created = load_trades()
+    u = universe()
+    syms = sorted(s for s, r in u.items() if r["fno"])
+    book = daily_book(created, syms)
+    nifty = {b["t"].date(): b for b in BT.fetch("NIFTY 50", "1y", "1d", created)}
+    rows = []
+    for s, bars in book.items():
+        closes = [b["c"] for b in bars]
+        for i in range(SC.MIN_DAILY_BARS, len(bars) - 5):
+            b = bars[i]
+            if b["c"] < 50 or b["c"] * (b["v"] or 0) < 10e7:
+                continue
+            tags, _ = SC.find_setups(closes[:i + 1])
+            if not ({"bull_flag", "oversold"} & set(tags)):
+                continue
+            buy, sell = bars[i + 1]["o"], bars[i + 5]["c"]
+            n0, n5 = nifty.get(bars[i + 1]["t"].date()), nifty.get(bars[i + 5]["t"].date())
+            net = 100 * (sell / buy - 1) - 0.30
+            rows.append({"date": b["t"].date().isoformat(), "symbol": s, "setup": "bull_flag" if "bull_flag" in tags else "oversold",
+                         "r": round(net, 3), "ex": round(net - 100 * (n5["c"] / n0["o"] - 1), 3) if (n0 and n5) else None})
+    dates = sorted({r["date"] for r in rows})
+    mid = dates[len(dates) // 2]
+    print("EXP-7 daily setups as 5-day delivery trades (buy next open, sell 5th close, 0.30%% costs assumed); split %s:" % mid)
+    out = {"exp": "EXP-7", "split_date": mid, "groups": {}}
+    for name in ("bull_flag", "oversold"):
+        sel = [r for r in rows if r["setup"] == name]
+        g = {}
+        for h in ("dev", "held"):
+            part = [r for r in sel if (r["date"] < mid) == (h == "dev")]
+            g[h] = {"net": stats([r["r"] for r in part]), "net_by_day": clustered(part),
+                    "vs_nifty_by_day": clustered(part, "ex")}
+        out["groups"][name] = g
+        print("  %-10s net %% a trade: dev %-34s held-out %-34s | by day held-out %s | vs NIFTY by day held-out %s" % (
+            name, fmt(g["dev"]["net"]).replace("R", "%"), fmt(g["held"]["net"]).replace("R", "%"),
+            fmt(g["held"]["net_by_day"]).replace("R", "%"), fmt(g["held"]["vs_nifty_by_day"]).replace("R", "%")))
+    write_json(os.path.join(OUT, "exp7.json"), out)
+    print("Evidence for a style decision (delivery, multi-day), not a change to the intraday rule. " + DISCLAIMER)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
-    for name in ("exp2", "exp3", "exp4"):
+    for name in ("exp2", "exp3", "exp4", "exp5", "exp6", "exp7"):
         p = sub.add_parser(name)
         p.add_argument("--json", action="store_true")
     a = ap.parse_args()
     if not a.cmd:
         ap.print_help()
         return 1
-    return {"exp2": cmd_exp2, "exp3": cmd_exp3, "exp4": cmd_exp4}[a.cmd](a)
+    return {"exp2": cmd_exp2, "exp3": cmd_exp3, "exp4": cmd_exp4, "exp5": cmd_exp5, "exp6": cmd_exp6,
+            "exp7": cmd_exp7}[a.cmd](a)
 
 
 if __name__ == "__main__":
