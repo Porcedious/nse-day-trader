@@ -721,3 +721,7 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   ads, no text layer): OCR read the price band Rs 1,065-1,119, P/E 31.71x-33.31x vs peers 22.35x, anchor date
   19-Oct-2026; fine print has OCR errors ("Fioor", "Equily"), so ipo.py must label OCR numbers "verify". 50 s per
   5-page ad; text PDFs about 1 s.
+- 2026-10-24: news.py now archives every item once to data/news/archive/<date>.jsonl (id, symbol, source, time,
+  title, tags, important, tone, fetched) on each non-dry run (so tools/routine.py open builds it daily), and labels
+  headline tone (+1 per positive, -1 per negative market word; a label only, untested). Past headlines cannot be
+  fetched by date, so this archive is what a headline/tone experiment will use (EXP-4 note).

@@ -27,6 +27,7 @@ import datetime
 import email.utils
 import hashlib
 import json
+import os
 import re
 import urllib.parse
 import xml.etree.ElementTree as ET
@@ -319,6 +320,48 @@ def dedupe(items):
     return out
 
 
+POSITIVE = re.compile(r"\b(surges?|soars?|jumps?|rall(?:y|ies)|gains?|climbs?|record high|all-time high|upgrades?|"
+                      r"beats?|outperforms?|bags?|wins?|order win|raises? target|target raised|buy rating|profit (?:rises|"
+                      r"jumps|surges|up)|strong demand|oversubscribed|approval|approves?)\b", re.I)
+NEGATIVE = re.compile(r"\b(slumps?|plunges?|crash(?:es)?|tumbles?|sinks?|falls?|drops?|slides?|record low|52-week low|"
+                      r"downgrades?|misses?|underperforms?|cuts? target|target cut|sell rating|loss(?:es)? widen|probe|"
+                      r"raids?|fraud|default|resigns?|resignation|penalty|ban|lower circuit|weak demand|data leak|"
+                      r"cyberattack|breach)\b", re.I)
+
+
+def tone(title):
+    """A plain word-count label: +1 per positive market word, -1 per negative one. Not used to decide anything
+    until a pre-registered test (EXPERIMENTS.md) on the archived headlines says it helps."""
+    return len(POSITIVE.findall(title or "")) - len(NEGATIVE.findall(title or ""))
+
+
+ARCHIVE = data_path("news", "archive")
+
+
+def archive(items, now):
+    """Append every item once (by id) to data/news/archive/<date>.jsonl: the record a headline test will need,
+    since past headlines cannot be fetched again by date."""
+    os.makedirs(ARCHIVE, exist_ok=True)
+    path = os.path.join(ARCHIVE, "%s.jsonl" % now.date().isoformat())
+    have = set()
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                try:
+                    have.add(json.loads(line)["id"])
+                except (ValueError, KeyError):
+                    continue
+    with open(path, "a", encoding="utf-8") as fh:
+        for it in items:
+            if it.get("id") in have:
+                continue
+            fh.write(json.dumps({"id": it.get("id"), "symbol": it.get("symbol"), "source": it.get("source"),
+                                 "kind": it.get("kind"), "time": it.get("time"), "title": it.get("title"),
+                                 "tags": it.get("tags"), "important": it.get("important"), "tone": tone(it.get("title")),
+                                 "fetched_ist": now.strftime("%Y-%m-%d %H:%M:%S")}, ensure_ascii=False) + "\n")
+            have.add(it.get("id"))
+
+
 def fp(it):
     return hashlib.sha1(it["id"].encode("utf-8")).hexdigest()[:16]
 
@@ -414,6 +457,7 @@ def main():
         write_json(OUT, {"created_at": now.strftime("%Y-%m-%d %H:%M IST"), "symbols": list(rows), "hours": a.hours,
                          "moves": moves, "events": events, "items": sorted(doc_items, key=lambda i: i["time"] or "",
                                                                            reverse=True), "errors": errors})
+        archive(doc_items, now)
     if a.json:
         print(json.dumps({"moves": moves, "events": events, "items": shown, "errors": errors,
                           "left_out": [{"symbol": d[0], "title": d[1], "why": d[2]} for d in dropped]},

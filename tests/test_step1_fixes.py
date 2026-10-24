@@ -228,3 +228,27 @@ class OneWordNames(unittest.TestCase):
         self.assertTrue(rel("Reliance Jio IPO subscription status day 2")[0])
         self.assertTrue(rel("Jio IPO Boosts Reliance Shares Too")[0])
         self.assertTrue(bata("Bata India Q2 results: profit falls 12%")[0])
+
+
+class NewsArchiveAndTone(unittest.TestCase):
+    def test_tone(self):
+        import news as NW
+        self.assertEqual(NW.tone("Swiggy sinks 16% to record low as quick-commerce losses widen"), -3)
+        self.assertEqual(NW.tone("TCS share price surges 28% in October"), 1)
+        self.assertEqual(NW.tone("Infosys Q2 results today"), 0)
+
+    def test_archive_appends_once(self):
+        import os, tempfile, json
+        import news as NW
+        d = tempfile.mkdtemp()
+        old = NW.ARCHIVE
+        self.addCleanup(setattr, NW, "ARCHIVE", old)
+        NW.ARCHIVE = d
+        now = datetime.datetime(2026, 10, 26, 8, 45)
+        item = {"id": "gn:1", "symbol": "TCS", "source": "X", "kind": "headline", "time": "2026-10-26 08:00",
+                "title": "TCS jumps", "tags": [], "important": False}
+        NW.archive([item], now)
+        NW.archive([item, dict(item, id="gn:2")], now)
+        lines = open(os.path.join(d, "2026-10-26.jsonl")).read().splitlines()
+        self.assertEqual([json.loads(x)["id"] for x in lines], ["gn:1", "gn:2"])
+        self.assertEqual(json.loads(lines[0])["tone"], 1)
