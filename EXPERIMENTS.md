@@ -97,3 +97,22 @@ so a pass here only earns a FORWARD paper test (tools/grade.py), never a direct 
 - Metric: average net return per trade and vs NIFTY over the same days, 95% intervals, development / held-out halves
   of the year (split at the median date).
 - Decision: reported as evidence; switching style is Utkarsh's call.
+
+## EXP-5 result (run 2026-10-24 19:54): REJECTED
+Average R after costs, development / held-out (held-out by day): no setup -0.255 / -0.250 (-0.322);
+any setup -0.320 / -0.247 (-0.313); bull flag or oversold -0.302 / -0.140 (-0.275). No group beats "no setup" with
+separate day-clustered intervals in both halves, and none is positive.
+
+## EXP-6 result (run 2026-10-24 19:55): REJECTED
+Boundaries from development: +0.34 / +0.94 points vs NIFTY. Held-out by day: weak -0.358, middle -0.349,
+strong -0.258 (intervals overlap; all negative).
+
+## EXP-7 result (run 2026-10-24 19:56): NO EDGE AFTER REALISTIC EXECUTION
+Buying at the next open and selling at the 5th close with 0.30% costs: bull flag -0.252% / -0.238% a trade
+(held-out by day -0.371%, interval -0.99..+0.25); oversold -0.479% / +0.254% (unstable; by day -0.208%). The +0.5
+point "edge" in the close-to-close daily backtest does not survive the close-to-next-open gap and costs.
+
+## Status after EXP-3..7 (2026-10-24 20:00)
+Nothing tested has a positive edge after costs on held-out days. More variants on the SAME 60 sessions would
+mostly find luck (data snooping), so the loop now waits for NEW data: forward grades every day (tools/routine.py
+close), the Upstox token's history back to 2022 (several market regimes), and the headline archive.
