@@ -146,3 +146,13 @@ long side's loss is mostly structural (costs vs the size of opening-range moves)
 225 overnight results filings; ORB triggers on those days: gap >= +1%: 13 development / 6 held-out (-0.451R /
 +0.073R); gap <= -1%: 10 / 4; in between: 47 / 18; baseline no results: -0.271R / -0.250R. Below the registered 30
 per half, so no verdict. Re-run on the Upstox history (2022 onward, ~16 results seasons) when the token works.
+
+## EXP-10 Calibrating the Time Machine's odds and bands  [registered 2026-10-24, before the EXP-1 sweep result]
+- Data: the sealed EXP-1 sweep (10:00 cutoff, 40 sessions, F&O) and its check; the default mode only.
+- Odds: p' = w x p_TimeMachine + (1 - w) x base, base = outcome mix of EARLIER days (as the EXP-1 baseline);
+  w from {0, 0.1, ..., 1.0} picked by the lowest Brier on DEVELOPMENT days.
+- Bands: price at 15:05 = start x (band_quantile / start) ^ k, k from {1.0, 1.25, ..., 3.0} picked on development as
+  the smallest k whose 90% band holds >= 90% of development outcomes (the 50% band uses the same k).
+- Decision: adopt w and k in the Time Machine's printed odds/bands (as "calibrated", next to the raw numbers) only if
+  on HELD-OUT days the calibrated Brier is below both the raw Brier and the baseline, and the 90% band holds
+  85-95%. Otherwise report and keep the raw numbers.
