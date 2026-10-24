@@ -48,7 +48,7 @@ import _boot  # noqa: F401
 from ndt import bars as B
 from ndt import costs, journal, quotes, slippage, upstox
 from ndt.clock import OPEN, now_ist, parse_hhmm, parse_now, session
-from ndt.instruments import lookup
+from ndt.instruments import lookup, universe
 from ndt.util import NDTError, data_path, inr, load_config, read_json, state_path, write_json
 
 ORDERS = data_path("orders.json")
@@ -59,6 +59,7 @@ PLAN = data_path("plan.json")
 CORE = ("symbol", "side", "qty", "type", "product", "validity", "limit_price", "stop_loss", "take_profit")
 YES_WORDS = ("yes", "y", "haan")
 BATCH_WORDS = {"all", "every", "everything", "rest", "remaining", "them", "both", "batch", "each", "sab"}
+REPLAY_MINUTES = 15
 DOUBT_WORDS = {"no", "not", "dont", "don't", "wait", "cancel", "stop", "but", "maybe", "later", "hold", "unless",
                "if", "nahi", "mat"}
 
@@ -107,7 +108,12 @@ def parse_yes(reply, order, batch_symbols=()):
         return False, "the reply has a condition or a doubt in it; ask again"
     sym = str(order.get("symbol", "")).upper()
     tokens = set(re.findall(r"[A-Z][A-Z0-9&\-]{1,19}", raw.upper()))
-    named = tokens & ({s.upper() for s in batch_symbols} - {sym})
+    known = {s.upper() for s in batch_symbols}
+    try:
+        known |= set(universe())          # a yes naming ANY other NSE stock is not a yes for this one
+    except NDTError:
+        pass
+    named = tokens & (known - {sym})
     if named:
         return False, "the reply names %s, but this order is for %s" % (", ".join(sorted(named)), sym)
     nums = [float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*(?:\.\d+)?", raw)]
@@ -168,8 +174,9 @@ def render(o, idx, total, cfg, risk, state, today):
     lines.append("  " + plain(o))
     p = o.get("plan") or {}
     if p.get("max_loss") is not None:
-        lines.append("  max loss about %s at the stop incl. charges (it can fill worse in a fast market); about %s "
-                     "after charges at the target" % (inr(p["max_loss"]), inr(p.get("win_net"), sign=True)))
+        lines.append("  max loss about %s at the stop incl. slippage and charges (it can fill worse in a fast "
+                     "market); about %s after charges and slippage at the target"
+                     % (inr(p["max_loss"]), inr(p.get("win_net"), sign=True)))
     if o.get("why"):
         lines.append("  why: " + o["why"])
     lines.append("  " + label)
@@ -304,11 +311,7 @@ def cmd_paper_fill(a):
         raise NDTError("order %d has no yes recorded today: show the ticket and ask first" % a.index)
     if o["side"] != "buy":
         return _paper_exit_order(o, cfg, state, today, now)
-    q, errs = quotes.get([o["symbol"]], cfg.get("data_source", "auto"))
-    if o["symbol"] not in q:
-        raise NDTError("no price for %s: %s" % (o["symbol"], "; ".join(errs)))
-    price = q[o["symbol"]]["price"]
-    src = q[o["symbol"]]["source"]
+    price, src = paper_price(o["symbol"], cfg, now)
     if o.get("type") == "limit" and price > float(o["limit_price"]) + 1e-9:
         print("Not filled: the latest price %.2f (%s) is above your limit %s. Try paper-fill again later; it stays "
               "approved today." % (price, src, o["limit_price"]))
@@ -340,11 +343,24 @@ def cmd_paper_fill(a):
     return 0
 
 
+def paper_price(sym, cfg, now):
+    """(price, source) for a paper fill. Live: the latest quote. A --now replay (more than
+    REPLAY_MINUTES from the real clock): the close of the last 5-minute bar closed by then,
+    so a replayed fill is never priced at today's quote."""
+    if abs((now_ist() - now).total_seconds()) > REPLAY_MINUTES * 60:
+        doc = B.day_bars(sym, now.date(), "5m", now=now, source=cfg.get("data_source", "auto"))
+        if not doc["bars"]:
+            raise NDTError("replay at %s: no closed 5-minute bar of %s yet" % (now.strftime("%Y-%m-%d %H:%M"), sym))
+        b = doc["bars"][-1]
+        return b["c"], "replay: %s bar closing %s" % (doc["source"], b["end"].strftime("%H:%M"))
+    q, errs = quotes.get([sym], cfg.get("data_source", "auto"))
+    if sym not in q:
+        raise NDTError("no price for %s: %s" % (sym, "; ".join(errs)))
+    return q[sym]["price"], q[sym]["source"]
+
+
 def _paper_exit_order(o, cfg, state, today, now):
-    q, errs = quotes.get([o["symbol"]], cfg.get("data_source", "auto"))
-    if o["symbol"] not in q:
-        raise NDTError("no price for %s: %s" % (o["symbol"], "; ".join(errs)))
-    quote = q[o["symbol"]]["price"]
+    quote, _ = paper_price(o["symbol"], cfg, now)
     price = slippage.exit_fill(quote, float(lookup(o["symbol"], need_intraday=False)["tick"]), cfg)
     for t in journal.trades(status="open"):
         if t["symbol"] == o["symbol"] and t["mode"] == "paper":
@@ -418,7 +434,8 @@ def cmd_paper_check(a):
             # past flat-by (or a later day) with no candle at/after it in the data: use the last close
             if doc["bars"]:
                 lb = doc["bars"][-1]
-                hit = (slippage.exit_fill(lb["c"], tick, cfg), lb["t"], "flat-by (last candle %s)" % lb["t"].strftime("%H:%M"))
+                hit = (slippage.exit_fill(lb["c"], tick, cfg), lb["t"],
+                       "flat-by (last candle %s)" % lb["t"].strftime("%H:%M"))
         if hit is None:
             last = doc["bars"][-1]["c"] if doc["bars"] else None
             print("%s paper trade #%d open: bought %d at %.2f, stop %.2f, target %.2f%s (%s candles)." % (

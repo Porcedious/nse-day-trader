@@ -157,14 +157,15 @@ def slot_time(day, k):
     return datetime.datetime.combine(day, OPEN) + datetime.timedelta(minutes=BAR_MIN * k)
 
 
-def usable(bars, day, cutoff, n_range):
+def usable(bars, day, cutoff, n_range, yahoo_data=True):
     """Every slot from 09:15 to the cutoff is there, and at least the whole range."""
     want = int((cutoff - slot_time(day, 0)).total_seconds() // (BAR_MIN * 60))
     s = session(day)
     if s:
         want = min(want, int((datetime.datetime.combine(day, s["close"]) - slot_time(day, 0)).total_seconds()
                              // (BAR_MIN * 60)))
-        want = min(want, 72)     # Yahoo bars stop at 15:10 (see ndt/yahoo.py)
+        if yahoo_data:
+            want = min(want, 72)     # Yahoo bars stop at 15:10 (see ndt/yahoo.py)
     if want < n_range + 1 or len(bars) != want:
         return False
     return all(b["slot"] == k for k, b in enumerate(bars))
@@ -407,7 +408,7 @@ def cmd_orb(a):
     if not a.json:
         print("Stage 1: today's 5-minute closes for %s stocks (%d Yahoo spark requests)..." % (
             "{:,}".format(len(symbols)), (len(symbols) + 19) // 20), file=sys.stderr)
-    data, failed = fetch_spark(symbols, "1d", "5m", a.json)
+    data, failed = fetch_spark(symbols, B.yahoo_range(day)[1], "5m", a.json)
     counts = {"requested": len(symbols), "fetched": 0, "unusable": 0, "illiquid": 0, "scanned": 0,
               "candidates": 0, "confirmed": 0, "unconfirmed": 0}
     cands, lag = [], []
@@ -416,8 +417,6 @@ def cmd_orb(a):
         if not s:
             continue
         counts["fetched"] += 1
-        if s.get("data_time"):
-            lag.append(s["data_time"])
         bars = stage1_bars(s, day, cutoff)
         if not usable(bars, day, cutoff, n_range):
             counts["unusable"] += 1
@@ -428,6 +427,8 @@ def cmd_orb(a):
             counts["illiquid"] += 1
             continue
         counts["scanned"] += 1
+        if s.get("data_time"):          # lag only matters for the stocks actually scanned
+            lag.append(s["data_time"])
         if orb_candidate(bars, n_range):
             cands.append((sym, turnover))
     counts["candidates"] = len(cands)
@@ -446,7 +447,7 @@ def cmd_orb(a):
             failed[sym] = str(e)
             continue
         full = [b for b in got["bars"] if b["end"] <= cutoff]
-        if not usable(full, day, cutoff, n_range):
+        if not usable(full, day, cutoff, n_range, got["source"].endswith("yahoo")):
             failed[sym] = "missing 5-minute bar in the %s candles" % got["source"]
             continue
         counts["confirmed"] += 1
@@ -475,7 +476,8 @@ def cmd_orb(a):
            "market": mkt, "note": NOTE, "hits": hits}
     if oldest and oldest < cutoff - datetime.timedelta(minutes=10):
         doc["stage1_lag_note"] = ("some stage-1 Yahoo data was as old as %s IST: breakouts in the last few "
-                                  "minutes may be missing" % oldest.strftime("%H:%M"))
+                                  "minutes may be missing"
+                                  % oldest.strftime("%H:%M" if oldest.date() == day else "%Y-%m-%d %H:%M"))
     if not a.no_write:
         write_json(a.out, doc)
         journal.record_many("scan_orb", [(h["symbol"], "%s broke its %d-min opening range at %s (Rs %.2f)" % (

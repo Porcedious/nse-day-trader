@@ -593,3 +593,29 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   daily scan setups re-computed by hand from the chart endpoint for TCS, SWIGGY, CYIENT, INFY, SSWL: all match
   (RSI within 0.1, different warm-up length). SWIGGY -17% on 23 Oct on 137 M shares is a real move (no corporate
   action on NSE).
+- 2026-10-24 (step 1, fix, SAFETY): **ticket.parse_yes accepted "yes TCS" for a CYIENT order.** It only refused another
+  symbol when that symbol was in the same orders batch, so with one order any other stock name passed. Now any
+  universe symbol other than the order's own refuses the yes (checked: no common reply word such as yes, buy, ok,
+  stop or shares is a universe symbol). The handoff's parse_yes table (24 replies) is in tests/test_step1_fixes.py.
+- 2026-10-24 (step 1, fix): **replay paper fills used today's quote.** `ticket.py paper-fill/flatten --now <past>`
+  filled at the live quote (Saturday = Friday's close 1,233.00) while paper-check walked bars from 09:51, so a
+  replay booked -Rs 93 instead of -Rs 339. New `ticket.paper_price()`: when --now is more than 15 minutes from the
+  real clock, the price is the close of the last 5-minute bar closed by then, labelled "replay: <source> bar closing
+  HH:MM". Live fills are unchanged.
+- 2026-10-24 (step 1, fix): **Yahoo range for replays came from the pinned --now date.** `bars.day_bars()` used
+  range=1d for a --now replay of a past day (on Monday that returns Monday's session, so Friday had no bars), and
+  scan.py orb stage 1 hardcoded range=1d. New `bars.yahoo_range(day)` counts from the REAL date (1d / 5d / 1mo /
+  60d); both use it. Remaining limit: stage-1 turnover for a replay of an older day uses the latest session's
+  volume (spark has no per-bar volume).
+- 2026-10-24 (step 1, fix): `scan.usable()` caps the bar count at 72 only for Yahoo data now (7.11 item); the
+  stage-1 lag note only looks at stocks that were scanned (illiquid ones that last traded days ago printed "as
+  old as 13:52") and prints the date when it is not the scan day. Wording: the ticket's max-loss line now says
+  "incl. slippage and charges".
+- 2026-10-24 (step 1, checked OK in a sandbox copy, Friday 2026-10-23 replay): orb at 10:00 found 20 breakouts
+  (IPCALAB, CYIENT, TINNARUBR re-checked from raw 5m bars: same trigger bars and prices); entry -> exit plan (stop
+  1,227.00 = OR mid, 2R 1,326.90) -> Time Machine (pool strictly before the plan day) -> size (9 shares, position cap
+  binds) -> check PASS -> ticket show/approve/paper-fill/paper-check: charges hand-checked (brokerage 22.38, STT 2.76,
+  exchange 0.69, SEBI 0.02, stamp 0.34, GST 4.16 = 30.35; loss 9 x 34.30 + 30.35 = 339.05).
+- 2026-10-24: **poppler cannot be installed**: Homebrew dropped Intel-Mac support (Tier 3, no bottles) and the source
+  build fails in gobject-introspection (python3.15 without pip); cmake and other build deps were installed. Plan for
+  `ipo.py rhp`: extract PDF text with macOS PDFKit via a small Swift script (Xcode 26.5 present), no new install.

@@ -101,6 +101,13 @@ def session_slice(bars, day, interval="5m", now=None, live_lag_s=0):
     return closed, forming
 
 
+def yahoo_range(day):
+    """(days back, Yahoo range) for a session. Yahoo counts its range back from the REAL date,
+    so a --now replay of a past day must not ask for range=1d (that is today's session)."""
+    back = (now_ist().date() - day).days
+    return back, ("1d" if back <= 0 else "5d" if back <= 6 else "1mo" if back <= 28 else "60d")
+
+
 def day_bars(symbol, day, interval="5m", now=None, source="auto", offline=None):
     """One session's bars. -> dict(symbol, source, day, bars, forming, data_time, prev_close, notes)."""
     explicit_now = now
@@ -121,10 +128,9 @@ def day_bars(symbol, day, interval="5m", now=None, source="auto", offline=None):
                 raw = upstox.historical(row["key"], "minutes", minutes, day, day)
             data_time = now
         else:
-            back = (now.date() - day).days
+            back, rng = yahoo_range(day)
             if interval == "1m" and back > 6:
                 raise NDTError("Yahoo keeps 1-minute bars for about a week: use 5m for %s" % day)
-            rng = "1d" if back <= 0 else "5d" if back <= 6 else "1mo" if back <= 28 else "60d"
             if back > 58:
                 raise NDTError("Yahoo keeps 5-minute bars for about 60 days: %s is too far back "
                                "(an Upstox token reaches back to 2022)" % day)
