@@ -111,6 +111,24 @@ TICKER_WORDS = {"IPO", "FPO", "OFS", "QIP", "NCD", "GMP", "AGM", "EGM", "ESOP", 
                 "YOY", "QOQ", "CEO", "CFO", "MD", "GST", "FDI", "FII", "DII", "PLI", "UPI"}
 PAREN = re.compile(r"\(([^()]{1,30})\)")
 # a foreign company sharing the name: a USD price, a calendar quarter ("Q3 2026"; Indian results say Q2 FY27), "Inc"
+STRONG_WORDS = r"(?:share price|NSE|BSE|Sensex|Nifty|Q[1-4](?:FY\d\d)?|FY\d\d|IPO|dividend|results?|earnings|profit|target price)"
+VERBISH_WORDS = r"(?:shares?|stocks?|revenue)"      # "shares" is also a verb ("City Council shares updates")
+
+
+def near_market_word(title, short, full):
+    """A one-word name used as a COMPANY: the full name ("Gillette India"); or an unambiguous market word (IPO, NSE,
+    results, Q2, dividend...) within three words of it ("Reliance Jio Platforms IPO"); or shares/stock/revenue within
+    two ("Reliance shares", "shares of Bata"). "Gillette City Council shares updates" does not count."""
+    if full and " " in full and re.search(r"\b%s\b" % re.escape(full), title, re.I):
+        return True
+    n = re.escape(short)
+    for words, gap in ((STRONG_WORDS, 2), (VERBISH_WORDS, 1)):
+        between = r"(?:\w+\W+){0,%d}" % gap
+        if re.search(r"\b%s\b\W+%s%s\b|\b%s\W+(?:of\W+)?%s%s\b" % (n, between, words, words, between, n), title, re.I):
+            return True
+    return False
+
+
 FOREIGN = re.compile(r"\bUSD\s?\d|\d\s?USD\b|\bQ[1-4] 20\d\d\b|\bInc\b|\bNYSE\b|\bNasdaq\b|\bFactSet\b")
 
 
@@ -158,9 +176,14 @@ def headline_filter(sym, name, universe_names):
     rivals = sorted({n for n in universe_names if n != short and n.lower().startswith(short.lower() + " ")})
     full = re.sub(r"\s+", " ", re.sub(r"\b(Limited|Ltd\.?)\b", "", name or "", flags=re.I)).strip()
 
+    single = " " not in short           # one-word names ("Gillette", "Bata", "Reliance") are also places, people, things
+
     def keep(title):
         if not any(w.search(title) for w in words):
             return False, "does not name %s" % sym
+        if single and not near_market_word(title, short, full) and not re.search(r"\b%s\b" % re.escape(sym), title):
+            # one-word names are also towns, colleges, museums and people ("Gillette", "Bata")
+            return False, "names %s but not as a listed company" % short
         o = other_listing(title, sym, aliases)
         if o:
             return False, "about another listing (%s)" % o

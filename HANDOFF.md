@@ -697,3 +697,17 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   line each); it MAY NOT change trading rules (entry, exit, filters, sizing, risk limits), "paper", the explicit-yes
   gate or anything that places orders, unless the review shows "PROPOSE" for that change AND Utkarsh approves it.
   Reason: 60 sessions and a few forward trades a day are far too few to tune rules daily without fitting noise.
+- 2026-10-24 (NEW, Utkarsh asked for a blind test): **tools/blindtest.py predict|check.** predict uses only data
+  known at the cutoff: liquidity from the PREVIOUS session's NSE bhavcopy (sec_bhavdata_full, close >= 50, turnover
+  >= 5 cr; the scan's own liquidity filter uses the day's full volume, a look-ahead for replays), bars CLOSED by the
+  cutoff (one `upto()` cut), the live entry rule, exit.compute, Time Machine functions on sessions strictly before the
+  day, news published by the cutoff; JSON with its own sha256; check refuses an edited file and grades with
+  grade.py's rule. **Friday 2026-10-23 at 10:00:** sealed in commit 2ae38db (19:19 IST) BEFORE the check. 12 triggers;
+  the toolkit's verdict on all 12 was not to take them (11 lean/strongly toward the stop, 1 close to break-even);
+  actual: 9 stop, 1 target, 2 flat, -Rs 3,127 if all were taken (-0.52R a trade). Forecast average stop 43% vs 75%
+  actual; price at 15:05 inside the 50% band 4/12, inside the 90% band 8/12; Brier 0.589 vs 0.500 for the backtest
+  base rates: the DIRECTION of the verdict was right, the odds and bands were overconfident on a one-way down day.
+- 2026-10-24 (fix found by the blind test): news.py one-word company names (Gillette, Bata, Reliance) must appear as
+  a company: the full name, an unambiguous market word (IPO, NSE, results, Q2, dividend...) within three words, or
+  shares/stock/revenue within two. Left out: "Gillette College board...", "Gillette City Council shares updates",
+  "Bata Shoe Museum". Tests in tests/test_step1_fixes.py (102 tests).

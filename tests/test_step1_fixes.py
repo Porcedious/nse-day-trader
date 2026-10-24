@@ -211,3 +211,20 @@ class Deals(unittest.TestCase):
         line = IN.sast_line(x)
         for part in ("Sale", "1,992,860 sh (0.05%)", "Open Market", "holding after 0.44%", "promoter", "Reg29(2)"):
             self.assertIn(part, line)
+
+
+class OneWordNames(unittest.TestCase):
+    def test_one_word_names_need_a_market_word(self):
+        import news as NW
+        gil = NW.headline_filter("GILLETTE", "Gillette India Limited", set())
+        bata = NW.headline_filter("BATAINDIA", "Bata India Limited", set())
+        self.assertFalse(gil("Gillette Happenings (10/23, 10/24): Downtown Pumpkin Fest")[0])
+        self.assertFalse(gil("Inside the Locker Room and Warm-Ups ahead of the Week 8 game at Gillette")[0])
+        self.assertFalse(bata("Shoe fetishist alert: the Bata Shoe Museum's newest exhibit")[0])
+        self.assertFalse(gil("Gillette College board gets clean audit, updates on construction")[0])
+        self.assertFalse(gil("Gillette City Council shares updates on Downtown events")[0])
+        self.assertTrue(gil("Gillette India shares rise 3% after Q2 profit jumps")[0])
+        rel = NW.headline_filter("RELIANCE", "Reliance Industries Limited", set())
+        self.assertTrue(rel("Reliance Jio IPO subscription status day 2")[0])
+        self.assertTrue(rel("Jio IPO Boosts Reliance Shares Too")[0])
+        self.assertTrue(bata("Bata India Q2 results: profit falls 12%")[0])
