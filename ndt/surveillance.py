@@ -22,6 +22,8 @@ Rules the tools apply:
   on an ASM list                     flagged; config "asm_policy": "warn" (default) or "block"
   a list not fetched today, or dated before today: a warning naming the dates
   a list that could not be read      a warning: that check was not done
+  estimate_circuits(): circuit limits from the sec_list Band and the previous close,
+  labelled "estimated", for check.py when there are no Upstox quotes
 Brokers restrict intraday trading in surveillance stocks in their own ways; these
 lists are NSE's, so a PASS here does not promise the broker allows the trade.
 """
@@ -33,7 +35,7 @@ import os
 
 from . import net
 from .clock import now_ist
-from .util import NDTError, cache_path, read_json, write_json
+from .util import D, NDTError, cache_path, read_json, to_tick, write_json
 
 SEC_LIST_URL = "https://nsearchives.nseindia.com/content/equities/sec_list.csv"
 ASM_PATH = "reportASM"
@@ -250,6 +252,25 @@ def status(sym, lists, policy="warn"):
         else:
             st["flags"].append(text + ": brokers often restrict intraday in ASM stocks")
     return st
+
+
+def estimate_circuits(prev_close, band, tick):
+    """ESTIMATED circuit limits from today's price band (sec_list Band, %) and the previous
+    close, on the tick: the upper rounded down, the lower rounded up, so the estimate never
+    gives more room than the band does. NSE's own rounding can differ by a tick, so check.py
+    treats a price within a tick of an estimate as a warning. None for "No Band" (F&O stocks:
+    NSE uses dynamic bands, nothing is computed) or a missing band or previous close.
+    Upstox quotes carry the exchange's real limits; those replace this estimate."""
+    try:
+        b = float(band)
+        pc = float(prev_close)
+    except (TypeError, ValueError):
+        return None
+    if b <= 0 or pc <= 0 or not tick:
+        return None
+    up = to_tick(D(pc) * (1 + D(b) / 100), tick, "down")
+    lo = to_tick(D(pc) * (1 - D(b) / 100), tick, "up")
+    return {"upper": up, "lower": lo, "band_pct": b, "prev_close": round(pc, 2), "source": "estimated"}
 
 
 def series_block(sym):

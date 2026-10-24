@@ -534,3 +534,12 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   exits at the candle's open (which is what the code did). Tests: tests/test_p3_slippage.py.
   **Finding:** with the Rs 25,000 budget the 50% position cap allows 10 RELIANCE shares; the 2R plan from
   1,196.50 (stop 1,192.30) is then 0.58R after charges and slippage, so size.py refuses it (even at Rs 1 lakh: 0.98R).
+- 2026-10-24 (P2, approved): **estimated circuit limits.** `surveillance.estimate_circuits(prev_close, band, tick)`:
+  previous close x (1 +- band%), upper rounded DOWN and lower UP to the tick, labelled "estimated". In check.py,
+  when data/prices.json has no Upstox limits, the band comes from today's sec_list and the previous close from a
+  FRESH quote (under 15 minutes old). A target more than a tick above the estimated upper limit (or a stop more than
+  a tick below the lower) is a BLOCK; within a tick it is a warning; circuit_buffer_pct applies to the estimates;
+  a band of 5% or less is a warning. "No Band" (F&O, dynamic bands): nothing is computed, only a warning. Upstox
+  limits override the estimate (the existing exact rules). New result field `circuits` {upper, lower, source}.
+  Tests: tests/test_p2_circuits.py. Live: TECHNVISN previous close 3,678.90, 5% band -> estimated 3,862.80 / 3,495.00.
+  Check against Upstox's limits once the token works (go-live checklist 7.10).

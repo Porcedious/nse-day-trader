@@ -32,8 +32,12 @@ Blocks an entry, on top:
   window      before no_entries_before / after no_entries_after (IST), the market
               closed, or a special (non-09:15) session
   circuit     the target above the upper circuit, the stop below the lower
-              circuit, or the price within circuit_buffer_pct of a circuit limit
-              (needs Upstox quotes in data/prices.json; without them: a warning)
+              circuit, or the price within circuit_buffer_pct of a circuit limit.
+              Upstox quotes in data/prices.json give the exchange's limits. Without
+              them the limits are ESTIMATED from NSE's price band (sec_list.csv) and a
+              fresh previous close: a target or stop within a tick of an estimate is
+              a warning, clearly past it a block. "No Band" stocks (F&O, dynamic
+              bands): nothing is estimated, a warning
   duplicate   the same symbol and side twice in a batch, or already placed today
   daily limit max_orders_per_day orders placed today
   series      not in series EQ in today's NSE sec_list.csv (it overrides the universe file)
@@ -146,6 +150,51 @@ def window_reasons(now, cfg):
     return out
 
 
+def estimated_circuit_checks(sym, band, det, tick, ref, stop, target, buf, later, warns, info):
+    """Circuit rules on limits ESTIMATED from NSE's price band and the previous close (no Upstox
+    quotes). Adds to later/warns/info in place. -> the estimate, or None."""
+    if band == "No Band":
+        warns.append("circuit limits not estimated: %s has no fixed price band in NSE's sec_list (F&O stocks have "
+                     "dynamic bands); Upstox quotes give the real limits" % sym)
+        return None
+    band_f = _f(band)
+    if band_f is not None and band_f <= 5:
+        warns.append("%s is in a narrow price band (+-%s%%, NSE sec_list): it can hit a circuit and lock" % (sym, num(band_f)))
+    est = surveillance.estimate_circuits(det.get("prev_close"), band, tick)
+    if not est:
+        why = "no price band for %s in NSE's sec_list" % sym if band_f is None else \
+            "no fresh previous close in data/prices.json (alerts.py quote %s --write)" % sym
+        warns.append("circuit limits unknown: %s; Upstox quotes give the exchange's limits" % why)
+        return None
+    uc, lc = est["upper"], est["lower"]
+    how = "band %s%%, previous close %.2f" % (num(est["band_pct"]), est["prev_close"])
+    info.append("circuit limits ESTIMATED from NSE's price band: upper %.2f, lower %.2f (%s); Upstox quotes replace "
+                "this estimate" % (uc, lc, how))
+    if target:
+        d = target - uc
+        if d > tick + EPS:
+            later.append("circuit: the target %.2f is more than a tick above the estimated upper circuit %.2f (%s): "
+                         "it cannot fill" % (target, uc, how))
+        elif d >= -tick - EPS:
+            warns.append("the target %.2f is within a tick of the estimated upper circuit %.2f (%s): the real limit "
+                         "can differ by a tick" % (target, uc, how))
+    if stop:
+        d = lc - stop
+        if d > tick + EPS:
+            later.append("circuit: the stop %.2f is more than a tick below the estimated lower circuit %.2f (%s)"
+                         % (stop, lc, how))
+        elif d >= -tick - EPS:
+            warns.append("the stop %.2f is within a tick of the estimated lower circuit %.2f (%s): the real limit "
+                         "can differ by a tick" % (stop, lc, how))
+    if ref and (uc - ref) / ref * 100 < buf:
+        later.append("circuit: the price %.2f is within %s%% of the estimated upper circuit %.2f (it can lock there)"
+                     % (ref, num(buf), uc))
+    if ref and (ref - lc) / ref * 100 < buf:
+        later.append("circuit: the price %.2f is within %s%% of the estimated lower circuit %.2f (a locked lower "
+                     "circuit means you cannot sell)" % (ref, num(buf), lc))
+    return est
+
+
 def check(orders, cfg, portfolio=None, prices=None, state=None, now=None, lists=None):
     now = now or now_ist()
     today = now.date().isoformat()
@@ -247,7 +296,7 @@ def check(orders, cfg, portfolio=None, prices=None, state=None, now=None, lists=
         if side == "sell" and kind == "entry" and not cfg.get("allow_short"):
             reasons.append("short: selling more %s than you hold (%s shares); short selling is off. If you bought it, "
                            "record the fill first (ticket.py fill)" % (sym, num(held)))
-        max_loss = rr = rr_net = risk_ps = mny = None
+        max_loss = rr = rr_net = risk_ps = mny = circuits = None
         stop = _f(o.get("stop_loss")) or _f(plan.get("stop"))
         target = _f(o.get("take_profit")) or _f(plan.get("target"))
         if kind == "entry" and side == "buy":
@@ -309,8 +358,10 @@ def check(orders, cfg, portfolio=None, prices=None, state=None, now=None, lists=
                                  "circuit means you cannot sell)" % (ref, num(buf), lc))
                 if band <= 5.5:
                     warns.append("%s is in a narrow price band (about +-%.0f%%): it can hit a circuit and lock" % (sym, band))
+                circuits = {"upper": uc, "lower": lc, "source": det.get("source") or "quote"}
             else:
-                warns.append("circuit limits unknown (they come with Upstox quotes: alerts.py quote %s --write)" % sym)
+                circuits = estimated_circuit_checks(sym, st["band"] if sym else None, det if (live and live[1]) else {},
+                                                    tick or 0.05, ref, stop, target, buf, later, warns, info)
             if risk_ps:
                 info.append("entry %.2f (%s), stop %.2f, target %s: risk %.2f a share" % (
                     ref, {"plan": "the plan's entry", "price": "the latest price", "limit": "the limit price"}[ref_from],
@@ -354,7 +405,7 @@ def check(orders, cfg, portfolio=None, prices=None, state=None, now=None, lists=
         results.append({"index": i, "symbol": sym, "side": side, "kind": kind, "qty": o.get("qty"),
                         "value": round(value, 2) if value is not None else None, "entry_ref": ref,
                         "entry_ref_from": ref_from, "stop": stop, "target": target, "risk_per_share": risk_ps,
-                        "max_loss": max_loss, "reward_risk": rr, "reward_risk_net": rr_net,
+                        "max_loss": max_loss, "reward_risk": rr, "reward_risk_net": rr_net, "circuits": circuits,
                         "fingerprint": fingerprint(o), "verdict": verdict, "reasons": reasons, "warnings": warns,
                         "info": info})
     return {"date": today, "now_ist": now.strftime("%Y-%m-%d %H:%M"), "paper": bool(cfg.get("paper", True)),
