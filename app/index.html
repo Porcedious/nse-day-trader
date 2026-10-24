@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSE Day Trader</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --ink: #16181d; --muted: #5d6573; --line: #e3e6eb; --accent: #2457d6;
+  --good: #137a3e; --bad: #b42318; --warn: #a15c00; --chip: #eef1f6; --bar-t: #1f9d55; --bar-s: #d64545; --bar-n: #9aa3b2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115; --panel: #171a21; --ink: #e8eaee; --muted: #9aa3b2; --line: #2a2f39; --accent: #7aa2ff;
+    --good: #4cc38a; --bad: #ff7a70; --warn: #f0b35a; --chip: #222733; --bar-t: #3fbf7f; --bar-s: #f06767; --bar-n: #6b7484;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+header { position: sticky; top: 0; z-index: 2; background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 16px; }
+.top { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.top h1 { font-size: 16px; margin: 0 8px 0 0; }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--chip); color: var(--muted); font-size: 12px; white-space: nowrap; }
+.pill.good { color: var(--good); } .pill.bad { color: var(--bad); } .pill.warn { color: var(--warn); }
+nav { display: flex; gap: 4px; overflow-x: auto; margin-top: 8px; }
+nav button { border: 0; background: none; color: var(--muted); padding: 6px 10px; border-radius: 6px; cursor: pointer; font: inherit; white-space: nowrap; }
+nav button.on { background: var(--chip); color: var(--ink); font-weight: 600; }
+main { max-width: 1200px; margin: 0 auto; padding: 16px; }
+section { display: none; } section.on { display: block; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+.card h2 { font-size: 14px; margin: 0 0 8px; }
+.muted { color: var(--muted); } .small { font-size: 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; }
+td.n, th.n { text-align: right; }
+.pos { color: var(--good); } .neg { color: var(--bad); }
+button.act { border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 5px 10px; border-radius: 6px; cursor: pointer; font: inherit; font-size: 12px; }
+button.act:hover { border-color: var(--accent); }
+button.act:disabled { opacity: .5; cursor: wait; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+pre.out { white-space: pre-wrap; background: var(--chip); padding: 10px; border-radius: 8px; max-height: 360px; overflow: auto; font-size: 12px; }
+.bar { display: flex; height: 14px; border-radius: 4px; overflow: hidden; background: var(--chip); min-width: 160px; }
+.bar span { display: block; height: 100%; }
+.hbar { height: 10px; border-radius: 3px; background: var(--accent); }
+input, select { font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); }
+.warnbox { border-left: 3px solid var(--warn); padding: 6px 10px; background: var(--chip); border-radius: 0 6px 6px 0; margin: 6px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>NSE Day Trader</h1>
+    <span class="pill" id="p-market">market…</span>
+    <span class="pill" id="p-data">data…</span>
+    <span class="pill" id="p-mode">mode…</span>
+    <span class="pill" id="p-clock"></span>
+  </div>
+  <nav id="tabs"></nav>
+</header>
+<main id="main"></main>
+<script>
+"use strict";
+const TOKEN = "__NDT_TOKEN__";
+const TABS = [["today", "Today"], ["scanner", "Scanner"], ["trade", "Trade"], ["ipo", "IPOs"], ["insider", "Insider & deals"],
+              ["news", "News"], ["results", "Results"], ["evidence", "Evidence"], ["journal", "Journal"]];
+const $ = (s, el) => (el || document).querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+function group(n) {                       // Indian digit grouping: 12,34,567
+  const s = String(Math.trunc(Math.abs(n)));
+  if (s.length <= 3) return s;
+  const head = s.slice(0, -3), tail = s.slice(-3);
+  return head.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + tail;
+}
+function inr(x, d) {
+  if (x == null || isNaN(x)) return "–";
+  d = d == null ? 2 : d;
+  const v = Math.abs(+x), frac = d ? "." + v.toFixed(d).split(".")[1] : "";
+  return (x < 0 ? "−" : "") + "₹" + group(Math.round(v * 10 ** d) / 10 ** d) + frac;
+}
+const num = (x, d) => (x == null || isNaN(x)) ? "–" : (+x).toFixed(d == null ? 2 : d);
+const pct = (x, d) => (x == null || isNaN(x)) ? "–" : ((x > 0 ? "+" : "") + (+x).toFixed(d == null ? 2 : d) + "%");
+const R = x => (x == null || isNaN(x)) ? "–" : `<span class="${x >= 0 ? "pos" : "neg"}">${x > 0 ? "+" : ""}${(+x).toFixed(3)}R</span>`;
+async function get(p) { const r = await fetch(p, {cache: "no-store"}); return r.ok ? r.json() : {}; }
+async function post(p, body) {
+  const r = await fetch(p, {method: "POST", headers: {"Content-Type": "application/json", "X-NDT-Token": TOKEN}, body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || r.status);
+  return j;
+}
+function table(cols, rows, empty) {
+  if (!rows || !rows.length) return `<p class="muted">${empty || "Nothing yet."}</p>`;
+  return `<div class="tw"><table><thead><tr>${cols.map(c => `<th class="${c[2] || ""}">${c[0]}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map(r => `<tr>${cols.map(c => `<td class="${c[2] || ""}">${c[1](r)}</td>`).join("")}</tr>`).join("") + `</tbody></table></div>`;
+}
+function oddsBar(t, s, n) {
+  return `<div class="bar" title="target ${num(100 * t, 1)}% · stop ${num(100 * s, 1)}% · neither ${num(100 * n, 1)}%">
+    <span style="width:${100 * t}%;background:var(--bar-t)"></span><span style="width:${100 * s}%;background:var(--bar-s)"></span>
+    <span style="width:${100 * n}%;background:var(--bar-n)"></span></div>`;
+}
+function runButtons(list) {
+  return `<div class="row">${list.map(([tool, label]) => `<button class="act" data-run="${tool}">${label}</button>`).join("")}</div><pre class="out" hidden></pre>`;
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button[data-run]");
+  if (!b) return;
+  const out = b.closest(".card").querySelector("pre.out");
+  const sym = b.dataset.symbol ? ($("#" + b.dataset.symbol) || {}).value : undefined;
+  b.disabled = true; out.hidden = false; out.textContent = "Running " + b.dataset.run + "…";
+  try {
+    const r = await post("/api/run", {tool: b.dataset.run, symbol: sym});
+    out.textContent = (r.stdout || "") + (r.stderr ? "\n" + r.stderr : "") + `\n(exit ${r.code})`;
+    load(current);
+  } catch (err) { out.textContent = "Not run: " + err.message; }
+  b.disabled = false;
+});
+async function decide(id, status) {
+  const note = ($("#note-" + id) || {}).value;
+  try { await post("/api/journal/suggestions/" + id, {status, note: note || undefined}); load("journal"); }
+  catch (err) { alert(err.message); }
+}
+
+const V = {};
+V.today = async () => {
+  const [st, rv, tr] = await Promise.all([get("/api/status"), get("/api/reviews"), get("/api/journal/trades")]);
+  const j = st.journal || {}, open = (tr || []).filter(t => t.status === "open");
+  const files = Object.entries(st.files || {}).map(([k, v]) => ({k, v}));
+  const op = rv.open, cl = rv.close;
+  return `<div class="grid">
+   <div class="card"><h2>Market</h2><p>${esc(st.market && st.market.reason)} · IST ${esc(st.now_ist)}</p>
+     ${st.market && st.market.next_open ? `<p class="muted">Next open ${esc(st.market.next_open)} IST</p>` : ""}
+     <p class="small muted">Data: ${st.upstox_token ? "Upstox (live)" : "Yahoo (free, delayed) + NSE"} · ${st.paper ? "PAPER trading" : "LIVE trading"}</p></div>
+   <div class="card"><h2>Journal</h2><p>${Object.entries(j).filter(([k]) => k.startsWith("suggestions_")).map(([k, v]) => `${k.slice(12)} ${v}`).join(" · ") || "No suggestions yet."}</p>
+     <p>Closed trades ${j.trades_closed || 0} · won ${j.trades_won || 0} · net ${inr(j.trades_pnl_net)}</p>
+     <p>IPO applications ${j.ipo_applications || 0} · P&L ${inr(j.ipo_pnl)}</p></div>
+   <div class="card"><h2>Open paper trades</h2>${table([["Symbol", t => esc(t.symbol)], ["Qty", t => t.qty, "n"], ["Entry", t => num(t.entry_price), "n"],
+      ["Stop", t => num(t.stop), "n"], ["Target", t => num(t.target), "n"], ["Since", t => esc(t.entry_time)]], open, "None open.")}
+      ${runButtons([["paper-check", "Check paper exits"], ["alerts-check", "Check alerts"]])}</div>
+  </div>
+  <div class="card"><h2>Daily routine</h2>
+   <p class="small muted">Pre-open brief: ${op ? esc(op.created_at) : "not run yet"} · After-close review: ${cl ? esc(cl.created_at) : "not run yet"}</p>
+   ${(cl && cl.evidence || op && op.evidence || []).map(x => `<p class="small">${esc(x.replace(/^- /, ""))}</p>`).join("")}
+   ${cl && cl.proposals && cl.proposals.length ? `<p class="small"><b>Proposals</b> (you decide; nothing changes by itself): ${cl.proposals.map(p => esc(p.label + ": " + p.status)).join(" · ")}</p>` : ""}
+   ${runButtons([["routine-open", "Run pre-open brief"], ["routine-close", "Run after-close review"]])}</div>
+  <div class="card"><h2>Data freshness</h2>${table([["File", r => esc(r.k)], ["Age", r => r.v == null ? "missing" : r.v < 120 ? r.v + " min" : num(r.v / 60, 1) + " h", "n"]], files)}</div>`;
+};
+V.scanner = async () => {
+  const w = await get("/api/watchlist"), hits = w.hits || [];
+  const m = w.market;
+  return `<div class="card"><h2>Watchlist · ${esc(w.mode || "")} · ${esc(w.as_of || "")}</h2>
+    <p class="small muted">${esc(w.source || "")}. ${esc(w.note || "")}</p>
+    ${m ? `<p class="small">Market then: NIFTY 50 ${num(m.nifty)} (${pct(m.nifty_pct)}), India VIX ${num(m.vix)} (${pct(m.vix_pct)}) · a label, not a filter</p>` : ""}
+    ${w.surveillance && w.surveillance.left_out ? `<p class="small muted">Left out by NSE lists: ${esc(Object.entries(w.surveillance.left_out).map(([k, v]) => v.length + " " + k).join(", ") || "none")}</p>` : ""}
+    ${table([["Symbol", h => `<b>${esc(h.symbol)}</b>${h.asm ? ` <span class="pill warn">${esc(h.asm)}</span>` : ""}${h.fno ? ' <span class="pill">F&O</span>' : ""}`],
+            ["Setup", h => esc((h.setups || []).join(", "))], ["Price", h => inr(h.price), "n"], ["RSI", h => num(h.rsi, 1), "n"],
+            ["Turnover", h => h.turnover_cr != null ? num(h.turnover_cr, 1) + " cr" : "–", "n"], ["Trigger", h => esc(h.at || "")]], hits, "No scan yet.")}
+    ${runButtons([["scan-daily", "Run daily scan"], ["scan-orb", "Run ORB scan (after 09:35)"]])}</div>`;
+};
+V.trade = async () => {
+  const [en, pl, tm, od, rk, bk, pf] = await Promise.all(["entry", "plan", "timemachine", "orders", "risk", "broker", "portfolio"].map(k => get("/api/" + k)));
+  const m = tm.mc || {}, c = tm.mc_calibrated || {}, ev = tm.evidence || {};
+  return `<div class="grid">
+    <div class="card"><h2>1 · Entry</h2>${en.symbol ? `<p><b>${esc(en.symbol)}</b> ${esc(en.status)} ${esc(en.time || "")} at ${num(en.price)}</p><p class="small muted">${esc(en.reason || "")} · ${esc(en.source)}</p>` : '<p class="muted">No entry check yet.</p>'}</div>
+    <div class="card"><h2>2 · Exit plan</h2>${pl.symbol ? `<p><b>${esc(pl.symbol)}</b> entry ${num(pl.entry)} · stop ${num(pl.stop)} · target ${num(pl.target)} (${pl.target_r}R)</p>
+      <p class="small">After charges and slippage: ${inr(pl.charges && pl.charges.net_at_target)} / ${inr(pl.charges && pl.charges.net_at_stop)} · r:r ${pl.charges ? pl.charges.reward_risk_net : "–"}</p><p class="small muted">Flat by ${esc(pl.flat_by)} IST</p>` : '<p class="muted">No plan yet.</p>'}</div>
+    <div class="card"><h2>3 · Time Machine</h2>${m.p_target != null ? `
+      <p class="small">Raw: target ${num(100 * m.p_target, 1)}% · stop ${num(100 * m.p_stop, 1)}% · neither ${num(100 * m.p_neither, 1)}%</p>${oddsBar(m.p_target, m.p_stop, m.p_neither)}
+      ${c.p_target != null ? `<p class="small" style="margin-top:8px">Calibrated (EXP-10): target ${num(100 * c.p_target, 1)}% · stop ${num(100 * c.p_stop, 1)}% · 90% range ${num(c.p5)}–${num(c.p95)}</p>${oddsBar(c.p_target, c.p_stop, c.p_neither)}` : ""}
+      <p class="small">${esc(tm.verdict || "")}</p>${ev.history && ev.history.hit_a_side ? `<p class="small muted">History interval ${num(100 * ev.history.low, 0)}–${num(100 * ev.history.high, 0)}% (n=${ev.history.hit_a_side})</p>` : ""}` : '<p class="muted">No replay yet.</p>'}</div>
+    <div class="card"><h2>4 · Size and risk</h2>${(od.orders || []).map(o => `<p><b>${esc(o.side)} ${esc(o.qty)} ${esc(o.symbol)}</b> ${esc(o.type)} · stop ${esc(o.stop_loss)} · target ${esc(o.take_profit)}</p><p class="small muted">${esc(o.why || "")}</p>`).join("") || '<p class="muted">No proposed order.</p>'}
+      ${(rk.results || []).map(r => `<p><span class="pill ${r.verdict === "PASS" ? "good" : "bad"}">${r.verdict}</span> ${esc(r.symbol)} · max loss ${inr(r.max_loss)}</p>${(r.reasons || []).map(x => `<p class="small neg">${esc(x)}</p>`).join("")}`).join("")}
+      <p class="small muted">Approving an order is never possible here: your yes stays in the terminal or chat.</p></div>
+  </div>
+  <div class="card"><h2>Decision log</h2>${table([["When", r => esc(r.at)], ["Status", r => esc(r.status)], ["Order", r => esc(r.plain || (r.side + " " + r.qty + " " + r.symbol))], ["Fill", r => r.fill_price ? num(r.fill_price) : "", "n"]], (bk.orders || []).slice().reverse())}
+   <p class="small muted">Portfolio (${esc(pf.mode || "paper")}): cash ${inr(pf.cash)} · ${(pf.positions || []).map(p => esc(p.symbol + " " + p.qty + " @ " + num(p.avg_price))).join(", ") || "no positions"}</p></div>`;
+};
+V.ipo = async () => {
+  const [d, apps] = await Promise.all([get("/api/ipo"), get("/api/journal/ipo-applications")]);
+  const det = d.details || {};
+  const cards = (d.issues || []).filter(i => i.status !== "listed").map(i => {
+    const s = (det[i.symbol] || {}).subscription || i.subscription || {}, L = (det[i.symbol] || {}).lots, g = (d.gmp || {})[i.symbol] || [], n = (d.notes || {})[i.symbol];
+    const cats = [["QIB", s.qib], ["NII", s.nii], ["big NII", s.bnii], ["small NII", s.snii], ["Retail", s.retail], ["Employees", s.employee], ["Shareholders", s.shareholder]].filter(x => x[1] != null);
+    const mx = Math.max(1, ...cats.map(x => x[1]));
+    return `<div class="card"><h2>${esc(i.symbol)} <span class="pill">${esc(i.status)}</span> <span class="pill">${esc(i.type)}</span></h2>
+      <p>${esc(i.name || "")}</p><p class="small">${esc(i.open)} to ${esc(i.close)} · ₹${esc(i.price_low)}–${esc(i.price_high)}</p>
+      ${L ? `<p class="small">One lot ${inr(L.one_lot_amount)} · retail up to ${L.retail_max_lots} lots · small NII ${L.shni_min_lots}–${L.shni_max_lots} · big NII ${L.bhni_min_lots}+</p>` : ""}
+      ${s.total ? `<p class="small"><b>${num(s.total)}x</b> consolidated NSE+BSE · ${esc(s.update_time || "")}</p>` +
+        cats.map(([k, v]) => `<div class="row small"><span style="width:90px">${k}</span><div class="hbar" style="width:${Math.max(2, 140 * v / mx)}px"></div><span>${num(v)}x</span></div>`).join("") : ""}
+      ${g.length ? `<p class="small" style="margin-top:8px">GMP (unofficial, unregulated, not a forecast): ${g.slice(-4).map(x => `₹${esc(x.gmp)} (${esc(x.source)}, ${esc(x.at)})`).join("; ")}</p>` : ""}
+      ${n ? (() => { const fs = Object.entries(n.files || {}), rhp = fs.filter(([f]) => /RHP/i.test(f)), use = rhp.length ? rhp : fs;
+             return `<p class="small muted">RHP sections: ${use.map(([f, v]) => Object.entries(v.sections || {}).map(([k, x]) => k + " p" + x.page + (x.how === "ocr" ? " (OCR)" : "")).join(", ")).join(" | ")}</p>`; })() : ""}</div>`;
+  }).join("");
+  return `<div class="grid">${cards || '<div class="card"><p class="muted">No open or upcoming IPOs in data/ipo.json.</p></div>'}</div>
+   <div class="card"><h2>Your applications</h2>${table([["IPO", a => esc(a.symbol)], ["Category", a => esc(a.category)], ["Lots", a => a.lots, "n"], ["Amount", a => inr(a.amount), "n"],
+     ["Status", a => esc(a.status)], ["Allotted", a => a.allotted_shares == null ? "–" : a.allotted_shares, "n"], ["Listing close", a => num(a.listing_close), "n"], ["Applied", a => esc(a.applied_on)]], apps, "No applications recorded (ipo.py apply).")}
+     <p class="small muted">Allotment is checked by you on the registrar's site with your PAN; this dashboard never asks for it.</p>${runButtons([["ipo-list", "Refresh IPO list"]])}</div>`;
+};
+V.insider = async () => {
+  const d = await get("/api/insider"), deals = (d.deals || {}).rows || [];
+  const big = deals.filter(r => r.kind !== "short").sort((a, b) => (b.value || 0) - (a.value || 0)).slice(0, 60);
+  return `<div class="card"><h2>Bulk and block deals · ${esc((d.deals || {}).as_of || "")}</h2>
+    ${table([["Kind", r => esc(r.kind)], ["Side", r => esc(r.side)], ["Symbol", r => esc(r.symbol)], ["Value", r => r.value ? inr(r.value / 1e7, 2).replace("₹", "₹") + " cr" : "–", "n"],
+      ["Qty", r => group(r.qty || 0), "n"], ["Price", r => num(r.price), "n"], ["Client", r => esc(r.client) + (r.round_trip ? ' <span class="pill warn">round trip</span>' : r.net_qty != null ? ` <span class="pill">net ${group(r.net_qty)}</span>` : "")]], big, "Run deals.")}
+    ${runButtons([["deals", "Refresh deals"]])}</div>
+   <div class="card"><h2>Insider trades (SEBI PIT)</h2>${Object.entries(d.pit || {}).map(([s, v]) => `<p><b>${esc(s)}</b> · ${(v.rows || []).length} disclosures (fetched ${esc(v.fetched)})</p>`).join("") || '<p class="muted">Run insider.py pit SYMBOL.</p>'}</div>`;
+};
+V.news = async () => {
+  const d = await get("/api/news"), items = (d.items || []).slice().sort((a, b) => (b.kind === "filing") - (a.kind === "filing") || String(b.time).localeCompare(String(a.time)));
+  return `<div class="card"><h2>Moves · ${esc(d.created_at || "")}</h2>${table([["Symbol", m => esc(m.symbol)], ["Price", m => num(m.price), "n"], ["vs prev close", m => pct(m.pct), "n"], ["Source", m => esc(m.source)]], d.moves)}</div>
+   ${(d.events || []).length ? `<div class="card"><h2>Coming up (results can gap past any stop)</h2>${d.events.map(e => `<p>${esc(e.date)} <b>${esc(e.symbol)}</b> ${esc(e.purpose)}</p>`).join("")}</div>` : ""}
+   <div class="card"><h2>Filings first, then headlines</h2>${table([["", i => i.important ? '<span class="pill warn">!</span>' : ""], ["Time", i => esc(i.time)], ["Symbol", i => esc(i.symbol)], ["Source", i => esc(i.source)],
+     ["Title", i => i.link ? `<a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a>` : esc(i.title)]], items.slice(0, 120))}
+     <p class="small muted">Headlines are leads, not facts. Open the filing or story before acting.</p>${runButtons([["news", "Refresh news"]])}</div>`;
+};
+V.results = async () => {
+  const d = await get("/api/results");
+  return Object.entries(d).map(([s, doc]) => `<div class="card"><h2>${esc(s)} · ${esc(doc.nature)} · ${esc(doc.source)}</h2>
+    ${table([["Quarter", q => esc(q.quarter_end)], ["Revenue (cr)", q => num(q.revenue / 1e7, 0), "n"], ["YoY", q => pct(q.revenue_yoy, 1), "n"], ["Profit (cr)", q => num(q.profit / 1e7, 0), "n"],
+      ["YoY", q => pct(q.profit_yoy, 1), "n"], ["EPS", q => num(q.eps_diluted), "n"], ["Filed", q => esc((q.filed || "").slice(0, 10))]], doc.quarters)}
+    ${(doc.notes || []).map(n => `<p class="small warnbox">${esc(n)}</p>`).join("")}</div>`).join("") +
+    `<div class="card"><h2>Fetch results</h2><div class="row"><input id="res-sym" placeholder="SYMBOL" size="12"><button class="act" data-run="results" data-symbol="res-sym">Get results</button></div><pre class="out" hidden></pre></div>`;
+};
+V.evidence = async () => {
+  const [bt, gr, bl] = await Promise.all([get("/api/backtest"), get("/api/grades"), get("/api/blindtest")]);
+  const o = bt.orb && bt.orb.overall, gs = (gr.summary || {}).intraday || {}, ex = bt.experiments || {};
+  return `<div class="card"><h2>Is the prediction working?</h2>
+    ${o ? `<p>Backtest ${esc(bt.orb.from)} to ${esc(bt.orb.to)} (${bt.orb.sessions} sessions, ${bt.orb.stocks} F&O stocks): <b>${o.n}</b> breakouts, average ${R(o.avg_r_net)} after charges and slippage (halves ${R(o.avg_r_first_half)} / ${R(o.avg_r_second_half)}).</p>` : ""}
+    ${bl.map(b => `<p>Blind test ${esc(b.file)}: ${b.summary ? `${b.summary.n} trades, Brier ${b.summary.brier} vs ${b.summary.brier_base} base, ${R(b.summary.avg_r_net)}` : `${b.trades} trades over ${b.days} sessions, ${R(b.avg_r_net)}`}</p>`).join("")}
+    ${gs.orb ? `<p>Forward grades (live suggestions): ${gs.orb.n} breakouts, hit rate ${num(100 * (gs.orb.hit_rate || 0), 0)}%, ${R(gs.orb.avg_r_net)}.</p>` : '<p class="muted">Forward grades start after the first trading day (tools/grade.py run after 15:45).</p>'}
+    <p class="small warnbox">Paper trading stays on until the forward record earns a change. No rule is changed by a single good or bad day.</p>
+    ${runButtons([["grade-run", "Grade finished suggestions"]])}</div>
+   ${bt["orb-grid"] ? `<div class="card"><h2>Exit variants (same triggers)</h2>${table([["Variant", g => esc(g.variant)], ["Trades", g => g.n, "n"], ["Before costs", g => R(g.avg_r_gross), "n"], ["After costs", g => R(g.avg_r_net), "n"], ["Halves", g => R(g.avg_r_first_half) + " / " + R(g.avg_r_second_half)]], bt["orb-grid"].variants)}</div>` : ""}
+   ${bt.orb ? `<div class="card"><h2>What made a difference (backtest factors)</h2>${bt.orb.factors.map(f => `<p class="small"><b>${esc(f.label)}</b>: ${esc(f.verdict)}</p>`).join("")}</div>` : ""}
+   <div class="card"><h2>Pre-registered experiments (EXPERIMENTS.md)</h2>${Object.entries(ex).map(([k, v]) => `<p class="small"><b>${esc(v.exp || k)}</b>: ${esc(JSON.stringify(v.decisions || v.decision || ""))}</p>`).join("") || '<p class="muted">None run.</p>'}</div>`;
+};
+V.journal = async () => {
+  const kind = ($("#j-kind") || {}).value || "", status = ($("#j-status") || {}).value || "";
+  const [sg, tr, notes] = await Promise.all([get(`/api/journal/suggestions?kind=${encodeURIComponent(kind)}&status=${encodeURIComponent(status)}`), get("/api/journal/trades"), get("/api/journal/notes")]);
+  const sel = (id, opts, v) => `<select id="${id}" onchange="load('journal')">${opts.map(o => `<option ${o === v ? "selected" : ""} value="${o}">${o || "all"}</option>`).join("")}</select>`;
+  return `<div class="card"><h2>Suggestions</h2><div class="row small">Kind ${sel("j-kind", ["", "scan_daily", "scan_orb", "entry", "ipo", "deal", "insider", "results"], kind)}
+     Status ${sel("j-status", ["", "new", "watching", "applied", "traded", "skipped", "closed"], status)}</div>
+    ${table([["When", s => esc(s.as_of)], ["Kind", s => esc(s.kind)], ["Title", s => esc(s.title)], ["Status", s => `<span class="pill">${esc(s.status)}</span>`],
+      ["Mark", s => `<div class="row">${["watching", "applied", "traded", "skipped", "closed"].map(x => `<button class="act" onclick="decide(${s.id},'${x}')">${x}</button>`).join("")}<input id="note-${s.id}" placeholder="note" size="14" value="${esc(s.note || "")}"></div>`]], (sg || []).slice(0, 200))}</div>
+   <div class="card"><h2>Trades</h2>${table([["Mode", t => esc(t.mode)], ["Symbol", t => esc(t.symbol)], ["Qty", t => t.qty, "n"], ["Entry", t => num(t.entry_price), "n"], ["Exit", t => num(t.exit_price), "n"],
+     ["Reason", t => esc(t.exit_reason || t.status)], ["Charges", t => inr(t.charges), "n"], ["Net", t => `<span class="${(t.pnl_net || 0) >= 0 ? "pos" : "neg"}">${inr(t.pnl_net)}</span>`, "n"]], tr)}</div>
+   <div class="card"><h2>Notes</h2><div class="row"><input id="n-sym" placeholder="SYMBOL (optional)" size="14"><input id="n-text" placeholder="what you saw, what you did" size="50"><button class="act" onclick="addNote()">Add note</button></div>
+     ${(notes || []).map(n => `<p class="small"><span class="muted">${esc(n.created_at)}</span> ${n.symbol ? "<b>" + esc(n.symbol) + "</b> " : ""}${esc(n.text)}</p>`).join("")}</div>`;
+};
+async function addNote() {
+  const text = $("#n-text").value.trim();
+  if (!text) return;
+  try { await post("/api/journal/notes", {text, symbol: $("#n-sym").value.trim() || undefined}); load("journal"); } catch (err) { alert(err.message); }
+}
+let current = "today";
+async function load(tab) {
+  current = tab;
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  let sec = $("#s-" + tab);
+  if (!sec) { sec = document.createElement("section"); sec.id = "s-" + tab; $("#main").appendChild(sec); }
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s === sec));
+  if (!sec.innerHTML) sec.innerHTML = '<div class="card"><p class="muted">Loading…</p></div>';
+  try { sec.innerHTML = await V[tab](); } catch (err) { sec.innerHTML = `<div class="card"><p class="neg">Could not load: ${esc(err.message)}</p></div>`; }
+}
+async function header() {
+  const st = await get("/api/status"), m = st.market || {};
+  const pm = $("#p-market"); pm.textContent = "NSE " + (m.open ? "open" : m.phase || "closed"); pm.className = "pill " + (m.open ? "good" : "");
+  const pd = $("#p-data"); pd.textContent = st.upstox_token ? "Upstox live" : "Yahoo delayed"; pd.className = "pill " + (st.upstox_token ? "good" : "warn");
+  const md = $("#p-mode"); md.textContent = st.paper ? "PAPER" : "LIVE"; md.className = "pill " + (st.paper ? "good" : "bad");
+  $("#p-clock").textContent = "IST " + (st.now_ist || "").slice(11, 16);
+}
+$("#tabs").innerHTML = TABS.map(([k, v]) => `<button data-tab="${k}">${v}</button>`).join("");
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button[data-tab]"); if (b) load(b.dataset.tab); });
+header(); load("today");
+setInterval(() => { header(); if (current === "today") load("today"); }, 60000);
+</script>
+</body>
+</html>

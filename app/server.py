@@ -11,7 +11,7 @@ website open in your browser cannot use it. "Run" buttons start a tool from a fi
 free text except a validated NSE symbol); approving an order or a paper fill is never possible here: your yes
 stays in the terminal or the chat.
 
-GET  /api/status /api/watchlist /api/plan /api/timemachine /api/orders /api/risk /api/broker /api/portfolio
+GET  /api/status /api/watchlist /api/entry /api/plan /api/timemachine /api/orders /api/risk /api/broker /api/portfolio
      /api/alerts /api/news /api/results /api/insider /api/ipo /api/grades /api/backtest /api/reviews
      /api/blindtest /api/journal/suggestions?kind=&status= /api/journal/trades /api/journal/ipo-applications
      /api/journal/notes
@@ -43,7 +43,7 @@ from ndt.util import NDTError, clean_symbol, data_path, read_json, state_path  #
 
 TOKEN = secrets.token_urlsafe(24)
 HTML = os.path.join(ROOT, "app", "index.html")
-FILES = {"watchlist": data_path("watchlist.json"), "plan": data_path("plan.json"),
+FILES = {"watchlist": data_path("watchlist.json"), "entry": data_path("entry.json"), "plan": data_path("plan.json"),
          "timemachine": data_path("timemachine.json"), "orders": data_path("orders.json"),
          "risk": state_path("risk.json"), "broker": state_path("broker.json"), "portfolio": data_path("portfolio.json"),
          "alerts": data_path("alerts.json"), "news": data_path("news.json"), "insider": data_path("insider.json"),
@@ -123,9 +123,22 @@ def blindtest():
     return out
 
 
+def ipo_all():
+    doc = read_json(FILES["ipo"], "ipo", required=False) or {}
+    gmp = read_json(data_path("ipo", "gmp.json"), "gmp", required=False) or {}
+    notes = {}
+    for p in glob.glob(data_path("ipo", "*", "notes.json")):
+        n = read_json(p, "notes", required=False)
+        if n:
+            notes[os.path.basename(os.path.dirname(p))] = n
+    return dict(doc, gmp=gmp, notes=notes)
+
+
 def get_route(path, query):
     if path == "/api/status":
         return status()
+    if path == "/api/ipo":
+        return ipo_all()
     if path.startswith("/api/") and path[5:] in FILES:
         return read_json(FILES[path[5:]], path[5:], required=False) or {}
     if path == "/api/results":
@@ -222,8 +235,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if self.headers.get("X-NDT-Token") != TOKEN:
             return False
         origin = self.headers.get("Origin") or self.headers.get("Referer") or ""
-        host = "http://%s:%d" % (self.server.server_address[0], self.server.server_address[1])
-        return origin == host or origin.startswith(host + "/")
+        port = self.server.server_address[1]
+        for host in ("http://127.0.0.1:%d" % port, "http://localhost:%d" % port):   # both name this computer
+            if origin == host or origin.startswith(host + "/"):
+                return True
+        return False
+
+    def do_HEAD(self):
+        self.send_response(200 if urllib.parse.urlparse(self.path).path in ("/", "/index.html") else 404)
+        self.end_headers()
 
     def do_POST(self):
         if not self._allowed():
@@ -243,7 +263,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--port", type=int, default=8787)
     a = ap.parse_args()
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
+    try:
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
+    except OSError as e:
+        print("Port %d on 127.0.0.1 is busy (%s). Another program uses it; try: python3 app/server.py --port %d"
+              % (a.port, e.strerror, a.port + 3), file=sys.stderr)
+        return 1
     print("NSE day-trader dashboard: http://127.0.0.1:%d  (this computer only; Ctrl+C stops it)" % a.port, flush=True)
     try:
         srv.serve_forever()

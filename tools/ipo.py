@@ -285,7 +285,7 @@ def subscription(sym):
 
 def cmd_list(a):
     now = now_ist()
-    issues, errors = listings(a.status, a.days)
+    issues, errors = listings("all", a.days)          # always save the full picture; --status filters the print
     for it in issues:
         if it["status"] in ("open", "upcoming", "closed") and it["type"] == "mainboard":
             it["subscription"] = subscription(it["symbol"])
@@ -294,13 +294,15 @@ def cmd_list(a):
             journal.record_suggestion("ipo", it["symbol"], "%s IPO %s (%s to %s, Rs %s-%s)" % (
                 it["symbol"], it["status"], it.get("open"), it.get("close"), it.get("price_low"), it.get("price_high")),
                 it, it.get("source"), "%s %s..%s" % (it["symbol"], it.get("open"), it.get("close")))
+    order = {"open": 0, "upcoming": 1, "closed": 2, "listed": 3}
+    issues.sort(key=lambda i: (order.get(i["status"], 9), i.get("close") or "", i["symbol"]))
+    old = read_json(OUT, "ipo", required=False) or {}
+    doc = {"created_at": now.strftime("%Y-%m-%d %H:%M IST"), "issues": issues, "errors": errors,
+           "details": old.get("details") or {}}               # ipo.py detail results are kept
+    write_json(OUT, doc)
     keep = {"current": ("open", "closed"), "upcoming": ("upcoming",), "past": ("listed",)}.get(a.status)
     if keep:
         issues = [i for i in issues if i["status"] in keep]
-    order = {"open": 0, "upcoming": 1, "closed": 2, "listed": 3}
-    issues.sort(key=lambda i: (order.get(i["status"], 9), i.get("close") or "", i["symbol"]))
-    doc = {"created_at": now.strftime("%Y-%m-%d %H:%M IST"), "issues": issues, "errors": errors}
-    write_json(OUT, doc)
     if a.json:
         print(json.dumps(doc, indent=2, default=str))
         return 0

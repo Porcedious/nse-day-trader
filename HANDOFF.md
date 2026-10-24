@@ -739,3 +739,17 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   Registrar allotment pages (KFin, MUFG Intime, Bigshare, Skyline, Cameo, Purva, Maashitla, NSE, BSE) checked
   reachable 2026-10-24. Bugs caught in review before use: employee discount leaking into retail amounts, "Rs. 2,00,000"
   parsed as 0.2, cross-references matched as RHP section headings.
+- 2026-10-24: **dashboard built (spec 7.6): app/server.py + app/index.html.** stdlib http.server bound to 127.0.0.1
+  only; a random token per run embedded in the page; every POST needs X-NDT-Token AND an Origin/Referer of
+  http://127.0.0.1:<port> or http://localhost:<port> (else 403); GET routes only read data/ files and the journal;
+  /api/run runs a fixed allow-list (scan-daily, scan-orb, news, deals, ipo-list, alerts-check, paper-check,
+  quote-plan, grade-run, results SYMBOL via clean_symbol, routine-open, routine-close) with subprocess, no shell, one at
+  a time; approve/paper-fill are not reachable. Tabs: Today (clock, journal counts, open paper trades, routine
+  evidence/proposals, file ages), Scanner, Trade (entry -> plan -> Time Machine raw + calibrated odds bars -> order ->
+  risk -> log), IPOs (cards, consolidated subscription bars, lot maths, GMP log with warning, RHP section pages,
+  applications), Insider & deals (round trips flagged), News (filings first), Results, Evidence (backtest, exit
+  variants, factors, experiments, blind tests, forward grades), Journal (filters, status buttons, notes). No CDN;
+  light/dark; rupee sign with Indian grouping; Today refreshes every 60 s. **Port 8787 is taken on this Mac by an
+  unrelated "headroom proxy"**: run `python3 app/server.py --port 8790` (a busy port prints that advice). Security
+  checked by hand and in tests/test_dashboard.py (live server on a random port). Fixed while testing: ipo.py list
+  --status no longer overwrites data/ipo.json with a filtered list (it always saves all issues and keeps details).
