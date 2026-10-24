@@ -11,14 +11,17 @@ website open in your browser cannot use it. "Run" buttons start a tool from a fi
 free text except a validated NSE symbol); approving an order or a paper fill is never possible here: your yes
 stays in the terminal or the chat.
 
-GET  /api/status /api/watchlist /api/entry /api/plan /api/timemachine /api/orders /api/risk /api/broker /api/portfolio
+GET  /api/status /api/lab /api/style /api/watchlist /api/entry /api/plan /api/timemachine /api/orders /api/risk /api/broker /api/portfolio
      /api/alerts /api/news /api/results /api/insider /api/ipo /api/grades /api/backtest /api/reviews
      /api/blindtest /api/journal/suggestions?kind=&status= /api/journal/trades /api/journal/ipo-applications
      /api/journal/notes
 POST /api/journal/suggestions/<id>  {status, note}      /api/journal/notes  {text, symbol}
+     /api/style  {style}     (your chosen investing style from the Strategy Lab; saved in data/state/style.json and
+                             noted in the journal; it changes nothing else and places nothing)
      /api/journal/ipo-applications/<id>  {status, allotted_shares, note}
      /api/run  {tool, symbol?}   tools: scan-daily, scan-orb, news, deals, ipo-list, alerts-check, paper-check,
-                                 quote-plan, grade-run, results (needs symbol), routine-open, routine-close
+                                 quote-plan, grade-run, results (needs symbol), routine-open, routine-close,
+                                 history-sync, lab-run, lab-picks (records your chosen style's picks)
 """
 
 import argparse
@@ -39,7 +42,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 from ndt import journal, upstox  # noqa: E402
 from ndt.clock import market_status, now_ist  # noqa: E402
-from ndt.util import NDTError, clean_symbol, data_path, read_json, state_path  # noqa: E402
+from ndt.util import NDTError, clean_symbol, data_path, read_json, state_path, write_json  # noqa: E402
 
 TOKEN = secrets.token_urlsafe(24)
 HTML = os.path.join(ROOT, "app", "index.html")
@@ -47,14 +50,18 @@ FILES = {"watchlist": data_path("watchlist.json"), "entry": data_path("entry.jso
          "timemachine": data_path("timemachine.json"), "orders": data_path("orders.json"),
          "risk": state_path("risk.json"), "broker": state_path("broker.json"), "portfolio": data_path("portfolio.json"),
          "alerts": data_path("alerts.json"), "news": data_path("news.json"), "insider": data_path("insider.json"),
-         "ipo": data_path("ipo.json")}
+         "ipo": data_path("ipo.json"), "lab": data_path("lab", "results.json")}
 RUN = {"scan-daily": ["scan.py", "daily"], "scan-orb": ["scan.py", "orb"], "news": ["news.py"],
        "deals": ["insider.py", "deals"], "ipo-list": ["ipo.py", "list"], "alerts-check": ["alerts.py", "check"],
        "paper-check": ["ticket.py", "paper-check"], "quote-plan": ["alerts.py", "quote", "--plan", "--write"],
        "grade-run": ["grade.py", "run"], "results": ["results.py"], "routine-open": ["routine.py", "open"],
-       "routine-close": ["routine.py", "close", "--no-backtest"]}
+       "routine-close": ["routine.py", "close", "--no-backtest"], "history-sync": ["history.py", "sync"],
+       "lab-run": ["lab.py", "run"], "lab-picks": ["lab.py", "picks", "--record"]}
 NEEDS_SYMBOL = {"results"}
+NEEDS_STYLE = {"lab-picks"}
 RUN_TIMEOUT = 900
+LONG_TIMEOUT = {"history-sync": 7200, "lab-run": 3600}
+STYLE_FILE = state_path("style.json")
 _running = threading.Lock()
 
 
@@ -69,7 +76,8 @@ def status():
     return {"market": st, "now_ist": now_ist().strftime("%Y-%m-%d %H:%M:%S"),
             "upstox_token": upstox.has_token(), "files": {k: file_age(p) for k, p in FILES.items()},
             "journal": journal.stats(), "paper": (read_json(os.path.join(ROOT, "config.json"), "config", required=False)
-                                                  or {}).get("paper", True)}
+                                                  or {}).get("paper", True),
+            "budget": (read_json(os.path.join(ROOT, "config.json"), "config", required=False) or {}).get("budget")}
 
 
 def results_all():
@@ -151,6 +159,8 @@ def get_route(path, query):
         return backtest()
     if path == "/api/blindtest":
         return blindtest()
+    if path == "/api/style":
+        return read_json(STYLE_FILE, "style", required=False) or {}
     if path == "/api/journal/suggestions":
         return journal.suggestions(kind=query.get("kind") or None, status=query.get("status") or None, limit=500)
     if path == "/api/journal/trades":
@@ -169,16 +179,37 @@ def run_tool(body):
     argv = list(RUN[tool])
     if tool in NEEDS_SYMBOL:
         argv.append(clean_symbol(body.get("symbol")))
+    if tool in NEEDS_STYLE:
+        chosen = (read_json(STYLE_FILE, "style", required=False) or {}).get("style")
+        if chosen not in lab_ids():
+            raise NDTError("choose a style in the Strategy Lab first")
+        argv += ["--style", chosen]
     if not _running.acquire(blocking=False):
         raise NDTError("another tool is still running: wait for it to finish")
     try:
         p = subprocess.run([sys.executable, os.path.join(ROOT, "tools", argv[0])] + argv[1:], cwd=ROOT,
-                           capture_output=True, text=True, timeout=RUN_TIMEOUT)
+                           capture_output=True, text=True, timeout=LONG_TIMEOUT.get(tool, RUN_TIMEOUT))
         return {"tool": tool, "argv": argv, "code": p.returncode, "stdout": p.stdout[-20000:], "stderr": p.stderr[-4000:]}
     except subprocess.TimeoutExpired:
-        return {"tool": tool, "argv": argv, "code": None, "stdout": "", "stderr": "timed out after %d s" % RUN_TIMEOUT}
+        return {"tool": tool, "argv": argv, "code": None, "stdout": "",
+                "stderr": "timed out after %d s" % LONG_TIMEOUT.get(tool, RUN_TIMEOUT)}
     finally:
         _running.release()
+
+
+def lab_ids():
+    from ndt import lab
+    return set(lab.BY_ID)
+
+
+def choose_style(body):
+    style = str(body.get("style") or "")
+    if style not in lab_ids():
+        raise NDTError("not a Strategy Lab style: %r" % style)
+    doc = {"style": style, "chosen_at": now_ist().strftime("%Y-%m-%d %H:%M:%S")}
+    write_json(STYLE_FILE, doc)
+    journal.add_note("Chose investing style in the Strategy Lab: %s" % style, None, "style")
+    return doc
 
 
 def post_route(path, body):
@@ -196,6 +227,8 @@ def post_route(path, body):
         return {"ok": True}
     if path == "/api/run":
         return run_tool(body)
+    if path == "/api/style":
+        return choose_style(body)
     return None
 
 

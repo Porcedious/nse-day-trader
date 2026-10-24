@@ -154,6 +154,8 @@ def cmd_run(args):
                              "unaffordable": s2.log["unaffordable"],
                              "cost_drag_per_year": (s2.log["costs"] + s2.log["slippage"]) /
                              (sum(e for _, e in s2.curve) / len(s2.curve)) / max(yrs, 1e-9)}
+        if cls.id == "nifty_hold":
+            row["sip"] = {"5y": L.sip_study(mkt, 10000, 5), "10y": L.sip_study(mkt, 10000, 10)}
         out["styles"].append(row)
         f = m["full"]
         _say("%-20s %s  CAGR %s  worst fall %s  vol %s  vs NIFTYBEES %s/yr (t %s)  [%s]  %.0f s" % (
@@ -206,6 +208,13 @@ def cmd_show(args):
         if s.get("small"):
             _say("   with Rs 25,000: %s a year, worst fall %s, %d buys too small to afford a single share" % (
                 _pct(s["small"]["cagr"]), _pct(s["small"]["max_dd"], 0), s["small"]["unaffordable"]))
+        sip = (s.get("sip") or {}).get("5y")
+        if sip:
+            w = sip.get("windows") or {}
+            _say("   SIP Rs 10,000 a month since %s: XIRR %s; every 5-year SIP: median %s, worst %s (started %s), best "
+                 "%s; %.0f%% of them below 0%%, %.0f%% below 8%%" % (
+                     sip["from"], _pct(sip["xirr"]), _pct(w.get("median")), _pct(w.get("min")), w.get("worst_start"),
+                     _pct(w.get("max")), 100 * w.get("below_zero", 0), 100 * w.get("below_8pct", 0)))
         tr = m["trades"]
         _say("   trades: %d buys, %d sells; costs and slippage %s a year of capital; %s" % (
             tr["buys"], tr["sells"], _pct(tr["cost_drag_per_year"], 2), s["label_why"]))

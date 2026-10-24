@@ -47,6 +47,22 @@ pre.out { white-space: pre-wrap; background: var(--chip); padding: 10px; border-
 .hbar { height: 10px; border-radius: 3px; background: var(--accent); }
 input, select { font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); }
 .warnbox { border-left: 3px solid var(--warn); padding: 6px 10px; background: var(--chip); border-radius: 0 6px 6px 0; margin: 6px 0; }
+:root { --series-1: #2a78d6; --series-2: #eb6834; --vgrid: #e1e0d9; --vbase: #c3c2b7; --vax: #898781; }
+@media (prefers-color-scheme: dark) { :root { --series-1: #3987e5; --series-2: #d95926; --vgrid: #2c2c2a; --vbase: #383835; } }
+.vchart { position: relative; width: 100%; }
+.vchart svg { width: 100%; height: auto; display: block; }
+.vgrid { stroke: var(--vgrid); stroke-width: 1; } .vbase { stroke: var(--vbase); stroke-width: 1; }
+.vax { fill: var(--vax); font-size: 11px; font-variant-numeric: tabular-nums; } .vlab { fill: var(--ink); font-size: 11px; }
+.vhit { fill: transparent; cursor: pointer; } .vhit:focus { outline: none; stroke: var(--accent); stroke-width: 1; }
+.vover { fill: transparent; } .vcross { stroke: var(--vax); stroke-width: 1; }
+.vtip { position: absolute; z-index: 3; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 12px; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,.12); white-space: nowrap; }
+.vrow { display: flex; align-items: center; gap: 6px; }
+.vkey { display: inline-block; width: 14px; height: 0; border-top: 2px solid; margin-right: 4px; vertical-align: middle; }
+.vlegend { display: flex; gap: 16px; flex-wrap: wrap; margin: 6px 0; color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+.stats div { display: flex; flex-direction: column; } .stats b { font-size: 18px; }
+.tierh { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 22px 0 8px; }
+details summary { cursor: pointer; color: var(--accent); font-size: 13px; margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -64,7 +80,7 @@ input, select { font: inherit; padding: 4px 6px; border: 1px solid var(--line); 
 <script>
 "use strict";
 const TOKEN = "__NDT_TOKEN__";
-const TABS = [["today", "Today"], ["scanner", "Scanner"], ["trade", "Trade"], ["ipo", "IPOs"], ["insider", "Insider & deals"],
+const TABS = [["today", "Today"], ["lab", "Strategy Lab"], ["scanner", "Scanner"], ["trade", "Trade"], ["ipo", "IPOs"], ["insider", "Insider & deals"],
               ["news", "News"], ["results", "Results"], ["evidence", "Evidence"], ["journal", "Journal"]];
 const $ = (s, el) => (el || document).querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -253,6 +269,176 @@ async function addNote() {
   if (!text) return;
   try { await post("/api/journal/notes", {text, symbol: $("#n-sym").value.trim() || undefined}); load("journal"); } catch (err) { alert(err.message); }
 }
+// ---------------------------------------------------------------- Strategy Lab (tools/lab.py -> data/lab/results.json)
+const TIER = {low: "Lower risk", medium: "Medium risk", higher: "Higher risk"};
+const P1 = x => (x == null || isNaN(x)) ? "–" : ((x > 0 ? "+" : "") + (100 * x).toFixed(1) + "%");
+const P0 = x => (x == null || isNaN(x)) ? "–" : (100 * x).toFixed(0) + "%";
+const SHORT = {nifty_hold: "NIFTY 50 hold", index_trend: "Index + trend", allocation_60_20_20: "60/20/20 mix",
+  lowvol30: "Low vol 30", momentum30: "Momentum 30", momentum12_1: "Momentum 12", breakout_trail: "52w breakout",
+  trend_template: "Trend template"};
+const LABEL_CLASS = {"beat the index": "good", "beat it, with caveats": "warn", "mixed": "warn", "did not beat": "bad", "yardstick": ""};
+function tipBox(host) {
+  let t = host.querySelector(".vtip");
+  if (!t) { t = document.createElement("div"); t.className = "vtip"; t.hidden = true; host.appendChild(t); }
+  return t;
+}
+function showTip(host, x, y, rows) {          // rows: [[value, label, color, dashed]]
+  const t = tipBox(host);
+  t.replaceChildren();
+  rows.forEach(([v, lab, col, dash]) => {
+    const r = document.createElement("div"); r.className = "vrow";
+    if (col) { const k = document.createElement("span"); k.className = "vkey"; k.style.borderTopColor = col; if (dash) k.style.borderTopStyle = "dashed"; r.appendChild(k); }
+    const b = document.createElement("b"); b.textContent = v; r.appendChild(b);
+    if (lab) { const l = document.createElement("span"); l.className = "muted"; l.textContent = " " + lab; r.appendChild(l); }
+    t.appendChild(r);
+  });
+  t.hidden = false;
+  const w = host.clientWidth, tw = t.offsetWidth;
+  t.style.left = Math.min(Math.max(0, x + 12), w - tw - 4) + "px";
+  t.style.top = Math.max(0, y - 10) + "px";
+}
+function hideTip(host) { const t = host.querySelector(".vtip"); if (t) t.hidden = true; }
+
+function riskChart(styles, chosen) {
+  const W = 640, H = 340, L = 52, Rm = 18, T = 16, B = 40;
+  const pts = styles.map(s => ({id: s.id, name: s.name, x: -s.metrics.full.max_dd, y: s.metrics.full.cagr, v: s.metrics.full.vol, lab: s.label, bench: s.id === "nifty_hold"}));
+  const xmax = Math.max(0.1, ...pts.map(p => p.x)) * 1.1, ymin = Math.min(0, ...pts.map(p => p.y)), ymax = Math.max(...pts.map(p => p.y)) * 1.15;
+  const X = v => L + (W - L - Rm) * v / xmax, Y = v => T + (H - T - B) * (1 - (v - ymin) / (ymax - ymin));
+  let g = "";
+  for (let k = 0; k <= 5; k++) { const v = ymin + (ymax - ymin) * k / 5; g += `<line class="vgrid" x1="${L}" x2="${W - Rm}" y1="${Y(v)}" y2="${Y(v)}"/><text class="vax" x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${(100 * v).toFixed(0)}%</text>`; }
+  for (let k = 0; k <= 5; k++) { const v = xmax * k / 5; g += `<text class="vax" x="${X(v)}" y="${H - B + 16}" text-anchor="middle">${(100 * v).toFixed(0)}%</text>`; }
+  g += `<line class="vbase" x1="${L}" x2="${W - Rm}" y1="${Y(Math.max(0, ymin))}" y2="${Y(Math.max(0, ymin))}"/>`;
+  g += `<text class="vax" x="${(L + W - Rm) / 2}" y="${H - 6}" text-anchor="middle">worst fall from a peak →</text>`;
+  g += `<text class="vax" x="12" y="${(T + H - B) / 2}" text-anchor="middle" transform="rotate(-90 12 ${(T + H - B) / 2})">return a year →</text>`;
+  pts.forEach((p, n) => {
+    const cx = X(p.x), cy = Y(p.y), col = p.bench ? "var(--series-2)" : "var(--series-1)";
+    const ring = p.id === chosen ? `<circle cx="${cx}" cy="${cy}" r="10" fill="none" stroke="var(--ink)" stroke-width="2"/>` : "";
+    const right = cx < W - 150;
+    g += `${ring}<circle cx="${cx}" cy="${cy}" r="${p.bench ? 6 : 5}" fill="${col}" stroke="var(--panel)" stroke-width="2"/>
+      <text class="vlab" x="${cx + (right ? 10 : -10)}" y="${cy + 4 + (n % 2 ? 9 : -3)}" text-anchor="${right ? "start" : "end"}">${esc(SHORT[p.id] || p.id)}</text>
+      <circle class="vhit" data-i="${n}" cx="${cx}" cy="${cy}" r="14" tabindex="0"/>`;
+  });
+  setTimeout(() => {
+    const host = document.getElementById("risk-chart");
+    if (!host) return;
+    host.querySelectorAll(".vhit").forEach(c => {
+      const p = pts[+c.dataset.i];
+      const show = ev => { const r = host.getBoundingClientRect(), b = c.getBoundingClientRect();
+        showTip(host, b.left - r.left + 10, b.top - r.top, [[P1(p.y) + " a year", p.name, p.bench ? "var(--series-2)" : "var(--series-1)"], [P0(-p.x), "worst fall"], [P0(p.v), "volatility"], [p.lab, "verdict"]]); };
+      c.addEventListener("pointerenter", show); c.addEventListener("focus", show);
+      c.addEventListener("pointerleave", () => hideTip(host)); c.addEventListener("blur", () => hideTip(host));
+    });
+  }, 0);
+  return `<div class="vchart" id="risk-chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Return a year against worst fall for each style">${g}</svg></div>`;
+}
+
+function growthChart(id, curve, name) {
+  const W = 640, H = 260, L = 56, Rm = 96, T = 12, B = 26;
+  const pts = curve.filter(r => r[1] > 0);
+  if (pts.length < 3) return "";
+  const s0 = pts[0][1], b0 = pts.find(r => r[2])?.[2];
+  const ys = pts.map(r => r[1] / s0), bs = pts.map(r => b0 && r[2] ? r[2] / b0 : null);
+  const all = ys.concat(bs.filter(x => x)), lo = Math.log(Math.min(...all) * 0.9), hi = Math.log(Math.max(...all) * 1.1);
+  const X = n => L + (W - L - Rm) * n / (pts.length - 1), Y = v => T + (H - T - B) * (1 - (Math.log(v) - lo) / (hi - lo));
+  let g = "";
+  const ticks = [0.5, 1, 2, 3, 5, 10, 20, 30, 50, 100, 200].filter(v => Math.log(v) >= lo && Math.log(v) <= hi);
+  ticks.forEach(v => { g += `<line class="vgrid" x1="${L}" x2="${W - Rm}" y1="${Y(v)}" y2="${Y(v)}"/><text class="vax" x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}x</text>`; });
+  let lastYear = "";
+  pts.forEach((r, n) => { const y = r[0].slice(0, 4); if (y !== lastYear && +y % 4 === 0) { g += `<text class="vax" x="${X(n)}" y="${H - 8}" text-anchor="middle">${y}</text>`; } lastYear = y; });
+  const path = arr => arr.map((v, n) => v == null ? "" : `${n && arr[n - 1] != null ? "L" : "M"}${X(n).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+  if (b0) g += `<path d="${path(bs)}" fill="none" stroke="var(--series-2)" stroke-width="2" stroke-dasharray="5 3"/>`;
+  g += `<path d="${path(ys)}" fill="none" stroke="var(--series-1)" stroke-width="2"/>`;
+  const ln = pts.length - 1;
+  g += `<text class="vlab" x="${X(ln) + 6}" y="${Y(ys[ln]) + 4}">${ys[ln].toFixed(1)}x ${esc(SHORT[id] || "")}</text>`;
+  if (b0 && bs[ln]) g += `<text class="vlab" x="${X(ln) + 6}" y="${Y(bs[ln]) + (Math.abs(Y(bs[ln]) - Y(ys[ln])) < 12 ? 16 : 4)}">${bs[ln].toFixed(1)}x NIFTY</text>`;
+  g += `<line class="vcross" x1="0" x2="0" y1="${T}" y2="${H - B}" hidden/><rect class="vover" x="${L}" y="${T}" width="${W - L - Rm}" height="${H - T - B}"/>`;
+  setTimeout(() => {
+    const host = document.getElementById("g-" + id);
+    if (!host) return;
+    const svg = host.querySelector("svg"), over = host.querySelector(".vover"), cross = host.querySelector(".vcross");
+    over.addEventListener("pointermove", ev => {
+      const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width;
+      const n = Math.max(0, Math.min(ln, Math.round((sx - L) / (W - L - Rm) * ln)));
+      cross.setAttribute("x1", X(n)); cross.setAttribute("x2", X(n)); cross.hidden = false;
+      const rows = [[pts[n][0], ""], [ys[n].toFixed(2) + "x", name, "var(--series-1)"]];
+      if (bs[n]) rows.push([bs[n].toFixed(2) + "x", "NIFTYBEES", "var(--series-2)", true]);
+      showTip(host, X(n) * r.width / W, 10, rows);
+    });
+    over.addEventListener("pointerleave", () => { cross.hidden = true; hideTip(host); });
+  }, 0);
+  return `<div class="vlegend small"><span><i class="vkey" style="border-top-color:var(--series-1)"></i>${esc(name)}</span>${b0 ? '<span><i class="vkey" style="border-top-color:var(--series-2);border-top-style:dashed"></i>NIFTYBEES, same dates and costs</span>' : ""}</div>
+    <div class="vchart" id="g-${id}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Growth of 1 rupee, log scale">${g}</svg></div>`;
+}
+
+function styleCard(s, chosen, budget) {
+  const m = s.metrics, f = m.full, d = m.development, h = m.held_out, bf = m.bench_full, tr = m.trades;
+  const bd = m.bench_development, bh = m.bench_held_out, at = s.after_tax, hd = s.holdings || {};
+  const vs = (a, b) => a && b ? `<span class="${a.cagr >= b.cagr ? "pos" : "neg"}">${P1(a.cagr)}</span> vs ${P1(b.cagr)}` : "–";
+  const hold = (hd.hold || []).map(x => ({...x, act: x.order === "sell" ? "sell at next open" : "hold"})).concat((hd.buy_next_open || []).map(x => ({...x, act: "buy at next open"})));
+  const picks = table([["Symbol", x => `<b>${esc(x.symbol)}</b>`], ["Weight", x => P0(x.weight), "n"], ["Close", x => inr(x.close), "n"],
+      ["Shares for " + inr(budget, 0), x => { const n = Math.floor(x.weight * budget / x.close); return n ? n : '<span class="muted">0 (too small)</span>'; }, "n"],
+      ["Action", x => esc(x.act) + (x.stop_close ? ` <span class="muted small">stop: close below ${inr(x.stop_close)}</span>` : "")]], hold,
+      s.id === "index_trend" ? "In cash now: NIFTYBEES is below its 10-month average." : "Holds cash now.");
+  const years = table([["Year", y => y[0]], [esc(SHORT[s.id] || "Style"), y => `<span class="${y[1] >= 0 ? "pos" : "neg"}">${P1(y[1])}</span>`, "n"], ["NIFTYBEES", y => P1(y[2]), "n"]], (m.years || []).slice().reverse());
+  return `<div class="card" id="style-${s.id}">
+    <h2>${esc(s.name)} <span class="pill">${esc(TIER[s.tier] || s.tier)}</span> <span class="pill ${LABEL_CLASS[s.label] || ""}">${esc(s.label)}</span>
+      ${s.id === chosen ? '<span class="pill good">your style</span>' : ""}</h2>
+    <p>${esc(s.summary)}</p>
+    <div class="stats">
+      <div><b>${P1(f.cagr)}</b><span class="muted small">a year since ${esc(s.start.slice(0, 4))}</span></div>
+      <div><b>${P0(-f.max_dd)}</b><span class="muted small">worst fall (${esc((f.dd.peak || "").slice(0, 7))} to ${esc((f.dd.trough || "").slice(0, 7))})</span></div>
+      <div><b>${P1(m.worst_year && m.worst_year[1])}</b><span class="muted small">worst year (${m.worst_year ? m.worst_year[0] : "–"})</span></div>
+      <div><b>${P0(f.vol)}</b><span class="muted small">volatility a year</span></div>
+      <div><b>${m.beat_3y_share == null ? "–" : P0(m.beat_3y_share)}</b><span class="muted small">of 3-year spans beat NIFTYBEES</span></div>
+      ${at ? `<div><b>${P1(at.cagr)}</b><span class="muted small">after tax (NIFTYBEES ${P1(at.bench_cagr)})</span></div>` : ""}
+    </div>
+    <p class="small">${esc(s.label_why)}${s.id !== "nifty_hold" && bf ? ` NIFTYBEES over the same dates: ${P1(bf.cagr)} a year, worst fall ${P0(-bf.max_dd)}.` : ""}</p>
+    ${s.sip && s.sip["5y"] ? (() => { const a = s.sip["5y"], w = a.windows || {}, b = (s.sip["10y"] || {}).windows || {};
+        return `<p class="small"><b>Monthly SIP</b> of ₹10,000 since ${esc((a.from || "").slice(0, 7))}: ${inr(a.invested, 0)} in, ${inr(a.value, 0)} now (XIRR ${P1(a.xirr)}).
+          Every 5-year SIP: median ${P1(w.median)}, worst ${P1(w.min)} (started ${esc((w.worst_start || "").slice(0, 7))}), best ${P1(w.max)}; ${P0(w.below_zero)} ended below zero, ${P0(w.below_8pct)} below 8% a year.
+          ${b.count ? `Every 10-year SIP: worst ${P1(b.min)}, median ${P1(b.median)}.` : ""}</p>`; })() : ""}
+    ${s.id !== "nifty_hold" ? `<p class="small">2003–2014: ${vs(d, bd)} · 2015 onward (held-out): ${vs(h, bh)}${m.excess_t != null ? ` · consistency t = ${num(m.excess_t, 1)} (2.7 needed to rule out luck)` : ""}</p>` : ""}
+    ${growthChart(s.id, s.curve || [], s.name)}
+    <p class="small muted">Trades ${tr.buys} buys / ${tr.sells} sells${tr.win_rate != null ? ` · ${P0(tr.win_rate)} of closed positions gained` : ""}${tr.avg_hold_days != null ? ` · average hold ${num(tr.avg_hold_days, 0)} days` : ""} · charges and slippage ${P1(tr.cost_drag_per_year)} of capital a year
+      ${s.small ? ` · with ₹25,000: ${P1(s.small.cagr)} a year (${s.small.unaffordable} buys could not afford one share)` : ""}${s.large ? ` · with ₹10 lakh: ${P1(s.large.cagr)}` : ""}${tr.stopped_trading_count ? ` · ${tr.stopped_trading_count} holdings stopped trading (cashed at their last price)` : ""}</p>
+    <details><summary>Exact rules and sources</summary><p class="small">${esc(s.rules)}</p>${(s.sources || []).map(x => `<p class="small muted">${esc(x)}</p>`).join("")}</details>
+    <details><summary>Year by year</summary>${years}</details>
+    <details ${s.id === chosen ? "open" : ""}><summary>What it holds now (close of the last stored day)</summary>${picks}
+      <p class="small muted">A rule's holdings, not advice. Place any order yourself in the Upstox app.</p></details>
+    <div class="row" style="margin-top:8px">${s.id === chosen ? '<span class="small muted">This is your chosen style.</span>' : `<button class="act" onclick="chooseStyle('${esc(s.id)}')">Choose this style</button>`}</div>
+  </div>`;
+}
+
+V.lab = async () => {
+  const [d, st, stat] = await Promise.all([get("/api/lab"), get("/api/style"), get("/api/status")]);
+  const runs = runButtons([["history-sync", "Update NSE history"], ["lab-run", "Re-run the lab (10–20 min)"], ["lab-picks", "Record my style's picks in the journal"]]);
+  if (!d.styles || !d.styles.length) return `<div class="card"><h2>Strategy Lab</h2><p class="muted">No results yet. Update the NSE history (the first time takes about 2 hours), then run the lab.</p>${runs}</div>`;
+  const budget = stat.budget || 25000, chosen = st.style;
+  const order = {low: 0, medium: 1, higher: 2};
+  const styles = d.styles.slice().sort((a, b) => (order[a.tier] - order[b.tier]) || (b.metrics.full.cagr - a.metrics.full.cagr));
+  const rows = table([["Style", s => `<a href="#style-${esc(s.id)}" onclick="document.getElementById('style-${esc(s.id)}').scrollIntoView();return false">${esc(s.name)}</a>${s.id === chosen ? ' <span class="pill good">yours</span>' : ""}`],
+    ["Risk", s => esc(TIER[s.tier] || s.tier)], ["Return a year", s => P1(s.metrics.full.cagr), "n"], ["Worst fall", s => P0(-s.metrics.full.max_dd), "n"],
+    ["Worst year", s => P1(s.metrics.worst_year && s.metrics.worst_year[1]), "n"], ["2015+ vs NIFTY", s => s.id === "nifty_hold" ? "–" : (s.metrics.held_out && s.metrics.bench_held_out ? P1(s.metrics.held_out.cagr - s.metrics.bench_held_out.cagr) : "–"), "n"],
+    ["After tax", s => s.after_tax ? P1(s.after_tax.cagr) : "–", "n"], ["Verdict", s => `<span class="pill ${LABEL_CLASS[s.label] || ""}">${esc(s.label)}</span>`]], styles);
+  const tiers = ["low", "medium", "higher"].map(t => {
+    const ss = styles.filter(s => s.tier === t);
+    return ss.length ? `<h3 class="tierh">${TIER[t]}</h3>` + ss.map(s => styleCard(s, chosen, budget)).join("") : "";
+  }).join("");
+  return `<div class="card"><h2>Strategy Lab · choose the style that suits you</h2>
+     <p>Each style is a published rule, replayed on NSE's own daily data ${esc(d.data.first)} to ${esc(d.data.last)} (every share that traded, including ones that later collapsed or delisted), with Upstox delivery charges, slippage and whole shares. Signals at the close, trades at the next open.</p>
+     <p class="warnbox small">No style here is safe to trust blindly. Every one of them, the index included, has fallen 30–70% at some point and stayed down for months or years. The low-risk styles fall less but earn less. Past results do not promise future ones.</p>
+     <p class="small muted">Assumptions: idle cash earns ${P0(d.assumptions.cash_rate)} a year (liquid fund) · today's charges and tax rules applied to every past year · development 2003–2014, held-out 2015 onward · ${esc(d.registration)} in EXPERIMENTS.md · run ${esc(d.as_of)} · ${esc(d.source)}</p>
+     <p>Your style: ${chosen ? `<b>${esc((d.styles.find(s => s.id === chosen) || {}).name || chosen)}</b> (chosen ${esc(st.chosen_at)})` : '<span class="muted">not chosen yet</span>'} · budget ${inr(budget, 0)} (config.json)</p>${runs}</div>
+   <div class="card"><h2>Return against worst fall</h2><p class="small muted">Up is more return, right is a deeper fall. Orange is simply holding the NIFTY 50 ETF; hover a point for details.</p>${riskChart(d.styles, chosen)}</div>
+   <div class="card"><h2>All styles</h2>${rows}</div>
+   ${tiers}
+   <h3 class="tierh">Tested and rejected</h3>
+   ${(d.rejected || []).map(r => `<div class="card"><h2>${esc(r.name)} <span class="pill bad">rejected</span></h2><p>${esc(r.summary)}</p><p class="small">${esc(r.evidence)}</p>${(r.sources || []).map(x => `<p class="small muted">${esc(x)}</p>`).join("")}</div>`).join("")}`;
+};
+async function chooseStyle(id) {
+  try { await post("/api/style", {style: id}); load("lab"); } catch (err) { alert(err.message); }
+}
+
 let current = "today";
 async function load(tab) {
   current = tab;

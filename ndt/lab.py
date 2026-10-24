@@ -1138,3 +1138,72 @@ def run_one(mkt, strategy_cls, capital, tax=False, end_i=None, start_i=None):
     sim = Sim(mkt, capital, tax=tax)
     sim.run(st, si, ei)
     return st, sim
+
+
+# ---------------------------------------------------------------- SIP study (monthly investing in NIFTYBEES)
+
+def xirr(flows):
+    """Annual rate r with sum(cf / (1+r)^(days/365)) = 0 for flows [(date, amount)], by bisection; None if none."""
+    if not flows:
+        return None
+    d0 = flows[0][0]
+
+    def npv(r):
+        return sum(cf / (1.0 + r) ** ((d - d0).days / 365.0) for d, cf in flows)
+    lo, hi = -0.99, 3.0
+    flo, fhi = npv(lo), npv(hi)
+    if flo * fhi > 0:
+        return None
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        fm = npv(mid)
+        if flo * fm <= 0:
+            hi, fhi = mid, fm
+        else:
+            lo, flo = mid, fm
+    return (lo + hi) / 2
+
+
+def sip_study(mkt, monthly=10000.0, years=5, start=START):
+    """Rs `monthly` into NIFTYBEES at the first session of every month (bought at that day's open with delivery
+    charges and ETF slippage), valued at the last close. Returns the whole-period XIRR and the spread of XIRRs over
+    every `years`-year SIP window (one per starting month)."""
+    s = mkt.p.series.get(NIFTY_ETF)
+    if s is None:
+        return None
+    dates = mkt.dates
+    firsts = []
+    for k in range(1, len(s)):
+        d0, d1 = dates[s.day[k - 1]], dates[s.day[k]]
+        if d1.month != d0.month and d1 >= start:
+            firsts.append(k)
+    rates = costs.delivery_rates()
+    buys = []                               # (k, units)
+    for k in firsts:
+        px = s.o[k] * (1 + SLIP_ETF)
+        ch = costs.delivery_order(monthly, "buy", "equity_etf", r=rates)
+        buys.append((k, (monthly - ch) / px))
+    last = len(s) - 1
+
+    def value_at(k_end, sel):
+        return sum(u for _, u in sel) * s.c[k_end]
+
+    whole = [(dates[s.day[k]], -monthly) for k, _ in buys] + [(dates[s.day[last]], value_at(last, buys))]
+    out = {"monthly": monthly, "from": dates[s.day[firsts[0]]].isoformat() if firsts else None,
+           "invested": monthly * len(buys), "value": round(value_at(last, buys), 2), "xirr": xirr(whole)}
+    n = years * 12
+    win = []
+    for a in range(0, len(buys) - n):
+        sel = buys[a:a + n]
+        k_end = buys[a + n][0] - 1          # the session before the next contribution: the window's last close
+        flows = [(dates[s.day[k]], -monthly) for k, _ in sel] + [(dates[s.day[k_end]], value_at(k_end, sel))]
+        r = xirr(flows)
+        if r is not None:
+            win.append((dates[s.day[sel[0][0]]].isoformat(), r))
+    if win:
+        rs = sorted(r for _, r in win)
+        out["windows"] = {"years": years, "count": len(rs), "min": rs[0], "median": rs[len(rs) // 2], "max": rs[-1],
+                          "below_zero": sum(1 for r in rs if r < 0) / float(len(rs)),
+                          "below_8pct": sum(1 for r in rs if r < 0.08) / float(len(rs)),
+                          "worst_start": min(win, key=lambda x: x[1])[0], "best_start": max(win, key=lambda x: x[1])[0]}
+    return out
