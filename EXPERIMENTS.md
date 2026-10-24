@@ -141,3 +141,8 @@ long side's loss is mostly structural (costs vs the size of opening-range moves)
 - Decision: propose (a) for a forward paper test only if it beats (d) with separate day-clustered intervals in BOTH
   halves and is positive after costs in held-out. Small samples are expected (one results season per quarter);
   if a half has fewer than 30 event trades in (a), the answer is "not enough data", not yes or no.
+
+## EXP-9 result (run 2026-10-24 19:58): NOT ENOUGH DATA
+225 overnight results filings; ORB triggers on those days: gap >= +1%: 13 development / 6 held-out (-0.451R /
++0.073R); gap <= -1%: 10 / 4; in between: 47 / 18; baseline no results: -0.271R / -0.250R. Below the registered 30
+per half, so no verdict. Re-run on the Upstox history (2022 onward, ~16 results seasons) when the token works.
