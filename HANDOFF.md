@@ -753,3 +753,9 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   unrelated "headroom proxy"**: run `python3 app/server.py --port 8790` (a busy port prints that advice). Security
   checked by hand and in tests/test_dashboard.py (live server on a random port). Fixed while testing: ipo.py list
   --status no longer overwrites data/ipo.json with a filtered list (it always saves all issues and keeps details).
+- 2026-10-24: **tools/setup.py** (spec 7.7) built and run: creates config.json (budget only if missing), secrets/
+  (700) and secrets/upstox.json placeholder (600) only when missing, never overwrites; checks Python, TLS, Upstox
+  public, Upstox token LTP (when set), NSE session, NSE archives, Yahoo, Google News, journal, universe age, PDF
+  reader, dashboard port. Live run: all OK; notes: token not set, port 8787 busy (use --port 8790). Tests:
+  tests/test_setup.py (134 tests in all). **Go-live step 1 for Utkarsh: paste the Analytics Token into
+  ~/nse-day-trader/secrets/upstox.json himself, then run python3 tools/setup.py.**
