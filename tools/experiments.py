@@ -658,10 +658,84 @@ def cmd_exp9(a):
     return 0
 
 
+# ---------------------------------------------------------------- EXP-10 (calibration)
+
+def cmd_exp10(a):
+    bt_dir = data_path("blindtest")
+    checks = sorted(f for f in os.listdir(bt_dir) if f.startswith("sweep-") and f.endswith("-check.json"))
+    if not checks:
+        raise NDTError("no sweep check yet: python3 tools/blindtest.py sweep-check")
+    chk = read_json(os.path.join(bt_dir, checks[-1]), "sweep check")
+    rows = [r for r in chk["rows"] if r.get("outcome") in ("target", "stop", "flat")]
+    days = sorted({r["day"] for r in rows})
+    mid = days[len(days) // 2]
+    base, seen = {}, {"target": 0, "stop": 0, "flat": 0}
+    for d in days:
+        tot = sum(seen.values())
+        if tot >= 30:
+            base[d] = {c: seen[c] / float(tot) for c in seen}
+        for r in rows:
+            if r["day"] == d:
+                seen[r["outcome"]] += 1
+    rows = [r for r in rows if r["day"] in base]
+
+    def probs(r):
+        f = r["forecast"]
+        return {"target": f["p_target"], "stop": f["p_stop"], "flat": f["p_neither"]}
+
+    def brier(sel, w):
+        tot = 0.0
+        for r in sel:
+            p = probs(r)
+            tot += sum((w * p[c] + (1 - w) * base[r["day"]][c] - (1.0 if r["outcome"] == c else 0.0)) ** 2 for c in p)
+        return tot / len(sel)
+
+    def cover(sel, k, lo, hi):
+        n = ok = 0
+        for r in sel:
+            if r.get("price_at_flat") is None:
+                continue
+            s0, f = r["trigger"]["price"], r["forecast"]
+            n += 1
+            ok += s0 * (f[lo] / s0) ** k <= r["price_at_flat"] <= s0 * (f[hi] / s0) ** k
+        return ok / float(n) if n else None
+    dev = [r for r in rows if r["day"] < mid]
+    held = [r for r in rows if r["day"] >= mid]
+    ws = [i / 10.0 for i in range(11)]
+    w = min(ws, key=lambda x: brier(dev, x))
+    ks = [1.0 + 0.25 * i for i in range(9)]
+    k = next((x for x in ks if cover(dev, x, "p5", "p95") >= 0.90), ks[-1])
+    out = {"exp": "EXP-10", "sweep_check": checks[-1], "split_date": mid, "w": w, "k": k,
+           "dev": {"brier_raw": round(brier(dev, 1.0), 4), "brier_base": round(brier(dev, 0.0), 4),
+                   "brier_cal": round(brier(dev, w), 4), "in90_raw": cover(dev, 1.0, "p5", "p95"),
+                   "in90_cal": cover(dev, k, "p5", "p95"), "in50_cal": cover(dev, k, "p25", "p75")},
+           "held": {"brier_raw": round(brier(held, 1.0), 4), "brier_base": round(brier(held, 0.0), 4),
+                    "brier_cal": round(brier(held, w), 4), "in90_raw": cover(held, 1.0, "p5", "p95"),
+                    "in90_cal": cover(held, k, "p5", "p95"), "in50_raw": cover(held, 1.0, "p25", "p75"),
+                    "in50_cal": cover(held, k, "p25", "p75")}}
+    h = out["held"]
+    adopt = h["brier_cal"] < min(h["brier_raw"], h["brier_base"]) and h["in90_cal"] is not None and \
+        0.85 <= h["in90_cal"] <= 0.95
+    out["decision"] = "ADOPT the calibrated odds and bands (shown next to the raw ones)" if adopt else \
+        "keep the raw numbers (calibration did not pass on held-out)"
+    write_json(os.path.join(OUT, "exp10.json"), out)
+    print("EXP-10 calibration on %s (split %s): picked on development w = %.1f (weight on the Time Machine), k = %.2f "
+          "(band widening)." % (checks[-1], mid, w, k))
+    for name in ("dev", "held"):
+        v = out[name]
+        print("  %-9s Brier raw %.4f, base rate %.4f, calibrated %.4f | 90%% band raw %s, calibrated %s%s" % (
+            {"dev": "dev", "held": "held-out"}[name], v["brier_raw"], v["brier_base"], v["brier_cal"],
+            "%.1f%%" % (100 * v["in90_raw"]) if v["in90_raw"] is not None else "n/a",
+            "%.1f%%" % (100 * v["in90_cal"]) if v["in90_cal"] is not None else "n/a",
+            (" | 50%% band calibrated %.1f%%" % (100 * v["in50_cal"])) if v.get("in50_cal") is not None else ""))
+    print("Decision: " + out["decision"])
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
-    for name in ("exp2", "exp3", "exp4", "exp5", "exp6", "exp7", "exp8", "exp9"):
+    for name in ("exp2", "exp3", "exp4", "exp5", "exp6", "exp7", "exp8", "exp9", "exp10"):
         p = sub.add_parser(name)
         p.add_argument("--json", action="store_true")
     a = ap.parse_args()
@@ -669,7 +743,7 @@ def main():
         ap.print_help()
         return 1
     return {"exp2": cmd_exp2, "exp3": cmd_exp3, "exp4": cmd_exp4, "exp5": cmd_exp5, "exp6": cmd_exp6,
-            "exp7": cmd_exp7, "exp8": cmd_exp8, "exp9": cmd_exp9}[a.cmd](a)
+            "exp7": cmd_exp7, "exp8": cmd_exp8, "exp9": cmd_exp9, "exp10": cmd_exp10}[a.cmd](a)
 
 
 if __name__ == "__main__":
