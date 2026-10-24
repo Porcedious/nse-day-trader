@@ -496,3 +496,20 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
 ## 8. Change log (append here)
 
 - 2026-10-24: project created; library + 11 tools written; universe/daily/clock tested on the Mac.
+- 2026-10-24 ~17:30 IST (Claude Code desktop session, working while the master agent is out of credits):
+  - **Environment:** this session runs natively on Utkarsh's Mac with direct network access. NSE API, Yahoo,
+    Upstox public and Google News all answered from plain `python3` (tested 17:25 IST). The Desktop Commander/VM
+    workflow in 7.1 is only needed from Cowork.
+  - The root `HANDOFF.md` was a stale 252-line copy without sections 7-8; it was replaced with the full 498-line
+    handoff (same as `~/Downloads/HANDOFF.md` and `Claude outputs/HANDOFF.md`).
+  - **Local git** initialised (no remote; Utkarsh approved). Commit 928bd98 = baseline exactly as handed off.
+    `.gitignore` also ignores `.DS_Store`, `*.tmp`, `Claude outputs/`, `config.json`.
+  - `config.json` created from the example with **budget Rs 25,000** (Utkarsh's choice); other limits unchanged
+    (max loss Rs 500 = 2% of budget per trade, Rs 1,500 = 6% per day; position cap Rs 12,500).
+  - `brew install poppler` (pdftotext) approved for `ipo.py rhp`.
+  - **Verified new NSE endpoints** (17:30 IST, not used in code yet):
+    `nsearchives.nseindia.com/content/equities/sec_list.csv` (daily; columns Symbol, Series, Security Name, Band,
+    Remarks; Band 2/5/10/20/"No Band"), `api/reportASM` (keys longterm/shortterm -> .data[]),
+    `api/reportGSM` (list; symbol, gsmStage, survCode, survDesc), `api/allIndices` (NIFTY 50, INDIA VIX).
+    Today's universe (2,361) contains **142 ASM and 28 GSM stocks** and 74 with a 5% band; none is filtered yet.
+    Accuracy proposals sent to Utkarsh for approval (see the next entry when decided).
