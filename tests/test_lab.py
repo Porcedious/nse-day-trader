@@ -87,10 +87,20 @@ class Adjustments(unittest.TestCase):
         self.assertAlmostEqual(s.c[10] / s.c[9], 1.0, places=9)
 
     def test_inferred_clean_split_and_suspect(self):
-        p = make_panel({"AAA": [100.0] * 5 + [20.0] * 5, "BBB": [100.0] * 5 + [40.0] * 5})
-        self.assertEqual(len(p.notes["inferred_splits"]), 1)          # 1/5 is a clean ratio
-        self.assertEqual(len(p.notes["suspect_moves"]), 1)            # -60% is not: kept as a real fall
+        p = make_panel({"AAA": [100.0] * 5 + [20.0] * 5, "BBB": [100.0] * 5 + [40.0] * 5},
+                       ohl={"BBB": {5: (99.0, 100.0, 39.0)}})          # BBB opens normally, then collapses
+        self.assertEqual(len(p.notes["inferred_splits"]), 1)          # AAA opens at 1/5: a hidden split
+        self.assertEqual(len(p.notes["suspect_moves"]), 1)            # BBB's -60% is a real fall, kept
         self.assertAlmostEqual(p.series["BBB"].c[0], 100.0)
+        self.assertAlmostEqual(p.series["AAA"].c[0], 20.0)
+
+    def test_infer_unlisted(self):
+        self.assertEqual(H.infer_unlisted(126.5, 25.5, 26.9, True), ("inferred_splits", 0.2))   # BERGEPAINT 2004
+        self.assertEqual(H.infer_unlisted(179.1, 178.0, 40.0, True)[0], "suspect")              # SATYAM 2009: real
+        self.assertEqual(H.infer_unlisted(504.6, 155.1, 157.6, True)[0], "inferred_gaps")       # 0.307: no clean ratio
+        self.assertEqual(H.infer_unlisted(100.0, 80.0, 80.0, True), (None, None))              # a 20% circuit is real
+        self.assertEqual(H.infer_unlisted(100.0, 66.0, 67.0, True)[0], "inferred_bonus")       # 1:2 bonus
+        self.assertEqual(H.infer_unlisted(100.0, 20.0, 20.0, False), (None, None))             # after a suspension
 
     def test_etf_flag(self):
         p = make_panel({"NIFTYBEES": [100.0] * 3, "AAA": [10.0] * 3}, isin={"AAA": "INE001A01036"})

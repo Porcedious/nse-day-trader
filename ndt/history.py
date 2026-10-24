@@ -452,8 +452,43 @@ class Panel:
         return lo - 1
 
 
-SUSPECT_MOVE = 0.45       # a raw one-day change this large with no corporate action is checked against clean ratios
-CLEAN_RATIOS = (1 / 2., 1 / 3., 2 / 3., 1 / 4., 1 / 5., 1 / 10., 3 / 4., 4 / 5., 1 / 1.5, 2., 5., 10.)
+SUSPECT_MOVE = 0.45       # a raw one-day change this large with no corporate action is examined (infer_unlisted)
+CLEAN_RATIOS = (1 / 2., 1 / 3., 1 / 4., 1 / 5., 1 / 10., 2 / 5., 1 / 20., 1 / 6., 2., 5., 10.)
+BONUS_RATIOS = (2 / 3., 3 / 4.)   # 1:2 and 1:3 bonuses (4/5 is left out: it is also a 20% lower circuit)
+GAP_ACTION = 0.45         # an OPENING gap this large is not a market move: NSE bands are 2-20% and F&O shares
+                          # almost never gap 45% overnight; it is a split/bonus/demerger missing from NSE's list
+
+
+def _near(x, ratios, tol):
+    best = min(ratios, key=lambda cr: abs(math.log(x / cr)))
+    return best if abs(math.log(x / best)) <= tol else None
+
+
+def infer_unlisted(prev_close, open_, close, consecutive):
+    """A day with no listed corporate action: is its price change a hidden one? (kind, factor):
+      ("inferred_splits", clean ratio)  open gap within 8% of a clean split ratio and the close within 25% of it;
+      ("inferred_gaps", open gap)       opening gap over 45% that matches no clean ratio (the day's own move from the
+                                        open stays a real return);
+      ("inferred_bonus", 2/3 or 3/4)    a 25-45% opening gap within 4% of a common bonus ratio, close within 15%;
+      ("suspect", None)                 a close-to-close move over 45% between consecutive sessions with an ordinary
+                                        open (a real crash or spike, e.g. SATYAMCOMP 7-Jan-2009): kept as real;
+      (None, None)                      nothing unusual.
+    Moves across a gap of several sessions (suspension, relisting) are kept as real."""
+    if not prev_close or not close or not consecutive:
+        return None, None
+    g = open_ / prev_close if open_ else close / prev_close
+    r = close / prev_close
+    if abs(math.log(g)) >= -math.log(1 - GAP_ACTION):
+        cr = _near(g, CLEAN_RATIOS, 0.08)
+        if cr is not None and abs(math.log(r / cr)) <= 0.25:
+            return "inferred_splits", cr
+        return "inferred_gaps", g
+    cr = _near(g, BONUS_RATIOS, 0.04)
+    if cr is not None and abs(math.log(r / cr)) <= 0.15:
+        return "inferred_bonus", cr
+    if abs(r - 1) > SUSPECT_MOVE:
+        return "suspect", None
+    return None, None
 SMALL_FACTOR = 0.06       # |ln factor| below this cannot be told apart from a normal day: applied on the ex-date
 SPLIT_SEARCH_DAYS = 30    # a suspended share's first session after the ex-date may come weeks later
 
@@ -513,8 +548,9 @@ def panel(first=None, last=None, dividends=True, keep=None, loader=None, days=No
       rights          factor TERP / previous close when the rights price is below it.
       demerger etc.   ("event") that session's adjusted return is set to zero (the value that moved to the new
                       share cannot be priced from this file) and noted.
-    A raw move over 45% with no action is treated as an unlisted split only when it matches a clean ratio within
-    3%; otherwise it is real (and listed in notes["suspect_moves"] when over 45% between consecutive sessions).
+    A session with no listed action goes through infer_unlisted(): NSE's corporate-action list misses many actions
+    before about 2010, and an opening gap of 45% or more cannot be a normal market move, so it is treated as a
+    hidden split/bonus/demerger; an ordinary open followed by a huge close is a real crash and is kept (noted).
     keep(symbol) -> bool limits the shares; min_value drops shares that never traded Rs min_value in a day."""
     days = days if days is not None else stored_days("bhav")
     days = [d for d in days if (first is None or d >= first) and (last is None or d <= last)]
@@ -548,7 +584,8 @@ def panel(first=None, last=None, dividends=True, keep=None, loader=None, days=No
             if sym0 in isin:
                 isin_seen[sym] = isin[sym0]
     notes = {"splits_used": 0, "splits_small": 0, "splits_dropped": [], "events": [], "inferred_splits": [],
-             "dividends": 0, "dividends_skipped": 0, "rights": 0, "suspect_moves": []}
+             "inferred_gaps": [], "inferred_bonus": [], "dividends": 0, "dividends_skipped": 0, "rights": 0,
+             "suspect_moves": []}
     for sym in list(out):
         s = out[sym]
         if min_value and max(s.value) < min_value:
@@ -594,14 +631,14 @@ def panel(first=None, last=None, dividends=True, keep=None, loader=None, days=No
         for k in range(1, n):
             if k in factor_on:
                 continue
-            p, c = s.raw[k - 1], s.raw[k]
-            if p and abs(c / p - 1) > SUSPECT_MOVE:
-                r = c / p
-                if any(abs(r / cr - 1) <= 0.03 for cr in CLEAN_RATIOS):
-                    factor_on[k] = r
-                    notes["inferred_splits"].append("%s %s %.3f" % (sym, days[s.day[k]], r))
-                elif s.day[k] - s.day[k - 1] == 1:
-                    notes["suspect_moves"].append("%s %s %+.0f%%" % (sym, days[s.day[k]], (r - 1) * 100))
+            kind, f = infer_unlisted(s.raw[k - 1], s.o[k], s.raw[k], s.day[k] - s.day[k - 1] == 1)
+            if kind in ("inferred_splits", "inferred_gaps", "inferred_bonus"):
+                factor_on[k] = f
+                notes[kind].append("%s %s %.3f (open %.3f, close %.3f of previous close)" % (
+                    sym, days[s.day[k]], f, s.o[k] / s.raw[k - 1], s.raw[k] / s.raw[k - 1]))
+            elif kind == "suspect":
+                notes["suspect_moves"].append("%s %s %+.0f%% (open %+.0f%%)" % (
+                    sym, days[s.day[k]], (s.raw[k] / s.raw[k - 1] - 1) * 100, (s.o[k] / s.raw[k - 1] - 1) * 100))
         if factor_on:
             cum = 1.0
             mult = [1.0] * n
@@ -626,7 +663,7 @@ def panel_cached(first=None, dividends=True, refresh=False):
     import pickle
     days = [d for d in stored_days("bhav") if first is None or d >= first]
     h = hashlib.sha256()
-    h.update(("%s|%s|%d|%s|%s|v2" % (first, dividends, len(days), days[0] if days else "", days[-1] if days else ""))
+    h.update(("%s|%s|%d|%s|%s|v3" % (first, dividends, len(days), days[0] if days else "", days[-1] if days else ""))
              .encode())
     for sub in ("ca", ):
         base = os.path.join(HIST, sub)
