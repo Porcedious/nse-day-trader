@@ -28,3 +28,26 @@ class Cut(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Scoring(unittest.TestCase):
+    def row(self, day, outcome, p_t, p_s, p_n, price=100.0):
+        f = {"p_target": p_t, "p_stop": p_s, "p_neither": p_n, "p5": 90.0, "p25": 98.0, "median": 100.0, "p75": 102.0,
+             "p95": 110.0, "variants": {}}
+        return {"day": day, "outcome": outcome, "forecast": f, "price_at_flat": price}
+
+    def test_perfect_forecast_beats_baseline(self):
+        rows = [self.row("2026-10-01", "stop", 0.0, 1.0, 0.0), self.row("2026-10-01", "target", 1.0, 0.0, 0.0)]
+        base = {"2026-10-01": {"target": 1 / 3.0, "stop": 1 / 3.0, "flat": 1 / 3.0}}
+        s = BL.score(rows, "default", base)
+        self.assertEqual(s["brier"], 0.0)
+        self.assertAlmostEqual(s["brier_baseline"], 2 / 3.0, places=3)
+        self.assertEqual((s["in50"], s["in90"]), (1.0, 1.0))
+
+    def test_days_without_baseline_are_not_scored(self):
+        rows = [self.row("2026-10-01", "stop", 0.2, 0.6, 0.2)]
+        self.assertIsNone(BL.score(rows, "default", {}))
+
+    def test_missing_variant_skipped(self):
+        rows = [self.row("2026-10-01", "stop", 0.2, 0.6, 0.2)]
+        self.assertIsNone(BL.score(rows, "block6", {"2026-10-01": {"target": .2, "stop": .5, "flat": .3}}))
