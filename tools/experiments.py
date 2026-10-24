@@ -19,6 +19,7 @@ import os
 import random
 import statistics
 import sys
+import zlib
 
 import _boot  # noqa: F401
 from ndt import bars as B
@@ -233,17 +234,159 @@ def cmd_exp4(a):
     return 0
 
 
+# ---------------------------------------------------------------- EXP-2
+
+CUTOFFS = ("09:45", "10:15", "10:45", "11:15", "11:45", "12:15", "12:45", "13:15", "13:45", "14:15")
+HORIZONS = (("15 min", 3), ("30 min", 6), ("60 min", 12))
+LAST_SLOT = 71           # the 15:10 bar: Yahoo's last real NSE bar
+
+
+def short_paths(pool, c, start, n_paths, rng, block):
+    """Price paths for the 12 bars after slot c, drawn like the Time Machine (default: each bar from its time of
+    day +- 2 slots; block: one past session per run of `block` bars). -> {steps: [prices]} for 3, 6 and 12."""
+    n_sess = len(pool[c + 1])
+    out = {3: [], 6: [], 12: []}
+    for _ in range(n_paths):
+        p, sess = start, 0
+        for step in range(1, 13):
+            i = min(LAST_SLOT, c + step)
+            if block:
+                if (step - 1) % block == 0:
+                    sess = rng.randrange(n_sess)
+                r = pool[i][sess]
+            else:
+                r = rng.choice(pool[min(LAST_SLOT, max(1, i + rng.randint(-2, 2)))])
+            p *= r[3]
+            if step in out:
+                out[step].append(p)
+    return out
+
+
+def q(xs, f):
+    return xs[min(len(xs) - 1, int(f * len(xs)))]
+
+
+def cmd_exp2(a):
+    doc, _, _, created = load_trades()
+    u = universe()
+    syms = sorted(s for s, r in u.items() if r["fno"])
+    raws = {}
+    for s in syms:
+        try:
+            raws[s] = BT.fetch(s, "60d", "5m", created)
+        except NDTError:
+            continue
+    days = sorted({b["t"].date() for r in raws.values() for b in r})
+    days = [d for d in days if session(d) and session(d)["kind"] == "regular"]
+    days = [d for d in days if sum(1 for x in days if x < d) >= TM.MIN_SESSIONS]
+    rng_pick = random.Random(7)
+    rows, pools = [], {}
+    for di, d in enumerate(days):
+        today = {}
+        for s, raw in raws.items():
+            today[s] = {b["slot"]: b for b in B.session_slice(raw, d, "5m", datetime.datetime.combine(d, session(d)["close"]))[0]}
+        for cut in CUTOFFS:
+            t = parse_hhmm(cut)
+            c = (t.hour * 60 + t.minute - (OPEN.hour * 60 + OPEN.minute)) // 5 - 1     # the bar that closed at the cutoff
+            have = sorted(s for s in raws if c in today[s])
+            pick = rng_pick.sample(have, min(40, len(have)))
+            for s in pick:
+                if (s, d) not in pools:
+                    sessions, _ = B.full_sessions(raws[s], d, LAST_SLOT)
+                    pools[(s, d)] = TM.build_pool(sessions, LAST_SLOT) if len(sessions) >= TM.MIN_SESSIONS else None
+                pool = pools[(s, d)]
+                if not pool:
+                    continue
+                start = today[s][c]["c"]
+                fc = {}
+                for name, block in (("default", 0), ("block6", 6)):
+                    rng = random.Random(zlib.crc32(("%s|%s|%s|%s" % (s, d, cut, name)).encode()))   # reproducible
+                    paths = short_paths(pool, c, start, 1000, rng, block)
+                    fc[name] = {}
+                    for hname, h in HORIZONS:
+                        xs = sorted(paths[h])
+                        fc[name][hname] = {"p_up": sum(1 for x in xs if x > start) / float(len(xs)),
+                                           "p5": q(xs, .05), "p25": q(xs, .25), "p50": q(xs, .5), "p75": q(xs, .75),
+                                           "p95": q(xs, .95)}
+                actual = {hname: today[s][c + h]["c"] for hname, h in HORIZONS if (c + h) in today[s] and c + h <= LAST_SLOT}
+                rows.append({"day": d.isoformat(), "cutoff": cut, "symbol": s, "start": start, "forecast": fc,
+                             "actual": actual})
+        print("  %s done (%d of %d), %d forecasts so far" % (d, di + 1, len(days), len(rows)), file=sys.stderr)
+    mid = days[len(days) // 2].isoformat()
+    result = {"exp": "EXP-2", "split_date": mid, "forecasts": len(rows), "scores": {}}
+    for hname, _ in HORIZONS:
+        base_by_day, ups, n = {}, 0, 0
+        for d in [x.isoformat() for x in days]:      # up-share of EARLIER days only
+            if n >= 200:
+                base_by_day[d] = ups / float(n)
+            for r in rows:
+                if r["day"] == d and hname in r["actual"]:
+                    n += 1
+                    ups += r["actual"][hname] > r["start"]
+        for name in ("default", "block6"):
+            for half in ("dev", "held"):
+                sel = [r for r in rows if hname in r["actual"] and r["day"] in base_by_day and
+                       ((r["day"] < mid) == (half == "dev"))]
+                if not sel:
+                    continue
+                br = bb = in50 = in90 = 0.0
+                rel = {}
+                for r in sel:
+                    f = r["forecast"][name][hname]
+                    y = 1.0 if r["actual"][hname] > r["start"] else 0.0
+                    br += (f["p_up"] - y) ** 2
+                    bb += (base_by_day[r["day"]] - y) ** 2
+                    in50 += f["p25"] <= r["actual"][hname] <= f["p75"]
+                    in90 += f["p5"] <= r["actual"][hname] <= f["p95"]
+                    k = min(4, int(f["p_up"] * 5))
+                    e = rel.setdefault(k, [0, 0.0, 0.0])
+                    e[0] += 1
+                    e[1] += f["p_up"]
+                    e[2] += y
+                m = len(sel)
+                result["scores"]["%s %s %s" % (hname, name, half)] = {
+                    "n": m, "brier": round(br / m, 4), "brier_coin": 0.25, "brier_baseline": round(bb / m, 4),
+                    "in50": round(in50 / m, 3), "in90": round(in90 / m, 3),
+                    "reliability": [{"bin": "%d-%d%%" % (20 * k2, 20 * k2 + 20), "n": v[0], "predicted": round(v[1] / v[0], 3),
+                                     "actual": round(v[2] / v[0], 3)} for k2, v in sorted(rel.items())]}
+    decisions = {}
+    for hname, _ in HORIZONS:
+        for name in ("default", "block6"):
+            h = result["scores"].get("%s %s held" % (hname, name))
+            if h:
+                decisions["%s %s" % (hname, name)] = "USEFUL (held-out Brier below both baselines)" if \
+                    h["brier"] < min(h["brier_coin"], h["brier_baseline"]) else "not useful (no better than a coin or the base rate)"
+    result["decisions"] = decisions
+    write_json(os.path.join(OUT, "exp2.json"), dict(result, rows=rows))
+    if a.json:
+        print(json.dumps(result, indent=2))
+        return 0
+    print("EXP-2 short time slots: %d forecasts (10 cutoffs a day x 40 F&O stocks, 15/30/60 minutes ahead); "
+          "development < %s <= held-out." % (len(rows), mid))
+    for k, v in sorted(result["scores"].items()):
+        print("  %-22s n=%-5d Brier %.4f  coin 0.2500  base rate %.4f   50%% band %4.1f%%   90%% band %4.1f%%" % (
+            k, v["n"], v["brier"], v["brier_baseline"], 100 * v["in50"], 100 * v["in90"]))
+    for k, v in decisions.items():
+        print("  %-16s %s" % (k, v))
+    d = result["scores"].get("30 min default held")
+    if d:
+        print("Reliability, 30 min default, held-out: " + "; ".join(
+            "%s -> %.0f%% up (n=%d)" % (b["bin"], 100 * b["actual"], b["n"]) for b in d["reliability"]))
+    print(DISCLAIMER)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
-    for name in ("exp3", "exp4"):
+    for name in ("exp2", "exp3", "exp4"):
         p = sub.add_parser(name)
         p.add_argument("--json", action="store_true")
     a = ap.parse_args()
     if not a.cmd:
         ap.print_help()
         return 1
-    return {"exp3": cmd_exp3, "exp4": cmd_exp4}[a.cmd](a)
+    return {"exp2": cmd_exp2, "exp3": cmd_exp3, "exp4": cmd_exp4}[a.cmd](a)
 
 
 if __name__ == "__main__":
