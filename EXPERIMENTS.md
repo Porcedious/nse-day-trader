@@ -125,3 +125,19 @@ close), the Upstox token's history back to 2022 (several market regimes), and th
   in a falling market (then shorts win in this window, which would be a regime effect, not a durable rule)?
 - Metric: average R after costs, development / held-out, trade-level and day-clustered intervals.
 - Decision: none; reported as evidence for Utkarsh. A short side would need his decision and its own forward test.
+
+## EXP-8 result (run 2026-10-24 19:57): SHORTS LOSE TOO
+8,021 breakdown shorts (target 1,672, stop 3,591, flat 2,758): development -0.237R (by day -0.244R), held-out
+-0.017R (by day -0.131R, interval -0.298..+0.035). Breakouts in EITHER direction do not pay after costs here: the
+long side's loss is mostly structural (costs vs the size of opening-range moves), not only the falling market.
+
+## EXP-9 Results-day breakouts (news-driven; Utkarsh: "it depends on news heavily")  [registered 2026-10-24]
+- Event: an NSE filing matching "Financial Result" or "Outcome of Board Meeting" timestamped after 15:30 on the
+  previous session and before 09:15 on the day (results announced overnight; exchange timestamps, no look-ahead).
+- Groups (ORB triggers of data/backtest/orb.json): (a) event day and opening gap >= +1%; (b) event day and gap
+  <= -1%; (c) event day, gap between; (d) no event (baseline). Gap = the day's 09:15 open / previous close - 1.
+- Prior: post-results drift is a documented effect (prices keep moving in the direction of a results surprise);
+  the hypothesis comes from that, not from these 60 sessions.
+- Decision: propose (a) for a forward paper test only if it beats (d) with separate day-clustered intervals in BOTH
+  halves and is positive after costs in held-out. Small samples are expected (one results season per quarter);
+  if a half has fewer than 30 event trades in (a), the answer is "not enough data", not yes or no.
