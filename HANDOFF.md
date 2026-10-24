@@ -543,3 +543,16 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   limits override the estimate (the existing exact rules). New result field `circuits` {upper, lower, source}.
   Tests: tests/test_p2_circuits.py. Live: TECHNVISN previous close 3,678.90, 5% band -> estimated 3,862.80 / 3,495.00.
   Check against Upstox's limits once the token works (go-live checklist 7.10).
+- 2026-10-24 (P5, approved): **forward grades.** New table `grades` in data/journal.db (id, suggestion_id, horizon,
+  metrics_json, data_source, graded_at; UNIQUE(suggestion_id, horizon); INSERT OR IGNORE, so a rerun never adds or
+  changes a row). `suggestions.outcome` (ticket.py's) is not touched. journal.py: add_grade(), graded(), grades().
+  New `tools/grade.py run|show`. intraday (scan_orb, entry orb): the default nse-exit rule via exit.compute (or-mid
+  stop, 2R, flat_by) walked on the day's bars AFTER the trigger bar, stop first, gaps at the open, flat-by at the
+  bar's open, qty = max-loss size, charges and slippage off. Graded only after 15:30 IST that day; a plan the rule
+  refuses is graded "refused". 1d/5d (scan_daily): close-to-close and from-next-open returns vs NIFTY 50 (Yahoo
+  ^NSEI daily), regular sessions only (Dussehra 2026-10-20 skipped), graded only after 15:45 on the horizon day.
+  `show` counts a breakout once across repeated scans/entries. Tests: tests/test_p5_grades.py (fixtures
+  y_reliance_3mo1d.json, y_nsei_3mo1d.json, saved 2026-10-24). Live: the real journal's 10 scan_daily rows are
+  pending until Mon 26 Oct 15:45 (1d) / Fri 30 Oct 15:45 (5d). A scratch replay of Friday's ORB graded CYIENT
+  (9:50 AM trigger at 1,260.30) as a stop at 1,227.00: -1.00R, -Rs 489.74 net.
+  Suggested daily habit: `python3 tools/grade.py run` after 15:45 IST.

@@ -4,6 +4,8 @@ One SQLite file, data/journal.db, kept on your computer. The tools add rows as
 they work (scan hits, entry triggers, IPOs, insider and bulk-deal flags); the
 dashboard lets you mark each one (applied, traded, watching, skipped) with a
 note, and records IPO applications and trades with their outcomes.
+tools/grade.py adds a grades table: what each suggestion's rule would have done
+(kept apart from suggestions.outcome, which ticket.py writes for real trades).
 """
 
 import datetime
@@ -70,6 +72,15 @@ CREATE TABLE IF NOT EXISTS notes (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   created_at TEXT NOT NULL,
   symbol TEXT, text TEXT NOT NULL, tags TEXT
+);
+CREATE TABLE IF NOT EXISTS grades (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  suggestion_id INTEGER NOT NULL,
+  horizon TEXT NOT NULL,         -- intraday, 1d, 5d (tools/grade.py)
+  metrics_json TEXT NOT NULL,    -- JSON: what the rule would have done, after charges and slippage
+  data_source TEXT,
+  graded_at TEXT NOT NULL,
+  UNIQUE(suggestion_id, horizon)
 );
 """
 
@@ -286,6 +297,58 @@ def notes(symbol=None, limit=200):
         else:
             rows = con.execute("SELECT * FROM notes ORDER BY id DESC LIMIT ?", (limit,))
         return [dict(r) for r in rows.fetchall()]
+    finally:
+        con.close()
+
+
+# ---------------------------------------------------------------- grades (tools/grade.py)
+
+def add_grade(suggestion_id, horizon, metrics, data_source=None):
+    """Store one grade once. A rerun never adds a second row and never changes the first. -> True if added."""
+    con = connect()
+    try:
+        cur = con.execute("INSERT OR IGNORE INTO grades(suggestion_id, horizon, metrics_json, data_source, graded_at) "
+                          "VALUES (?,?,?,?,?)", (int(suggestion_id), str(horizon), json.dumps(metrics, default=str),
+                                                 data_source, _now()))
+        con.commit()
+        return bool(cur.rowcount)
+    finally:
+        con.close()
+
+
+def graded(suggestion_id, horizon):
+    con = connect()
+    try:
+        return con.execute("SELECT 1 FROM grades WHERE suggestion_id=? AND horizon=?",
+                           (int(suggestion_id), str(horizon))).fetchone() is not None
+    finally:
+        con.close()
+
+
+def grades(kind=None, horizon=None, limit=5000):
+    """Grades joined with their suggestion (kind, symbol, as_of, details), newest first."""
+    q = ("SELECT g.*, s.kind, s.symbol, s.as_of, s.details, s.title FROM grades g "
+         "JOIN suggestions s ON s.id = g.suggestion_id WHERE 1=1")
+    args = []
+    if kind:
+        q += " AND s.kind=?"
+        args.append(kind)
+    if horizon:
+        q += " AND g.horizon=?"
+        args.append(horizon)
+    q += " ORDER BY g.id DESC LIMIT ?"
+    args.append(int(limit))
+    con = connect()
+    try:
+        out = []
+        for r in con.execute(q, args).fetchall():
+            d = _row(r)
+            try:
+                d["metrics"] = json.loads(d.pop("metrics_json"))
+            except (ValueError, TypeError):
+                d["metrics"] = {}
+            out.append(d)
+        return out
     finally:
         con.close()
 
