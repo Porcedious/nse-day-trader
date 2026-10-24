@@ -67,6 +67,13 @@ class Parse(unittest.TestCase):
         self.assertEqual((s["risks"]["page"], s["objects"]["page"], s["objects"]["how"]), (30, 90, "ocr"))
         self.assertNotIn("basis_price", s)
 
+    def test_jpl_headings(self):
+        pages = [(72, "text", "SECTION III – INTRODUCTION\nTHE ISSUE\nThe following table summarises the details"),
+                 (74, "text", "SUMMARY FINANCIAL INFORMATION\nThe following tables provide"),
+                 (320, "text", "SECTION V – FINANCIAL INFORMATION\nRESTATED CONSOLIDATED FINANCIAL INFORMATION\nParticulars")]
+        s = IP.find_sections(pages)
+        self.assertEqual((s["offer_structure"]["page"], s["financials"]["page"]), (72, 74))
+
 
 class Apply(unittest.TestCase):
     def setUp(self):

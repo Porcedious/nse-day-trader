@@ -69,9 +69,10 @@ EXCHANGE_CHECKS = ("NSE: https://www.nseindia.com/invest/check-trades-bids-verif
 # headings must stand on their own line: "see Risk Factors on page 30" is a cross-reference, not the section
 SECTIONS = (("objects", r"(?m)^\s*OBJECTS OF THE (?:OFFER|ISSUE)\s*$"),
             ("basis_price", r"(?m)^\s*BASIS FOR (?:THE )?(?:OFFER|ISSUE) PRICE\s*$"),
-            ("financials", r"(?m)^\s*SUMMARY OF (?:RESTATED )?FINANCIAL (?:INFORMATION|STATEMENTS)\s*$"),
+            ("financials", r"(?m)^\s*(?:SUMMARY (?:OF )?(?:THE )?(?:RESTATED )?(?:CONSOLIDATED )?FINANCIAL (?:INFORMATION|STATEMENTS)|"
+                           r"RESTATED (?:CONSOLIDATED |STANDALONE )?FINANCIAL (?:INFORMATION|STATEMENTS))\s*$"),
             ("risks", r"(?m)^\s*(?:SECTION [IVX]+\W+)?RISK FACTORS\s*$"),
-            ("offer_structure", r"(?m)^\s*(?:THE OFFER|OFFER STRUCTURE|STRUCTURE OF THE OFFER)\s*$"),
+            ("offer_structure", r"(?m)^\s*(?:THE (?:OFFER|ISSUE)|(?:OFFER|ISSUE) STRUCTURE|STRUCTURE OF THE (?:OFFER|ISSUE))\s*$"),
             ("shareholding", r"(?m)^\s*(?:CAPITAL STRUCTURE|SHAREHOLDING PATTERN)\s*$"))
 EQUITY_TYPES = ("EQ", "BE", "SME")       # NSE public-past-issues securityType of equity IPOs (BE: trade-for-trade)
 MON = {m: i for i, m in enumerate(("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"), 1)}
