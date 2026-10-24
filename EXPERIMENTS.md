@@ -1,0 +1,55 @@
+# Experiments register (pre-registered before any result is seen)
+
+Rules for every experiment, so the system is neither over- nor under-trained:
+
+1. Write the hypothesis, data, split, metric and decision rule HERE and commit BEFORE running.
+2. Code is frozen at that commit; nothing is tuned on the days being judged.
+3. Split by date: DEVELOPMENT = the earlier half of the sessions, HELD-OUT = the later half. Choices (which variant,
+   which threshold) are made on development only; the held-out half is looked at once, for the decision.
+4. A change is ADOPTED only if, on the held-out half, it beats the current rule by more than its 95% interval
+   and after costs; then it still waits for forward grades (tools/grade.py, tools/routine.py) before going live.
+   A result that fails is logged and the rule stays as it is (no re-trying variants until one passes).
+5. Few, fixed variants per experiment (each extra variant makes a lucky winner more likely).
+
+Data: Yahoo 5-minute bars, 2026-07-29..2026-10-23 (60 sessions), 213 F&O stocks traded in the CASH segment
+(F&O stocks = the liquid set; the toolkit does not trade futures or options). Costs: ndt/costs.py + ndt/slippage.py.
+
+---
+
+## EXP-1 Time Machine calibration modes (blind sweep)  [registered 2026-10-24 19:30, commit 3cc8e4a]
+
+- Question: which Time Machine mode gives the most honest odds? default / block6 / scale_or / block6+scale_or.
+- Data: blindtest.py sweep, 10:00 IST cutoff, 40 sessions 2026-08-26..2026-10-23 (20 earlier sessions = history).
+- Metric: 3-outcome Brier vs a baseline of EARLIER days' outcome mix; 50%/90% band coverage at 15:05.
+- Decision: pick the lowest Brier on development; adopt as the default only if it also beats the default on held-out.
+
+## EXP-2 Short time slots: how good are the price forecasts 15 / 30 / 60 minutes ahead?  [registered 2026-10-24]
+
+- Question (Utkarsh): forecasts at many times of the day give many more predictions to judge. Are the Time Machine's
+  short-horizon forecasts (chance the price is higher in H minutes; median; 50%/90% bands) well calibrated?
+- Data: cutoffs 09:45, 10:15, 10:45, 11:15, 11:45, 12:15, 12:45, 13:15, 13:45, 14:15 IST; horizons 15, 30, 60 min;
+  per (day, cutoff) 40 stocks drawn at random from the F&O set with seed 7 (fixed now); pool = the stock's sessions
+  strictly before the day; 1,000 replays per forecast; modes default and block6 (from EXP-1).
+- Metric: Brier for "higher in H minutes" vs (a) 0.5 and (b) the share of ups on EARLIER days at that horizon;
+  band coverage; reliability table.
+- Decision: a mode/horizon counts as useful only if its held-out Brier is below both baselines.
+
+## EXP-3 Short holds after a breakout  [registered 2026-10-24]
+
+- Question: does the opening-range breakout do better with a short, fixed hold instead of stop/2R/15:05?
+- Variants (fixed): exit 15, 30 or 60 minutes after the trigger (the or-mid stop still applies), vs the current plan.
+- Metric: average R after charges and slippage, 95% interval, per half.
+- Decision: adopt only if a variant is positive after costs on held-out with the interval above zero AND beats the
+  current plan there.
+
+## EXP-4 News before the cutoff (NSE filings)  [registered 2026-10-24]
+
+- Question (Utkarsh: "it depends on news heavily"): do breakouts with company news just before them behave
+  differently? News = an NSE corporate filing with its exchange timestamp in the 24 hours before the trigger bar
+  closed (no look-ahead); "important" = results, outcome of a board meeting, orders/contracts, acquisitions,
+  credit ratings, fund raising, resignations (news.py IMPORTANT).
+- Data: the EXP-3/backtest triggers on development and held-out halves; filings fetched per stock with from/to dates.
+- Metric: average R after costs: no filing vs any filing vs important filing; target/stop shares.
+- Decision: a news rule (prefer or avoid) is proposed only if the difference holds in both halves with
+  non-overlapping 95% intervals. Headlines (not filings) cannot be rebuilt for past dates; they are archived daily
+  from 2026-10-26 (data/news/archive) and tested when 30+ sessions exist.
