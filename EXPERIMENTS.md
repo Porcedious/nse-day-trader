@@ -69,3 +69,31 @@ round trip on a smaller move. The current plan stays.
 no filing -0.268 / -0.246 (n 2,342 / 2,454); any filing -0.272 / -0.258 (908 / 853); important -0.277 / -0.247
 (220 / 156). No difference in either half. Company filings alone do not change a long breakout's odds here.
 Not tested yet: headline tone (no past archive; daily archive from 2026-10-26).
+
+---
+
+# Registrations, round 2 (2026-10-24, before any of these results is seen)
+
+Multiple testing: EXP-1..7 all use the same 60 sessions. Each extra test raises the chance that one passes by luck,
+so a pass here only earns a FORWARD paper test (tools/grade.py), never a direct switch to the live rule.
+
+## EXP-5 Confluence: breakouts on stocks the daily scan flagged the evening before  [registered 2026-10-24 20:05]
+- Groups: ORB triggers (data/backtest/orb.json) whose stock had a daily setup at the PREVIOUS close
+  (tools/scan.py find_setups on daily closes up to the day before: no look-ahead): (a) any setup, (b) bull flag or
+  oversold (the two that held in both halves of the daily backtest), vs (c) no setup.
+- Metric: average R after costs with 95% intervals, development / held-out (split 2026-09-09).
+- Decision: propose for forward testing only if (b) or (a) beats (c) with separate intervals in BOTH halves and is
+  positive after costs in held-out.
+
+## EXP-6 Relative strength at the trigger  [registered 2026-10-24 20:05]
+- Factor: (trigger price / previous close - 1) - (NIFTY at the trigger bar / NIFTY previous close - 1), in points.
+- Groups: terciles with boundaries from DEVELOPMENT trades only, applied unchanged to held-out.
+- Decision: as EXP-5 (top vs bottom tercile, separate intervals in both halves, held-out top tercile positive).
+
+## EXP-7 Daily setups as 5-day delivery trades (information for Utkarsh; a different style, not a rule change)
+- Trades: bull flag or oversold at close t (F&O stocks, a year of Yahoo daily bars); buy at the open of t+1, sell at
+  the close of t+5. Costs: a flat 0.30% of the trade value round trip (STT 0.1% each side, stamp, exchange, GST, DP
+  charge, brokerage and slippage, rounded up), stated as an assumption.
+- Metric: average net return per trade and vs NIFTY over the same days, 95% intervals, development / held-out halves
+  of the year (split at the median date).
+- Decision: reported as evidence; switching style is Utkarsh's call.
