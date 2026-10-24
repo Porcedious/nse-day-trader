@@ -602,10 +602,66 @@ def cmd_exp8(a):
     return 0
 
 
+# ---------------------------------------------------------------- EXP-9 (results-day breakouts)
+
+RESULTS_FILING = __import__("re").compile(r"Financial Result|Outcome of Board Meeting", __import__("re").I)
+
+
+def cmd_exp9(a):
+    from ndt.clock import prev_trading_day
+    doc, trades, mid, created = load_trades()
+    dates = sorted({t["date"] for t in trades})
+    fr = datetime.date.fromisoformat(dates[0]) - datetime.timedelta(days=2)
+    to = datetime.date.fromisoformat(dates[-1])
+    events = {}
+    for s in sorted({t["symbol"] for t in trades}):
+        try:
+            fl = filings(s, fr, to)                        # the EXP-4 cache (same window)
+        except NDTError:
+            continue
+        for t0, desc, text in fl:
+            if not RESULTS_FILING.search(desc + " " + text):
+                continue
+            # overnight: after 15:30 on a session -> counts for the NEXT session; before 09:15 -> that day
+            d = t0.date()
+            if t0.time() >= datetime.time(15, 30) or not session(d):
+                nd = d + datetime.timedelta(days=1)
+                for _ in range(10):
+                    if session(nd) and session(nd)["kind"] == "regular":
+                        break
+                    nd += datetime.timedelta(days=1)
+                events.setdefault(s, set()).add(nd.isoformat())
+            elif t0.time() < datetime.time(9, 15):
+                events.setdefault(s, set()).add(d.isoformat())
+    groups = {"results overnight, gap >= +1%": [], "results overnight, gap <= -1%": [],
+              "results overnight, gap in between": [], "no results overnight": []}
+    for t in trades:
+        if t.get("r_net") is None or t.get("gap_pct") is None:
+            continue
+        row = {"date": t["date"], "r": t["r_net"]}
+        if t["date"] in events.get(t["symbol"], ()):
+            g = "results overnight, gap >= +1%" if t["gap_pct"] >= 1 else "results overnight, gap <= -1%" \
+                if t["gap_pct"] <= -1 else "results overnight, gap in between"
+            groups[g].append(row)
+        else:
+            groups["no results overnight"].append(row)
+    small = [h for h in ("dev", "held") if sum(1 for r in groups["results overnight, gap >= +1%"]
+                                               if (r["date"] < mid) == (h == "dev")) < 30]
+    res, d = group_report("EXP-9 results-day breakouts (overnight NSE results filings; split %s):" % mid, groups, mid,
+                          "no results overnight", "results overnight, gap >= +1%")
+    if small:
+        d = "not enough data: fewer than 30 gap-up results-day trades in %s" % " and ".join(
+            {"dev": "development", "held": "held-out"}[h] for h in small)
+    write_json(os.path.join(OUT, "exp9.json"), {"exp": "EXP-9", "split_date": mid, "groups": res, "decision": d,
+                                                 "events": sum(len(v) for v in events.values())})
+    print("  %d results events in the window. Decision: %s\n%s" % (sum(len(v) for v in events.values()), d, DISCLAIMER))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
-    for name in ("exp2", "exp3", "exp4", "exp5", "exp6", "exp7", "exp8"):
+    for name in ("exp2", "exp3", "exp4", "exp5", "exp6", "exp7", "exp8", "exp9"):
         p = sub.add_parser(name)
         p.add_argument("--json", action="store_true")
     a = ap.parse_args()
@@ -613,7 +669,7 @@ def main():
         ap.print_help()
         return 1
     return {"exp2": cmd_exp2, "exp3": cmd_exp3, "exp4": cmd_exp4, "exp5": cmd_exp5, "exp6": cmd_exp6,
-            "exp7": cmd_exp7, "exp8": cmd_exp8}[a.cmd](a)
+            "exp7": cmd_exp7, "exp8": cmd_exp8, "exp9": cmd_exp9}[a.cmd](a)
 
 
 if __name__ == "__main__":
