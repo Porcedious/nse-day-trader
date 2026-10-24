@@ -518,10 +518,94 @@ def cmd_exp7(a):
     return 0
 
 
+# ---------------------------------------------------------------- EXP-8 (mirror diagnostic)
+
+def short_trade(closed, day, tick, cfg):
+    """The mirror of the live long rule on one session: -> {date, r, outcome} or None."""
+    from ndt.util import to_tick
+    if len(closed) < 4:
+        return None
+    rng = [b for b in closed if b["slot"] < 3]
+    if len(rng) < 3:
+        return None
+    oh, ol = max(b["h"] for b in rng), min(b["l"] for b in rng)
+    before = datetime.datetime.combine(day, parse_hhmm(cfg.get("no_entries_before") or "09:30"))
+    after = datetime.datetime.combine(day, parse_hhmm(cfg.get("no_entries_after") or "14:30"))
+    trig = next((b for b in closed if b["slot"] >= 3 and before <= b["end"] <= after and b["c"] < ol), None)
+    if not trig:
+        return None
+    e = trig["c"]
+    stop = to_tick((oh + ol) / 2.0, tick, "up")
+    risk = stop - e
+    if risk <= 0 or risk < 2 * tick or risk < e * 0.0005:
+        return None
+    target = to_tick(e - 2 * risk, tick, "nearest")
+    flat = datetime.datetime.combine(day, parse_hhmm(cfg.get("flat_by") or "15:05"))
+    ex, leg, outcome = None, "entry", None
+    for b in closed:
+        if b["t"] < trig["end"]:
+            continue
+        if b["t"] >= flat:
+            ex, outcome = b["o"], "flat"
+            break
+        if b["h"] >= stop:
+            ex, leg, outcome = max(stop, b["o"]), "stop", "stop"
+            break
+        if b["l"] <= target:
+            ex, leg, outcome = min(target, b["o"]), "target", "target"
+            break
+    if ex is None:
+        return None
+    sell = e - slippage.amount(e, tick, "entry", cfg)                    # market sell to open
+    buy_stop = stop + slippage.amount(stop, tick, "stop", cfg)           # the SL-M buy at the stop
+    buy = ex + slippage.amount(ex, tick, leg, cfg)
+    max_loss = float(cfg.get("max_loss_per_trade_inr") or 500)
+    qty = int(max_loss // (buy_stop - sell)) if buy_stop > sell else 0
+    while qty > 0 and qty * (buy_stop - sell) + costs.round_trip(qty, buy_stop, sell, cfg)["total"] > max_loss:
+        qty -= 1
+    if qty <= 0:
+        return None
+    loss = qty * (buy_stop - sell) + costs.round_trip(qty, buy_stop, sell, cfg)["total"]
+    pnl = qty * (sell - buy) - costs.round_trip(qty, buy, sell, cfg)["total"]
+    return {"date": day.isoformat(), "r": pnl / loss, "outcome": outcome}
+
+
+def cmd_exp8(a):
+    from ndt.util import load_config
+    cfg = load_config()
+    doc, trades, mid, created = load_trades()
+    u = universe()
+    rows = []
+    for s in sorted({t["symbol"] for t in trades}):
+        raw = BT.fetch(s, "60d", "5m", created)
+        for d in sorted({b["t"].date() for b in raw}):
+            ss = session(d)
+            if not ss or ss["kind"] != "regular":
+                continue
+            closed, _ = B.session_slice(raw, d, "5m", datetime.datetime.combine(d, ss["close"]))
+            r = short_trade(closed, d, float(u[s]["tick"]), cfg)
+            if r:
+                rows.append(r)
+    out = {"exp": "EXP-8", "split_date": mid, "trades": len(rows),
+           "outcomes": {c: sum(1 for r in rows if r["outcome"] == c) for c in ("target", "stop", "flat")}}
+    for h in ("dev", "held"):
+        part = [r for r in rows if (r["date"] < mid) == (h == "dev")]
+        out[h] = {"trades": stats([r["r"] for r in part]), "days": clustered(part)}
+    write_json(os.path.join(OUT, "exp8.json"), out)
+    print("EXP-8 mirror diagnostic: short the first close below the opening range (information only; long-only stays).")
+    print("  %d trades (target %d, stop %d, flat %d); split %s" % (len(rows), out["outcomes"]["target"],
+                                                                 out["outcomes"]["stop"], out["outcomes"]["flat"], mid))
+    for h in ("dev", "held"):
+        print("  %-9s trades %-36s by day %s" % ({"dev": "dev", "held": "held-out"}[h], fmt(out[h]["trades"]),
+                                                fmt(out[h]["days"])))
+    print(DISCLAIMER)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
-    for name in ("exp2", "exp3", "exp4", "exp5", "exp6", "exp7"):
+    for name in ("exp2", "exp3", "exp4", "exp5", "exp6", "exp7", "exp8"):
         p = sub.add_parser(name)
         p.add_argument("--json", action="store_true")
     a = ap.parse_args()
@@ -529,7 +613,7 @@ def main():
         ap.print_help()
         return 1
     return {"exp2": cmd_exp2, "exp3": cmd_exp3, "exp4": cmd_exp4, "exp5": cmd_exp5, "exp6": cmd_exp6,
-            "exp7": cmd_exp7}[a.cmd](a)
+            "exp7": cmd_exp7, "exp8": cmd_exp8}[a.cmd](a)
 
 
 if __name__ == "__main__":
