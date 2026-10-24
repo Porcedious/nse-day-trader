@@ -11,6 +11,8 @@ Sources, newest first, in IST, each item shown once:
                                 ratings, orders from regulators...): the official record
   Upstox news (with a token)    headlines for each stock, last 7 days
   Google News (no token needed) headlines from Indian publishers for the company name
+  Publisher RSS (no token)      ET Markets, Business Standard, LiveMint and Moneycontrol market
+                                feeds: a headline counts for a stock only when it names it
   NSE event calendar            board meetings coming up (results, dividends, fund
                                 raising): a result inside your trade can gap the price
   Price move                    the change from the previous close (Upstox live or
@@ -172,6 +174,45 @@ def headline_filter(sym, name, universe_names):
     return keep
 
 
+FEEDS = (("ET Markets", "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"),
+         ("Business Standard", "https://www.business-standard.com/rss/markets-106.rss"),
+         ("LiveMint", "https://www.livemint.com/rss/markets"),
+         ("Moneycontrol", "https://www.moneycontrol.com/rss/marketreports.xml"))
+
+
+def parse_rss(raw, publisher):
+    """RSS bytes -> [{source, kind, title, link, time, summary}] (a feed that is not XML raises)."""
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError as e:
+        raise NDTError("%s RSS is not valid XML: %s" % (publisher, e))
+    out = []
+    for it in root.iter("item"):
+        title = re.sub(r"\s+", " ", it.findtext("title") or "").strip()
+        if not title:
+            continue
+        try:
+            t = ist_of_ts(email.utils.parsedate_to_datetime(it.findtext("pubDate") or "").timestamp())
+        except (TypeError, ValueError):
+            t = None
+        summary = re.sub(r"<[^>]+>", " ", it.findtext("description") or "")
+        out.append({"source": publisher, "kind": "headline", "title": title, "link": (it.findtext("link") or "").strip(),
+                    "time": t, "summary": re.sub(r"\s+", " ", summary).strip()[:300], "important": False})
+    return out
+
+
+def publisher_feeds():
+    """Every publisher feed once per run. -> (items, errors)."""
+    items, errors = [], []
+    for publisher, url in FEEDS:
+        try:
+            items += parse_rss(net.get(url, {"User-Agent": net.YAHOO_UA,
+                                             "Accept": "application/rss+xml, application/xml"}), publisher)
+        except NDTError as e:
+            errors.append("%s RSS: %s" % (publisher, e))
+    return items, errors
+
+
 def google_news(sym, name, hours, keep=None, dropped=None):
     q = '"%s" (share OR stock OR shares) when:%dd' % (short_name(name, sym), max(1, (hours + 23) // 24))
     url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q, "hl": "en-IN", "gl": "IN", "ceid": "IN:en"})
@@ -266,6 +307,7 @@ def main():
     ap.add_argument("--max", type=int, default=15, help="watchlist hits to cover (default 15)")
     ap.add_argument("--all", action="store_true", help="show items already seen")
     ap.add_argument("--no-google", action="store_true")
+    ap.add_argument("--no-rss", action="store_true", help="skip the publisher RSS feeds")
     ap.add_argument("--no-nse", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--now")
@@ -298,6 +340,14 @@ def main():
                 items += google_news(s, r.get("name"), a.hours, headline_filter(s, r.get("name"), names), dropped)
             except NDTError as e:
                 errors.append("Google News for %s: %s" % (s, e))
+    if not a.no_rss and rows:
+        feed_items, ferr = publisher_feeds()
+        errors += ferr
+        for s, r in rows.items():
+            keep = headline_filter(s, r.get("name"), names)
+            for f in feed_items:
+                if keep(f["title"])[0]:
+                    items.append(dict(f, id="rss:%s|%s" % (f["link"] or f["title"], s), symbol=s))
     if upstox.has_token() and rows:
         try:
             items += upstox_news({r["key"]: s for s, r in rows.items()})

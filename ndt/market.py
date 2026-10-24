@@ -9,6 +9,12 @@ Stored only for LIVE suggestions: a --now or --at replay, or an --offline run, s
 because the index numbers now say nothing about a replayed moment. One fetch per run.
 Nothing filters on it. Once tools/grade.py has a few weeks of grades, the data can show
 whether long breakouts do worse on falling-NIFTY or high-VIX days; decide a filter then.
+
+Daily context for tools/routine.py (labels too, stored in data/reviews/ so they can be tested later):
+  global_cues()  Yahoo daily closes: S&P 500 (^GSPC), Nasdaq (^IXIC), Nikkei 225 (^N225), Hang Seng
+                 (^HSI), WTI crude (CL=F), USD/INR (USDINR=X): last close and % vs the one before
+  flows()        NSE /api/fiidiiTradeReact: FII/FPI and DII cash-market buy, sell and net (Rs crore),
+                 for the latest day NSE has (provisional figures)
 """
 
 import os
@@ -75,3 +81,50 @@ def _num(x):
 
 def _pct(x):
     return "n/a" if x is None else "%+.2f%%" % float(x)
+
+
+GLOBAL = (("S&P 500", "^GSPC"), ("Nasdaq", "^IXIC"), ("Nikkei 225", "^N225"), ("Hang Seng", "^HSI"),
+          ("WTI crude", "CL=F"), ("USD/INR", "USDINR=X"))
+
+
+def _quote(x):
+    import urllib.parse
+    return urllib.parse.quote(x, safe="")
+
+
+def global_cues(fetch=None):
+    """[{name, symbol, last, prev, pct, date}] from Yahoo daily bars (free, unofficial). Errors are skipped."""
+    from . import yahoo
+    from .clock import ist_of_ts
+    import json
+    out = []
+    for name, ys in GLOBAL:
+        try:
+            raw = fetch(ys) if fetch else yahoo._get("/v8/finance/chart/%s?range=5d&interval=1d" % _quote(ys))
+            r = json.loads(raw)["chart"]["result"][0]
+            closes = [c for c in (r["indicators"]["quote"][0].get("close") or []) if c is not None]
+            ts = [t for t, c in zip(r.get("timestamp") or [], r["indicators"]["quote"][0].get("close") or []) if c is not None]
+            if len(closes) < 2:
+                continue
+            out.append({"name": name, "symbol": ys, "last": round(closes[-1], 4), "prev": round(closes[-2], 4),
+                        "pct": round(100 * (closes[-1] / closes[-2] - 1), 2),
+                        "date": ist_of_ts(ts[-1]).date().isoformat() if ts else None})
+        except (NDTError, ValueError, KeyError, IndexError, TypeError):
+            continue
+    return out
+
+
+def flows(fetch=None):
+    """FII/FPI and DII cash flows from NSE: [{category, date, buy, sell, net}] in Rs crore, or [] on failure."""
+    try:
+        doc = fetch() if fetch else net.nse().api("fiidiiTradeReact", "https://www.nseindia.com/reports/fii-dii")
+    except NDTError:
+        return []
+    out = []
+    for x in doc if isinstance(doc, list) else []:
+        try:
+            out.append({"category": x.get("category"), "date": x.get("date"), "buy": float(x["buyValue"]),
+                        "sell": float(x["sellValue"]), "net": float(x["netValue"])})
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out

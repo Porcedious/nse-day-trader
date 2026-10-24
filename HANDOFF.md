@@ -679,3 +679,21 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   not intraday. **Implication:** keep "paper": true; the ORB plan as built should not go live on this evidence.
   Next evidence: the Upstox token gives 5-minute history back to 2022 (several market regimes) and P5 grades add a
   forward session every day.
+- 2026-10-24 (NEW, Utkarsh asked for a daily learning loop): **tools/routine.py open|close**, ndt/market.py
+  `global_cues()` (S&P 500, Nasdaq, Nikkei, Hang Seng, WTI crude, USD/INR from Yahoo daily) and `flows()` (NSE
+  fiidiiTradeReact: FII/FPI and DII cash net, provisional), news.py publisher RSS (ET Markets, Business Standard,
+  LiveMint, Moneycontrol; same headline_filter; `--no-rss`). `open`: stops on non-trading days; else scan daily ->
+  news top 15 -> deals -> context labels -> data/reviews/<date>-open.md/.json. `close`: grade.py run -> today's
+  grades with the backtest group of each (range width, % over, NIFTY) -> forward vs backtest -> backtest re-run when
+  orb.json is > 7 days old -> proposals: only a backtest LEAD whose outer groups ALSO agree in >= 30 forward trades
+  each is "PROPOSE"; never applied automatically -> data/reviews/<date>-close.md/.json. Tested live (open --force,
+  close). Tests: tests/test_routine.py (99 tests in all).
+- 2026-10-24: **SCHEDULES ARE FOR THE MASTER ACCOUNT TO SET** (Utkarsh's decision; none were created here). The Mac is
+  IST (Asia/Kolkata). Monday-Friday:
+    08:45 IST  cd ~/nse-day-trader && python3 tools/routine.py open    (exits 0 by itself on NSE holidays)
+    16:00 IST  cd ~/nse-day-trader && python3 tools/routine.py close   (grades need the 15:45 daily close)
+  If the 16:00 run is an agent task, suggested guardrails: read data/reviews/<date>-close.md and summarise it for
+  Utkarsh; the agent MAY fix bugs, add data sources/labels/tests (tests must pass; one git commit each; a HANDOFF
+  line each); it MAY NOT change trading rules (entry, exit, filters, sizing, risk limits), "paper", the explicit-yes
+  gate or anything that places orders, unless the review shows "PROPOSE" for that change AND Utkarsh approves it.
+  Reason: 60 sessions and a few forward trades a day are far too few to tune rules daily without fitting noise.
