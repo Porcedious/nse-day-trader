@@ -7,8 +7,11 @@
     python3 tools/size.py --budget 50000      # override the config budget for this run
 
 The size is the smallest of five limits (whole shares):
-  max loss       shares whose loss at the stop PLUS the round-trip charges fits
-                 max_loss_per_trade_inr (charges: ndt/costs.py, Upstox intraday rates)
+  max loss       shares whose loss at the stop PLUS slippage PLUS the round-trip
+                 charges fits max_loss_per_trade_inr (charges: ndt/costs.py, Upstox
+                 intraday rates; slippage: config "slippage", ndt/slippage.py: a market
+                 entry fills above the entry, the SL-M stop below the stop; a limit
+                 entry has none). The assumption is printed with the size.
   position cap   budget x max_position_pct / entry
   max order      max_order_inr / entry
   cash           (budget minus the cash buffer) / entry, never more than the cash
@@ -29,7 +32,7 @@ import argparse
 import datetime
 
 import _boot  # noqa: F401
-from ndt import costs
+from ndt import costs, slippage
 from ndt.clock import now_ist, parse_now
 from ndt.instruments import lookup
 from ndt.util import NDTError, data_path, inr, load_config, num, read_json, to_tick, write_json
@@ -99,14 +102,13 @@ def size_trade(plan, cfg, tick, budget=None, limit=None, price=None, cash=None, 
         available = cash - buffer_
         cash_note = "cash %s in data/portfolio.json minus the %s buffer" % (inr(cash, 0), inr(buffer_, 0))
     available = max(round(available, 2), 0.0)
+    market = limit is None
     limits = []
     max_loss = _f(cfg.get("max_loss_per_trade_inr"))
     if max_loss:
-        q = int(max_loss // risk)
-        while q > 0 and q * risk + costs.round_trip(q, ref, stop, cfg)["total"] > max_loss + 1e-9:
-            q -= 1
-        limits.append({"name": "max loss", "shares": max(q, 0),
-                       "how": "%s max loss / (%.2f risk a share + charges)" % (inr(max_loss, 0), risk)})
+        q = slippage.max_qty(max_loss, ref, stop, tick, cfg, market)
+        limits.append({"name": "max loss", "shares": q,
+                       "how": "%s max loss / (%.2f risk a share + slippage + charges)" % (inr(max_loss, 0), risk)})
     cap_pct = _f(cfg.get("max_position_pct"))
     if cap_pct:
         cap = budget * cap_pct / 100.0
@@ -121,10 +123,12 @@ def size_trade(plan, cfg, tick, budget=None, limit=None, price=None, cash=None, 
     for l in limits:
         l["binds"] = l["name"] == bound
     cost = round(qty * ref, 2)
-    ch_stop = costs.round_trip(qty, ref, stop, cfg) if qty else None
-    ch_tgt = costs.round_trip(qty, ref, target, cfg) if qty else None
-    loss_net = round(qty * risk + (ch_stop["total"] if ch_stop else 0), 2)
-    win_net = round(qty * (target - ref) - (ch_tgt["total"] if ch_tgt else 0), 2)
+    fl = slippage.fills(ref, stop, target, tick, cfg, market)
+    m = slippage.trade_money(qty, ref, stop, target, tick, cfg, market) if qty else None
+    ch_stop = costs.round_trip(qty, fl["entry"], fl["stop"], cfg) if qty else None
+    ch_tgt = costs.round_trip(qty, fl["entry"], fl["target"], cfg) if qty else None
+    loss_net = m["loss_net"] if m else 0.0
+    win_net = m["win_net"] if m else 0.0
     rr_gross = round((target - ref) / risk, 2)
     rr_net = round(win_net / loss_net, 2) if loss_net > 0 else None
     refusal = None
@@ -132,13 +136,13 @@ def size_trade(plan, cfg, tick, budget=None, limit=None, price=None, cash=None, 
     use_net = cfg.get("reward_risk_after_charges", True)
     if qty == 0:
         if bound == "max loss":
-            refusal = ("one share risks %.2f plus charges, more than your %s max loss per trade. No order. Skip it, "
-                       "or plan a closer stop with nse-exit." % (risk, inr(max_loss, 0)))
+            refusal = ("one share risks %.2f plus slippage and charges, more than your %s max loss per trade. No order. "
+                       "Skip it, or plan a closer stop with nse-exit." % (risk, inr(max_loss, 0)))
         else:
             refusal = "one share of %s costs %s, more than your %s limit. No order." % (sym, inr(ref), bound)
     elif min_rr and (rr_net if use_net else rr_gross) is not None and (rr_net if use_net else rr_gross) < min_rr - 1e-9:
         refusal = ("reward:risk %s%s is under your minimum %s, so nse-risk would block it. No order."
-                   % (rr_net if use_net else rr_gross, " after charges" if use_net else "", num(min_rr)))
+                   % (rr_net if use_net else rr_gross, " after charges and slippage" if use_net else "", num(min_rr)))
     elif cost < (_f(cfg.get("min_order_inr")) or 0):
         refusal = "%d shares of %s is %s, under your %s minimum order. No order." % (
             qty, sym, inr(cost), inr(cfg.get("min_order_inr"), 0))
@@ -148,6 +152,9 @@ def size_trade(plan, cfg, tick, budget=None, limit=None, price=None, cash=None, 
             "reward_risk_net": rr_net, "budget": budget, "cash_available": available, "limits": limits, "qty": qty,
             "bound_by": bound, "cost": cost, "max_loss_gross": round(qty * risk, 2), "max_loss": loss_net,
             "win_net": win_net, "charges_at_stop": ch_stop, "charges_at_target": ch_tgt,
+            "slippage_at_stop": m["slippage_at_stop"] if m else 0.0,
+            "slippage_at_target": m["slippage_at_target"] if m else 0.0, "fills": fl,
+            "slippage": slippage.assumption(cfg, fl),
             "flat_by": plan.get("flat_by") or cfg.get("flat_by"), "order_type": "limit" if limit is not None else "market",
             "refusal": refusal}
 
@@ -160,13 +167,15 @@ def trade_order(s, key):
          "instrument_key": key}
     if s["order_type"] == "limit":
         o["limit_price"] = "%.2f" % s["entry"]
-    o["why"] = ("%s on %s: %d shares, bound by your %s (loss at the stop %s incl. about %s charges)"
+    o["why"] = ("%s on %s: %d shares, bound by your %s (loss at the stop %s incl. about %s slippage and %s charges)"
                 % ({"orb": "opening-range breakout", "level": "close above a level"}.get(s["setup"], s["setup"] or "trade"),
-                   s["symbol"], s["qty"], s["bound_by"], inr(s["max_loss"]), inr(s["charges_at_stop"]["total"])))
+                   s["symbol"], s["qty"], s["bound_by"], inr(s["max_loss"]), inr(s["slippage_at_stop"]),
+                   inr(s["charges_at_stop"]["total"])))
     o["plan"] = {"entry": s["entry"], "stop": s["stop"], "target": s["target"], "risk_per_share": s["risk_per_share"],
                  "max_loss": s["max_loss"], "max_loss_gross": s["max_loss_gross"], "win_net": s["win_net"],
                  "reward_risk": s["reward_risk"], "reward_risk_net": s["reward_risk_net"], "setup": s["setup"],
-                 "entry_time": s["entry_time"], "flat_by": s["flat_by"], "date": s["date"]}
+                 "entry_time": s["entry_time"], "flat_by": s["flat_by"], "date": s["date"],
+                 "slippage_per_share": s["fills"]["per_share"], "slippage_at_stop": s["slippage_at_stop"]}
     return o
 
 
@@ -176,8 +185,9 @@ def report(s, order, notes=()):
         s["stop"], s["target"])]
     out += list(notes)
     src = {"plan": "the plan's entry", "price": "the latest price, above the plan's entry", "limit": "your limit price"}
-    out.append("Sized at %.2f (%s). Risk %.2f a share. Reward:risk %s before charges, %s after." % (
+    out.append("Sized at %.2f (%s). Risk %.2f a share. Reward:risk %s before charges, %s after charges and slippage." % (
         s["entry"], src[s["entry_from"]], s["risk_per_share"], s["reward_risk"], s["reward_risk_net"]))
+    out.append(s["slippage"][0].upper() + s["slippage"][1:] + ".")
     out.append("")
     out.append("Limits (whole shares; the smallest wins):")
     for l in s["limits"]:
@@ -189,9 +199,11 @@ def report(s, order, notes=()):
         return "\n".join(out)
     cs, ct = s["charges_at_stop"], s["charges_at_target"]
     out.append("Size: %d shares of %s = %s at %.2f." % (s["qty"], s["symbol"], inr(s["cost"]), s["entry"]))
-    out.append("At the stop:   loss %s + charges %s = %s." % (inr(s["max_loss_gross"]), inr(cs["total"]), inr(s["max_loss"])))
-    out.append("At the target: gain %s - charges %s = %s." % (inr(s["qty"] * (s["target"] - s["entry"])),
-                                                              inr(ct["total"]), inr(s["win_net"], sign=True)))
+    out.append("At the stop:   loss %s + slippage %s + charges %s = %s." % (
+        inr(s["max_loss_gross"]), inr(s["slippage_at_stop"]), inr(cs["total"]), inr(s["max_loss"])))
+    out.append("At the target: gain %s - slippage %s - charges %s = %s." % (
+        inr(s["qty"] * (s["target"] - s["entry"])), inr(s["slippage_at_target"]), inr(ct["total"]),
+        inr(s["win_net"], sign=True)))
     out.append("Charges at the stop: brokerage %s, STT %s, exchange %s, SEBI %s, stamp %s, GST %s." % (
         inr(cs["brokerage"]), inr(cs["stt"]), inr(cs["exchange"]), inr(cs["sebi"]), inr(cs["stamp"]), inr(cs["gst"])))
     out.append("A stop is an order, not a promise: in a fast market it can fill below %.2f." % s["stop"])

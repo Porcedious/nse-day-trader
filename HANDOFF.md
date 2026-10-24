@@ -521,3 +521,16 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   config key `asm_policy` ("warn" by default, or "block"). A list not fetched today or dated before today, or one
   that cannot be read, is a warning. Tests: tests/test_p1_surveillance.py (fixtures nse_sec_list.csv, nse_asm.json,
   nse_gsm.json, saved 2026-10-24). Live: the universe of 2,361 becomes 2,333 after 28 GSM stocks are left out.
+- 2026-10-24 (P3, approved): **slippage.** New `ndt/slippage.py` and config key
+  `"slippage": {"entry_ticks":1,"entry_bps":2,"stop_ticks":2,"stop_bps":5,"target_ticks":0}`. Per leg the amount is
+  the larger of ticks and bps, rounded UP to the tick (exact Decimal math). A limit entry has none; a market exit
+  (flat-by, flatten) uses the entry values. `trade_money()`/`max_qty()` are shared by exit.py (charges_view),
+  size.py (max-loss limit, loss/win), check.py (max loss, net r:r), timemachine.py (net_view, break-even) and
+  ticket.py paper fills (entry + slip; stop/target/flat exits - slip), so their numbers agree (tested). Each prints
+  the assumption. With zero slippage every number equals the pre-P3 code (regression test). New fields:
+  plan.charges.{slippage_at_stop, slippage_at_target, fills, slippage}, sizing.{fills, slippage_at_*},
+  orders[].plan.{slippage_per_share, slippage_at_stop}, timemachine net.{slippage_at_*, slippage}. While editing:
+  check.py no longer crashes on a non-number qty in the loss branch, and ticket.py's docstring now says flat-by
+  exits at the candle's open (which is what the code did). Tests: tests/test_p3_slippage.py.
+  **Finding:** with the Rs 25,000 budget the 50% position cap allows 10 RELIANCE shares; the 2R plan from
+  1,196.50 (stop 1,192.30) is then 0.58R after charges and slippage, so size.py refuses it (even at Rs 1 lakh: 0.98R).

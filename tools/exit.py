@@ -27,7 +27,9 @@ squares off intraday positions itself at 15:10 (stocks with F&O) or 15:25 (the
 rest) and charges a fee for it, so flat_by must be before 15:10.
 
 The plan also shows the Indian charges (brokerage, STT, exchange, SEBI, stamp,
-GST) for the size your max loss allows, and the reward:risk AFTER charges.
+GST) for the size your max loss allows, and the reward:risk AFTER charges and
+slippage (config "slippage", ndt/slippage.py: a market entry fills a little above
+the entry, the SL-M stop a little below the stop; the assumption is printed).
 A stop is a plan, not a guarantee: a gap or a fast market can fill past it.
 """
 
@@ -37,7 +39,7 @@ import re
 
 import _boot  # noqa: F401
 from ndt import bars as B
-from ndt import costs
+from ndt import slippage
 from ndt.clock import clock12, hm, now_ist, parse_clock, parse_hhmm, parse_now, session
 from ndt.instruments import lookup
 from ndt.util import D, NDTError, data_path, inr, load_config, num, read_json, to_tick, write_json
@@ -157,29 +159,25 @@ def atr_of(bars, n=ATR_BARS):
 
 
 def charges_view(plan, cfg):
-    """Charges for the share count your max loss allows (what nse-budget will size)."""
+    """Charges and slippage for the share count your max loss allows (what nse-budget will size)."""
     max_loss = cfg.get("max_loss_per_trade_inr")
     try:
         max_loss = float(max_loss)
     except (TypeError, ValueError):
         return None
     risk = plan["risk_per_share"]
-    qty = int(max_loss // risk) if risk > 0 else 0
-    while qty > 0:
-        ch_stop = costs.round_trip(qty, plan["entry"], plan["stop"], cfg)["total"]
-        if qty * risk + ch_stop <= max_loss + 1e-9:
-            break
-        qty -= 1
+    tick = float(plan.get("tick") or 0.05)
+    qty = slippage.max_qty(max_loss, plan["entry"], plan["stop"], tick, cfg) if risk > 0 else 0
     if qty <= 0:
-        return {"qty": 0, "note": "one share risks more than your max loss per trade once charges are added"}
-    ch_t = costs.round_trip(qty, plan["entry"], plan["target"], cfg)["total"]
-    ch_s = costs.round_trip(qty, plan["entry"], plan["stop"], cfg)["total"]
-    reward_net = qty * (plan["target"] - plan["entry"]) - ch_t
-    loss_net = qty * risk + ch_s
-    return {"qty": qty, "charges_at_target": ch_t, "charges_at_stop": ch_s,
-            "net_at_target": round(reward_net, 2), "net_at_stop": round(-loss_net, 2),
-            "reward_risk_net": round(reward_net / loss_net, 2) if loss_net > 0 else None,
-            "charges_pct_of_risk": round(100.0 * ch_s / (qty * risk), 1) if qty * risk > 0 else None}
+        return {"qty": 0, "note": "one share risks more than your max loss per trade once charges and slippage are "
+                                  "added", "slippage": slippage.assumption(cfg)}
+    m = slippage.trade_money(qty, plan["entry"], plan["stop"], plan["target"], tick, cfg)
+    return {"qty": qty, "charges_at_target": m["charges_at_target"], "charges_at_stop": m["charges_at_stop"],
+            "slippage_at_target": m["slippage_at_target"], "slippage_at_stop": m["slippage_at_stop"],
+            "net_at_target": m["win_net"], "net_at_stop": -m["loss_net"],
+            "reward_risk_net": round(m["win_net"] / m["loss_net"], 2) if m["loss_net"] > 0 else None,
+            "charges_pct_of_risk": round(100.0 * m["charges_at_stop"] / (qty * risk), 1) if qty * risk > 0 else None,
+            "fills": m["fills"], "slippage": slippage.assumption(cfg, m["fills"])}
 
 
 def resolve_flat_by(day, explicit, cfg, entry_time):
@@ -274,7 +272,8 @@ def build_plan(a, now):
         rr_check = ch.get("reward_risk_net") if cfg.get("reward_risk_after_charges", True) else c["reward_risk"]
         if rr_check is not None and rr_check < float(mrr):
             warnings.append("reward:risk %s is under your min_reward_risk %s: nse-risk will block it"
-                            % (rr_check, num(mrr)) + (" (after charges)" if cfg.get("reward_risk_after_charges", True) else ""))
+                            % (rr_check, num(mrr)) + (" (after charges and slippage)"
+                                                      if cfg.get("reward_risk_after_charges", True) else ""))
     if ch.get("charges_pct_of_risk") and ch["charges_pct_of_risk"] > 25:
         warnings.append("charges are %.0f%% of the loss at the stop: the stop is tight for this price, so costs "
                         "eat a big share of every trade" % ch["charges_pct_of_risk"])
@@ -301,7 +300,10 @@ def describe(plan):
     if ch.get("qty"):
         out.append("  Charges       for %d shares (what your max loss allows): about %s if it hits the target, "
                    "%s at the stop" % (ch["qty"], inr(ch["charges_at_target"]), inr(ch["charges_at_stop"])))
-        out.append("  After charges target %s, stop %s, reward:risk %s" % (
+        if ch.get("slippage"):
+            out.append("  Slippage      %s (%s at the stop for %d shares)" % (
+                ch["slippage"].replace("slippage assumed", "assumed", 1), inr(ch.get("slippage_at_stop")), ch["qty"]))
+        out.append("  After charges and slippage: target %s, stop %s, reward:risk %s" % (
             inr(ch["net_at_target"], sign=True), inr(ch["net_at_stop"]), ch["reward_risk_net"]))
     elif ch.get("note"):
         out.append("  Charges       " + ch["note"])

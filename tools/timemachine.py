@@ -23,9 +23,11 @@ How it works (the original day-trader-skill algorithm, on NSE sessions):
      R = the target's R at the target, -1 at the stop, else (price at --until -
      entry) / risk. A gap through the stop still counts -1R here; a real fill can
      be worse.
-  5. Charges: Indian intraday charges (ndt/costs.py) for the share count your
+  5. Charges and slippage: Indian intraday charges (ndt/costs.py) and slippage
+     (config "slippage", ndt/slippage.py: entry fills above the plan, the SL-M stop
+     below its price, a flat-by exit as a market order) for the share count your
      max loss allows are taken off every outcome. The verdict is judged AFTER
-     charges: the share of replays (that hit a side) needed to break even is
+     both: the share of replays (that hit a side) needed to break even is
      loss / (reward + loss) in rupees, which is above 1/(1+R).
   6. History: the plan's own rule re-run on every one of those real sessions.
 
@@ -45,7 +47,7 @@ import statistics
 
 import _boot  # noqa: F401
 from ndt import bars as B
-from ndt import costs
+from ndt import costs, slippage
 from ndt.clock import OPEN, clock12, hm, now_ist, parse_clock, parse_now, session
 from ndt.instruments import lookup
 from ndt.util import NDTError, data_path, inr, load_config, read_json, to_tick, write_json
@@ -142,23 +144,19 @@ def simulate(pool, entry, stop, target, k, last, replays=10000, seed=19, window=
             "_outcomes": outcomes, "_closes": closes}
 
 
-def net_view(mc, plan, cfg):
-    """Rupees after charges, for the share count your max loss allows."""
+def net_view(mc, plan, cfg, tick=0.05):
+    """Rupees after charges and slippage (ndt/slippage.py), for the share count your max loss allows."""
     entry, stop, target = plan["entry"], plan["stop"], plan["target"]
-    risk = entry - stop
     try:
         max_loss = float(cfg.get("max_loss_per_trade_inr"))
     except (TypeError, ValueError):
         return None
-    qty = int(max_loss // risk)
-    while qty > 0 and qty * risk + costs.round_trip(qty, entry, stop, cfg)["total"] > max_loss + 1e-9:
-        qty -= 1
+    qty = slippage.max_qty(max_loss, entry, stop, tick, cfg)
     if qty <= 0:
-        return {"qty": 0}
-    ch_t = costs.round_trip(qty, entry, target, cfg)["total"]
-    ch_s = costs.round_trip(qty, entry, stop, cfg)["total"]
-    win = qty * (target - entry) - ch_t
-    loss = qty * risk + ch_s
+        return {"qty": 0, "slippage": slippage.assumption(cfg)}
+    m = slippage.trade_money(qty, entry, stop, target, tick, cfg)
+    fe = m["fills"]["entry"]
+    win, loss = m["win_net"], m["loss_net"]
     nets = []
     for o, p in zip(mc["_outcomes"], mc["_closes"]):
         if o == "target":
@@ -166,9 +164,12 @@ def net_view(mc, plan, cfg):
         elif o == "stop":
             nets.append(-loss)
         else:
-            nets.append(qty * (p - entry) - costs.round_trip(qty, entry, p, cfg)["total"])
-    return {"qty": qty, "win_net": round(win, 2), "loss_net": round(loss, 2), "charges_at_target": ch_t,
-            "charges_at_stop": ch_s, "avg_net_inr": round(statistics.mean(nets), 2),
+            px = slippage.exit_fill(p, tick, cfg)
+            nets.append(qty * (px - fe) - costs.round_trip(qty, fe, px, cfg)["total"])
+    return {"qty": qty, "win_net": round(win, 2), "loss_net": round(loss, 2),
+            "charges_at_target": m["charges_at_target"], "charges_at_stop": m["charges_at_stop"],
+            "slippage_at_target": m["slippage_at_target"], "slippage_at_stop": m["slippage_at_stop"],
+            "slippage": slippage.assumption(cfg, m["fills"]), "avg_net_inr": round(statistics.mean(nets), 2),
             "avg_net_R": round(statistics.mean(nets) / loss, 3), "r_net_at_target": round(win / loss, 3),
             "break_even_share": round(loss / (win + loss), 4) if win > 0 else 1.0}
 
@@ -196,8 +197,8 @@ def verdict(mc, nv, until):
     else:
         head = "Strongly toward the target" if d > 0 else "Strongly toward the stop"
     odds = "target first %.1f %% vs stop first %.1f %%" % (100 * mc["p_target"], 100 * mc["p_stop"])
-    basis = ("after charges (%gR before, %gR after)" % (round(r, 2), nv["r_net_at_target"])) if nv and nv.get("qty") \
-        else "at %gR" % round(r, 2)
+    basis = ("after charges and slippage (%gR before, %gR after)" % (round(r, 2), nv["r_net_at_target"])) \
+        if nv and nv.get("qty") else "at %gR" % round(r, 2)
     return ("%s: %s the target has to come first in %.0f %% of the replays that hit a side to break even; it did "
             "in %.0f %% (%s)." % (head, basis, 100 * even, 100 * share, odds))
 
@@ -353,7 +354,7 @@ def run(a):
                        % (len(sessions), plan["symbol"], plan["date"], src, MIN_SESSIONS))
     pool = build_pool(sessions, last)
     mc = simulate(pool, plan["entry"], plan["stop"], plan["target"], k, last, a.replays, a.seed, a.window)
-    nv = net_view(mc, plan, cfg)
+    nv = net_view(mc, plan, cfg, tick)
     u12 = clock12(ut)
     mc.update(until=hm(ut), pool_sessions=len(sessions), pool_from=sessions[0][0].isoformat(),
               pool_to=sessions[-1][0].isoformat(), band_times=[hm(_t(OPEN_MIN + 5 * (j + 1))) for j in range(k, last + 1)])
@@ -403,9 +404,11 @@ def report(doc):
         "  Average R before charges: %+.3f." % m["avg_R"],
     ]
     if nv.get("qty"):
-        lines.append("  After charges, for %d shares (your max loss): win %s, loss %s, average %s a trade (%+.3f R)."
-                     % (nv["qty"], inr(nv["win_net"], sign=True), inr(-nv["loss_net"]), inr(nv["avg_net_inr"], sign=True),
-                        nv["avg_net_R"]))
+        lines.append("  After charges and slippage, for %d shares (your max loss): win %s, loss %s, average %s a trade "
+                     "(%+.3f R)." % (nv["qty"], inr(nv["win_net"], sign=True), inr(-nv["loss_net"]),
+                                     inr(nv["avg_net_inr"], sign=True), nv["avg_net_R"]))
+    if nv.get("slippage"):
+        lines.append("  " + nv["slippage"][0].upper() + nv["slippage"][1:] + ".")
     lines.append("")
     if h.get("rule"):
         ru = h["rule"]

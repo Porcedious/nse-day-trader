@@ -21,10 +21,12 @@ Blocks an entry, on top:
   position    over max_position_pct of the account
   cash        dips into the cash buffer, or would need margin (no leverage)
   stop        no stop (require_stop) or a stop not below the entry
-  loss        qty x (entry - stop) + round-trip charges over max_loss_per_trade_inr.
-              The entry is the limit price, else the HIGHER of the plan's entry
-              and a fresh price (under 15 minutes old) from data/prices.json
-  reward:risk under min_reward_risk (after charges by default)
+  loss        qty x (entry - stop) + slippage + round-trip charges over
+              max_loss_per_trade_inr. The entry is the limit price, else the HIGHER
+              of the plan's entry and a fresh price (under 15 minutes old) from
+              data/prices.json. Slippage: config "slippage" (ndt/slippage.py, the
+              same numbers nse-budget used; a limit entry has no entry slippage)
+  reward:risk under min_reward_risk (after charges and slippage by default)
   daily loss  today's entries' max losses plus this one over max_daily_loss_inr
   trades      max_trades_per_day entries already placed today
   window      before no_entries_before / after no_entries_after (IST), the market
@@ -49,7 +51,7 @@ import hashlib
 import json
 
 import _boot  # noqa: F401
-from ndt import costs, surveillance
+from ndt import slippage, surveillance
 from ndt.clock import hm, market_status, now_ist, parse_hhmm, parse_now, session
 from ndt.instruments import universe
 from ndt.util import NDTError, data_path, inr, load_config, num, on_tick, read_json, state_path, write_json
@@ -245,36 +247,39 @@ def check(orders, cfg, portfolio=None, prices=None, state=None, now=None, lists=
         if side == "sell" and kind == "entry" and not cfg.get("allow_short"):
             reasons.append("short: selling more %s than you hold (%s shares); short selling is off. If you bought it, "
                            "record the fill first (ticket.py fill)" % (sym, num(held)))
-        max_loss = rr = rr_net = risk_ps = None
+        max_loss = rr = rr_net = risk_ps = mny = None
         stop = _f(o.get("stop_loss")) or _f(plan.get("stop"))
         target = _f(o.get("take_profit")) or _f(plan.get("target"))
         if kind == "entry" and side == "buy":
             if not stop:
                 if cfg.get("require_stop", True):
                     later.append("stop: no stop. Every entry needs one (require_stop): from nse-exit and nse-budget")
-            elif ref:
+            elif ref and q:
                 if stop >= ref - EPS:
                     later.append("stop: the stop %.2f must be below the entry %.2f" % (stop, ref))
                 else:
                     risk_ps = round(ref - stop, 2)
-                    ch_s = costs.round_trip(q, ref, stop, cfg)["total"]
-                    max_loss = round(q * risk_ps + ch_s, 2)
+                    mny = slippage.trade_money(q, ref, stop, target if (target and target > ref + EPS) else None,
+                                               tick or 0.05, cfg, typ != "limit")
+                    ch_s = mny["charges_at_stop"]
+                    max_loss = mny["loss_net"]
                     cap = _f(cfg.get("max_loss_per_trade_inr"))
                     if cap and max_loss > cap + EPS:
-                        later.append("loss: %s shares x %.2f risk + %s charges = %s at the stop, over your %s max loss "
-                                     "per trade" % (num(q), risk_ps, inr(ch_s), inr(max_loss), inr(cap, 0)))
+                        later.append("loss: %s shares x %.2f risk + %s slippage + %s charges = %s at the stop, over your "
+                                     "%s max loss per trade" % (num(q), risk_ps, inr(mny["slippage_at_stop"]), inr(ch_s),
+                                                                inr(max_loss), inr(cap, 0)))
                     if target:
                         if target <= ref + EPS:
                             later.append("target: the target %.2f must be above the entry %.2f" % (target, ref))
                         else:
-                            ch_t = costs.round_trip(q, ref, target, cfg)["total"]
                             rr = round((target - ref) / risk_ps, 2)
-                            rr_net = round((q * (target - ref) - ch_t) / max_loss, 2)
+                            rr_net = round(mny["win_net"] / max_loss, 2)
                             min_rr = _f(cfg.get("min_reward_risk"))
                             use = rr_net if cfg.get("reward_risk_after_charges", True) else rr
                             if min_rr and use < min_rr - 1e-9:
                                 later.append("reward:risk: %.2f%s is under your minimum %s" % (
-                                    use, " after charges" if cfg.get("reward_risk_after_charges", True) else "", num(min_rr)))
+                                    use, " after charges and slippage" if cfg.get("reward_risk_after_charges", True) else "",
+                                num(min_rr)))
                     elif _f(cfg.get("min_reward_risk")):
                         later.append("reward:risk: no target to measure it against")
             daily = _f(cfg.get("max_daily_loss_inr"))
@@ -310,8 +315,10 @@ def check(orders, cfg, portfolio=None, prices=None, state=None, now=None, lists=
                 info.append("entry %.2f (%s), stop %.2f, target %s: risk %.2f a share" % (
                     ref, {"plan": "the plan's entry", "price": "the latest price", "limit": "the limit price"}[ref_from],
                     stop, ("%.2f" % target) if target else "none", risk_ps))
-                info.append("max loss %s incl. charges (limit %s), reward:risk %s, %s after charges (min %s)" % (
-                    inr(max_loss), inr(cfg.get("max_loss_per_trade_inr"), 0), rr, rr_net, num(cfg.get("min_reward_risk") or 0)))
+                info.append("max loss %s incl. slippage and charges (limit %s), reward:risk %s, %s after charges and "
+                            "slippage (min %s)" % (inr(max_loss), inr(cfg.get("max_loss_per_trade_inr"), 0), rr, rr_net,
+                                                   num(cfg.get("min_reward_risk") or 0)))
+                info.append(slippage.assumption(cfg, mny["fills"]))
             info.append("today before this: %d of %s trades, %s of %s daily loss" % (
                 len(entries_today) + batch_entries, cfg.get("max_trades_per_day") or "unlimited",
                 inr(loss_today + batch_loss), inr(cfg.get("max_daily_loss_inr"), 0)))

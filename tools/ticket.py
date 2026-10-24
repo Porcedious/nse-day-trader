@@ -26,13 +26,16 @@ in your own hands.
 
 Paper fills (data/portfolio.json and the journal):
   entry   market: the latest price when you run paper-fill (Upstox live, else Yahoo,
-          which can lag); limit: fills only if the latest price is at or below it
+          which can lag) plus the entry slippage; limit: fills only if the latest
+          price is at or below it, at that price (no slippage)
   exits   paper-check walks the 1-minute (Upstox) or 5-minute (Yahoo) candles after
           the entry: a candle whose low reaches the stop exits at the stop, or at the
-          candle's open if it opened below it (a gap); a candle whose high reaches the
-          target exits at the target (or its open if it opened above). If one candle
-          touches both, the stop counts (conservative). At flat_by the trade closes at
-          that candle's close. Charges come off every exit.
+          candle's open if it opened below it (a gap), minus the stop slippage; a
+          candle whose high reaches the target exits at the target (or its open if it
+          opened above), minus the target slippage. If one candle touches both, the
+          stop counts (conservative). At flat_by the trade closes at that candle's
+          open, minus the entry slippage (a market order). Charges come off every exit.
+  Slippage: config "slippage" (ndt/slippage.py); every fill line prints the amount.
 """
 
 import argparse
@@ -43,7 +46,7 @@ import re
 
 import _boot  # noqa: F401
 from ndt import bars as B
-from ndt import costs, journal, quotes, upstox
+from ndt import costs, journal, quotes, slippage, upstox
 from ndt.clock import OPEN, now_ist, parse_hhmm, parse_now, session
 from ndt.instruments import lookup
 from ndt.util import NDTError, data_path, inr, load_config, read_json, state_path, write_json
@@ -310,7 +313,9 @@ def cmd_paper_fill(a):
         print("Not filled: the latest price %.2f (%s) is above your limit %s. Try paper-fill again later; it stays "
               "approved today." % (price, src, o["limit_price"]))
         return 1
-    fill = price if o.get("type") != "limit" else min(price, float(o["limit_price"]))
+    tick = float(lookup(o["symbol"], need_intraday=False)["tick"])
+    e_slip = slippage.amount(price, tick, "entry", cfg) if o.get("type") != "limit" else 0.0
+    fill = round(price + e_slip, 2) if o.get("type") != "limit" else min(price, float(o["limit_price"]))
     qty = int(float(o["qty"]))
     apply_fill(cfg, o["symbol"], "buy", qty, fill)
     p = o.get("plan") or {}
@@ -325,9 +330,11 @@ def cmd_paper_fill(a):
                 "symbol": o["symbol"], "side": "buy", "qty": o["qty"], "kind": "entry", "max_loss": p.get("max_loss"),
                 "status": "placed", "paper": True, "fill_price": fill, "trade_id": tid, "plain": plain(o)})
     slip = fill - float(p.get("entry") or fill)
-    print("PAPER FILL: bought %d %s at %.2f (%s price at %s IST)%s." % (
-        qty, o["symbol"], fill, src, now.strftime("%H:%M:%S"),
+    print("PAPER FILL: bought %d %s at %.2f (%s price %.2f at %s IST%s)%s." % (
+        qty, o["symbol"], fill, src, price, now.strftime("%H:%M:%S"),
+        (" + %.2f slippage" % e_slip) if e_slip else "",
         (", %.2f %s the plan's entry" % (abs(slip), "above" if slip > 0 else "below")) if abs(slip) >= 0.01 else ""))
+    print("Paper " + slippage.assumption(cfg) + ".")
     print("Paper stop %s and target %s are now watched by: ticket.py paper-check (run it every few minutes, or let "
           "the dashboard do it). Trade #%d in the journal." % (o["stop_loss"], o["take_profit"], tid))
     return 0
@@ -337,14 +344,16 @@ def _paper_exit_order(o, cfg, state, today, now):
     q, errs = quotes.get([o["symbol"]], cfg.get("data_source", "auto"))
     if o["symbol"] not in q:
         raise NDTError("no price for %s: %s" % (o["symbol"], "; ".join(errs)))
-    price = q[o["symbol"]]["price"]
+    quote = q[o["symbol"]]["price"]
+    price = slippage.exit_fill(quote, float(lookup(o["symbol"], need_intraday=False)["tick"]), cfg)
     for t in journal.trades(status="open"):
         if t["symbol"] == o["symbol"] and t["mode"] == "paper":
             _close_trade(t, price, now, "flatten", cfg)
     log(state, {"at": now.strftime("%Y-%m-%d %H:%M:%S"), "date": today, "fingerprint": fingerprint(o),
                 "symbol": o["symbol"], "side": "sell", "qty": o["qty"], "kind": "exit", "status": "placed",
                 "paper": True, "fill_price": price, "plain": plain(o)})
-    print("PAPER: sold %s %s at %.2f." % (o["qty"], o["symbol"], price))
+    print("PAPER: sold %s %s at %.2f (price %.2f minus %.2f slippage; %s)." % (
+        o["qty"], o["symbol"], price, quote, round(quote - price, 2), slippage.assumption(cfg)))
     return 0
 
 
@@ -365,19 +374,23 @@ def _close_trade(t, price, when, reason, cfg):
     return gross, ch, net
 
 
-def simulate_exit(t, bars, flat_by):
-    """Walk candles after the entry. -> (price, time, reason) or None if still open."""
+def simulate_exit(t, bars, flat_by, tick=None, cfg=None):
+    """Walk candles after the entry. -> (price, time, reason) or None if still open.
+    With a tick, each exit price is less that leg's slippage (ndt/slippage.py)."""
     entry_t = datetime.datetime.strptime(t["entry_time"], "%Y-%m-%d %H:%M:%S")
     stop, target = float(t["stop"]), float(t["target"])
+
+    def less(p, leg):
+        return slippage.exit_fill(p, tick, cfg, leg) if tick else p
     for b in bars:
         if b["t"] < entry_t.replace(second=0) or b["end"] <= entry_t:
             continue
         if b["t"].time() >= flat_by:
-            return b["o"], b["t"], "flat-by %s" % flat_by.strftime("%H:%M")
+            return less(b["o"], "entry"), b["t"], "flat-by %s" % flat_by.strftime("%H:%M")
         if b["l"] <= stop:
-            return (min(stop, b["o"]), b["t"], "stop" + (" (gap below)" if b["o"] < stop else ""))
+            return (less(min(stop, b["o"]), "stop"), b["t"], "stop" + (" (gap below)" if b["o"] < stop else ""))
         if b["h"] >= target:
-            return (max(target, b["o"]), b["t"], "target" + (" (gap above)" if b["o"] > target else ""))
+            return (less(max(target, b["o"]), "target"), b["t"], "target" + (" (gap above)" if b["o"] > target else ""))
     return None
 
 
@@ -399,12 +412,13 @@ def cmd_paper_check(a):
         except NDTError as e:
             print("%s: could not read candles: %s" % (t["symbol"], e))
             continue
-        hit = simulate_exit(t, doc["bars"], flat_by)
+        tick = float(lookup(t["symbol"], need_intraday=False)["tick"])
+        hit = simulate_exit(t, doc["bars"], flat_by, tick, cfg)
         if hit is None and (now.date() > day or now.time() >= flat_by):
             # past flat-by (or a later day) with no candle at/after it in the data: use the last close
             if doc["bars"]:
                 lb = doc["bars"][-1]
-                hit = (lb["c"], lb["t"], "flat-by (last candle %s)" % lb["t"].strftime("%H:%M"))
+                hit = (slippage.exit_fill(lb["c"], tick, cfg), lb["t"], "flat-by (last candle %s)" % lb["t"].strftime("%H:%M"))
         if hit is None:
             last = doc["bars"][-1]["c"] if doc["bars"] else None
             print("%s paper trade #%d open: bought %d at %.2f, stop %.2f, target %.2f%s (%s candles)." % (
@@ -417,9 +431,10 @@ def cmd_paper_check(a):
                     "side": "sell", "qty": str(t["qty"]), "kind": "exit", "status": "filled", "paper": True,
                     "fill_price": round(price, 2), "reason": reason, "trade_id": t["id"]})
         closed += 1
-        print("PAPER EXIT %s #%d: %s at %.2f (%s IST). Gross %s, charges %s, net %s." % (
+        print("PAPER EXIT %s #%d: %s at %.2f after slippage (%s IST). Gross %s, charges %s, net %s." % (
             t["symbol"], t["id"], reason, price, when.strftime("%H:%M"), inr(gross, sign=True), inr(ch),
             inr(net, sign=True)))
+        print("  " + slippage.assumption(cfg) + ".")
     return 0 if closed else 1
 
 
