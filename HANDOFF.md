@@ -1,0 +1,498 @@
+# HANDOFF PROMPT: nse-day-trader (continue from here)
+
+Paste this whole file to the next agent (Claude Code / Cowork / any coding agent). It is the complete state of the
+project as of **Saturday 2026-10-24, ~17:30 IST**. Work in the folder **`/Users/utkarshverma/nse-day-trader`** on
+Utkarsh's Mac (macOS, Python 3.13 at /Library/Frameworks/Python.framework, also /usr/bin/python3 3.9; Homebrew
+present; `pdftotext` NOT installed). Standard library only (no pip installs) unless Utkarsh agrees.
+
+---
+
+## 1. What Utkarsh asked for (requirements, in his words condensed)
+
+1. Port the US "Day Trader" Claude skill pack to the **Indian market (NSE)**: "make a copy for indian market as well".
+2. **Live data of all stocks** (chosen source: **Upstox**). Free delayed data until his Upstox token exists.
+3. **IPO intel**: calendar + live subscription (mainboard + SME), **GMP** (grey market premium, unofficial, with
+   warnings), **RHP/DRHP breakdown** (financials, use of proceeds, valuation vs peers, risks), **allotment + listing
+   tracking**. (All four were selected.)
+4. Scope chosen: **all 11 skills ported + a new IPO skill**. Pelosi tracker -> Indian insider/bulk/block deals;
+   SEC filings -> NSE announcements/results. Trading style chosen: **long-only intraday, cash segment** (no F&O,
+   no shorting).
+5. "Manage the whole pipeline correctly and do not miss anything that might give wrong analysis, be very careful,
+   100% attention in each step."
+6. **A frontend (dashboard)** so he keeps intel about everything, saved permanently, **including which suggestions he
+   applied to / traded** (journal). Everything saved on his Mac.
+7. Everything lives in one folder on his Mac (`~/nse-day-trader`) so he can use it from anywhere.
+8. He asked about REA (github.com/morluto/rea). Answered: REA is a binary/decompiler MCP (Ghidra/Hopper); its own
+   SKILL.md says "Skip REA for ordinary source-repository analysis". The day-trader repo is full Python source, so REA
+   was not used or installed. Do not install it unless he asks for binary/firmware work.
+
+Preferences (from his profile): call him **Utkarsh**; direct, output-focused, honest assessments over validation.
+
+---
+
+## 2. Reference repos used
+
+| Repo | Use |
+|---|---|
+| **github.com/Jakeschincariol/day-trader-skill** (MIT, Jake Schincariol, v2.0.0) | The original 11-skill US pack. Every algorithm was read line by line and ported: scanner (universe filter, daily setups, 2-stage ORB), entry timer (closed-bar ORB/level trigger), exit planner (stop/target rules), Time Machine (Monte Carlo + history replay + verdict), budget sizing, risk checks with order fingerprints, broker tickets with explicit-yes parsing, alerts, news, analyst, Pelosi PTR tracker. Keep its MIT notice (LICENSE in project). Already installed for Utkarsh in Cowork as a plugin (`day-trader-skill.plugin`, repackaged with skills under `skills/`). |
+| github.com/morluto/rea | Reviewed only (see above). Not used. |
+| github.com/Bhala-Srinivash/nse-trading-skills | Seen in research (9 markdown-only NSE skills using Groww MCP). Not used as code. |
+| Upstox docs (upstox.com/developer/api-documentation, llms.txt) | Endpoint shapes, analytics token, rate limits, order v3, sandbox, IPO/news/fundamentals APIs. |
+
+---
+
+## 3. Verified facts about the data sources (tested from Utkarsh's Mac on 2026-10-24)
+
+**Network:** The Cowork cloud sandbox is BLOCKED (403 proxy) from NSE, Yahoo, Upstox, Google News. The Cowork
+"device_bash" Linux VM also has NO network to these hosts. Only Utkarsh's **native Mac shell** works (Cowork reaches it
+via the Desktop Commander plugin `start_process`, or he runs Terminal). So: write files via device_bash (folder mounted
+at `$HOME/mnt/nse-day-trader`) or Desktop Commander; RUN network code via Desktop Commander / Terminal.
+
+**Python TLS on his Mac:** python.org Python lacks CA certs; `ndt/net.py ssl_context()` falls back to certifi (installed
+in his 3.13) or `/etc/ssl/cert.pem`. Never disable verification.
+
+**NSE website API (www.nseindia.com/api/...)**: works with a cookie session (visit home page first) and an honest UA
+`nse-day-trader/1.0 (personal research tool)`; a full Chrome UA string gets 403 (Akamai checks UA vs TLS
+fingerprint). `Accept-Encoding: gzip, deflate` only (urllib cannot do brotli). Pace >= 1 s. Working endpoints:
+- `ipo-current-issue` (mainboard current; **noOfTime here is NSE-ONLY bids**), `all-upcoming-issues?category=ipo`,
+  `public-past-issues` (1,483 rows incl. SME with securityType "SME", listingDate, issuePrice),
+  `ipo-detail?symbol=X&series=EQ` -> `issueInfo.dataList` (price band, lot, issue size text, registrar, UPI cut-off,
+  **RHP zip** `nsearchives.nseindia.com/content/ipo/RHP_<SYM>.zip`, **RATIOS zip** (newspaper price-band ads ET/MT/TOI
+  PDFs, ~8 MB each, contain basis-of-issue-price/peer table), anchor report), `bidDetails` (NSE-only),
+  **`activeCat` = consolidated NSE+BSE subscription by category** (same as `ipo-active-category?symbol=X`, which also
+  has `updateTime`), `demandGraph` (NSE) vs `demandGraphALL` (all).
+  **TRAP:** Jio Platforms (JPL, 21-23 Oct 2026, Rs 1065-1119, lot 12): NSE-only total 12.45x vs consolidated 22.19x.
+  Always use consolidated (`activeCat`) and label it.
+- SME current issues: `ipo-current-issue?category=sme` returns the same mainboard list; `emerge-current-issue` and
+  `sme-current-issue` 404; `all-upcoming-issues?category=sme` returns `{}`. **SME current/upcoming must come from the
+  Upstox IPO API (`issue_type=sme`) once the token exists**, or past-issues for listed SME.
+- `holiday-master?type=trading` (key "CM" = equity), `marketStatus`,
+  `corporate-announcements?index=equities&symbol=X[&from_date=DD-MM-YYYY&to_date=...]` (fields an_dt, desc, attchmntText,
+  attchmntFile, sort_date, seq_id; date params not yet verified),
+  `event-calendar?index=equities[&symbol=X]` (board meetings: purpose "Financial Results...", date "25-Oct-2026"),
+  `corporates-pit?index=equities&symbol=X` (date-range-only query returned empty; per-symbol works; fields acqName,
+  personCategory, acqMode, secAcq, secVal, buyValue, sellValue, acqfromDt, acqtoDt, date, afterAcqSharesPer, xbrl),
+  `corporate-sast-reg29?index=equities&symbol=X`, `snapshot-capital-market-largedeal` (BULK/BLOCK/SHORT_DEALS_DATA:
+  buySell, clientName, date, name, qty, symbol, watp),
+  **`integrated-filing-results?index=equities&symbol=X&type=Integrated%20Filing-%20Financials`** (current results; 20
+  rows/page with size/page/totalCount; pagination param not yet verified; fields qe_Date, broadcast_Date, consolidated,
+  type_Sub Original/Revised, xbrl, ixbrl).
+  **TRAPS:** `corporates-financial-results` and `results-comparision` stop at Jan 2025 (stale "latest" results).
+  `quote-equity` returns 403 (not needed). `historical/bulk-deals` 503.
+- Integrated-filing XBRL (XML) parsed OK: contexts OneD (quarter), FourD (YTD); tags RevenueFromOperations, OtherIncome,
+  Income, Expenses, ProfitBeforeTax, ProfitLossForPeriod, Basic/DilutedEarningsLossPerShareFrom...; values in rupees
+  (decimals -7). TCS Q2 FY27 (Jul-Sep 2026) consolidated: revenue 73,188 cr, PAT 13,934 cr, EPS 38.37.
+- `nsearchives.nseindia.com/content/equities/EQUITY_L.csv` (2,613 rows; series EQ 2,359, BE 221, BZ 33; column names
+  have leading spaces), `bulk.csv`, `block.csv` work without cookies.
+- BSE API (`api.bseindia.com`) returns 403 Access Denied: not used.
+
+**Upstox public (no auth):** `assets.upstox.com/market-quote/instruments/exchange/NSE.json.gz` (82,013 instruments;
+NSE_EQ EQ 2,717 incl. ETFs; **tick_size is in PAISE**: 1/5/10/50/100/500 -> Rs 0.01/0.05/0.10/0.50/1/5; RELIANCE
+tick 10 = Rs 0.10; NSE_FO FUT rows give `underlying_symbol` = F&O stocks), `api.upstox.com/v2/market/holidays`
+(2026 list incl. SPECIAL_TIMING: 2026-02-01 Budget Sunday 09:15-15:30, **2026-11-08 Muhurat 14:20-15:30**),
+`/v2/market/timings/{date}`. TATAMOTORS no longer exists (demerged: TMPV, TMCV).
+
+**Upstox with token (NOT yet tested; Utkarsh's account is "under review", up to 4 working days, expected by ~29 Oct):**
+Use the **Analytics Token** (account.upstox.com/developer/apps -> Analytics -> Generate; 1 year; GET only; no static IP
+for market data/historical/news/IPO; cannot place orders). Endpoints coded in `ndt/upstox.py`: v2 full quotes (500
+keys; response map keyed "NSE_EQ:SYMBOL", use `instrument_token`; prev close = last_price - net_change; circuit
+limits), v3 LTP (`cp` = prev close), v3 intraday candles `/v3/historical-candle/intraday/{key}/minutes/{n}`, v3 historical
+`/v3/historical-candle/{key}/{unit}/{n}/{to}/{from}` (minutes 1-15: max 1 month per call, data from Jan 2022), v2 news
+(30 keys, 7 days), v2 ipos + ipos/{id} (timeline: allotment/refund/listing dates, registrar, rhp/drhp url, listing_price,
+**total_subscription only**), v2 fundamentals income-statement (by ISIN, crore). Candle = [ISO ts +05:30 at START,
+o,h,l,c,v,oi]; order of list undocumented -> always sort. Rate limits: 50/s, 500/min, 2000/30 min (guard at 1,800 in
+`data/state/upstox-usage.json`). Orders: v3 place `api-hft.upstox.com/v3/order/place`; since **1 Apr 2026 SEBI/NSE
+require a registered static IP for API orders**; market orders via API need `market_protection`. Decision: **the
+toolkit never places live orders**; paper by default; live = user places in Upstox app; tool records results.
+
+**Yahoo (.NS) free, unofficial:** UA `Mozilla/5.0 (compatible; nse-day-trader/1.0)` works; full Chrome UA got 429.
+Measured on 60 days of RELIANCE 5m bars: 09:15 bar volume 0 on 58/60 days (treat as None); 15:20 bar empty 57/60;
+15:25 bar = official close (VWAP of 15:00-15:30) with the whole closing volume; so **drop bars starting >= 15:15**;
+float noise -> round to paisa; `chartPreviousClose` = close before the RANGE (only valid for range=1d). Spark: 20
+symbols/request, closes only, `regularMarketVolume` = session volume. Daily close matched Upstox (RELIANCE 1,190.00 on
+23 Oct 2026).
+
+**Google News RSS** (`news.google.com/rss/search?q=...&hl=en-IN&gl=IN&ceid=IN:en`) works; titles end " - Source".
+
+**Market facts used:** NSE normal 09:15-15:30 IST (75 five-minute bars), pre-open 09:00-09:08; IST fixed UTC+5:30.
+Upstox auto square-off: 15:10 (F&O stocks) / 15:25 (others), fee ~Rs 88.50 -> default flat_by **15:05**.
+Upstox equity intraday charges (help article 257381, read 2026-10-24): brokerage min(Rs 20, 0.1%) per executed order;
+STT 0.025% sell; NSE txn 0.00307% both sides; SEBI Rs 10/crore; IPFT Rs 0.01/crore; stamp 0.003% buy; GST 18% on
+brokerage+txn+SEBI+IPFT. Budget 2026-27 changed only F&O STT. IPO retail cap Rs 2 lakh; UPI mandate cut-off on the last
+day (5 PM; 7 PM for JPL).
+
+---
+
+## 4. Architecture (what exists in `~/nse-day-trader`)
+
+```
+ndt/                 shared library (stdlib only)
+  util.py            paths (ROOT, data/, data/state, data/cache, secrets/), NDTError, atomic JSON, inr() Indian
+                     grouping, to_tick()/on_tick() exact Decimal tick rounding, load_config() (config.json over
+                     config.example.json)
+  net.py             TLS context fix, paced GET with retries, NSE cookie session (nse().api(path, referer),
+                     nse().archive(url))
+  clock.py           IST clock, NSE sessions (regular/special), holidays from Upstox API cache (weekly) with embedded
+                     2026 fallback (verified vs NSE CM list), market_status(), next_session_start()
+  instruments.py     universe = Upstox NSE_EQ EQ joined with NSE EQUITY_L (ETFs out) -> data/universe.json
+                     (symbol, name, isin, key, tick Rs, lot, freeze_qty, fno); lookup() refuses BE/BZ/SM/ST/ETF with reasons
+  upstox.py          token from secrets/upstox.json {"analytics_token": "..."} or env UPSTOX_ANALYTICS_TOKEN; never
+                     printed; GET-only client (quotes, ltp, intraday, historical, news, ipos, ipo_detail, income_statement)
+  yahoo.py           chart/spark for .NS with the quirks above handled
+  bars.py            day_bars() (Upstox if token else Yahoo; closed on-grid bars only; slot 0 = 09:15), history_5m(),
+                     full_sessions() (complete through a slot), offline file load/save
+  costs.py           Indian intraday round-trip charges (config "charges" can override)
+  quotes.py          latest prices (Upstox full quote w/ circuits, else Yahoo) -> data/prices.json (IST times)
+  journal.py         SQLite data/journal.db: suggestions (kind, symbol, title, details, as_of, status new/watching/
+                     applied/traded/skipped/closed, note, outcome), trades (paper/live, entry/exit/charges/pnl),
+                     ipo_applications (category, lots, amount, status planned/applied/allotted/.../sold, listing
+                     prices, pnl, gmp_at_apply), notes; stats()
+tools/  (each: python3 tools/X.py --help; _boot.py adds ROOT to sys.path)
+  scan.py            universe | daily (Yahoo spark 3mo closes: breakout_20d, bull_flag, reclaim_ma20, oversold,
+                     oversold_bounce; min price Rs 50, min turnover Rs 10 cr) | orb (stage 1 Yahoo spark 5m, stage 2
+                     Upstox/Yahoo candles, top 200 by turnover) -> data/watchlist.json + journal
+  entry.py           check/watch/watchlist: first CLOSED bar above OR high (09:15-09:30) or --level; window
+                     no_entries_before 09:30 / no_entries_after 14:30; -> data/entry.json + journal
+  exit.py            plan/show: stops or-mid/or-low/price/pct/atr rounded DOWN to tick; targets nR/price to nearest
+                     tick; refuses risk < 0.05% or < 2 ticks; charges + net reward:risk for the max-loss size;
+                     flat_by 15:05 -> data/plan.json
+  timemachine.py     run: 10,000 replays (seed 19) from ~60 complete sessions (complete 09:15 -> --until, default
+                     flat_by), history replay of the same ORB rule, verdict judged AFTER charges (break-even share =
+                     loss/(win+loss) in rupees), Yahoo replays capped at 15:10 -> data/timemachine.json
+  size.py            five limits incl. max loss = qty*risk + charges; position cap; max order; cash (no margin);
+                     refuses net r:r < min -> data/orders.json (one intraday trade: qty, type, product I, stop_loss,
+                     take_profit, instrument_key, plan)
+  check.py           risk PASS/BLOCK incl. tick validity, universe/series, charges-inclusive loss, net r:r, daily loss,
+                     trades/day, IST window, special sessions, circuit limits (needs Upstox quotes), duplicates;
+                     fingerprint over (symbol, side, qty, type, product, validity, limit_price, stop_loss, take_profit)
+                     -> data/state/risk.json
+  ticket.py          show/approve(explicit yes parser)/decline/paper-fill/paper-check/result/fill/flatten/log.
+                     Paper: entry at latest quote; exits by walking 1m (Upstox) or 5m (Yahoo) candles, stop first,
+                     gaps fill at the open, flat_by at that bar's open; charges off; journal + data/portfolio.json.
+                     Live: shows the 3 Upstox-app orders (BUY MIS, SL-M stop, LIMIT target; cancel the other one).
+  alerts.py          clock | quote --write | add (--from-plan, --above/--below/--pct, --at, --opening-bell) | check |
+                     list | reset   (rules data/alerts.json, state data/state/alerts.json)
+  news.py            NSE announcements (+important flag), Google News, Upstox news (token), NSE event calendar
+                     (results inside the trade), moves vs previous close -> data/news.json
+  results.py         NSE integrated-filing XBRL per quarter: revenue, profit (owners), EPS, margin, YoY/QoQ; next
+                     results date -> data/results/<SYM>.json + journal
+  insider.py         deals (bulk/block/short, >= Rs 10 cr or watched) | pit SYMBOL | sast SYMBOL | watch -> data/insider.json
+config.example.json  defaults (Rs): budget null (must set), cash_buffer 10%, max_position 50%, max_order 2,00,000,
+                     min_order 1,000, max_loss_per_trade 500, max_daily_loss 1,500, 3 trades/day, min_reward_risk 1.0
+                     after charges, entries 09:30-14:30, flat_by 15:05, circuit_buffer 2%, paper true, product I
+LICENSE              MIT incl. original copyright (Jake Schincariol) + this port
+HANDOFF.md           this file
+tests/fixtures/probe real NSE/Upstox/Yahoo/Google responses captured 2026-10-24 (use for offline tests)
+```
+
+**Status of code:** all modules and tools above are WRITTEN and compile (`python3 -m py_compile`). Tested OK on the Mac
+(2026-10-24 17:13 IST): `alerts.py clock` (NSE closed, next open 2026-10-26 09:15), `scan.py universe` (2,361 series-EQ
+stocks; 356 ETFs/non-equity dropped; 213 with F&O), `scan.py daily --limit 60` (10 hits; ADANIENT 2,477.00 matches
+Upstox's screen). Everything else has **NOT yet been run end-to-end**: expect small bugs.
+
+---
+
+## 5. What is NOT done yet (do these next, in order)
+
+1. **Run and debug every tool on the Mac** (via Desktop Commander `start_process` with `cd ~/nse-day-trader && python3
+   tools/...`). Order: `scan.py universe` -> `alerts.py clock` -> `scan.py daily --limit 100` -> `scan.py orb --at 10:00
+   --now "2026-10-23 10:00"` (replay Friday) -> `entry.py check RELIANCE --now "2026-10-23 10:00"` -> `exit.py plan
+   --write` -> `timemachine.py run` -> set a budget in config.json -> `size.py --write` -> `check.py --now ...` ->
+   `ticket.py show` -> `news.py --symbols RELIANCE TCS` -> `results.py TCS` -> `insider.py deals` / `pit INFY`.
+   Verify numbers by hand against the probe fixtures (e.g., JPL consolidated 22.19x, TCS Q2 revenue 73,188 cr).
+   Check: `corporate-announcements` date params; integrated-filing pagination param; Yahoo `--now` replay of a past day
+   uses range=5d.
+2. **Build `tools/ipo.py`** (not written yet): `list` (NSE current + upcoming + past; Upstox IPO list incl. SME when
+   token; write data/ipo.json; journal kind "ipo"), `detail SYM` (parse issueInfo: price band, lot, min amount, retail
+   max lots under Rs 2 lakh, sHNI Rs 2-10 lakh / bHNI > Rs 10 lakh, dates, registrar, links; **consolidated** category
+   subscription from `ipo-active-category` with updateTime; Upstox timeline), `rhp SYM` (download RHP/RATIOS zips to
+   data/ipo/<SYM>/, extract text with pdftotext if installed (`brew install poppler`), else let Claude read the PDF
+   pages; summarise financials, objects of issue, OFS vs fresh, promoter holding pre/post, peer P/E from "Basis for
+   Offer Price", key risks), `gmp SYM --gmp N --source "site, time"` (MANUAL record from >= 2 web sources found by the
+   agent at run time; store history; est. listing = upper band + GMP; warn: unofficial, unregulated, volatile, not a
+   forecast), `apply` (record application to journal: category, lots, amount, via; never store PAN/UPI ID), `allotment
+   SYM` (show registrar site link + allotment date; user checks with PAN himself), `listing SYM` (listing-day
+   open/close vs issue price from Upstox/Yahoo daily; update journal application P&L). Retail odds note: if retail is
+   X times subscribed, with 1-lot applications about 1 in X get a lot (real odds are better when many applied for more lots).
+3. **Build the dashboard `app/server.py` + `app/index.html`** (stdlib `http.server`, bind 127.0.0.1:8787 only, random
+   session token + Origin check for POSTs, no external JS/CSS so it works offline). Tabs: Today (market clock, token
+   status, data freshness), Scanner (watchlist), Trade (entry/plan/timemachine/orders/risk/tickets, paper P&L), IPOs
+   (list, consolidated subscription bars, GMP history, RHP notes, **Apply** button -> ipo_applications, allotment/listing
+   status), Insider & deals, News, Results, **Journal** (all suggestions with status buttons new/watching/applied/
+   traded/skipped + note + outcome; trades table; IPO applications; stats: win rate, net P&L after charges). Buttons that
+   run tools must use an allow-list of commands (subprocess, no shell). Rupee sign + Indian grouping. Light/dark.
+4. **`tools/setup.py`** (doctor): create config.json from the example (ask budget), create `secrets/upstox.json` with
+   `{"analytics_token": "PASTE_YOUR_TOKEN_HERE"}` and chmod 600, test each source (NSE, Upstox public, Upstox token,
+   Yahoo, Google), print what works. Add `.gitignore` (secrets/, data/).
+5. **Tests** in `tests/` (unittest, offline): clock (holidays, special sessions), to_tick, costs (hand-computed example),
+   yahoo quirks (fixture y_reliance_60d5m.json), ORB evaluate, exit compute, timemachine determinism (seed), size limits,
+   check fingerprints/blocks, parse_yes, XBRL parse (fixture xbrl_intfil_tcs.xml), IPO consolidated vs NSE-only.
+6. **Cowork plugin `nse-day-trader.plugin`** (`plugin/` folder): 12 skills (nse-scanner, nse-news, nse-entry, nse-exit,
+   nse-timemachine, nse-budget, nse-risk, nse-broker, nse-alerts, nse-results, nse-insider, nse-ipo) + a "nse-dashboard"
+   note. Each SKILL.md: trigger phrases, the exact commands, **run on Utkarsh's Mac via Desktop Commander start_process
+   (`cd ~/nse-day-trader && python3 tools/...`) because the cloud and the VM cannot reach NSE/Yahoo/Upstox**, rules
+   (never place orders, explicit yes, paper default, data labelled live/delayed, consolidated IPO subscription, GMP is
+   unofficial), and the same safety section as the original. Package: `cd plugin && zip -r /tmp/nse-day-trader.plugin .`
+   then deliver with SendUserFile.
+7. When Utkarsh's Upstox account is approved: he pastes the Analytics Token into `secrets/upstox.json`; then test every
+   Upstox path (quotes map keys, candle order, intraday endpoint during market hours, IPO API SME list, news, fundamentals)
+   and fix field-name assumptions.
+
+---
+
+## 6. Rules the next agent must keep (accuracy first)
+
+- Never present delayed data as live; every output names its source (Upstox live / Yahoo delayed / NSE) and time (IST).
+- IPO subscription: consolidated (NSE+BSE) only, with NSE's update time. GMP is unofficial; never a forecast.
+- Results: use integrated filings only; say "derived"/"not available" instead of guessing; banks file interest income.
+- All prices on the stock's tick; stops round away from the entry; charges included in max loss and in verdicts.
+- No orders are ever placed by the tools; paper by default; live orders only by Utkarsh in the Upstox app after
+  nse-risk PASS + his explicit yes. Never ask for, print or store passwords, PAN, UPI IDs or tokens in chat.
+- Not financial advice; most day traders lose money; say it once, plainly.
+- Utkarsh prefers direct, honest, output-focused updates.
+
+---
+
+## 7. PLAN OF ACTION AND DECISIONS: follow these exactly (do not redesign)
+
+The goal is to continue the same build, not start a different one. Keep every decision below unless Utkarsh changes
+it. If something here turns out to be wrong when tested, fix it the smallest way and record the change in section 8.
+
+### 7.1 How to work on this project (environment workflow)
+
+- **Where code lives:** `~/nse-day-trader` on Utkarsh's Mac is the single source of truth. Do not keep a second copy
+  that can drift.
+- **Editing files:** either (a) the Cowork Linux VM shell (`device_bash`), where the folder is mounted at
+  `$HOME/mnt/nse-day-trader` (Python 3.10, NO network, cannot delete files), or (b) Desktop Commander tools
+  (`write_file`, `edit_block`, `start_process`) which run natively on macOS. Edit in place with a short Python
+  read-modify-write or `sed -i ''` (macOS sed), never by retyping a whole file from earlier tool output.
+  The previous session wrote code in its cloud workspace and synced it as a tarball
+  (`/mnt/user-data/outputs/x.tgz` -> `device_commit_files` to `~/nse-day-trader/.sync/` -> `tar xzf` via Desktop
+  Commander). Use that only for big multi-file writes.
+- **Running anything that needs the network:** ONLY via Desktop Commander `start_process` on the Mac:
+  `cd ~/nse-day-trader && python3 tools/<tool>.py ...` (Python 3.13). The cloud sandbox and the VM are blocked from
+  NSE/Yahoo/Upstox/Google.
+- **Offline tests** can run in the VM (`device_bash`, Python 3.10) against `tests/fixtures/probe/`. Set
+  `NDT_OFFLINE=1` so clock/instruments do not try the network.
+- **Python compatibility:** must run on Python 3.9+ (no `match`, no `X | Y` type hints, no 3.11-only APIs). Standard
+  library only. `certifi` is optional (used only if present).
+- Time of writing: market closed (Saturday). Next session Monday 2026-10-26 09:15 IST. Live intraday paths (ORB at
+  09:35+, entry watch, paper-check) can only be truly tested during market hours; before that use `--now` replays of
+  Friday 2026-10-23.
+
+### 7.2 Conventions every tool follows (keep them identical in new tools)
+
+- File header docstring = the user manual: commands, rules, sources, exit codes. `--help` must be enough.
+- `import _boot` first; end with `if __name__ == "__main__": _boot.run(main)`. `main()` returns 0/1. Errors are raised
+  as `NDTError("plain words")` -> printed as one line `tool.py: message`, exit 1. No tracebacks for expected failures.
+- Common flags: `--now "YYYY-MM-DD HH:MM"` (IST, pins the clock), `--json` (machine output), `--write` (save the data
+  file), `--source auto|upstox|yahoo` where data is fetched, `--offline PATH` where a saved file can replace the network.
+- Time: naive IST `datetime` internally (`ndt.clock`: `now_ist()`, `parse_now()`, `ist_of_ts()`, `ist_of_iso()`).
+  Strings: `"YYYY-MM-DD HH:MM:SS"` (+ " IST" in human output). Never use the computer's local time zone.
+- Money: float rupees; CLI shows `inr(x)` -> "Rs 12,34,567.89"; the dashboard shows the rupee sign with Indian
+  grouping. Prices always via `to_tick(price, tick, "down"|"up"|"nearest")`; `tick` from `instruments.lookup(sym)["tick"]`.
+- Every human output names its data source and time ("Upstox, live" / "Yahoo, free, can lag" / "NSE filing").
+- Writes are atomic (`util.write_json`). Data files live in `data/`; state in `data/state/`; caches in `data/cache/`.
+- **Journal:** every tool that suggests something calls
+  `journal.record_suggestion(kind, symbol, title, details_dict, source, as_of)`. `as_of` MUST be the data time the
+  suggestion is about (so re-running a tool does not duplicate rows; unique key = kind+symbol+as_of). Kinds in use:
+  `scan_daily`, `scan_orb`, `entry`, `results`, `deal`, `insider`; add `ipo` (one row per IPO per status change, as_of =
+  "SYMBOL issue-dates") and `news` only for important filings. Status values: new, watching, applied, traded, skipped,
+  closed. Paper/live trades go to `journal.add_trade`; IPO applications to `journal.add_ipo_application`.
+
+### 7.3 Data file contracts (producer -> consumers). Keep these shapes.
+
+| File | Producer | Consumers | Key fields |
+|---|---|---|---|
+| data/universe.json | scan.py universe (auto daily) | all | rows[{symbol,name,isin,key,tick,lot,freeze_qty,fno}], counts, as_of |
+| data/watchlist.json | scan.py daily/orb | entry watchlist, news, insider, dashboard | mode, as_of, source, hits[{symbol,setups,price,...}] |
+| data/entry.json | entry.py --write | exit.py | symbol, status, time ("9:35 AM"), bar_index, price, opening_range{high,low,minutes}, source |
+| data/plan.json | exit.py --write | timemachine, size, alerts, news | symbol,date,entry,entry_time,entry_bar,stop,stop_rule,target,target_r,risk_per_share,reward_risk,tick,flat_by,charges{} |
+| data/timemachine.json | timemachine.py --write | dashboard | plan, mc{p_target,p_stop,p_neither,bands...}, net{qty,win_net,loss_net,avg_net_R,break_even_share}, history, verdict |
+| data/orders.json | size.py --write / ticket flatten | check, ticket | orders[{symbol,side,qty(str),type,product:"I",validity,limit_price?,stop_loss,take_profit,instrument_key,why,plan}] |
+| data/state/risk.json | check.py | ticket | date, results[{fingerprint,verdict,reasons,kind,max_loss...}] |
+| data/state/broker.json | ticket.py | check, dashboard | orders[] log: approved/declined/placed/filled with date, fingerprint, reply, fill_price |
+| data/portfolio.json | ticket.py fills | check, size, news | cash, positions[{symbol,qty,avg_price}], mode |
+| data/prices.json | quotes.write (alerts quote/check) | size, check | prices{SYM:p}, detail{SYM:{time_ist,fetched_ist,prev_close,upper_circuit,lower_circuit,source}} |
+| data/alerts.json, data/state/alerts.json | alerts.py | alerts, dashboard | rules[], rung{} |
+| data/news.json | news.py | dashboard | moves[], events[], items[], errors[] |
+| data/results/<SYM>.json | results.py | dashboard | quarters[{quarter_end,revenue,profit,eps_diluted,*_yoy,*_qoq}], next_results |
+| data/insider.json | insider.py | dashboard | deals{as_of,rows}, pit{SYM:{rows}}, sast{} |
+| data/ipo.json (TO BUILD) | ipo.py | dashboard | see 7.5 |
+| data/journal.db | ndt/journal.py | dashboard, all | tables suggestions, trades, ipo_applications, notes |
+| secrets/upstox.json | Utkarsh (by hand) | ndt/upstox.py | {"analytics_token": "..."} chmod 600 |
+
+### 7.4 Decision log (why things are the way they are)
+
+1. **Live data = Upstox Analytics Token** (read-only, 1 year, no static IP for market data). Free fallback = Yahoo
+   (+ NSE for filings). `source="auto"` picks Upstox when the token exists.
+2. **No tool ever places a live order.** Reasons: Analytics Token cannot trade; SEBI/NSE static-IP rule for API
+   orders since 1 Apr 2026; safety. Paper trading is the default (`"paper": true`). Live = Utkarsh places the BUY
+   (MIS/Intraday), SL-M stop and LIMIT target in the Upstox app, then records with `ticket.py result/fill`.
+3. Three gates before an order counts: nse-risk PASS for that exact fingerprint today, an explicit "yes" for that one
+   order (parser refuses "ok/sure/yes to all/other symbol/other numbers"), and (live) Utkarsh placing it himself.
+4. **Long-only intraday cash segment**; product I; no shorting, no F&O, no margin/leverage (position <= cash).
+5. **Session constants:** opening range 09:15-09:30 (3 x 5m bars); first trigger bar closes 09:35; entries allowed
+   09:30-14:30; **flat_by 15:05** (Upstox squares off F&O stocks at 15:10, others at 15:25, with a fee).
+6. **Charges are part of risk:** max loss per trade includes round-trip charges; reward:risk is enforced AFTER charges
+   (`reward_risk_after_charges: true`); the Time Machine verdict uses the after-charges break-even share.
+7. **Ticks:** every price is rounded to the stock's NSE tick (Upstox master, paise -> rupees). Stops round down,
+   targets to nearest. A risk under 0.05% of price or under 2 ticks is refused.
+8. **Universe = NSE series EQ only** (intraday allowed), Upstox EQ joined with NSE EQUITY_L to drop ETFs. BE/BZ
+   (trade-for-trade), SM/ST (SME) are refused with the reason. F&O stocks are flagged.
+9. **Special sessions** (Muhurat 2026-11-08 14:20-15:30) are shown by the clock but not traded/planned. Budget-day
+   style sessions with 09:15-15:30 hours count as regular.
+10. **Yahoo quirks** handled centrally in `ndt/yahoo.py` (drop >= 15:15 bars, 09:15 volume = None, prev close only
+    from range=1d). With Yahoo data the Time Machine refuses `--until` later than 15:10.
+11. **Scanner:** daily = Yahoo spark closes (min price Rs 50, min turnover Rs 10 crore); ORB stage 1 = Yahoo spark
+    5m closes (min turnover Rs 5 crore), stage 2 = Upstox candles (or Yahoo) for the top 200 candidates by turnover.
+    Stage-1 lag is reported.
+12. **IPO subscription = consolidated NSE+BSE** (`ipo-active-category` / `activeCat`) with NSE's `updateTime`; never
+    `ipo-current-issue.noOfTime` (NSE-only). SME current/upcoming comes from the Upstox IPO API.
+13. **GMP:** no scraper. The agent searches the web at run time, records each GMP with its source and timestamp via
+    `ipo.py gmp`, shows the history, and always labels it "unofficial grey market, unregulated, can swing, not a
+    forecast". Use at least two sources; if they disagree, show both.
+14. **Results = NSE integrated filings XBRL** only (older endpoints are stale). Profit = attributable to owners when
+    present. Banks: say revenue is interest earned.
+15. **Insider = SEBI PIT + SAST + bulk/block deals** (replaces the Pelosi tracker). Show the mode (market / off-market
+    / ESOP) and disclosure delay; only open-market promoter/director trades go to the journal.
+16. **Privacy:** never ask for or store PAN, UPI ID, bank details, passwords or tokens in chat or in the journal.
+    Allotment status is checked by Utkarsh on the registrar's site (the tool only gives the link and date).
+17. **Skill names use the prefix `nse-`** so they never clash with the already-installed US pack (`trader-*`), and the
+    India pack's data lives in `~/nse-day-trader/data`, separate from the US pack's `trader/` folder.
+18. **Honest identification:** NSE requests use UA `nse-day-trader/1.0 (personal research tool)`; Yahoo
+    `Mozilla/5.0 (compatible; nse-day-trader/1.0)`. Polite pacing (NSE >= 1 s). No BSE API (403).
+19. Dashboard is **local only** (127.0.0.1), no external CDNs, no login, no cloud.
+
+### 7.5 Spec: tools/ipo.py (next to build)
+
+Commands and behaviour:
+- `ipo.py list [--status current|upcoming|past|all] [--days 30] [--json]`:
+  NSE `ipo-current-issue` + `all-upcoming-issues?category=ipo` + `public-past-issues` (past: last `--days`, includes SME
+  with securityType "SME"); if token: Upstox `ipos(status=open/upcoming/closed/listed, issue_type=None)` incl. SME, matched
+  by symbol (fall back to ISIN/name). For every open/upcoming issue also fetch consolidated subscription
+  (`ipo-active-category?symbol=X`). Write `data/ipo.json`:
+  `{"created_at","issues":[{"symbol","name","type":"mainboard|sme","status","open","close","price_low","price_high",
+  "lot","issue_size_text","registrar","listing_date","allotment_date","refund_date","subscription":{"total","qib",
+  "nii","bnii","snii","retail","employee","shareholder","update_time","basis":"consolidated NSE+BSE"},
+  "upstox_id","rhp_url","ratios_url","gmp":[...]}]}`. Journal kind `ipo` per issue (as_of = "SYMBOL open..close").
+- `ipo.py detail SYMBOL`: parse `ipo-detail` issueInfo (titles: "Price Range", "Bid Lot", "Issue Size", "Issue Period",
+  "Cut-off time for UPI Mandate Confirmation", "Name of the Registrar", "Red Herring Prospectus", "Ratios / Basis of
+  Issue Price", "Maximum Subscription Amount for Retail Investor", "Discount"), subscription table from `activeCat`
+  (skip the header row whose category == "Category"; srNo "1"=QIB, "2"=NII, "2.1"=bNII (> Rs 10 lakh), "2.2"=sNII
+  (Rs 2-10 lakh), "3"=Retail, "4"=Employees, "5"=Shareholders, "Total"; values are strings like "1.97525934E8"),
+  Upstox timeline if token. Compute at the upper band: one-lot amount = upper x lot; retail max lots =
+  floor(200000 / (upper x lot)); sHNI minimum lots = smallest n with n x upper x lot > 2,00,000; bHNI minimum = smallest
+  n with amount > 10,00,000. Retail odds note (lottery when oversubscribed): "if every retail application were 1 lot,
+  about 1 in X would get a lot; real odds are better if many applied for more lots". Show UPI mandate cut-off.
+- `ipo.py rhp SYMBOL [--ratios]`: download `RHP_<SYM>.zip` / `RATIOS_<SYM>.zip` (large, tens of MB) to
+  `data/ipo/<SYM>/`, unzip, list PDFs; if `pdftotext` exists extract text and print/locate sections: "Objects of the
+  Offer", "Offer for Sale" vs "Fresh Issue", "Basis for Offer Price" (peer P/E, EPS, RoNW, NAV table),
+  "Summary of Financial Information"/"Restated", "Risk Factors" (top 10), promoter holding pre/post. If not installed,
+  tell Utkarsh `brew install poppler` OR let the agent read the PDF pages directly (stage the PDF and Read pages).
+  Save a notes file `data/ipo/<SYM>/notes.json` that the dashboard shows. Never invent numbers not in the document.
+- `ipo.py gmp SYMBOL --gmp 45 --source "ipowatch.in" [--at "2026-10-24 11:00"]`: append to `data/ipo/gmp.json`
+  {SYM:[{gmp, source, at, recorded}]}; print est. listing = upper band + GMP and % over the band, with the warning.
+- `ipo.py apply SYMBOL --category retail|shni|bhni|employee|shareholder --lots N [--price P | --cutoff] [--via "Upstox app"]`:
+  `journal.add_ipo_application` with amount, current consolidated subscription and latest GMP snapshot; mark the ipo
+  suggestion `applied`.
+- `ipo.py status SYMBOL --allotted N | --not-allotted` (updates the application); `ipo.py allotment SYMBOL` prints the
+  registrar and its allotment-status page (KFin Technologies, MUFG Intime (formerly Link Intime), Bigshare, Skyline,
+  Cameo, Purva...) and the allotment date.
+- `ipo.py listing SYMBOL`: on/after listing day, listing-day open/close (Upstox daily candle or Yahoo
+  `SYMBOL.NS` 1mo 1d; SME uses NSE Emerge symbols) vs issue price; update applications (listing_open/close, pnl if
+  sold) and print gains. Past-issue list gives the final issue price ("issuePrice" has leading spaces).
+
+### 7.6 Spec: dashboard (app/server.py + app/index.html)
+
+- `python3 app/server.py [--port 8787]` -> serves http://127.0.0.1:8787 (bind 127.0.0.1 only). Print the URL.
+- On start create a random token; embed it in the served HTML; every POST must send header `X-NDT-Token` and an
+  `Origin`/`Referer` of http://127.0.0.1:8787, else 403.
+- GET JSON routes (read files, never fetch the network): `/api/status` (market_status, token present yes/no, age of
+  each data file, journal stats), `/api/watchlist`, `/api/plan`, `/api/timemachine`, `/api/orders`, `/api/risk`,
+  `/api/broker`, `/api/portfolio`, `/api/alerts`, `/api/news`, `/api/results` (all data/results/*.json),
+  `/api/insider`, `/api/ipo`, `/api/journal/suggestions?kind=&status=`, `/api/journal/trades`,
+  `/api/journal/ipo-applications`, `/api/journal/notes`.
+- POST routes: `/api/journal/suggestions/<id>` {status, note}; `/api/journal/ipo-applications` (create/update);
+  `/api/journal/notes`; `/api/run` {tool} where tool is from an ALLOW-LIST mapped to fixed argv:
+  `scan-daily`, `scan-orb`, `news`, `deals`, `ipo-list`, `alerts-check`, `paper-check`, `quote-plan`,
+  `results <SYMBOL>` (symbol validated by `util.clean_symbol`). Run with `subprocess.run([sys.executable, ...],
+  cwd=ROOT, timeout=300)`, no shell; return stdout/stderr. Never expose ticket approve/paper-fill via the dashboard
+  (the yes stays in chat/terminal).
+- One self-contained `index.html` (inline CSS/JS, no CDN). Tabs: **Today** (clock, source status, today's journal
+  counts, open paper trades with live P&L, alerts rung), **Scanner** (watchlist table, run buttons, mark
+  watching/skipped), **Trade** (entry -> plan -> Time Machine odds bar + verdict -> sizing/charges -> risk verdict ->
+  ticket status), **IPOs** (cards: band, lot, one-lot amount, dates, consolidated subscription bars by category with
+  update time, GMP history with source/time and the warning, RHP notes, "I applied" form -> application, status
+  updates, listing gains), **Insider & deals**, **News** (filings first, important flagged), **Results** (quarter table
+  per symbol), **Journal** (every suggestion: kind, symbol, title, as_of, source, status buttons, note; trades table
+  with net P&L after charges; IPO applications table; summary: number traded/applied, win rate, net P&L).
+  Auto-refresh the Today tab every 60 s (reads files only). Light/dark via prefers-color-scheme. Indian number grouping.
+
+### 7.7 Spec: tools/setup.py (doctor)
+
+`python3 tools/setup.py` -> create config.json from config.example.json if missing (prompt for budget only when run in a
+terminal with `--budget` absent; otherwise tell the user to edit it), create `secrets/` (chmod 700) and
+`secrets/upstox.json` with `{"analytics_token": "PASTE_YOUR_TOKEN_HERE"}` (chmod 600) if missing, then test and print
+OK/FAIL for: Python version, TLS, Upstox public (holidays), Upstox token (one LTP call for RELIANCE) if set, NSE
+session (marketStatus), NSE archives (EQUITY_L), Yahoo chart, Google News, journal DB, universe age. Never print the
+token.
+
+### 7.8 Spec: tests (tests/test_*.py, unittest, offline with NDT_OFFLINE=1)
+
+clock (2026 holidays, 2026-11-08 special, weekend, market_status phases, next open), util (to_tick down/up/nearest on
+0.05/0.10 ticks, inr grouping 12,34,567.89), costs (hand-checked: 100 shares 1000 -> 1010: brokerage 20+20, STT 25.25,
+exchange 6.17, SEBI 0.20, stamp 3.00, GST 18% of (40+6.17+0.20+ipft)), yahoo (fixture y_reliance_60d5m.json: tail
+dropped, 09:15 vol None, 72 bars/day kept), entry evaluate (synthetic bars: wick-only no trigger, close exactly at the
+high no trigger, trigger time = bar close), exit compute (or-mid rounding to tick, refusals), timemachine (same seed same
+numbers; break-even share after charges), size (each limit binding), check (fingerprint stable; tick-invalid price
+blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, results parse_xbrl on
+`tests/fixtures/probe/xbrl_intfil_tcs.xml` (revenue 731880000000.0, profit 139340000000.0, EPS 38.37, period
+2026-07-01..2026-09-30), IPO consolidated (JPL activeCat total 22.19 vs ipo-current 12.45).
+
+### 7.9 Spec: the Cowork plugin (nse-day-trader.plugin)
+
+- Folder `plugin/` with `.claude-plugin/plugin.json` (`name: nse-day-trader`, version 1.0.0, MIT, author Utkarsh,
+  description) and `skills/<name>/SKILL.md` for: `nse-scanner`, `nse-news`, `nse-entry`, `nse-exit`,
+  `nse-timemachine`, `nse-budget`, `nse-risk`, `nse-broker`, `nse-alerts`, `nse-results`, `nse-insider`, `nse-ipo`,
+  `nse-dashboard`. No scripts inside the plugin (the code lives in ~/nse-day-trader).
+- Each SKILL.md: YAML frontmatter `name`, `description` (what it does + many trigger phrases, including Hinglish ones
+  like "kaunsa IPO apply karu", "aaj ka scan"), `argument-hint`; body sections: what it does; **How to run** (Desktop
+  Commander `start_process`: `cd ~/nse-day-trader && python3 tools/X.py ...`; if Desktop Commander is unavailable ask
+  Utkarsh to run the command in Terminal and paste the output; never run in the cloud sandbox or the VM: they cannot
+  reach NSE); commands; what it reads/writes; rules; example; what it never does; Safety (same text as the original
+  pack, adapted: paper default, three gates, Upstox app for live orders, static-IP rule, no F&O/short/margin, keys never
+  in chat). nse-ipo additionally: GMP procedure (web search >= 2 sources, record with `ipo.py gmp`), consolidated
+  subscription only, never recommend apply/skip as advice: give the facts and the risks, let Utkarsh decide.
+- Package: `cd plugin && zip -r /tmp/nse-day-trader.plugin . -x "*.DS_Store"`, deliver with SendUserFile (status
+  normal) so he can press install; also keep a copy in ~/nse-day-trader/plugin.
+
+### 7.10 Go-live checklist (when the Upstox account is approved, expected by ~29 Oct 2026)
+
+1. Utkarsh: account.upstox.com/developer/apps -> Analytics -> Generate Token -> paste into
+   `~/nse-day-trader/secrets/upstox.json` himself (never in chat). `chmod 600`.
+2. Agent: `python3 tools/setup.py` (all OK), then during market hours: `alerts.py quote RELIANCE TCS --write` (check the
+   circuit limits appear and the price matches the app), `entry.py check RELIANCE` (Upstox intraday candles; confirm
+   candle order/timestamps), `scan.py orb`, `ipo.py list` (Upstox SME issues appear), `news.py` (Upstox news),
+   `results.py TCS` vs Upstox fundamentals. Fix any field-name assumption in `ndt/upstox.py` and note it in section 8.
+3. Keep `"paper": true` until Utkarsh has watched paper trades for a while and says otherwise.
+
+### 7.11 Known gaps and suspected bugs to check first
+
+- `scan.py usable()` caps the expected bar count at 72 (Yahoo stops at 15:10) for every source; harmless while entries
+  stop at 14:30, but make the cap Yahoo-only.
+- `ticket.py simulate_exit`: the first 1-minute candle after a paper fill may include seconds before the fill;
+  acceptable but note it in output.
+- `news.py`: verify `corporate-announcements` honours from_date/to_date (else filter by sort_date locally; it already
+  filters by `--hours`). The full history for big companies is ~3 MB.
+- `results.py`: verify `integrated-filing-results` pagination (`page` param) and bank/NBFC tags.
+- `insider.py pit`: the date-range query may return empty; it falls back to symbol-only (works).
+- ASM/GSM (surveillance) lists are not checked yet; brokers restrict intraday in some ASM stages. Add later from NSE if
+  an endpoint is verified; until then nse-risk should warn "ASM/GSM status not checked".
+- Yahoo's NSE delay is not measured (market closed during build): measure on Monday by comparing
+  `regularMarketTime` to the clock.
+- 2027 NSE holidays are not published yet: the clock falls back to weekends with a warning until Upstox lists them.
+
+## 8. Change log (append here)
+
+- 2026-10-24: project created; library + 11 tools written; universe/daily/clock tested on the Mac.

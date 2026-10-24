@@ -1,0 +1,307 @@
+"""The journal: every suggestion the tools make, and what you did with it.
+
+One SQLite file, data/journal.db, kept on your computer. The tools add rows as
+they work (scan hits, entry triggers, IPOs, insider and bulk-deal flags); the
+dashboard lets you mark each one (applied, traded, watching, skipped) with a
+note, and records IPO applications and trades with their outcomes.
+"""
+
+import datetime
+import json
+import os
+import sqlite3
+
+from .clock import now_ist
+from .util import NDTError, data_path
+
+DB = data_path("journal.db")
+STATUSES = ("new", "watching", "applied", "traded", "skipped", "closed")
+IPO_STATUSES = ("planned", "applied", "allotted", "partly_allotted", "not_allotted", "withdrawn", "listed", "sold")
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS suggestions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at TEXT NOT NULL,
+  kind TEXT NOT NULL,            -- scan_daily, scan_orb, entry, ipo, insider, deal, news, results
+  symbol TEXT NOT NULL,
+  title TEXT NOT NULL,
+  details TEXT,                  -- JSON: the numbers behind the suggestion
+  source TEXT,
+  as_of TEXT NOT NULL,           -- the data time the suggestion is about
+  status TEXT NOT NULL DEFAULT 'new',
+  decided_at TEXT,
+  note TEXT,
+  outcome TEXT,                  -- JSON
+  UNIQUE(kind, symbol, as_of)
+);
+CREATE TABLE IF NOT EXISTS trades (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at TEXT NOT NULL,
+  suggestion_id INTEGER,
+  mode TEXT NOT NULL DEFAULT 'paper',     -- paper or live
+  symbol TEXT NOT NULL,
+  side TEXT NOT NULL DEFAULT 'buy',
+  qty INTEGER NOT NULL,
+  entry_price REAL, entry_time TEXT,
+  stop REAL, target REAL, flat_by TEXT,
+  exit_price REAL, exit_time TEXT, exit_reason TEXT,
+  charges REAL, pnl_gross REAL, pnl_net REAL,
+  status TEXT NOT NULL DEFAULT 'open',    -- open, closed, cancelled
+  plan TEXT, note TEXT
+);
+CREATE TABLE IF NOT EXISTS ipo_applications (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at TEXT NOT NULL,
+  suggestion_id INTEGER,
+  symbol TEXT NOT NULL, name TEXT, issue_type TEXT,
+  category TEXT,                 -- retail, shni, bhni, employee, shareholder
+  lots INTEGER, lot_size INTEGER, shares INTEGER,
+  bid_price REAL, cutoff INTEGER DEFAULT 1, amount REAL,
+  applied_on TEXT, via TEXT,     -- e.g. Upstox app / bank ASBA (never a UPI ID or PAN)
+  status TEXT NOT NULL DEFAULT 'applied',
+  allotted_shares INTEGER, issue_price REAL,
+  listing_date TEXT, listing_open REAL, listing_close REAL,
+  sold_price REAL, sold_date TEXT, pnl REAL,
+  gmp_at_apply REAL, subscription_at_apply TEXT,
+  note TEXT,
+  UNIQUE(symbol, category, applied_on)
+);
+CREATE TABLE IF NOT EXISTS notes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at TEXT NOT NULL,
+  symbol TEXT, text TEXT NOT NULL, tags TEXT
+);
+"""
+
+
+def connect():
+    os.makedirs(os.path.dirname(DB), exist_ok=True)
+    con = sqlite3.connect(DB, timeout=10)
+    con.row_factory = sqlite3.Row
+    con.execute("PRAGMA journal_mode=WAL")
+    con.executescript(SCHEMA)
+    return con
+
+
+def _now():
+    return now_ist().strftime("%Y-%m-%d %H:%M:%S")
+
+
+def _row(r):
+    d = dict(r)
+    for k in ("details", "outcome", "plan"):
+        if d.get(k):
+            try:
+                d[k] = json.loads(d[k])
+            except ValueError:
+                pass
+    return d
+
+
+def record_suggestion(kind, symbol, title, details=None, source=None, as_of=None):
+    """Add a suggestion once (same kind, symbol and as_of is not added twice). -> id."""
+    as_of = as_of or now_ist().strftime("%Y-%m-%d %H:%M")
+    con = connect()
+    try:
+        cur = con.execute("INSERT OR IGNORE INTO suggestions(created_at, kind, symbol, title, details, source, as_of) "
+                          "VALUES (?,?,?,?,?,?,?)",
+                          (_now(), kind, symbol.upper(), title, json.dumps(details or {}, default=str), source, as_of))
+        con.commit()
+        if cur.rowcount:
+            return cur.lastrowid
+        r = con.execute("SELECT id FROM suggestions WHERE kind=? AND symbol=? AND as_of=?",
+                        (kind, symbol.upper(), as_of)).fetchone()
+        if r and details is not None:
+            con.execute("UPDATE suggestions SET details=?, title=? WHERE id=?",
+                        (json.dumps(details, default=str), title, r["id"]))
+            con.commit()
+        return r["id"] if r else None
+    finally:
+        con.close()
+
+
+def record_many(kind, rows, source, as_of):
+    """rows: [(symbol, title, details)] -> number added."""
+    n = 0
+    for sym, title, det in rows:
+        try:
+            record_suggestion(kind, sym, title, det, source, as_of)
+            n += 1
+        except sqlite3.Error:
+            pass
+    return n
+
+
+def suggestions(kind=None, status=None, symbol=None, limit=300):
+    q, args = "SELECT * FROM suggestions WHERE 1=1", []
+    if kind:
+        q += " AND kind=?"
+        args.append(kind)
+    if status:
+        q += " AND status=?"
+        args.append(status)
+    if symbol:
+        q += " AND symbol=?"
+        args.append(symbol.upper())
+    q += " ORDER BY id DESC LIMIT ?"
+    args.append(int(limit))
+    con = connect()
+    try:
+        return [_row(r) for r in con.execute(q, args).fetchall()]
+    finally:
+        con.close()
+
+
+def decide(sid, status=None, note=None, outcome=None):
+    if status and status not in STATUSES:
+        raise NDTError("status must be one of %s" % ", ".join(STATUSES))
+    con = connect()
+    try:
+        r = con.execute("SELECT * FROM suggestions WHERE id=?", (sid,)).fetchone()
+        if not r:
+            raise NDTError("no suggestion %s" % sid)
+        con.execute("UPDATE suggestions SET status=COALESCE(?, status), note=COALESCE(?, note), "
+                    "outcome=COALESCE(?, outcome), decided_at=? WHERE id=?",
+                    (status, note, json.dumps(outcome) if outcome is not None else None, _now(), sid))
+        con.commit()
+        return _row(con.execute("SELECT * FROM suggestions WHERE id=?", (sid,)).fetchone())
+    finally:
+        con.close()
+
+
+# ---------------------------------------------------------------- trades
+
+TRADE_FIELDS = ("suggestion_id", "mode", "symbol", "side", "qty", "entry_price", "entry_time", "stop", "target",
+                "flat_by", "exit_price", "exit_time", "exit_reason", "charges", "pnl_gross", "pnl_net", "status",
+                "plan", "note")
+
+
+def add_trade(**kw):
+    kw = {k: v for k, v in kw.items() if k in TRADE_FIELDS}
+    if "plan" in kw and not isinstance(kw["plan"], str):
+        kw["plan"] = json.dumps(kw["plan"], default=str)
+    cols = ["created_at"] + list(kw)
+    con = connect()
+    try:
+        cur = con.execute("INSERT INTO trades(%s) VALUES (%s)" % (",".join(cols), ",".join("?" * len(cols))),
+                          [_now()] + list(kw.values()))
+        con.commit()
+        return cur.lastrowid
+    finally:
+        con.close()
+
+
+def update_trade(tid, **kw):
+    kw = {k: v for k, v in kw.items() if k in TRADE_FIELDS}
+    if not kw:
+        return
+    con = connect()
+    try:
+        con.execute("UPDATE trades SET %s WHERE id=?" % ",".join("%s=?" % k for k in kw), list(kw.values()) + [tid])
+        con.commit()
+    finally:
+        con.close()
+
+
+def trades(status=None, limit=500):
+    con = connect()
+    try:
+        if status:
+            rows = con.execute("SELECT * FROM trades WHERE status=? ORDER BY id DESC LIMIT ?", (status, limit))
+        else:
+            rows = con.execute("SELECT * FROM trades ORDER BY id DESC LIMIT ?", (limit,))
+        return [_row(r) for r in rows.fetchall()]
+    finally:
+        con.close()
+
+
+# ---------------------------------------------------------------- IPO applications
+
+IPO_FIELDS = ("suggestion_id", "symbol", "name", "issue_type", "category", "lots", "lot_size", "shares", "bid_price",
+              "cutoff", "amount", "applied_on", "via", "status", "allotted_shares", "issue_price", "listing_date",
+              "listing_open", "listing_close", "sold_price", "sold_date", "pnl", "gmp_at_apply",
+              "subscription_at_apply", "note")
+
+
+def add_ipo_application(**kw):
+    kw = {k: v for k, v in kw.items() if k in IPO_FIELDS and v is not None}
+    if kw.get("status") and kw["status"] not in IPO_STATUSES:
+        raise NDTError("IPO status must be one of %s" % ", ".join(IPO_STATUSES))
+    kw.setdefault("applied_on", now_ist().date().isoformat())
+    kw["symbol"] = str(kw.get("symbol", "")).upper()
+    cols = ["created_at"] + list(kw)
+    con = connect()
+    try:
+        cur = con.execute("INSERT OR REPLACE INTO ipo_applications(%s) VALUES (%s)" % (
+            ",".join(cols), ",".join("?" * len(cols))), [_now()] + list(kw.values()))
+        con.commit()
+        return cur.lastrowid
+    finally:
+        con.close()
+
+
+def update_ipo_application(aid, **kw):
+    kw = {k: v for k, v in kw.items() if k in IPO_FIELDS}
+    if kw.get("status") and kw["status"] not in IPO_STATUSES:
+        raise NDTError("IPO status must be one of %s" % ", ".join(IPO_STATUSES))
+    if not kw:
+        return
+    con = connect()
+    try:
+        con.execute("UPDATE ipo_applications SET %s WHERE id=?" % ",".join("%s=?" % k for k in kw),
+                    list(kw.values()) + [aid])
+        con.commit()
+    finally:
+        con.close()
+
+
+def ipo_applications(symbol=None):
+    con = connect()
+    try:
+        if symbol:
+            rows = con.execute("SELECT * FROM ipo_applications WHERE symbol=? ORDER BY id DESC", (symbol.upper(),))
+        else:
+            rows = con.execute("SELECT * FROM ipo_applications ORDER BY id DESC")
+        return [_row(r) for r in rows.fetchall()]
+    finally:
+        con.close()
+
+
+def add_note(text, symbol=None, tags=None):
+    con = connect()
+    try:
+        cur = con.execute("INSERT INTO notes(created_at, symbol, text, tags) VALUES (?,?,?,?)",
+                          (_now(), (symbol or "").upper() or None, text, tags))
+        con.commit()
+        return cur.lastrowid
+    finally:
+        con.close()
+
+
+def notes(symbol=None, limit=200):
+    con = connect()
+    try:
+        if symbol:
+            rows = con.execute("SELECT * FROM notes WHERE symbol=? ORDER BY id DESC LIMIT ?", (symbol.upper(), limit))
+        else:
+            rows = con.execute("SELECT * FROM notes ORDER BY id DESC LIMIT ?", (limit,))
+        return [dict(r) for r in rows.fetchall()]
+    finally:
+        con.close()
+
+
+def stats():
+    """Counts for the dashboard header."""
+    con = connect()
+    try:
+        out = {}
+        for r in con.execute("SELECT status, COUNT(*) n FROM suggestions GROUP BY status"):
+            out["suggestions_" + r["status"]] = r["n"]
+        r = con.execute("SELECT COUNT(*) n, COALESCE(SUM(pnl_net),0) p, "
+                        "SUM(CASE WHEN pnl_net>0 THEN 1 ELSE 0 END) w FROM trades WHERE status='closed'").fetchone()
+        out.update(trades_closed=r["n"], trades_pnl_net=round(r["p"] or 0, 2), trades_won=r["w"] or 0)
+        r = con.execute("SELECT COUNT(*) n, COALESCE(SUM(pnl),0) p FROM ipo_applications").fetchone()
+        out.update(ipo_applications=r["n"], ipo_pnl=round(r["p"] or 0, 2))
+        return out
+    finally:
+        con.close()
