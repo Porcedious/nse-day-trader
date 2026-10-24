@@ -181,3 +181,45 @@ On development (split 2026-09-23): w = 0.8, k = 1.25. Held-out: Brier raw 0.5877
 Adopted as registered: the Time Machine prints calibrated odds (0.8 x replays + 0.2 x base rate; base = EXP-1's
 outcome mix, target 24.2% / stop 52.0% / flat 23.8%, 10:00 F&O triggers) and bands widened by k = 1.25 NEXT TO the raw
 numbers. The verdict and every trading rule are unchanged. Re-estimate w and k when new sealed sweeps exist.
+
+---
+
+# Registrations, round 3 (2026-10-25, before any of these results is seen)
+
+Why: every intraday and 1-5 day rule tested so far loses after costs. Utkarsh asked for lower-risk, day-to-day
+investing options and for the best-reviewed published models to be replicated. Seven research passes (GitHub,
+papers, NSE index methodologies, SEBI studies; summary in HANDOFF section 8, 2026-10-25) found no repo with credible
+after-cost, survivorship-free NSE evidence; the published rules below are the ones with real long-run evidence.
+
+## EXP-11 Strategy Lab: published slower styles on 20+ years of NSE data  [registered 2026-10-25]
+- Question: what return, worst fall and consistency would each published style have delivered on NSE after Upstox
+  delivery charges, and does any beat simply holding NIFTYBEES?
+- Data: NSE bhavcopy 2002-01-01 to the latest stored day (tools/history.py sync): every EQ/BE/BZ line, delisted shares
+  included; adjusted by ndt/history.py panel (splits/bonuses only when the prices confirm them, dividends, rights,
+  demergers as a zero-return day; every dropped or inferred adjustment listed by `tools/history.py notes`).
+  NIFTYBEES 2002+ (index), GOLDBEES 2007+ (gold).
+- Styles: exactly the rules in ndt/lab.py STRATEGIES at the commit of this registration; parameters come from the
+  cited sources and are NOT tuned here: nifty_hold (yardstick), index_trend (10-month average), allocation_60_20_20,
+  lowvol30 (NIFTY100 Low Vol 30 rules), momentum30 (NIFTY200 Momentum 30 rules, equal weights), momentum12_1 (monthly
+  top 12), breakout_trail (252-session closing high, 10 x ATR(42) trailing stop), trend_template (Minervini price
+  rules; traded value stands in for volume).
+- Simulation: signals at the close, fills at the next open; locked circuits block fills; whole shares; Upstox
+  delivery charges (ndt/costs.py delivery_order) + slippage 0.10% (liquidity rank <= 200) / 0.25% / 0.05% (ETFs);
+  orders capped at 2% of median daily traded value; idle cash 6% a year (assumption, stated); universe = shares
+  ranked by 126-session median traded value at each month end (a stand-in for NSE's index lists).
+- Capital: Rs 2,00,000 (main), also Rs 25,000 and Rs 10,00,000 (pre-tax); main also after tax under today's rules.
+- Split: development 2003-2014, held-out 2015 onward; also "after publication" (from the year after the rule or its
+  index went public).
+- Metrics: CAGR, volatility, Sharpe (rf 6%), worst fall and recovery, worst year, share of positive years, excess
+  return vs NIFTYBEES per year with its monthly t-statistic, share of 3-year windows beating NIFTYBEES, worst 3-year
+  CAGR, trades, win rate, cost drag, turnover, after-tax CAGR, results at Rs 25,000 and Rs 10 lakh.
+- Labels (decision rule, tools/lab.py label): "beat the index" only if CAGR > NIFTYBEES (same dates, same costs) in
+  BOTH halves AND the monthly excess t-statistic >= 2.7 (about a 5% bar after allowing for 8 styles) AND it did not
+  lag NIFTYBEES after publication; "beat it, with caveats" if it beat in both halves but fails the t or publication
+  test; "mixed" if it beat in one half; "did not beat" otherwise. Low-risk styles are also judged on worst fall and
+  worst year.
+- Decision: evidence for Utkarsh's choice in the dashboard (Strategy Lab tab); nothing places orders, nothing is
+  changed after the results are seen; a variant (other lookback, cap, buffer) is a new registration.
+- Checks reported with the result (`tools/lab.py check`): NIFTYBEES vs NSE's NIFTY 50 closes, and the lowvol30 /
+  momentum30 clones vs NSE's official NIFTY100 Low Volatility 30 / NIFTY200 Momentum 30 closes (2012 onward;
+  correlation of monthly returns and CAGR gap). A clone that tracks badly is reported as such, not tuned.

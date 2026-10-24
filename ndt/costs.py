@@ -74,3 +74,52 @@ def per_share(qty, buy_price, sell_price, cfg=None):
     if not qty:
         return 0.0
     return round_trip(qty, buy_price, sell_price, cfg)["total"] / float(qty)
+
+
+# ---------------------------------------------------------------- delivery (CNC) orders
+
+DELIVERY = {
+    "as_of": "2026-10-25",
+    "source": "upstox.com/brokerage-charges (equity delivery, read 2026-10-25); STT schedule (ETF units: "
+              "0.001% on sale only since 1 Jun 2013; gold/debt ETFs: none)",
+    "brokerage_flat": 20.0,          # Rs per executed order
+    "dp_per_scrip_sell": 20.0,       # Rs per scrip per day, sell days only (CDSL 3.5 + Upstox 16.5), + GST
+    "stt_stock_pct": 0.1,            # buy and sell
+    "stt_equity_etf_sell_pct": 0.001,
+    "stamp_buy_pct": 0.015,
+    "exchange_pct": 0.00307,
+    "sebi_per_crore": 10.0,
+    "ipft_per_crore": 0.01,
+    "gst_pct": 18.0,
+}
+
+
+def delivery_rates(cfg=None):
+    r = dict(DELIVERY)
+    r.update((cfg or {}).get("delivery_charges") or {})
+    return r
+
+
+def delivery_order(value, side, kind="stock", cfg=None, dp=True, r=None):
+    """Charges for ONE delivery order of `value` rupees. side "buy" or "sell"; kind "stock", "equity_etf"
+    (NIFTYBEES and other equity ETFs) or "other_etf" (gold, silver, debt/liquid ETFs). dp=True adds the
+    depository charge on a sell (once per scrip per day: pass dp=False for a second sell of the same scrip that
+    day). Returns the total in rupees (a float); slippage is not included."""
+    r = r or delivery_rates(cfg)
+    v = float(value)
+    if v <= 0:
+        return 0.0
+    brk = float(r["brokerage_flat"])
+    if kind == "stock":
+        stt = v * float(r["stt_stock_pct"]) / 100.0
+    elif kind == "equity_etf" and side == "sell":
+        stt = v * float(r["stt_equity_etf_sell_pct"]) / 100.0
+    else:
+        stt = 0.0
+    stamp = v * float(r["stamp_buy_pct"]) / 100.0 if side == "buy" else 0.0
+    exch = v * float(r["exchange_pct"]) / 100.0
+    sebi = v * float(r["sebi_per_crore"]) / 1e7
+    ipft = v * float(r["ipft_per_crore"]) / 1e7
+    dpc = float(r["dp_per_scrip_sell"]) if (side == "sell" and dp) else 0.0
+    gst = (brk + exch + sebi + ipft + dpc) * float(r["gst_pct"]) / 100.0
+    return brk + stt + stamp + exch + sebi + ipft + dpc + gst
