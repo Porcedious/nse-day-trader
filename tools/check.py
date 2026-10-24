@@ -34,6 +34,10 @@ Blocks an entry, on top:
               (needs Upstox quotes in data/prices.json; without them: a warning)
   duplicate   the same symbol and side twice in a batch, or already placed today
   daily limit max_orders_per_day orders placed today
+  series      not in series EQ in today's NSE sec_list.csv (it overrides the universe file)
+  surveillance on NSE's GSM list; on an ASM list only with "asm_policy": "block" (the
+              default "warn" shows the ASM stage as a warning). ndt/surveillance.py.
+              A list that is missing or not from today is a warning at the top.
 Verdicts go to data/state/risk.json with a fingerprint of each exact order, so
 nse-broker only treats an order as ready if THIS order passed today.
 Exit code 0 when every order passes, 1 when any is blocked.
@@ -45,7 +49,7 @@ import hashlib
 import json
 
 import _boot  # noqa: F401
-from ndt import costs
+from ndt import costs, surveillance
 from ndt.clock import hm, market_status, now_ist, parse_hhmm, parse_now, session
 from ndt.instruments import universe
 from ndt.util import NDTError, data_path, inr, load_config, num, on_tick, read_json, state_path, write_json
@@ -140,11 +144,14 @@ def window_reasons(now, cfg):
     return out
 
 
-def check(orders, cfg, portfolio=None, prices=None, state=None, now=None):
+def check(orders, cfg, portfolio=None, prices=None, state=None, now=None, lists=None):
     now = now or now_ist()
     today = now.date().isoformat()
     u = universe()
     acct, top_warn = account(cfg, portfolio, prices or {})
+    lists = lists if lists is not None else surveillance.load()
+    policy = surveillance.asm_policy(cfg)
+    top_warn.extend(surveillance.freshness_warnings(lists, now.date()))
     blocked = {str(b).upper() for b in cfg.get("blocked") or []}
     done = placed_today(state, today)
     entries_today = [r for r in done if r.get("kind") == "entry"]
@@ -191,6 +198,10 @@ def check(orders, cfg, portfolio=None, prices=None, state=None, now=None):
         if sym and not row:
             reasons.append("asset: %s is not an NSE series-EQ stock in data/universe.json (BE/BZ trade-for-trade, "
                            "SME, ETF and F&O are out)" % sym)
+        if sym:
+            st = surveillance.status(sym, lists, policy)
+            later.extend(st["blocks"])
+            warns.extend(st["flags"])
         # reference price
         live = (prices or {}).get(sym)
         live_p = live[0] if live and live[1] else None

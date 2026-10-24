@@ -513,3 +513,11 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
     `api/reportGSM` (list; symbol, gsmStage, survCode, survDesc), `api/allIndices` (NIFTY 50, INDIA VIX).
     Today's universe (2,361) contains **142 ASM and 28 GSM stocks** and 74 with a 5% band; none is filtered yet.
     Accuracy proposals sent to Utkarsh for approval (see the next entry when decided).
+- 2026-10-24 (P1, approved): **tradability gate.** New `ndt/surveillance.py` reads sec_list.csv, reportASM and
+  reportGSM once a day into `data/cache/nse-sec-list.json`, `nse-asm.json` and `nse-gsm.json` (wrappers
+  {source, fetched_ist, content}). `instruments.lookup()` refuses a universe stock that is not series EQ in today's
+  sec_list. `scan.py daily/orb` leave out GSM and non-EQ stocks (counted, doc["surveillance"]) and tag ASM hits
+  (`hit["asm"]`). `check.py` BLOCKs GSM and non-EQ entries (an exit only warns) and flags ASM, controlled by the new
+  config key `asm_policy` ("warn" by default, or "block"). A list not fetched today or dated before today, or one
+  that cannot be read, is a warning. Tests: tests/test_p1_surveillance.py (fixtures nse_sec_list.csv, nse_asm.json,
+  nse_gsm.json, saved 2026-10-24). Live: the universe of 2,361 becomes 2,333 after 28 GSM stocks are left out.

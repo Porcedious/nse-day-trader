@@ -12,7 +12,9 @@ Sources (both public, no login):
 
 The trading universe is NSE series EQ only: the series where intraday trading is
 allowed. BE/BZ (trade-for-trade, delivery only) and SME series (SM/ST, traded in
-lots) are left out, and a lookup of one of those says why.
+lots) are left out, and a lookup of one of those says why. NSE's daily
+sec_list.csv (ndt/surveillance.py) overrides the series here: a universe stock
+that is not in series EQ today is refused by lookup() too.
 """
 
 import csv
@@ -165,6 +167,11 @@ def lookup(symbol, need_intraday=True):
     sym = symbol.upper()
     u = universe()
     if sym in u:
+        if need_intraday:
+            from . import surveillance      # today's NSE series overrides the universe file
+            why = surveillance.series_block(sym)
+            if why:
+                raise NDTError(why)
         return u[sym]
     # not in the trading universe: say why, from the full master
     try:
