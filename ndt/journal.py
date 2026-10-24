@@ -120,15 +120,29 @@ def record_suggestion(kind, symbol, title, details=None, source=None, as_of=None
         con.commit()
         if cur.rowcount:
             return cur.lastrowid
-        r = con.execute("SELECT id FROM suggestions WHERE kind=? AND symbol=? AND as_of=?",
+        r = con.execute("SELECT id, details FROM suggestions WHERE kind=? AND symbol=? AND as_of=?",
                         (kind, symbol.upper(), as_of)).fetchone()
         if r and details is not None:
+            details = _keep_market(details, r["details"])
             con.execute("UPDATE suggestions SET details=?, title=? WHERE id=?",
                         (json.dumps(details, default=str), title, r["id"]))
             con.commit()
         return r["id"] if r else None
     finally:
         con.close()
+
+
+def _keep_market(new, old_json):
+    """A replay stores market null (ndt/market.py); it must not erase the context a live run stored."""
+    if not isinstance(new, dict) or new.get("market") is not None or "market" not in new:
+        return new
+    try:
+        old = json.loads(old_json or "{}")
+    except ValueError:
+        return new
+    if isinstance(old, dict) and old.get("market"):
+        return dict(new, market=old["market"])
+    return new
 
 
 def record_many(kind, rows, source, as_of):

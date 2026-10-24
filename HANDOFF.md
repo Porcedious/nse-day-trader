@@ -556,3 +556,10 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   pending until Mon 26 Oct 15:45 (1d) / Fri 30 Oct 15:45 (5d). A scratch replay of Friday's ORB graded CYIENT
   (9:50 AM trigger at 1,260.30) as a stop at 1,227.00: -1.00R, -Rs 489.74 net.
   Suggested daily habit: `python3 tools/grade.py run` after 15:45 IST.
+- 2026-10-24 (P6, approved): **market context label.** New `ndt/market.py` reads NSE `api/allIndices` (NIFTY 50
+  last/percentChange/previousClose/open, INDIA VIX last/percentChange, NSE "timestamp"), at most once per run. Stored
+  as `market` in every scan_daily/scan_orb hit (and doc["market"] in watchlist.json) and in entry trigger details
+  (check and watch) for LIVE runs only; null for --now, --at and --offline replays and when NSE fails (the printed
+  line says why). Nothing filters on it. journal.record_suggestion no longer lets a replay's null erase a live run's
+  stored market (a newer live value still replaces it). Tests: tests/test_p6_market.py (fixture
+  nse_allindices.json). Live: "NIFTY 50 22,600.00 (-0.39%), India VIX 16.76 (+6.32%), NSE 23-Oct-2026 15:30".

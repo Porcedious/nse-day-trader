@@ -21,6 +21,9 @@ Setups:
 
 A trigger's time is the trigger bar's CLOSE time (the 09:30 bar closes at
 09:35) and its price is that close. A bar counts only once it has closed.
+A LIVE check or watch (no --now, no --offline) stores NIFTY 50 and India VIX from
+NSE with a trigger (res["market"], ndt/market.py) and prints them; a replay stores null.
+A label, not a filter.
 Statuses: triggered, waiting, expired (none by no_entries_after, default
 14:30 IST), no-data. Data: Upstox candles with a token (live), else Yahoo
 (free, can lag). config.json: no_entries_before (09:30), no_entries_after (14:30).
@@ -34,7 +37,7 @@ import time
 
 import _boot  # noqa: F401
 from ndt import bars as B
-from ndt import journal
+from ndt import journal, market
 from ndt.clock import clock12, hm, market_status, now_ist, parse_hhmm, parse_now, session
 from ndt.instruments import lookup
 from ndt.util import NDTError, data_path, load_config, r2, read_json, write_json
@@ -252,6 +255,7 @@ def cmd_check(a):
         write_json(a.write, entry_doc(res, now))
     if res["status"] == "triggered":
         t = res["trigger"]
+        res["market"] = market.for_run(a.now, a.offline)
         journal.record_suggestion("entry", sym, "%s triggered %s at %.2f (%s)" % (sym, t["time"], t["price"], a.setup),
                                   public(res), res["source"], "%s %s" % (res["date"], t["close_time"]))
     if a.json:
@@ -260,6 +264,8 @@ def cmd_check(a):
     else:
         for line in describe(res):
             print(line)
+        if res["status"] == "triggered":
+            print(market.label(res["market"], replay=bool(a.now or a.offline)))
         if a.write:
             print("Wrote data/entry.json (status %s)." % res["status"])
     return 0 if res["status"] == "triggered" else 1
@@ -308,6 +314,8 @@ def cmd_watch(a):
         if res["status"] == "triggered":
             for line in describe(res)[1:]:
                 print(line, flush=True)
+            res["market"] = market.context(True)
+            print(market.label(res["market"]), flush=True)
             write_json(a.out, entry_doc(res, now))
             journal.record_suggestion("entry", sym, "%s triggered %s at %.2f" % (
                 sym, res["trigger"]["time"], res["trigger"]["price"]), public(res), res["source"],

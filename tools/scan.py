@@ -39,6 +39,9 @@ in series EQ in today's sec_list.csv are left out before the scan, and counted;
 ASM stocks stay in, flagged with their stage (left out too with config
 "asm_policy": "block"). A list that is not from today is named in a note.
 
+Market context (ndt/market.py): NIFTY 50 and India VIX from NSE, stored with every hit
+of a LIVE scan (hit["market"]) and printed; null for --now/--at replays. A label only.
+
 A scan is a list of charts that match a rule, not a list of stocks to buy.
 Exit code 0 when something matched, 1 when nothing did or the scan could not run.
 """
@@ -52,7 +55,7 @@ import time
 
 import _boot  # noqa: F401
 from ndt import bars as B
-from ndt import journal, surveillance, yahoo
+from ndt import journal, market, surveillance, yahoo
 from ndt.clock import OPEN, clock12, market_status, now_ist, parse_hhmm, parse_now, session
 from ndt.instruments import build_universe, universe
 from ndt.util import DISCLAIMER, NDTError, data_path, inr, load_config, read_json, write_json
@@ -314,6 +317,7 @@ def cmd_daily(a):
     symbols, left, asm, surv_warn, surv_meta = surveillance_gate(symbols, load_config(), now.date())
     if not symbols:
         raise NDTError("every symbol was left out by NSE's lists (%s)" % ", ".join(sorted(left)))
+    mkt = market.for_run(a.now)
     if not a.json:
         print("Fetching daily closes for %s stocks (%d Yahoo spark requests)..." % (
             "{:,}".format(len(symbols)), (len(symbols) + 19) // 20), file=sys.stderr)
@@ -329,13 +333,14 @@ def cmd_daily(a):
         h.update(name=r.get("name"), fno=r.get("fno"), tick=r.get("tick"))
         if h["symbol"] in asm:
             h["asm"] = asm[h["symbol"]]
+        h["market"] = mkt
     as_of = ("%s close" % last_date.isoformat()) if last_date else None
     doc = {"created_by": "nse-scanner", "created_at": now.strftime("%Y-%m-%d %H:%M IST"), "mode": "daily",
            "as_of": as_of, "universe": len(symbols), "fetched": counts["fetched"], "scanned": counts["scanned"],
            "failed": len(symbols) - counts["fetched"], "source": "yahoo (free, unofficial, daily closes)",
            "filters": {"min_price": a.min_price, "min_turnover_cr": a.min_turnover_cr},
            "surveillance": {"left_out": left, "asm_flagged": len(asm), "warnings": surv_warn, "lists": surv_meta},
-           "note": NOTE, "hits": hits}
+           "market": mkt, "note": NOTE, "hits": hits}
     if not a.no_write:
         write_json(a.out, doc)
         journal.record_many("scan_daily", [(h["symbol"], "%s: %s" % (h["symbol"], ", ".join(LABEL[t] for t in h["setups"])),
@@ -354,6 +359,7 @@ def cmd_daily(a):
              (", %d with under %d days of history" % (counts["short"], MIN_DAILY_BARS)) if counts["short"] else ""))
     for line in gate_lines(left, surv_warn):
         print(line)
+    print(market.label(mkt, replay=bool(a.now)))
     if hits:
         per = [(k, sum(1 for h in hits if k in h["setups"])) for k, _ in SETUPS]
         print("%d stocks matched a setup: %s." % (len(hits), ", ".join("%d %s" % (n, LABEL[k]) for k, n in per if n)))
@@ -395,6 +401,7 @@ def cmd_orb(a):
     symbols, left, asm, surv_warn, surv_meta = surveillance_gate(symbols, cfg, day)
     if not symbols:
         raise NDTError("every symbol was left out by NSE's lists (%s)" % ", ".join(sorted(left)))
+    mkt = market.for_run(a.now, None, a.at)
     n_range = a.or_minutes // BAR_MIN
     src2 = B.pick_source(a.source)
     if not a.json:
@@ -451,6 +458,7 @@ def cmd_orb(a):
                               "source": got["source"]}, **h))
             if sym in asm:
                 hits[-1]["asm"] = asm[sym]
+            hits[-1]["market"] = mkt
         if not a.json and (i + 1) % 50 == 0:
             print("  stage 2: %d of %d" % (i + 1, len(cands)), file=sys.stderr)
     hits.sort(key=lambda x: (x["_t"], x["symbol"]))
@@ -464,7 +472,7 @@ def cmd_orb(a):
            "source": "stage 1 yahoo spark; stage 2 %s" % src2, "or_minutes": a.or_minutes, "interval": "5m",
            "filters": {"min_price": a.min_price, "min_turnover_cr": a.min_turnover_cr},
            "surveillance": {"left_out": left, "asm_flagged": len(asm), "warnings": surv_warn, "lists": surv_meta},
-           "note": NOTE, "hits": hits}
+           "market": mkt, "note": NOTE, "hits": hits}
     if oldest and oldest < cutoff - datetime.timedelta(minutes=10):
         doc["stage1_lag_note"] = ("some stage-1 Yahoo data was as old as %s IST: breakouts in the last few "
                                   "minutes may be missing" % oldest.strftime("%H:%M"))
@@ -491,6 +499,7 @@ def cmd_orb(a):
         print("Note: " + doc["stage1_lag_note"] + ".")
     for line in gate_lines(left, surv_warn):
         print(line)
+    print(market.label(mkt, replay=bool(a.now or a.at)))
     if hits:
         print("%d stocks closed a 5-minute bar above their opening-range high by %s IST:" % (
             len(hits), cutoff.strftime("%H:%M")))
