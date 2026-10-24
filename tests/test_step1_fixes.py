@@ -119,3 +119,56 @@ class AmpersandSymbols(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HeadlineFilter(unittest.TestCase):
+    """Real Google News titles from 2026-10-24: wrong-company headlines must not be shown as a stock's news."""
+
+    def setUp(self):
+        import news as NW
+        self.NW = NW
+        names = {NW.short_name(n, "X") for n in ("Reliance Industries Limited", "Reliance Power Limited",
+                                                 "Reliance Infrastructure Limited", "Tata Consultancy Services Limited",
+                                                 "State Bank of India", "Tata Steel Limited")}
+        self.rel = NW.headline_filter("RELIANCE", "Reliance Industries Limited", names)
+        self.tcs = NW.headline_filter("TCS", "Tata Consultancy Services Limited", names)
+        self.sbi = NW.headline_filter("SBIN", "State Bank of India", names)
+
+    def test_names(self):
+        self.assertEqual(self.NW.short_name("State Bank of India", "SBIN"), "State Bank of India")
+        self.assertEqual(self.NW.short_name("Reliance Industries Limited", "RELIANCE"), "Reliance")
+        self.assertEqual(self.NW.initials("Reliance Industries Limited"), {"RIL"})
+        self.assertIn("SBI", self.NW.initials("State Bank of India"))
+        self.assertIn("TCS", self.NW.initials("Tata Consultancy Services Limited"))
+
+    def test_kept(self):
+        for keep, title in ((self.rel, "Reliance Jio Platforms IPO allotment status check online"),
+                            (self.rel, "Reliance Jio IPO subscription status day 1: QIB, NII, Retail, RIL Shareholders"),
+                            (self.rel, "Reliance Industries Limited (RELIANCE.NS) Stock Price, News, Quote & History"),
+                            (self.tcs, "Do Tata Consultancy Services Limited (NSE:TCS) Q2FY27 Results Show About AI Demand?"),
+                            (self.tcs, "TCS share price surges 28% in October, hits over 7-month high"),
+                            (self.sbi, "SBI data leak: Bank contacts affected customers"),
+                            (self.sbi, "Cyberattack hits India's top lender State Bank of India")):
+            self.assertTrue(keep(title)[0], title)
+
+    def test_left_out(self):
+        for keep, title in ((self.tcs, "RTNPOWER.NS (RTNPOWER) Share Price Today, Live Chart & News"),
+                            (self.tcs, "Tata Steel Limited (TATASTEEL.NS) Stock Price, News, Quote & History"),
+                            (self.tcs, "Xtranet Technologies Ltd (XTRANET) Share Price"),
+                            (self.rel, "Is Reliance (RS) Trading At A Premium Even After Record Earnings?"),
+                            (self.rel, "Reliance Worldwide Corporation (ASX:RWC) Share Price, Forecast & Analysis"),
+                            (self.rel, "Reliance Industries Limited (RIGD.IL) Stock Price, News, Quote & History"),
+                            (self.rel, "Reliance Power IPO in 2008 vs Jio Platforms IPO in 2026"),
+                            (self.rel, "Reliance Infrastructure Lower Circuit Today: Price, Data and Peers"),
+                            (self.rel, "Reliance stock hits all-time high at 433.93 USD"),
+                            (self.rel, "Earnings call transcript: Reliance tops Q3 2026 estimates on record sales"),
+                            (self.sbi, "The State Bank of Vietnam will continue to manage monetary policy flexibly"),
+                            (self.sbi, "State Bank of Pakistan's reserves rise by $19m")):
+            self.assertFalse(keep(title)[0], title)
+
+    def test_market_word_company(self):
+        bse = self.NW.headline_filter("BSE", "BSE Limited", set())
+        self.assertFalse(bse("HDFCBANK Share Price Today - HDFC Bank on NSE/BSE")[0])
+        self.assertFalse(bse("Asian Stock Markets Today: Nikkei 225 Rebounds While BSE SENSEX Fall")[0])
+        self.assertTrue(bse("BSE shares jump 6% after record September quarter profit")[0])
+        self.assertTrue(bse("BSE Ltd Q2 results: profit doubles")[0])

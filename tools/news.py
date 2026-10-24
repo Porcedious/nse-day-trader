@@ -32,7 +32,7 @@ import xml.etree.ElementTree as ET
 import _boot  # noqa: F401
 from ndt import net, quotes, upstox
 from ndt.clock import ist_of_ts, now_ist, parse_now
-from ndt.instruments import lookup
+from ndt.instruments import equity_list, lookup, universe
 from ndt.util import NDTError, data_path, read_json, state_path, write_json
 
 STATE = state_path("news.json")
@@ -76,8 +76,9 @@ def watch_list(a):
 
 
 def short_name(name, sym):
-    n = re.sub(r"\b(Limited|Ltd\.?|LTD|Pvt|Private|India|\(India\)|Industries|Services|Company|Co\.?)\b", "", name or "",
-               flags=re.I)
+    # "of India" stays: "State Bank of India", not "State Bank of" (which matches State Bank of Vietnam)
+    n = re.sub(r"\b(Limited|Ltd\.?|LTD|Pvt|Private|(?<!of )India|\(India\)|Industries|Services|Company|Co\.?)\b", "",
+               name or "", flags=re.I)
     n = re.sub(r"[^A-Za-z0-9& ]+", " ", n)
     n = re.sub(r"\s+", " ", n).strip()
     return n if len(n) >= 3 else sym
@@ -103,7 +104,75 @@ def nse_announcements(sym, days):
     return out
 
 
-def google_news(sym, name, hours):
+TICKER_WORDS = {"IPO", "FPO", "OFS", "QIP", "NCD", "GMP", "AGM", "EGM", "ESOP", "NFO", "ETF", "SME", "PSU", "MNC",
+                "NSE", "BSE", "SEBI", "RBI", "NCLT", "CCI", "US", "UK", "UAE", "EU", "AI", "EV", "IT", "PAT", "EBITDA",
+                "YOY", "QOQ", "CEO", "CFO", "MD", "GST", "FDI", "FII", "DII", "PLI", "UPI"}
+PAREN = re.compile(r"\(([^()]{1,30})\)")
+# a foreign company sharing the name: a USD price, a calendar quarter ("Q3 2026"; Indian results say Q2 FY27), "Inc"
+FOREIGN = re.compile(r"\bUSD\s?\d|\d\s?USD\b|\bQ[1-4] 20\d\d\b|\bInc\b|\bNYSE\b|\bNasdaq\b|\bFactSet\b")
+
+
+def initials(name):
+    """'Reliance Industries Limited' -> {'RIL', 'RI'}; 'State Bank of India' -> {'SBI'}: the short forms
+    headlines use. Only 3+ letters count as an alias."""
+    words = [w for w in re.findall(r"[A-Za-z]+", name or "") if w.lower() not in ("of", "and", "the")]
+    out = set()
+    if len(words) >= 2:
+        full = "".join(w[0] for w in words).upper()
+        out.add(full)
+        if words[-1].lower() in ("limited", "ltd"):
+            out.add(full[:-1])
+    return {x for x in out if len(x) >= 3}
+
+
+def other_listing(title, sym, aliases=()):
+    """The parenthetical in a headline that names ANOTHER listing, or None:
+    (ASX:RWC), (NYSE:X), (RIGD.IL), (TATASTEEL.NS), (RS), (RTNPOWER). (NSE:TCS), (TCS), (RIL), (IPO), (Q2 FY27) pass."""
+    for m in PAREN.finditer(title or ""):
+        inner = m.group(1).strip()
+        if " " in inner.replace(": ", ":") or inner != inner.upper() or not re.search(r"[A-Z]", inner):
+            continue
+        exch, _, tick = inner.replace(" ", "").rpartition(":")
+        base = re.sub(r"\.[A-Z]{1,3}$", "", tick)
+        if exch and exch not in ("NSE", "BSE"):
+            return inner
+        if base == sym or base in aliases or base in TICKER_WORDS or re.match(r"^(FY|Q[1-4]|H[12])\d*$", base):
+            continue
+        return inner
+    return None
+
+
+def headline_filter(sym, name, universe_names):
+    """-> keep(title) for Google headlines: it must name this company (short name, symbol or initials) and must
+    not be about another listing (a foreign ticker, or another NSE company with a longer name that contains this
+    one: 'Reliance Power' under RELIANCE)."""
+    short = short_name(name, sym)
+    aliases = initials(name)
+    words = [re.compile(r"(?<![A-Za-z0-9])%s(?![A-Za-z0-9])" % re.escape(w), 0 if w.isupper() else re.I)
+             for w in [short, sym] + sorted(aliases)]
+    if sym in TICKER_WORDS or short.upper() in TICKER_WORDS:
+        # BSE Ltd: "BSE" alone is in every market headline ("BSE Sensex", "NSE/BSE"); ask for the company
+        words = [re.compile(r"(?<![A-Za-z0-9/])%s(?:'s)? (?:Ltd|Limited|share|shares|stock|stocks)\b" % re.escape(sym))]
+    rivals = sorted({n for n in universe_names if n != short and n.lower().startswith(short.lower() + " ")})
+    full = re.sub(r"\s+", " ", re.sub(r"\b(Limited|Ltd\.?)\b", "", name or "", flags=re.I)).strip()
+
+    def keep(title):
+        if not any(w.search(title) for w in words):
+            return False, "does not name %s" % sym
+        o = other_listing(title, sym, aliases)
+        if o:
+            return False, "about another listing (%s)" % o
+        f = FOREIGN.search(title)
+        if f:
+            return False, "looks like a foreign company (%s)" % f.group(0)
+        hit = next((r for r in rivals if re.search(r"(?<![A-Za-z])%s(?![A-Za-z])" % re.escape(r), title, re.I)), None)
+        if hit and not (full and full.lower() in title.lower()) and not re.search(r"\b%s\b" % re.escape(sym), title):
+            return False, "about %s" % hit
+        return True, ""
+    return keep
+
+
+def google_news(sym, name, hours, keep=None, dropped=None):
     q = '"%s" (share OR stock OR shares) when:%dd' % (short_name(name, sym), max(1, (hours + 23) // 24))
     url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q, "hl": "en-IN", "gl": "IN", "ceid": "IN:en"})
     raw = net.get(url, {"Accept": "application/rss+xml, application/xml"})
@@ -117,6 +186,12 @@ def google_news(sym, name, hours):
         src = (it.findtext("source") or "").strip()
         if src and title.endswith(" - " + src):
             title = title[:-len(src) - 3]
+        if keep:
+            ok, why = keep(title)
+            if not ok:
+                if dropped is not None:
+                    dropped.append((sym, title, why))
+                continue
         try:
             d = email.utils.parsedate_to_datetime(it.findtext("pubDate") or "")
             t = ist_of_ts(d.timestamp())
@@ -205,8 +280,13 @@ def main():
             rows[s] = lookup(s, need_intraday=False)
         except NDTError as e:
             errors.append(str(e))
-    items = []
+    items, dropped = [], []
     days = max(1, (a.hours + 23) // 24)
+    try:       # every NSE-listed company (not only the EQ universe), to spot "Reliance Infrastructure" under RELIANCE
+        names = {short_name(e.get("name"), e.get("symbol")) for e in (equity_list() or {}).values()}
+        names |= {short_name(r.get("name"), k) for k, r in universe().items()}
+    except NDTError:
+        names = set()
     for s, r in rows.items():
         if not a.no_nse:
             try:
@@ -215,7 +295,7 @@ def main():
                 errors.append("NSE filings for %s: %s" % (s, e))
         if not a.no_google:
             try:
-                items += google_news(s, r.get("name"), a.hours)
+                items += google_news(s, r.get("name"), a.hours, headline_filter(s, r.get("name"), names), dropped)
             except NDTError as e:
                 errors.append("Google News for %s: %s" % (s, e))
     if upstox.has_token() and rows:
@@ -262,7 +342,9 @@ def main():
                          "moves": moves, "events": events, "items": sorted(doc_items, key=lambda i: i["time"] or "",
                                                                            reverse=True), "errors": errors})
     if a.json:
-        print(json.dumps({"moves": moves, "events": events, "items": shown, "errors": errors}, indent=2, default=str))
+        print(json.dumps({"moves": moves, "events": events, "items": shown, "errors": errors,
+                          "left_out": [{"symbol": d[0], "title": d[1], "why": d[2]} for d in dropped]},
+                         indent=2, default=str))
         return 0 if shown else 1
     for m in moves:
         print("%-12s %10.2f %+6.2f%% vs previous close %.2f  [%s%s]%s" % (
@@ -281,6 +363,9 @@ def main():
         print("%s %s IST  %-12s %-14s %s" % ("!" if it.get("important") else " ", when, it["symbol"], it["source"][:14],
                                              it["title"][:160]))
         print("      %s%s" % (("tags: " + ", ".join(it["tags"]) + "  ") if it["tags"] else "", it.get("link") or ""))
+    if dropped:
+        print("Left out %d Google headline(s) that did not name the company or were about another listing "
+              "(--json shows them)." % len(dropped))
     for e in errors:
         print("note: %s" % e)
     print("Checked %s IST. Headlines are leads, not facts: open the filing or story before acting. Not financial advice."

@@ -619,3 +619,19 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
 - 2026-10-24: **poppler cannot be installed**: Homebrew dropped Intel-Mac support (Tier 3, no bottles) and the source
   build fails in gobject-introspection (python3.15 without pip); cmake and other build deps were installed. Plan for
   `ipo.py rhp`: extract PDF text with macOS PDFKit via a small Swift script (Xcode 26.5 present), no new install.
+- 2026-10-24 (step 1, fix): **news.py attached other companies' headlines to a stock.** For RELIANCE, TCS and SBIN
+  over 72 h, Google News returned "RTNPOWER/Xtranet/Tata Steel share price" pages under TCS, Reliance Power,
+  Reliance Infrastructure, Reliance Worldwide (ASX) and the US Reliance Inc (RS) under RELIANCE, State Bank of
+  Vietnam/Pakistan under SBIN, and ~80 "NSE/BSE" lines under BSE Ltd. New `headline_filter()`: a headline must name
+  the company (short name, symbol, or initials alias RIL/TCS/SBI), and is left out when it carries another listing's
+  ticker ("(ASX:RWC)", "(RIGD.IL)", "(TATASTEEL.NS)", "(RS)"), names a longer NSE company name that contains this one
+  (full NSE equity list), or looks foreign (USD price, calendar "Q3 2026", Inc, NYSE, Nasdaq, FactSet). Market-word
+  names (BSE) need "BSE Ltd/shares/stock". `short_name()` keeps "of India". Counts are printed; `--json` lists what
+  was left out and why. NSE filings are never filtered. Known misses: "Reliance Comms", untagged US "Reliance: Q3
+  Earnings Snapshot". Tests: tests/test_step1_fixes.py (real titles).
+- 2026-10-24 (step 1, checked OK): NSE `corporate-announcements` HONOURS from_date/to_date (TCS 21-24 Oct: 0 rows, a
+  2-byte answer, vs 3,382 rows / 2.6 MB without dates); news.py already sends them (7.11 item closed). Real run on the
+  top-15 watchlist: 26 filings, 4 upcoming results (ADANIENT and CHOLAFIN 28 Oct, DIXON 30 Oct), 7 movers >= 3%.
+- 2026-10-24 (step 1, checked OK in the sandbox): alerts quote/add (from-plan, above, below, pct, at, opening-bell)/
+  list/check/reset: each rule rings once, plan-dated rules only on their day, M&M works. Limitation (not changed):
+  `alerts.py check --now <past>` compares with today's quote, which can be later than the pinned time.
