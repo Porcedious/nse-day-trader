@@ -725,3 +725,17 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   title, tags, important, tone, fetched) on each non-dry run (so tools/routine.py open builds it daily), and labels
   headline tone (+1 per positive, -1 per negative market word; a label only, untested). Past headlines cannot be
   fetched by date, so this archive is what a headline/tone experiment will use (EXP-4 note).
+- 2026-10-24 (EXP-1 and EXP-10, see EXPERIMENTS.md): the 40-session sealed sweep (2,084 forecasts) shows the Time
+  Machine's odds BEAT the earlier-days base rate in both halves (Brier 0.574/0.624, 0.588/0.619); default mode kept
+  (block6 / scale_or worse). EXP-10 calibration passed on held-out (Brier 0.579 < 0.588 raw < 0.619 base; 90% band
+  84% -> 90.5%): timemachine.py now prints "Calibrated (EXP-10 ...)" odds (0.8 x replays + 0.2 x base) and 1.25x-widened
+  bands next to the raw ones (doc["mc_calibrated"]); verdict and rules unchanged. Trades still lose after costs
+  (-0.19R; 1,912 of 2,084 had a "toward the stop" verdict, which was right).
+- 2026-10-24: **tools/ipo.py** built to spec 7.5 (list, detail, rhp, gmp, apply, status, allotment, listing) with
+  tests (tests/test_ipo.py on detail_JPL.json: consolidated 22.19x vs NSE-only 12.45x, one lot Rs 13,428, retail 14
+  lots, sHNI 15-74, bHNI 75+, T+3 dates 26/27/28-Oct, employee discount only for employees). Live: 4 upcoming IPOs
+  (EDELALTS 26-28 Oct ...), JPL/PARASHLTH closed, TONBO listed +65.7% open / +62.0% close vs Rs 700. The past list keeps
+  equity types EQ/BE/SME only (NSE also lists bonds/NCDs: N0, DEBT, Z9 ...) and listings within 30 days of the close.
+  Registrar allotment pages (KFin, MUFG Intime, Bigshare, Skyline, Cameo, Purva, Maashitla, NSE, BSE) checked
+  reachable 2026-10-24. Bugs caught in review before use: employee discount leaking into retail amounts, "Rs. 2,00,000"
+  parsed as 0.2, cross-references matched as RHP section headings.

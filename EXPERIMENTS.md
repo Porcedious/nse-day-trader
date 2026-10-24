@@ -165,3 +165,19 @@ from price patterns. Bands (default): 90% band 90.4-90.9% on development, 84.6-8
 45-47%. block6 is narrower and worse (81-82% held-out). Reliability (30 min default, held-out): almost every forecast
 sits at 40-60% up and 44% went up. Decision: no short-horizon direction forecast is shown as a prediction; the
 default mode's ranges are usable as risk estimates (slightly narrow: EXP-10 tests a widening factor).
+
+## EXP-1 result (sealed 2026-10-24 20:31, commit 6f6a096; checked 22:13): DEFAULT MODE KEPT; ODDS HAVE SKILL
+2,084 predictions, 39 sessions with triggers (F&O, 10:00; 23-Oct had none among F&O). Outcomes: target 504,
+stop 1,084, flat 496; -0.191R a trade after costs. Brier vs earlier-days baseline: first half default 0.574 / 0.624,
+second half 0.588 / 0.619 (block6 0.577 / 0.594, scale_or 0.633 / 0.620, both 0.635 / 0.622). Picked on the first
+half: default; it stays the default (no mode adopted). Bands (default): 90% band 89.4% / 84.1%, 50% band 50.9% /
+44.6%. Reliability of "stop first": 0-20% -> 32% actual, 20-40% -> 38%, 40-60% -> 52%, 60-80% -> 58%: overconfident at
+the extremes (EXP-10). Verdict groups: strongly toward the stop -0.240R (1,124), leans toward the stop -0.108R (788),
+close to break-even -0.269R (159), toward the target +0.055R (13: too few).
+
+## EXP-10 result (run 2026-10-24 22:14): ADOPTED (display only)
+On development (split 2026-09-23): w = 0.8, k = 1.25. Held-out: Brier raw 0.5877, base rate 0.6185, calibrated
+0.5786 (below both); 90% band raw 84.1% -> calibrated 90.5% (inside 85-95%); 50% band calibrated 54.5%.
+Adopted as registered: the Time Machine prints calibrated odds (0.8 x replays + 0.2 x base rate; base = EXP-1's
+outcome mix, target 24.2% / stop 52.0% / flat 23.8%, 10:00 F&O triggers) and bands widened by k = 1.25 NEXT TO the raw
+numbers. The verdict and every trading rule are unchanged. Re-estimate w and k when new sealed sweeps exist.

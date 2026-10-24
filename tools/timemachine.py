@@ -83,6 +83,24 @@ Z95 = 1.96
 SCALE_MIN, SCALE_MAX = 0.5, 2.0
 
 
+# EXP-10 (EXPERIMENTS.md, adopted 2026-10-24): picked on development days of the sealed 40-session sweep, confirmed
+# on held-out days. Shown next to the raw numbers; the verdict does not use them.
+CALIBRATION = {"w": 0.8, "k": 1.25, "base": {"target": 0.242, "stop": 0.520, "neither": 0.238},
+               "source": "EXP-10: 2,084 sealed 10:00 forecasts on F&O stocks, 2026-08-26..2026-10-23"}
+
+
+def calibrated(mc, entry, cal=CALIBRATION):
+    """The raw replay odds pulled toward the base rate, and the bands at the end widened (in log terms) by k."""
+    w, k, b = cal["w"], cal["k"], cal["base"]
+    out = {"p_target": round(w * mc["p_target"] + (1 - w) * b["target"], 4),
+           "p_stop": round(w * mc["p_stop"] + (1 - w) * b["stop"], 4),
+           "p_neither": round(w * mc["p_neither"] + (1 - w) * b["neither"], 4), "w": w, "k": k, "source": cal["source"]}
+    band = (mc.get("bands") or [[mc["p5_close"], None, mc["median_close"], None, mc["p95_close"]]])[-1]
+    for name, q in (("p5", mc["p5_close"]), ("p25", band[1]), ("p75", band[3]), ("p95", mc["p95_close"])):
+        out[name] = round(entry * (q / entry) ** k, 2) if q else None
+    return out
+
+
 def wilson(k, n, z=Z95):
     """Wilson score interval for k successes in n trials -> (low, high), or None for n = 0."""
     if n <= 0:
@@ -471,10 +489,11 @@ def run(a):
         history = {"sessions": len(sessions), "triggered": 0, "rule": None, "trades": [],
                    "note": "skipped: the history replay knows the opening-range breakout (orb) only"}
     evidence = evidence_view(mc, nv, history)
+    cal = calibrated(mc, plan["entry"])
     doc = {"created_by": "nse-timemachine", "created_at": now.strftime("%Y-%m-%d %H:%M:%S IST"), "source": src,
            "data": {"symbol": plan["symbol"], "interval": "5m", "short_sessions_left_out": short,
                     "data_time": data_time.strftime("%Y-%m-%d %H:%M") if data_time else None},
-           "plan": plan, "mc": {k2: v for k2, v in mc.items() if not k2.startswith("_")}, "net": nv,
+           "plan": plan, "mc": {k2: v for k2, v in mc.items() if not k2.startswith("_")}, "mc_calibrated": cal, "net": nv,
            "history": history, "evidence": evidence, "verdict": verdict(mc, nv, u12, evidence),
            "verdict_notes": verdict_notes(mc, nv, u12),
            "warnings": warn,
@@ -490,6 +509,7 @@ def pc(x):
 
 def report(doc):
     p, m, h, nv = doc["plan"], doc["mc"], doc["history"], doc.get("net") or {}
+    c = doc.get("mc_calibrated")
     until = clock12(_t(int(m["until"][:2]) * 60 + int(m["until"][3:])))
     wd = datetime.date.fromisoformat(p["date"]).strftime("%A")
     lines = [
@@ -518,6 +538,10 @@ def report(doc):
         "",
         "  Price at %s: median %.2f, 90 %% of replays between %.2f and %.2f." % (until, m["median_close"],
                                                                               m["p5_close"], m["p95_close"]),
+        ("  Calibrated (EXP-10: %.0f%% replays + %.0f%% base rate; bands widened x%.2f): target first %s, stop first %s, "
+         "neither %s; 90 %% range %.2f to %.2f." % (100 * c["w"], 100 * (1 - c["w"]), c["k"], pc(c["p_target"]),
+                                                   pc(c["p_stop"]), pc(c["p_neither"]), c["p5"], c["p95"]))
+        if c else "",
         "  Average R before charges: %+.3f." % m["avg_R"],
     ]
     if nv.get("qty"):

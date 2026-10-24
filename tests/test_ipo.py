@@ -70,7 +70,12 @@ class Parse(unittest.TestCase):
 
 class Apply(unittest.TestCase):
     def setUp(self):
+        import contextlib
+        import io
         helpers.temp_journal(self)
+        quiet = contextlib.redirect_stdout(io.StringIO())
+        quiet.__enter__()
+        self.addCleanup(quiet.__exit__, None, None, None)
         orig = IP.nse_detail
         self.addCleanup(setattr, IP, "nse_detail", orig)
         IP.nse_detail = lambda sym: detail()

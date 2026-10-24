@@ -114,3 +114,28 @@ class Scaling(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Calibration(unittest.TestCase):
+    def test_pull_toward_base_and_widen(self):
+        mc = {"p_target": 0.10, "p_stop": 0.80, "p_neither": 0.10, "p5_close": 90.0, "p95_close": 110.0,
+              "median_close": 100.0, "bands": [[90.0, 97.0, 100.0, 103.0, 110.0]]}
+        c = TM.calibrated(mc, 100.0)
+        self.assertAlmostEqual(c["p_target"], 0.8 * 0.10 + 0.2 * 0.242, places=4)
+        self.assertAlmostEqual(c["p_stop"], 0.8 * 0.80 + 0.2 * 0.520, places=4)
+        self.assertAlmostEqual(c["p_target"] + c["p_stop"] + c["p_neither"], 1.0, places=3)
+        self.assertLess(c["p5"], 90.0)
+        self.assertGreater(c["p95"], 110.0)
+        self.assertAlmostEqual(c["p95"], round(100 * 1.1 ** 1.25, 2))
+
+    def test_shown_in_the_report(self):
+        helpers.use_universe([helpers.urow("RELIANCE", 0.10)])
+        self.addCleanup(helpers.reset_globals)
+        cfg = helpers.base_cfg()
+        orig = TM.load_config
+        self.addCleanup(setattr, TM, "load_config", orig)
+        TM.load_config = lambda: dict(cfg)
+        doc = TM.run(tm_args())
+        self.assertIn("mc_calibrated", doc)
+        self.assertIn("Calibrated (EXP-10", "\n".join(TM.report(doc)))
+        self.assertEqual(doc["mc"]["p_target"], BASE_MC["p_target"])     # the raw numbers are unchanged
