@@ -172,3 +172,16 @@ class HeadlineFilter(unittest.TestCase):
         self.assertFalse(bse("Asian Stock Markets Today: Nikkei 225 Rebounds While BSE SENSEX Fall")[0])
         self.assertTrue(bse("BSE shares jump 6% after record September quarter profit")[0])
         self.assertTrue(bse("BSE Ltd Q2 results: profit doubles")[0])
+
+
+class EpsShareCount(unittest.TestCase):
+    def test_bonus_flagged(self):
+        q = [{"quarter_end": "2025-09-30", "profit": 196.1e9, "eps_diluted": 12.71},
+             {"quarter_end": "2025-06-30", "profit": 170.9e9, "eps_diluted": 21.12}]
+        self.assertIn("2025-06-30 -> 2025-09-30", RS.share_count_shift(q))
+
+    def test_steady_count_quiet(self):
+        q = [{"quarter_end": "2026-09-30", "profit": 138.84e9, "eps_diluted": 38.37},
+             {"quarter_end": "2026-06-30", "profit": 133.49e9, "eps_diluted": 36.90},
+             {"quarter_end": "2026-03-31", "profit": None, "eps_diluted": 37.92}]
+        self.assertIsNone(RS.share_count_shift(q))

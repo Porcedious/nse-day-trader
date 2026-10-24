@@ -635,3 +635,10 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
 - 2026-10-24 (step 1, checked OK in the sandbox): alerts quote/add (from-plan, above, below, pct, at, opening-bell)/
   list/check/reset: each rule rings once, plan-dated rules only on their day, M&M works. Limitation (not changed):
   `alerts.py check --now <past>` compares with today's quote, which can be later than the pinned time.
+- 2026-10-24 (step 1, checked OK + fix): results.py TCS Q2 FY27 consolidated: revenue 73,188 cr, profit attributable
+  13,884 cr (13,934 is total PAT incl. minority; decision 14 uses owners), EPS 38.37: matches. HDFCBANK labels revenue
+  as InterestEarned. Pagination: NSE returns all rows up to 20 (size 20, page -1; TCS/HDFCBANK totalCount 14 since the
+  Mar-2025 quarter); page=2 is empty; filings() already stops at totalCount and on repeated rows, so it is safe when a
+  company passes 20 filings (page param still untested then). **Fix:** EPS is not adjusted for bonuses/splits
+  (HDFCBANK 1:1 bonus, ex 26-Aug-2025: EPS 21.12 -> 12.71 while profit rose); new `share_count_shift()` notes when
+  profit/EPS moves > 1.25x between quarters ("compare profit, not EPS"). Tests: tests/test_step1_fixes.py.

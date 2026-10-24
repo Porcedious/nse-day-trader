@@ -211,7 +211,24 @@ def analyse(sym, quarters=6, consolidated=True):
     out = out[:quarters]
     if out and out[0].get("revenue_tag") and out[0]["revenue_tag"] != "RevenueFromOperations":
         notes.append("revenue here is %s (a bank or NBFC files interest income, not plain revenue)" % out[0]["revenue_tag"])
+    shift = share_count_shift(out)
+    if shift:
+        notes.append(shift)
     return {"symbol": sym, "nature": nat, "quarters": out, "notes": notes, "source": "NSE integrated filings (XBRL)"}
+
+
+def share_count_shift(quarters, limit=1.25):
+    """A warning when profit / EPS (the implied share count) moves by more than `limit` between quarters:
+    a bonus, split or big issue makes EPS incomparable across that line (HDFCBANK 1:1 bonus, Aug 2025)."""
+    pts = [(q["quarter_end"], q["profit"] / q["eps_diluted"]) for q in quarters
+           if q.get("profit") and q.get("eps_diluted") and q["eps_diluted"] > 0 and q["profit"] > 0]
+    for (newer, a), (older, b) in zip(pts, pts[1:]):
+        r = a / b
+        if r > limit or r < 1 / limit:
+            return ("EPS is not comparable across %s -> %s: the share count implied by profit / EPS changed about "
+                    "%.2fx (a bonus, split or new shares). Compare profit, not EPS, across that line."
+                    % (older, newer, r))
+    return None
 
 
 def _shift_quarter(d, n):
