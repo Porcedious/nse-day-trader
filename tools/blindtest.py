@@ -4,6 +4,13 @@
     python3 tools/blindtest.py predict --date 2026-10-23 --at 10:00     # -> data/blindtest/2026-10-23-1000.json
     git add data/blindtest && git commit -m "sealed predictions"          # (data/ is ignored: use -f) proves the order
     python3 tools/blindtest.py check --date 2026-10-23 --at 10:00       # -> ...-1000-check.json and a report
+    python3 tools/blindtest.py sweep --at 10:00          # every testable past session, F&O stocks, 4 Time Machine modes
+    python3 tools/blindtest.py sweep-check --at 10:00    # after committing the sealed sweep: calibration and halves
+
+sweep scores the Time Machine's default mode and three PRE-REGISTERED modes (block bootstrap of 6 bars, range
+scaling, both) on the same sealed triggers. sweep-check picks the best mode on the FIRST half of the days only and
+reports how it did on the SECOND half (which played no part in picking): a mode is worth adopting only if it beats
+the default there. Its Brier baseline uses the outcome mix of EARLIER days only.
 
 predict uses ONLY what existed at the cutoff:
   liquidity  NSE's official bhavcopy of the PREVIOUS session (sec_bhavdata_full_DDMMYYYY.csv): close >= Rs 50 and
@@ -97,19 +104,38 @@ def news_before(sym, name, cutoff, names):
             for i in sorted(items, key=lambda i: i["time"], reverse=True)[:12]]
 
 
-def forecast(sym, day, cutoff, closed_today, trig, orr, tick, cfg, replays=10000, seed=19):
-    """Plan + Time Machine numbers from data known at the cutoff."""
+VARIANTS = (("default", 0, False), ("block6", 6, False), ("scale_or", 0, True), ("block6+scale_or", 6, True))
+
+
+def forecast(sym, day, cutoff, closed_today, trig, orr, tick, cfg, replays=10000, seed=19, raw=None, variants=None):
+    """Plan + Time Machine numbers from data known at the cutoff. variants: extra pre-registered Time Machine
+    modes, each -> {p_target, p_stop, p_neither, p_green, p5, p25, median, p75, p95}."""
     plan = EX.compute(trig["price"], tick, "or_mid", None, "r", 2.0, orr["high"], orr["low"])
     flat = parse_hhmm(cfg.get("flat_by") or "15:05", "flat_by")
     last = (flat.hour * 60 + flat.minute - (OPEN.hour * 60 + OPEN.minute)) // 5 - 1
     k = trig["bar_index"]
-    raw = yahoo.chart(sym, "60d", "5m")["bars"]
+    raw = raw if raw is not None else yahoo.chart(sym, "60d", "5m")["bars"]
     sessions, _ = B.full_sessions(raw, day, last)                 # strictly before the day
     if len(sessions) < TM.MIN_SESSIONS:
         raise NDTError("only %d complete past sessions" % len(sessions))
     pool = TM.build_pool(sessions, last)
     mc = TM.simulate(pool, plan["entry"], plan["stop"], plan["target"], k, last, replays, seed, 2)
     mc["pool_sessions"] = len(sessions)
+    extra = {}
+    entry_day_all = {b["slot"]: b for b in closed_today}
+    for name, block, scale in variants or ():
+        vp = pool
+        if scale:
+            try:
+                f, _, _, _ = TM.or_scale(sessions, entry_day_all, 3)
+            except NDTError:
+                continue
+            vp = TM.scale_pool(pool, f)
+        v = TM.simulate(vp, plan["entry"], plan["stop"], plan["target"], k, last, replays, seed, 2, block)
+        vb = v["bands"][-1]
+        extra[name] = {"p_target": v["p_target"], "p_stop": v["p_stop"], "p_neither": v["p_neither"],
+                       "p_green": v["p_green"], "p5": v["p5_close"], "p25": vb[1], "median": v["median_close"],
+                       "p75": vb[3], "p95": v["p95_close"]}
     p = {"entry": plan["entry"], "stop": plan["stop"], "target": plan["target"], "setup": "orb", "or_minutes": 15,
          "stop_rule": "or_mid", "target_r": 2.0}
     nv = TM.net_view(mc, p, cfg, tick)
@@ -124,7 +150,8 @@ def forecast(sym, day, cutoff, closed_today, trig, orr, tick, cfg, replays=10000
             "break_even_share": (nv or {}).get("break_even_share"), "qty": (nv or {}).get("qty"),
             "verdict": TM.verdict(mc, nv, clock12(flat), ev), "evidence_enough": ev.get("enough"),
             "history": {k2: hist.get(k2) for k2 in ("sessions", "triggered", "target", "stop", "close", "avg_R")},
-            "pool": "%d sessions %s to %s" % (len(sessions), sessions[0][0], sessions[-1][0])}
+            "pool": "%d sessions %s to %s" % (len(sessions), sessions[0][0], sessions[-1][0]),
+            "lean": round(TM.lean(mc, nv)[0], 4) if TM.lean(mc, nv) else None, "variants": extra}
 
 
 def canonical(doc):
@@ -301,9 +328,219 @@ def cmd_check(a):
     return 0
 
 
+# ---------------------------------------------------------------- many days
+
+def sweep_path(first, last, at, check=False):
+    return os.path.join(OUT, "sweep-%s-%s-%s%s.json" % (first, last, at.strftime("%H%M"), "-check" if check else ""))
+
+
+def cmd_sweep(a):
+    """Blind predictions for every testable past session (F&O stocks, cached bars), sealed in one file."""
+    import backtest as BT
+    cfg = load_config()
+    at = parse_hhmm(a.at, "--at")
+    real = now_ist()
+    u = universe()
+    syms = sorted(s for s, r in u.items() if r["fno"])[:a.limit or None]
+    raws = {}
+    for i, sym in enumerate(syms):
+        try:
+            raws[sym] = BT.fetch(sym, "60d", "5m", real)
+        except NDTError:
+            continue
+    days = sorted({b["t"].date() for r in raws.values() for b in r})
+    days = [d for d in days if session(d) and session(d)["kind"] == "regular" and
+            datetime.datetime.combine(d, session(d)["close"]) + datetime.timedelta(minutes=15) <= real]
+    days = [d for d in days if sum(1 for x in days if x < d) >= TM.MIN_SESSIONS]
+    if a.from_date:
+        days = [d for d in days if d.isoformat() >= a.from_date]
+    if a.to_date:
+        days = [d for d in days if d.isoformat() <= a.to_date]
+    if not days:
+        raise NDTError("no testable sessions (each needs %d complete sessions before it)" % TM.MIN_SESSIONS)
+    print("Sweep: %d sessions (%s to %s) x %d F&O stocks at %s IST..." % (len(days), days[0], days[-1], len(raws),
+                                                                          at.strftime("%H:%M")), file=sys.stderr)
+    preds, skipped = [], {}
+    for d in days:
+        cutoff = datetime.datetime.combine(d, at)
+        prev = prev_trading_day(d)
+        try:
+            bhav = bhavcopy(prev)
+        except NDTError as e:
+            skipped[d.isoformat()] = "no bhavcopy for %s: %s" % (prev, e)
+            continue
+        n_day = 0
+        for sym, raw in raws.items():
+            b = bhav.get(sym)
+            if not b or b["close"] < MIN_PRICE or b["turnover"] < MIN_TURNOVER:
+                continue
+            closed, _ = B.session_slice(raw, d, "5m", cutoff)
+            closed = upto(closed, cutoff)
+            doc = {"symbol": sym, "source": "yahoo", "bars": closed, "forming": None, "notes": [], "prev_close": None,
+                   "data_time": None}
+            res = EN.evaluate(doc, cutoff, setup="orb", or_minutes=15, interval="5m", cfg=cfg)
+            if res["status"] != "triggered":
+                continue
+            try:
+                fc = forecast(sym, d, cutoff, closed, res["trigger"], res["opening_range"], float(u[sym]["tick"]), cfg,
+                              a.replays, 19, raw, VARIANTS[1:])
+            except NDTError as e:
+                skipped["%s %s" % (d, sym)] = str(e)
+                continue
+            preds.append({"day": d.isoformat(), "symbol": sym, "trigger": res["trigger"],
+                          "opening_range": res["opening_range"], "last_bar_used": str(max(x["end"] for x in closed)),
+                          "forecast": fc})
+            n_day += 1
+        print("  %s: %d triggers by %s" % (d, n_day, at.strftime("%H:%M")), file=sys.stderr)
+    doc = {"kind": "blind sweep", "cutoff_hhmm": at.strftime("%H:%M"), "created_real_ist": real.strftime("%Y-%m-%d %H:%M:%S"),
+           "stocks": "F&O (%d), liquid by the previous session's bhavcopy" % len(raws), "replays": a.replays,
+           "variants": [v[0] for v in VARIANTS], "days": [d.isoformat() for d in days], "skipped": skipped,
+           "predictions": preds}
+    doc["sha256"] = hashlib.sha256(canonical(doc)).hexdigest()
+    path = sweep_path(days[0], days[-1], at)
+    if os.path.exists(path) and not a.force:
+        raise NDTError("%s exists: a sealed sweep is never overwritten" % os.path.relpath(path))
+    write_json(path, doc)
+    print("Sealed %s: %d predictions over %d sessions (sha256 %s). Commit it, then sweep-check." % (
+        os.path.relpath(path), len(preds), len(days), doc["sha256"][:16]))
+    return 0
+
+
+def _probs(f, name):
+    v = f if name == "default" else (f.get("variants") or {}).get(name)
+    if not v:
+        return None
+    return {"target": v["p_target"], "stop": v["p_stop"], "flat": v["p_neither"], "p5": v["p5"], "p25": v["p25"],
+            "median": v["median"], "p75": v["p75"], "p95": v["p95"]}
+
+
+def score(rows, name, baseline):
+    """Brier (3 outcomes) vs the rolling baseline, band coverage and a reliability table, for one variant."""
+    br, bb, in50, in90, n = 0.0, 0.0, 0, 0, 0
+    rel = {}
+    for r in rows:
+        pr = _probs(r["forecast"], name)
+        if not pr or r["outcome"] not in ("target", "stop", "flat") or r["day"] not in baseline:
+            continue
+        n += 1
+        br += sum((pr[c] - (1.0 if r["outcome"] == c else 0.0)) ** 2 for c in ("target", "stop", "flat"))
+        bb += sum((baseline[r["day"]][c] - (1.0 if r["outcome"] == c else 0.0)) ** 2 for c in ("target", "stop", "flat"))
+        if r["price_at_flat"] is not None:
+            in50 += pr["p25"] <= r["price_at_flat"] <= pr["p75"]
+            in90 += pr["p5"] <= r["price_at_flat"] <= pr["p95"]
+        b = min(4, int(pr["stop"] * 5))
+        e = rel.setdefault(b, [0, 0.0, 0])
+        e[0] += 1
+        e[1] += pr["stop"]
+        e[2] += r["outcome"] == "stop"
+    if not n:
+        return None
+    return {"variant": name, "n": n, "brier": round(br / n, 4), "brier_baseline": round(bb / n, 4),
+            "in50": round(in50 / float(n), 3), "in90": round(in90 / float(n), 3),
+            "reliability_stop": [{"bin": "%d-%d%%" % (20 * k, 20 * k + 20), "n": v[0], "predicted": round(v[1] / v[0], 3),
+                                  "actual": round(v[2] / float(v[0]), 3)} for k, v in sorted(rel.items())]}
+
+
+def cmd_sweep_check(a):
+    import backtest as BT
+    cfg = load_config()
+    at = parse_hhmm(a.at, "--at")
+    files = sorted(f for f in os.listdir(OUT) if f.startswith("sweep-") and f.endswith("-%s.json" % at.strftime("%H%M")))
+    if not files:
+        raise NDTError("no sealed sweep for %s: run sweep first" % at.strftime("%H:%M"))
+    doc = read_json(os.path.join(OUT, files[-1]), "sweep")
+    if hashlib.sha256(canonical(doc)).hexdigest() != doc.get("sha256"):
+        raise NDTError("the sealed sweep was edited after sealing (sha256 does not match): no check")
+    u = universe()
+    real = now_ist()
+    rows = []
+    for p in doc["predictions"]:
+        d = datetime.date.fromisoformat(p["day"])
+        raw = BT.fetch(p["symbol"], "60d", "5m", datetime.datetime.strptime(doc["created_real_ist"], "%Y-%m-%d %H:%M:%S"))
+        closed, _ = B.session_slice(raw, d, "5m", datetime.datetime.combine(d, session(d)["close"]))
+        t = p["trigger"]
+        st = {"date": d, "entry": t["price"], "trigger_end": parse_hhmm(t["close_time"]),
+              "or_high": p["opening_range"]["high"], "or_low": p["opening_range"]["low"], "interval": "5m"}
+        m, _ = G.grade_intraday(st, closed, float(u[p["symbol"]]["tick"]), cfg)
+        fb = parse_hhmm(p["forecast"]["flat_by"])
+        rows.append(dict(p, outcome=(m or {}).get("outcome"), r_net=(m or {}).get("r_net"),
+                         pnl_net=(m or {}).get("pnl_net"),
+                         price_at_flat=next((b["c"] for b in closed if b["end"].time() == fb), None)))
+    days = sorted({r["day"] for r in rows})
+    baseline, seen = {}, {"target": 0, "stop": 0, "flat": 0}
+    for d in days:                                   # base rates from EARLIER days only: no look-ahead
+        tot = sum(seen.values())
+        if tot >= 30:
+            baseline[d] = {c: seen[c] / float(tot) for c in seen}
+        for r in rows:
+            if r["day"] == d and r["outcome"] in seen:
+                seen[r["outcome"]] += 1
+    mid = days[len(days) // 2]
+    halves = {"first": [r for r in rows if r["day"] < mid], "second": [r for r in rows if r["day"] >= mid]}
+    table = {h: [x for x in (score(rs, v, baseline) for v in doc["variants"]) if x] for h, rs in
+             dict(halves, all=rows).items()}
+    first = sorted(table["first"], key=lambda x: x["brier"])
+    pick = first[0]["variant"] if first else None
+    second = {x["variant"]: x for x in table["second"]}
+    verdict_groups = {}
+    for r in rows:
+        lean = r["forecast"].get("lean")
+        if lean is None or r["r_net"] is None:
+            continue
+        g = "strongly toward the stop" if lean <= -0.15 else "leans toward the stop" if lean <= -0.05 else \
+            "close to break-even" if lean < 0.05 else "leans/strongly toward the target"
+        verdict_groups.setdefault(g, []).append(r["r_net"])
+    out = {"kind": "blind sweep check", "sweep": files[-1], "prediction_sha256": doc["sha256"],
+           "checked_real_ist": real.strftime("%Y-%m-%d %H:%M"), "days": len(days), "trades": len(rows),
+           "outcomes": {c: sum(1 for r in rows if r["outcome"] == c) for c in ("target", "stop", "flat")},
+           "avg_r_net": round(sum(r["r_net"] for r in rows if r["r_net"] is not None) /
+                              max(1, sum(1 for r in rows if r["r_net"] is not None)), 3),
+           "pnl_net": round(sum(r["pnl_net"] or 0 for r in rows), 2), "scores": table,
+           "picked_on_first_half": pick, "pick_in_second_half": second.get(pick), "default_in_second_half": second.get("default"),
+           "by_verdict": {g: {"n": len(v), "avg_r_net": round(sum(v) / len(v), 3)} for g, v in verdict_groups.items()},
+           "rows": rows}
+    write_json(os.path.join(OUT, files[-1].replace(".json", "-check.json")), out)
+    print("Blind sweep check: %s (sealed sha256 %s, verified). %d sessions, %d trades predicted at %s IST." % (
+        files[-1], doc["sha256"][:16], len(days), len(rows), at.strftime("%H:%M")))
+    o = out["outcomes"]
+    print("Outcomes: target %d, stop %d, flat %d. Average %+.3fR a trade after costs; %s in all at your max-loss size." % (
+        o["target"], o["stop"], o["flat"], out["avg_r_net"], inr(out["pnl_net"], sign=True)))
+    print("\nForecast quality (Brier: lower is better; baseline = base rates of EARLIER days only; bands should hold "
+          "about 50% and 90%):")
+    for h in ("first", "second", "all"):
+        for x in table[h]:
+            print("  %-6s %-16s n=%-4d Brier %.3f vs baseline %.3f   50%% band %4.1f%%   90%% band %4.1f%%" % (
+                h, x["variant"], x["n"], x["brier"], x["brier_baseline"], 100 * x["in50"], 100 * x["in90"]))
+    if pick:
+        ps, ds = second.get(pick), second.get("default")
+        print("\nPicked on the FIRST half: %s. On the SECOND half (not used to pick): Brier %.3f vs default %.3f, "
+              "baseline %.3f." % (pick, ps["brier"], ds["brier"], ps["brier_baseline"]))
+    rs = next((x for x in table["all"] if x["variant"] == "default"), None)
+    if rs:
+        print("Reliability of 'stop first' (default): " + "; ".join(
+            "%s predicted %.0f%% -> actual %.0f%% (n=%d)" % (b["bin"], 100 * b["predicted"], 100 * b["actual"], b["n"])
+            for b in rs["reliability_stop"]))
+    print("Does the verdict help? Average R after costs by the Time Machine's verdict at 10:00:")
+    for g in ("strongly toward the stop", "leans toward the stop", "close to break-even", "leans/strongly toward the target"):
+        v = out["by_verdict"].get(g)
+        if v:
+            print("  %-34s n=%-4d %+.3fR" % (g, v["n"], v["avg_r_net"]))
+    print(DISCLAIMER)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
+    p = sub.add_parser("sweep", help="blind predictions for every testable past session (F&O stocks)")
+    p.add_argument("--at", default="10:00")
+    p.add_argument("--from", dest="from_date")
+    p.add_argument("--to", dest="to_date")
+    p.add_argument("--replays", type=int, default=4000)
+    p.add_argument("--limit", type=int, default=0)
+    p.add_argument("--force", action="store_true")
+    p = sub.add_parser("sweep-check")
+    p.add_argument("--at", default="10:00")
     for name in ("predict", "check"):
         p = sub.add_parser(name)
         p.add_argument("--date", required=True)
@@ -315,7 +552,7 @@ def main():
     if not a.cmd:
         ap.print_help()
         return 1
-    return {"predict": cmd_predict, "check": cmd_check}[a.cmd](a)
+    return {"predict": cmd_predict, "check": cmd_check, "sweep": cmd_sweep, "sweep-check": cmd_sweep_check}[a.cmd](a)
 
 
 if __name__ == "__main__":
