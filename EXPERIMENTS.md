@@ -53,3 +53,19 @@ Data: Yahoo 5-minute bars, 2026-07-29..2026-10-23 (60 sessions), 213 F&O stocks 
 - Decision: a news rule (prefer or avoid) is proposed only if the difference holds in both halves with
   non-overlapping 95% intervals. Headlines (not filings) cannot be rebuilt for past dates; they are archived daily
   from 2026-10-26 (data/news/archive) and tested when 30+ sessions exist.
+
+---
+
+# Results (appended after each run; the registrations above were not edited)
+
+## EXP-3 result (run 2026-10-24 19:50, tools/experiments.py exp3): REJECTED
+6,566 triggers, split 2026-09-09. Average R after costs, development / held-out:
+current plan -0.269 / -0.249; exit 15 min -0.223 / -0.205; 30 min -0.247 / -0.203; 60 min -0.259 / -0.221.
+Every short hold is negative after costs in both halves (intervals all below zero). A short hold still pays the full
+round trip on a smaller move. The current plan stays.
+
+## EXP-4 result (run 2026-10-24 19:55, tools/experiments.py exp4): NO NEWS RULE
+1,764 of 6,566 triggers had an NSE filing in the 24 h before the trigger (376 important). Development / held-out:
+no filing -0.268 / -0.246 (n 2,342 / 2,454); any filing -0.272 / -0.258 (908 / 853); important -0.277 / -0.247
+(220 / 156). No difference in either half. Company filings alone do not change a long breakout's odds here.
+Not tested yet: headline tone (no past archive; daily archive from 2026-10-26).

@@ -711,3 +711,13 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   a company: the full name, an unambiguous market word (IPO, NSE, results, Q2, dividend...) within three words, or
   shares/stock/revenue within two. Left out: "Gillette College board...", "Gillette City Council shares updates",
   "Bata Shoe Museum". Tests in tests/test_step1_fixes.py (102 tests).
+- 2026-10-24: **EXPERIMENTS.md** pre-registers every test (hypothesis, development = earlier half / held-out = later
+  half, decision rule) before it runs (commit a9e8b02), and results are appended below, never edited.
+  **tools/experiments.py** runs EXP-3 (short holds 15/30/60 min after a breakout: REJECTED, all -0.20..-0.26R after
+  costs) and EXP-4 (NSE filing in the 24 h before the trigger: NO RULE, same -0.25..-0.28R with or without news).
+- 2026-10-24: **poppler replacement: tools/pdftext.swift** (macOS PDFKit for text pages + Vision OCR for image-only
+  pages, English, numbers not "corrected"; compile once: `swiftc -O -o data/cache/bin/pdftext tools/pdftext.swift`,
+  6 minutes the first time on this Intel Mac). Tested on tests/fixtures/probe/nse_ratios_JPL.zip (scanned newspaper
+  ads, no text layer): OCR read the price band Rs 1,065-1,119, P/E 31.71x-33.31x vs peers 22.35x, anchor date
+  19-Oct-2026; fine print has OCR errors ("Fioor", "Equily"), so ipo.py must label OCR numbers "verify". 50 s per
+  5-page ad; text PDFs about 1 s.
