@@ -185,3 +185,29 @@ class EpsShareCount(unittest.TestCase):
              {"quarter_end": "2026-06-30", "profit": 133.49e9, "eps_diluted": 36.90},
              {"quarter_end": "2026-03-31", "profit": None, "eps_diluted": 37.92}]
         self.assertIsNone(RS.share_count_shift(q))
+
+
+class Deals(unittest.TestCase):
+    def rows(self, *spec):
+        return [{"kind": k, "date": "23-Oct-2026", "symbol": s, "client": c, "side": side, "qty": q}
+                for k, s, c, side, q in spec]
+
+    def test_round_trips(self):
+        import insider as IN
+        rows = IN.mark_round_trips(self.rows(
+            ("bulk", "PCJEWELLER", "JUMP TRADING", "BUY", 139428444), ("bulk", "PCJEWELLER", "JUMP  trading", "SELL", 139428444),
+            ("bulk", "PCJEWELLER", "HRTI", "BUY", 80995881), ("bulk", "PCJEWELLER", "HRTI", "SELL", 52793372),
+            ("bulk", "TONBO", "HDFC MUTUAL FUND", "BUY", 500000),
+            ("block", "GALLANTT", "SURYALAXMI", "BUY", 2651975), ("block", "GALLANTT", "GALLANTT INDUSTRY", "SELL", 2651975)))
+        self.assertEqual([r.get("round_trip") for r in rows], [True, True, False, False, None, None, None])
+        self.assertEqual(rows[2]["net_qty"], 28202509)
+        self.assertEqual(rows[0]["net_qty"], 0)
+
+    def test_sast_line(self):
+        import insider as IN
+        x = {"acqSaleType": "Sale", "acquirerName": "Shreyas Shibulal", "acquisitionMode": "Open Market",
+             "noOfShareSale": "1992860", "totSaleShare": "0.05", "noOfShareAft": "17937000", "totAftShare": "0.44",
+             "promoterType": "Y", "regType": "Reg29(2)", "timestamp": "19-Dec-2025 11:50"}
+        line = IN.sast_line(x)
+        for part in ("Sale", "1,992,860 sh (0.05%)", "Open Market", "holding after 0.44%", "promoter", "Reg29(2)"):
+            self.assertIn(part, line)

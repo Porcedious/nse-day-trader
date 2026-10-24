@@ -642,3 +642,12 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   company passes 20 filings (page param still untested then). **Fix:** EPS is not adjusted for bonuses/splits
   (HDFCBANK 1:1 bonus, ex 26-Aug-2025: EPS 21.12 -> 12.71 while profit rose); new `share_count_shift()` notes when
   profit/EPS moves > 1.25x between quarters ("compare profit, not EPS"). Tests: tests/test_step1_fixes.py.
+- 2026-10-24 (step 1, fix): **insider.py deals showed same-day round trips as deals.** 23-Oct: Graviton bought
+  14,230,798 and sold 14,404,126 SWIGGY; Jump Trading bought and sold exactly 139,428,444 PCJEWELLER. New
+  `mark_round_trips()`: per (date, symbol, client) with both sides, `net_qty` = bought - sold, and `round_trip` True when
+  |net| <= 10% of the bigger side. Round trips are flagged in the output and NOT logged as suggestions; a partly
+  offset pair (HRTI: net +28,202,509 sh) is shown with its net and kept. 50 of 23-Oct's large deals were round trips.
+  The 56 round-trip "deal" rows my first (pre-fix) run had logged today were set to status "skipped" with a note (not
+  deleted). Also: `pit` says "in the last N days" (INFY's newest PIT is 06-Apr-2026, outside 120 days; the date-range
+  query returns 0 rows and the symbol-only fallback works); `sast` prints readable lines (sale/acquisition, shares,
+  %, mode, holding after, promoter, regulation) instead of raw JSON. Tests: tests/test_step1_fixes.py.

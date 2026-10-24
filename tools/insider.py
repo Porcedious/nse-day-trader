@@ -17,6 +17,8 @@ Sources (www.nseindia.com, public):
          days. Shows who, their category, buy or sell, shares, value, how (market,
          off-market, ESOP...), the trade dates and the disclosure date.
   sast   /api/corporate-sast-reg29: holdings crossing 5% and changes of 2% after.
+A client that bought AND sold the same stock the same day is flagged "round trip"
+(market making, arbitrage) with its net shares, and not logged as a suggestion.
 
 These are PUBLIC disclosures, filed after the trade. They are not inside
 information and say what someone did, not what anyone will do next. An ESOP
@@ -35,6 +37,7 @@ from ndt.clock import now_ist
 from ndt.util import NDTError, crore, data_path, inr, read_json, write_json
 
 OUT = data_path("insider.json")
+ROUND_TRIP_NET = 0.10
 
 
 def _f(x):
@@ -54,7 +57,28 @@ def deals():
                          "name": x.get("name"), "client": x.get("clientName"), "side": (x.get("buySell") or "").upper() or None,
                          "qty": int(q) if q else None, "price": p, "value": round(q * p, 2) if (q and p) else None,
                          "remarks": x.get("remarks")})
+    mark_round_trips(rows)
     return doc.get("as_on_date"), rows
+
+
+def mark_round_trips(rows):
+    """A client that BOTH bought and sold the same stock the same day (HFT, market makers, arbitrage desks): each row
+    gets net_qty (the client's net shares that day), and round_trip True when that net is under 10% of the bigger
+    side, i.e. no real position was built. A larger net (HRTI: bought 8.1 crore, sold 5.3 crore shares) is kept."""
+    def key(r):
+        return (r["date"], r["symbol"], " ".join(str(r["client"] or "").upper().split()))
+    sides = {}
+    for r in rows:
+        if r["kind"] != "short" and r["side"] in ("BUY", "SELL"):
+            sides.setdefault(key(r), []).append(r)
+    for group in sides.values():
+        if {"BUY", "SELL"} <= {r["side"] for r in group}:
+            bought = sum(r["qty"] or 0 for r in group if r["side"] == "BUY")
+            sold = sum(r["qty"] or 0 for r in group if r["side"] == "SELL")
+            for r in group:
+                r["net_qty"] = bought - sold
+                r["round_trip"] = abs(bought - sold) <= ROUND_TRIP_NET * max(bought, sold)
+    return rows
 
 
 def pit(sym, days=120):
@@ -103,6 +127,21 @@ def sast(sym):
     return data or []
 
 
+def sast_line(x):
+    """One SAST Reg. 29 disclosure in words."""
+    sale = str(x.get("acqSaleType") or "").lower().startswith("sale")
+    n = _f(x.get("noOfShareSale") if sale else x.get("noOfShareAcq"))
+    pct_ = _f(x.get("totSaleShare") if sale else x.get("totAcqShare"))
+    after_n, after_p = _f(x.get("noOfShareAft")), _f(x.get("totAftShare"))
+    return "%-17s %-34s %-11s %13s sh%s  %-12s holding after %s%s  %s%s" % (
+        x.get("timestamp") or x.get("sysTime") or "", (x.get("acquirerName") or "")[:34],
+        "Sale" if sale else (x.get("acqSaleType") or "?"), "{:,}".format(int(n)) if n else "n/a",
+        (" (%.2f%%)" % pct_) if pct_ else "", (x.get("acquisitionMode") or "")[:12],
+        ("%.2f%%" % after_p) if after_p is not None else "n/a",
+        (" (%s sh)" % "{:,}".format(int(after_n))) if after_n else "",
+        "promoter " if str(x.get("promoterType") or "").upper() == "Y" else "", x.get("regType") or "")
+
+
 def watched():
     out = []
     for h in (read_json(data_path("watchlist.json"), "watchlist", required=False) or {}).get("hits", [])[:30]:
@@ -122,9 +161,15 @@ def print_deals(as_of, rows, min_cr, watch):
         sum(1 for r in rows if r["kind"] == "short")))
     print("Deals of %s or more (largest first)%s:" % (crore(min_cr * 1e7), "" if sel else ": none"))
     for r in sel[:40]:
-        print("  %-5s %-4s %-12s %14s  %12s sh at %9.2f  %s%s" % (
+        print("  %-5s %-4s %-12s %14s  %12s sh at %9.2f  %s%s%s" % (
             r["kind"], r["side"] or "", r["symbol"], crore(r["value"]), "{:,}".format(r["qty"] or 0), r["price"] or 0,
-            (r["client"] or "")[:40], "  <- WATCHED" if r["symbol"] in watch else ""))
+            (r["client"] or "")[:40], ("  [round trip, net %+d sh]" if r.get("round_trip") else "  [bought and sold, net %+d sh]")
+            % r["net_qty"] if r.get("net_qty") is not None else "",
+            "  <- WATCHED" if r["symbol"] in watch else ""))
+    rt = sum(1 for r in sel if r.get("round_trip"))
+    if rt:
+        print("%d of these are round trips: the same client bought AND sold that stock that day (market making or "
+              "arbitrage), not a position. They are not logged as suggestions." % rt)
     hits = [r for r in rows if r["symbol"] in watch and r["kind"] != "short"]
     if hits and not any(r in sel for r in hits):
         print("Your watched stocks in the deals:")
@@ -133,9 +178,10 @@ def print_deals(as_of, rows, min_cr, watch):
     print("Bulk and block deals are public reports of trades already done; they say who traded, not what comes next.")
 
 
-def print_pit(sym, rows):
+def print_pit(sym, rows, days=None):
     if not rows:
-        print("%s: no insider-trading (PIT) disclosures in the period." % sym)
+        print("%s: no insider-trading (PIT) disclosures%s." % (sym, (" in the last %d days" % days) if days else
+                                                                 " in the period"))
         return
     print("%s insider trades disclosed (SEBI PIT), newest first:" % sym)
     for r in sorted(rows, key=lambda r: r["disclosed"] or "", reverse=True)[:25]:
@@ -175,7 +221,8 @@ def main():
         watch = set(watched())
         store["deals"] = {"as_of": as_of, "fetched": now.strftime("%Y-%m-%d %H:%M"), "rows": rows}
         write_json(OUT, store)
-        big = [r for r in rows if r["kind"] != "short" and ((r["value"] or 0) >= a.min_cr * 1e7 or r["symbol"] in watch)]
+        big = [r for r in rows if r["kind"] != "short" and not r.get("round_trip") and
+               ((r["value"] or 0) >= a.min_cr * 1e7 or r["symbol"] in watch)]
         for r in big:
             journal.record_suggestion("deal", r["symbol"], "%s %s %s deal %s (%s at %.2f) by %s" % (
                 r["symbol"], r["kind"], r["side"], crore(r["value"]), "{:,}".format(r["qty"] or 0), r["price"] or 0,
@@ -198,7 +245,7 @@ def main():
         if a.json:
             print(json.dumps(rows, indent=2))
         else:
-            print_pit(sym, rows)
+            print_pit(sym, rows, a.days)
         return 0
     if a.cmd == "sast":
         sym = a.symbol.upper()
@@ -210,9 +257,9 @@ def main():
         else:
             print("%s SAST Reg. 29 disclosures (newest first):" % sym)
             for x in rows[:20]:
-                print("  %s  %-40s %s" % (x.get("timestamp") or x.get("date") or "", (x.get("acquirerName") or
-                                                                                    x.get("acqName") or "")[:40],
-                                          json.dumps({k: x[k] for k in list(x)[:6]})[:160]))
+                print("  " + sast_line(x))
+            print("Reg. 29: holdings crossing 5%, then every 2% change. 'Others' or off-market modes are often "
+                  "transfers, pledges or inheritances, not market buying.")
         return 0
     # watch
     syms = watched()
@@ -225,7 +272,7 @@ def main():
         print("  %-5s %-4s %-12s %s  %s" % (r["kind"], r["side"], r["symbol"], crore(r["value"]), r["client"]))
     for s in syms[:15]:
         try:
-            print_pit(s, pit(s, a.days))
+            print_pit(s, pit(s, a.days), a.days)
         except NDTError as e:
             print("%s: %s" % (s, e))
     return 0
