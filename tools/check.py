@@ -434,7 +434,7 @@ def report(res):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Risk Manager (nse-risk).")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--orders", default=ORDERS)
     ap.add_argument("--now")
     ap.add_argument("--no-write", action="store_true")

@@ -260,7 +260,7 @@ def fp(it):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="News Monitor (nse-news).")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--symbols", nargs="*")
     ap.add_argument("--hours", type=int, default=48)
     ap.add_argument("--max", type=int, default=15, help="watchlist hits to cover (default 15)")

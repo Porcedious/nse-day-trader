@@ -521,7 +521,7 @@ def cmd_orb(a):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Chart Scanner for NSE stocks (nse-scanner).")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
     p = sub.add_parser("universe", help="rebuild the NSE series-EQ universe")
     p.add_argument("--json", action="store_true")

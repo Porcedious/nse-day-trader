@@ -370,7 +370,7 @@ def cmd_watchlist(a):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Entry Timer (nse-entry): watches a setup bar by bar.")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
 
     def common(p):

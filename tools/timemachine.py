@@ -562,7 +562,7 @@ def report(doc):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Time Machine (nse-timemachine): replay a planned day trade.")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
     p = sub.add_parser("run")
     p.add_argument("--plan", default=PLAN)

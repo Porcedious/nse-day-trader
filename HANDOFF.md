@@ -651,3 +651,11 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   deleted). Also: `pit` says "in the last N days" (INFY's newest PIT is 06-Apr-2026, outside 120 days; the date-range
   query returns 0 rows and the symbol-only fallback works); `sast` prints readable lines (sale/acquisition, shares,
   %, mode, holding after, promoter, regulation) instead of raw JSON. Tests: tests/test_step1_fixes.py.
+- 2026-10-24 (step 1, fix): `--help` now prints each tool's manual (the file docstring, convention 7.2) in all 12
+  tools: `ArgumentParser(description=__doc__, formatter_class=RawDescriptionHelpFormatter)`; before, it printed one line.
+- 2026-10-24: **step 1 done.** Every tool run on the Mac (live tools in the real folder; the Friday 2026-10-23 trade
+  chain in a throwaway sandbox copy so no replay orders/approvals/paper fills sit in data/). Real data/ now holds a
+  fresh universe, the full daily watchlist (289 hits, 23-Oct close) with 289 scan_daily journal rows (graded by
+  grade.py from Mon 26 Oct 15:45), news.json, results/TCS.json + HDFCBANK.json, insider.json, 83 deal rows (56
+  round trips set "skipped"). Not covered (needs market hours or the token): live intraday paths (orb at 09:35+, entry
+  watch, live paper-check), Yahoo's live delay, every Upstox path (7.10).

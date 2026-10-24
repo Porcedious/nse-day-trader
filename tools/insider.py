@@ -198,7 +198,7 @@ def print_pit(sym, rows, days=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Insider & Deals Tracker (nse-insider).")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
     p = sub.add_parser("deals")
     p.add_argument("--min-cr", type=float, default=10.0)

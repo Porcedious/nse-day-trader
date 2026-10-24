@@ -343,7 +343,7 @@ def cmd_show(a):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Exit Planner (nse-exit): stop and target before the entry.")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
     p = sub.add_parser("plan")
     p.add_argument("--from", dest="from_path")

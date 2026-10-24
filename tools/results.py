@@ -289,7 +289,7 @@ def _cr(x):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Results Analyst (nse-results).")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("symbols", nargs="+")
     ap.add_argument("--quarters", type=int, default=6)
     ap.add_argument("--standalone", action="store_true")

@@ -385,7 +385,7 @@ def _fmt(x):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Grader (nse-grade): what each suggestion's rule would have done.")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
     p = sub.add_parser("run")
     p.add_argument("--kind", choices=KINDS)

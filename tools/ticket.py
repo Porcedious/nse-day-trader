@@ -539,7 +539,7 @@ def cmd_log(a):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Tickets, your yes, paper fills and the log (nse-broker).")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
     for name in ("show", "approve", "decline", "paper-fill", "result"):
         p = sub.add_parser(name)

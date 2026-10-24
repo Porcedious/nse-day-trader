@@ -281,7 +281,7 @@ def cmd_reset(a):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Price alerts and the NSE clock (nse-alerts).")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
     p = sub.add_parser("clock")
     p.add_argument("--now")

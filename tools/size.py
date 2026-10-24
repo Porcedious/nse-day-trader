@@ -220,7 +220,7 @@ def report(s, order, notes=()):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Budget Manager (nse-budget): size the planned trade.")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--plan", default=PLAN)
     ap.add_argument("--budget", type=float)
     ap.add_argument("--limit", nargs="?", const=True, help="limit entry (at the plan's entry, or this price)")
