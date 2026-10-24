@@ -659,3 +659,23 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   grade.py from Mon 26 Oct 15:45), news.json, results/TCS.json + HDFCBANK.json, insider.json, 83 deal rows (56
   round trips set "skipped"). Not covered (needs market hours or the token): live intraday paths (orb at 09:35+, entry
   watch, live paper-check), Yahoo's live delay, every Upstox path (7.10).
+- 2026-10-24 (NEW, Utkarsh asked for it): **tools/backtest.py** (`orb`, `orb --grid`, `daily`; `--write` ->
+  data/backtest/orb.json, orb-grid.json, daily.json; charts cached per day in data/cache/backtest/<date>/).
+  orb = the LIVE entry rule (entry.evaluate) on every past session + grade.grade_intraday (now takes
+  target_r/stop_rule; defaults unchanged, so grade.py is the same), with context known at the trigger (NIFTY change
+  and NIFTY vs its open, gap, range width, trigger time, % over the high, trigger-bar volume) in tercile tables;
+  a LEAD needs non-overlapping 95% intervals on AVERAGE R (not target share) and the same direction in both date
+  halves. daily = find_setups on each day of a year of daily bars, 1/5-session returns vs NIFTY 50 and vs all
+  stock-days. Tests: tests/test_backtest.py. **RESULTS (213 F&O stocks, Yahoo, 2026-07-29..10-23, 60 sessions):**
+  6,566 ORB trades, or-mid/2R: target 19.1%, stop 49.6%, flat 31.3%; average -0.047R BEFORE costs, -0.259R after
+  (charges + slippage = 0.21R a trade; median stop 0.59% of price); both halves -0.27/-0.25; 24 of 60 sessions
+  positive before costs, 2 after. Exit grid (or-mid/or-low x 1/1.5/2/3R): ALL eight negative before (-0.04..-0.07R)
+  and after costs (-0.21..-0.28R): the exit is not the problem, the long-breakout ENTRY had no edge in this window
+  (a falling market). Only lead: wide opening ranges lose less (-0.20R vs -0.32R; costs are a smaller part of R).
+  Trigger counts follow NIFTY's day (11 on 23-Oct, NIFTY -0.63% from the open; 180 on 13-Oct, +1.60%).
+  Daily setups, a year, 45,269 stock-days, before costs, 5-session excess vs NIFTY: all stock-days +0.25 (halves
+  +0.54/-0.05); bull flag +0.57 (beat NIFTY 56%, halves +0.69/+0.31) and oversold RSI<30 +0.54 (+0.59/+0.44) beat the
+  base in both halves; 20-day high and MA20 reclaim did not hold in the second half. These are multi-day returns,
+  not intraday. **Implication:** keep "paper": true; the ORB plan as built should not go live on this evidence.
+  Next evidence: the Upstox token gives 5-minute history back to 2022 (several market regimes) and P5 grades add a
+  forward session every day.

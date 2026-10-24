@@ -79,12 +79,16 @@ def intraday_setup(sug):
         return None, "the suggestion's details are incomplete (%s)" % e
 
 
-def grade_intraday(setup, bars, tick, cfg):
-    """Pure: the default plan rule on one session's closed bars. -> (metrics, None) or (None, why)."""
+def grade_intraday(setup, bars, tick, cfg, target_r=TARGET_R, stop_rule="or_mid"):
+    """Pure: the plan rule on one session's closed bars (default: or-mid stop, 2R; tools/backtest.py tries others).
+    -> (metrics, None) or (None, why)."""
     flat = parse_hhmm(cfg.get("flat_by") or "15:05", "flat_by")
     rule = RULE % flat.strftime("%H:%M")
+    if (stop_rule, target_r) != ("or_mid", TARGET_R):
+        rule = "orb: entry at the trigger close, stop at the %s, %gR target, flat by %s" % (
+            {"or_mid": "opening-range midpoint", "or_low": "opening-range low"}[stop_rule], target_r, flat.strftime("%H:%M"))
     try:
-        p = EX.compute(setup["entry"], tick, "or_mid", None, "r", TARGET_R, setup["or_high"], setup["or_low"])
+        p = EX.compute(setup["entry"], tick, stop_rule, None, "r", target_r, setup["or_high"], setup["or_low"])
     except NDTError as e:
         return {"rule": rule, "outcome": "refused", "why": str(e)}, None
     e, stop, target, risk = p["entry"], p["stop"], p["target"], p["risk"]
