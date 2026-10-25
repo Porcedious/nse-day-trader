@@ -25,7 +25,8 @@ POST /api/journal/suggestions/<id>  {status, note}      /api/journal/notes  {tex
      /api/run  {tool, symbol?}   tools: scan-daily, scan-orb, news, deals, ipo-list, alerts-check, paper-check,
                                  quote-plan, grade-run, results (needs symbol), routine-open, routine-close,
                                  history-sync, lab-run, lab-picks (records your chosen style's picks),
-                                 holdings-refresh, conditions-today, conditions-build, falls-find
+                                 holdings-refresh, conditions-today, conditions-build, falls-find, under100-daily,
+                                 funnel-today, note (needs symbol)
 """
 
 import argparse
@@ -55,7 +56,8 @@ FILES = {"watchlist": data_path("watchlist.json"), "entry": data_path("entry.jso
          "risk": state_path("risk.json"), "broker": state_path("broker.json"), "portfolio": data_path("portfolio.json"),
          "alerts": data_path("alerts.json"), "news": data_path("news.json"), "insider": data_path("insider.json"),
          "ipo": data_path("ipo.json"), "lab": data_path("lab", "results.json"),
-         "lab_bse": data_path("lab", "results-nse-bse.json")}
+         "lab_bse": data_path("lab", "results-nse-bse.json"), "under100": data_path("under100", "today.json"),
+         "stockpatterns": data_path("lab", "stockpatterns.json"), "rank2": data_path("lab", "rank2.json")}
 RUN = {"scan-daily": ["scan.py", "daily"], "scan-orb": ["scan.py", "orb"], "news": ["news.py"],
        "deals": ["insider.py", "deals"], "ipo-list": ["ipo.py", "list"], "alerts-check": ["alerts.py", "check"],
        "paper-check": ["ticket.py", "paper-check"], "quote-plan": ["alerts.py", "quote", "--plan", "--write"],
@@ -63,11 +65,12 @@ RUN = {"scan-daily": ["scan.py", "daily"], "scan-orb": ["scan.py", "orb"], "news
        "routine-close": ["routine.py", "close", "--no-backtest"], "history-sync": ["history.py", "sync"],
        "lab-run": ["lab.py", "run"], "lab-picks": ["lab.py", "picks", "--record"],
        "holdings-refresh": ["holdings.py", "refresh"], "conditions-today": ["conditions.py", "today"],
-       "conditions-build": ["conditions.py", "build"], "falls-find": ["falls.py", "find"]}
-NEEDS_SYMBOL = {"results"}
+       "conditions-build": ["conditions.py", "build"], "falls-find": ["falls.py", "find"],
+       "under100-daily": ["under100.py", "daily"], "funnel-today": ["funnel.py", "today"], "note": ["note.py"]}
+NEEDS_SYMBOL = {"results", "note"}
 NEEDS_STYLE = {"lab-picks"}
 RUN_TIMEOUT = 900
-LONG_TIMEOUT = {"history-sync": 7200, "lab-run": 3600}
+LONG_TIMEOUT = {"history-sync": 7200, "lab-run": 3600, "note": 900, "under100-daily": 900}
 STYLE_FILE = state_path("style.json")
 _running = threading.Lock()
 

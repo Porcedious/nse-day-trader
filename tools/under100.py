@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""Under Rs 100 daily list (nse-under100, HANDOFF 10.6): ten funnel shares worth researching today, each with its
+reasons, risks, shares for the budget and a suggested stop; every pick is journaled and graded at one week and one
+month (tools/grade.py, kind under100). Paper only: Utkarsh decided to watch it for at least 3 months first.
+
+    python3 tools/under100.py daily                # latest close -> data/under100/<date>.json and today.json
+    python3 tools/under100.py daily --cap 150 --positions 5 --no-record
+    python3 tools/under100.py show
+
+How the ten are chosen (each step names the test behind it):
+  1 the funnel (ndt/funnel.py): Rs 20 to the cap, liquid, not locked, no pump, not on GSM/ASM today
+  2 out: a double top completed in the last 20 sessions (EXP-15: a reliable warning, -2.3% vs the funnel over 60
+    sessions in 2019+)
+  3 first: shares where a pattern KEPT by EXP-15 on cheap shares completed in the last 5 sessions (52-week-high
+    breakout; cup and handle), ordered by the composite score
+  4 then: the highest composite score (EXP-13's M2 signs; on cheap shares EXP-16 did not pass every check, so the
+    score is labelled unproven)
+Shares for the budget: budget / --positions (default 5: EXP-15 showed Upstox's flat charges cost 3.05% a round trip
+on Rs 2,500 positions, 1.64% on Rs 5,000). Suggested stop: two average true ranges (20 sessions) under the close, at
+most 10% under it, on a Rs 0.05 tick: for sizing risk only (EXP-15 measured 20/60-session holds without a stop).
+Exit code 0 on success, 1 on an error.
+"""
+
+import argparse
+import datetime
+import json
+import math
+import os
+
+import _boot  # noqa: F401
+from ndt import funnel as FN
+from ndt import history as H
+from ndt import journal
+from ndt import patterns_stock as PS
+from ndt import rank as R
+from ndt.util import DISCLAIMER, NDTError, data_path, inr, load_config, write_json
+
+OUT_DIR = data_path("under100")
+EXP15 = data_path("lab", "stockpatterns.json")
+EXP16 = data_path("lab", "rank2.json")
+DIST = data_path("lab", "stockpatterns-dist.json")
+SOURCE = "NSE bhavcopy (end of day), rules from EXP-15/EXP-16"
+TOP = 10
+
+
+def _say(*a):
+    print(" ".join(str(x) for x in a), flush=True)
+
+
+def kept_patterns(cap):
+    """Bullish patterns EXP-15 kept on cheap shares for this cap (any horizon)."""
+    if not os.path.exists(EXP15):
+        return set()
+    with open(EXP15, encoding="utf-8") as fh:
+        dec = json.load(fh)["decision"].get("A%d" % cap, [])
+    return set(r["pattern"] for r in dec if r["kept"] and r["pattern"] in PS.BULLISH)
+
+
+def composite_today(p, syms, i):
+    bench = R.Bench(type("M", (), {"p": p})())
+    rows = []
+    for sym in syms:
+        s = p.series[sym]
+        f = R.features(s, s.upto(i), bench)
+        if f:
+            rows.append((sym, f))
+    if not rows:
+        return {}
+    cols = {f: R.ranks([x[f] for _, x in rows]) for f in R.FEATURES}
+    X = [[cols[f][j] if cols[f][j] is not None else 0.0 for f in R.FEATURES] for j in range(len(rows))]
+    sc = R.composite(X)
+    order = sorted(range(len(rows)), key=lambda j: -sc[j])
+    n = len(rows)
+    return {rows[j][0]: {"score": sc[j], "rank": pos + 1, "of": n, "percentile": 1 - pos / float(n)}
+            for pos, j in enumerate(order)}
+
+
+def stop_for(s, k):
+    """Two average true ranges (20 sessions) under the close, never more than 10% under it, on a Rs 0.05 tick."""
+    tr = []
+    for j in range(max(1, k - 19), k + 1):
+        pc = s.c[j - 1]
+        tr.append(max(s.h[j] - s.l[j], abs(s.h[j] - pc), abs(s.l[j] - pc)) / s.mult(k))
+    atr = sum(tr) / len(tr) if tr else 0.0
+    stop = max(s.raw[k] - 2 * atr, s.raw[k] * 0.90)
+    return math.floor(stop / 0.05 + 1e-9) * 0.05
+
+
+def daily(cap, positions, budget, record=True, lists=None):
+    p = H.panel_cached(first=datetime.date(2002, 1, 1))
+    i = len(p.dates) - 1
+    day = p.dates[i].isoformat()
+    members = FN.members(p, i, FN.FLOOR, cap)
+    guards = FN.live_guards([s for s, _ in members], lists) if lists else {}
+    keep = kept_patterns(cap)
+    dist = {}
+    if os.path.exists(DIST):
+        with open(DIST, encoding="utf-8") as fh:
+            dist = json.load(fh)["dist"].get("cheap%d" % cap, {})
+    exp16 = None
+    if os.path.exists(EXP16):
+        with open(EXP16, encoding="utf-8") as fh:
+            exp16 = json.load(fh)
+    syms = [s for s, _ in members if not guards.get(s)]
+    comp = composite_today(p, syms, i)
+    rows = []
+    for sym, facts in members:
+        if guards.get(sym):
+            continue
+        s = p.series[sym]
+        k = s.upto(i)
+        if s.day[k] != i:
+            continue
+        A = PS.Arr(s)
+        recent, warn = [], []
+        for kk in range(max(2, k - 19), k + 1):
+            for name in PS.fired(A, kk, tuple(keep) + ("double_top",)):
+                if name == "double_top":
+                    warn.append(k - kk)
+                elif k - kk < 5:
+                    recent.append((name, k - kk))
+        if warn:
+            continue
+        best = {}
+        for name, ago in recent:
+            best[name] = min(ago, best.get(name, ago))
+        recent = sorted(best.items(), key=lambda x: x[1])
+        c = comp.get(sym, {})
+        rows.append({"symbol": sym, "close": s.raw[k], "median_value_cr": facts["median_value"] / 1e7,
+                     "change_6m": facts["rise_6m"], "patterns": recent, "composite_pct": c.get("percentile"),
+                     "composite_rank": c.get("rank"), "composite_of": c.get("of"),
+                     "stop": stop_for(s, k)})
+    with_pat = sorted([r for r in rows if r["patterns"]], key=lambda r: -(r["composite_pct"] or 0))
+    rest = sorted([r for r in rows if not r["patterns"]], key=lambda r: -(r["composite_pct"] or 0))
+    picks = (with_pat + rest)[:TOP]
+    per = budget / float(positions)
+    for r in picks:
+        r["shares"] = int(per // r["close"]) if r["close"] else 0
+        r["risk_to_stop_rs"] = round(r["shares"] * (r["close"] - r["stop"]), 2)
+        why = []
+        for name, ago in r["patterns"]:
+            rec = ((dist.get(name) or {}).get("60") or {}).get("held") or {}
+            why.append("%s %d session(s) ago (EXP-15 kept; since 2019 beat the funnel %s of the time over 60 "
+                       "sessions, worst %s)" % (name, ago, "%.0f%%" % (100 * rec["beat_universe"]) if rec else "n/a",
+                                                "%+.0f%%" % (100 * rec["return_worst"]) if rec else "n/a"))
+        why.append("composite score ranks %s of %s funnel shares (unproven on cheap shares: EXP-16 %s)" % (
+            r["composite_rank"], r["composite_of"], "failed" if exp16 and not exp16.get("passes_on_cheap") else
+            "not run" if not exp16 else "passed"))
+        r["why"] = why
+        risks = []
+        if r["close"] < 50:
+            risks.append("under Rs 50: swings harder, operator risk")
+        if r["median_value_cr"] < 5:
+            risks.append("thin trading (Rs %.1f cr a day)" % r["median_value_cr"])
+        if r["change_6m"] > 0.8:
+            risks.append("up %.0f%% in 6 months: late-stage runs reverse hard" % (100 * r["change_6m"]))
+        risks.append("a stop is not guaranteed: gaps and circuit locks can skip it")
+        r["risks"] = risks
+    doc = {"as_of": day, "cap": cap, "positions": positions, "budget": budget, "per_position": per,
+           "funnel_size": len(members), "dropped_by_surveillance": [s for s, g in guards.items() if g],
+           "kept_patterns": sorted(keep), "picks": picks, "source": SOURCE,
+           "paper_only": "watch for at least 3 months before using money (HANDOFF 10.6)"}
+    os.makedirs(OUT_DIR, exist_ok=True)
+    write_json(os.path.join(OUT_DIR, "%s.json" % day), doc)
+    write_json(os.path.join(OUT_DIR, "today.json"), doc)
+    if record:
+        for r in picks:
+            journal.record_suggestion("under100", r["symbol"], "Under Rs %g: %s" % (
+                cap, ", ".join(n for n, _ in r["patterns"]) or "composite score"),
+                {"close_date": day, "price": r["close"], "setups": [n for n, _ in r["patterns"]] or ["composite"],
+                 "stop": r["stop"], "shares": r["shares"], "composite_pct": r["composite_pct"]}, SOURCE, day)
+    return doc
+
+
+def _print(doc):
+    _say("Under Rs %g at the close of %s: funnel %d shares; budget %s in %d positions of %s; kept patterns: %s" % (
+        doc["cap"], doc["as_of"], doc["funnel_size"], inr(doc["budget"]), doc["positions"], inr(doc["per_position"]),
+        ", ".join(doc["kept_patterns"]) or "none (run tools/stockpatterns.py run)"))
+    for n, r in enumerate(doc["picks"], 1):
+        _say("%2d. %-12s close %s  %d shares  stop %s (risk %s)" % (n, r["symbol"], inr(r["close"]), r["shares"],
+                                                                     inr(r["stop"]), inr(r["risk_to_stop_rs"])))
+        for w in r["why"]:
+            _say("      why: %s" % w)
+        for x in r["risks"]:
+            _say("      risk: %s" % x)
+    _say("Research list, paper only (%s). Not advice. %s" % (doc["paper_only"], DISCLAIMER))
+
+
+def cmd_daily(a):
+    cfg = load_config()
+    cap = float(a.cap or cfg.get("funnel_max_price") or FN.CAP)
+    budget = float(a.budget or cfg.get("budget") or 25000)
+    lists = None
+    try:
+        from ndt import surveillance
+        lists = surveillance.load()
+    except NDTError as e:
+        _say("note: NSE surveillance lists not read (%s): GSM/ASM not checked" % e)
+    doc = daily(cap, a.positions, budget, record=not a.no_record, lists=lists)
+    _print(doc)
+    return 0
+
+
+def cmd_show(a):
+    path = os.path.join(OUT_DIR, "today.json")
+    if not os.path.exists(path):
+        raise NDTError("run tools/under100.py daily first")
+    with open(path, encoding="utf-8") as fh:
+        _print(json.load(fh))
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    q = sub.add_parser("daily")
+    q.add_argument("--cap", type=float)
+    q.add_argument("--positions", type=int, default=5)
+    q.add_argument("--budget", type=float)
+    q.add_argument("--no-record", action="store_true")
+    sub.add_parser("show")
+    a = ap.parse_args()
+    return {"daily": cmd_daily, "show": cmd_show}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    _boot.run(main)

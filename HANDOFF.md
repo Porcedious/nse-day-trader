@@ -1056,3 +1056,14 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   tools/drops.py proof -> research/raw/gdelt_proof.json: each past-year 1%+ move day's own market headlines with
   times and categories (dated proof for the drops/gains sheet; the narrative research agents hit the usage limit).
   Tests: tests/test_drivers_note.py (206 in all).
+- 2026-10-25: **10.6 "Under Rs 100" tab.** tools/under100.py daily|show -> data/under100/<date>.json + today.json:
+  funnel (with today's GSM/ASM), shares with a double top in the last 20 sessions excluded (EXP-15 warning), first
+  the shares where an EXP-15-kept pattern (high52_breakout, cup_handle) completed in the last 5 sessions, then the
+  composite score (EXP-13 M2 signs) ranked within the funnel; top 10 with reasons (pattern + its 2019+ record from
+  stockpatterns-dist.json; composite rank, labelled unproven unless EXP-16 passes), risks, shares at budget / 5
+  positions (cost reason), a suggested stop = max(close - 2 x ATR20, close x 0.90) on a Rs 0.05 tick (sizing only:
+  EXP-15 held without stops). Each pick journaled as kind under100 (as_of = the close date) and graded by
+  tools/grade.py at 5d and 20d (new UNDER100_HORIZONS; same Yahoo daily measurement vs NIFTY). Dashboard: new
+  "Under ₹100" tab (paper-only banner, what the tests found, today's ten, a Research note button per pick running
+  tools/note.py), server FILES under100/stockpatterns/rank2 and run tools under100-daily, funnel-today, note.
+  Tests: tests/test_under100.py.

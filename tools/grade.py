@@ -24,6 +24,7 @@ Horizons:
             0.05% or two ticks) is graded "refused". Graded only once the session has
             closed (15:30 IST). Bars: Upstox with a token, else Yahoo (5-minute bars
             reach back about 60 days).
+  5d, 20d   under100 picks (tools/under100.py): the same measurement over 5 and 20 sessions (one week, one month).
   1d, 5d    scan_daily suggestions: the close 1 and 5 regular sessions after the scan's
             close date (NSE holidays and special sessions skipped) against the scan-day
             close, NIFTY 50 over the same days, the return from the next session's open
@@ -50,9 +51,11 @@ from ndt.util import DISCLAIMER, NDTError, inr, load_config
 
 import exit as EX     # the plan rule nse-exit uses
 
-KINDS = ("scan_orb", "entry", "scan_daily")
+KINDS = ("scan_orb", "entry", "scan_daily", "under100")
 INTRADAY = "intraday"
 DAILY_HORIZONS = (("1d", 1), ("5d", 5))
+UNDER100_HORIZONS = (("5d", 5), ("20d", 20))    # tools/under100.py picks: one week and one month
+SESSIONS = dict(DAILY_HORIZONS + UNDER100_HORIZONS)
 TARGET_R = 2.0
 DAILY_FINAL = datetime.time(15, 45)
 RULE = "orb: entry at the trigger close, stop at the opening-range midpoint, 2R target, flat by %s"
@@ -221,7 +224,11 @@ class Data(object):
 
 
 def horizons(sug):
-    return [INTRADAY] if sug["kind"] in ("scan_orb", "entry") else [h for h, _ in DAILY_HORIZONS]
+    if sug["kind"] in ("scan_orb", "entry"):
+        return [INTRADAY]
+    if sug["kind"] == "under100":
+        return [h for h, _ in UNDER100_HORIZONS]
+    return [h for h, _ in DAILY_HORIZONS]
 
 
 def grade_one(sug, horizon, data, cfg, now):
@@ -239,7 +246,7 @@ def grade_one(sug, horizon, data, cfg, now):
         bars, src = data.intraday(sug["symbol"], setup["date"], setup["interval"])
         m, why = grade_intraday(setup, bars, tick, cfg)
         return ("graded", m, "%s %s bars" % (src, setup["interval"])) if m else ("skipped", why, None)
-    n = dict(DAILY_HORIZONS)[horizon]
+    n = SESSIONS[horizon]
     d = sug.get("details") or {}
     try:
         t0 = datetime.date.fromisoformat(str(d["close_date"]))

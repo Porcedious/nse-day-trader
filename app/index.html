@@ -80,7 +80,7 @@ details summary { cursor: pointer; color: var(--accent); font-size: 13px; margin
 <script>
 "use strict";
 const TOKEN = "__NDT_TOKEN__";
-const TABS = [["today", "Today"], ["portfolio", "My portfolio"], ["market", "Market"], ["lab", "Strategy Lab"], ["scanner", "Scanner"], ["trade", "Trade"], ["ipo", "IPOs"], ["insider", "Insider & deals"],
+const TABS = [["today", "Today"], ["under100", "Under ₹100"], ["portfolio", "My portfolio"], ["market", "Market"], ["lab", "Strategy Lab"], ["scanner", "Scanner"], ["trade", "Trade"], ["ipo", "IPOs"], ["insider", "Insider & deals"],
               ["news", "News"], ["results", "Results"], ["evidence", "Evidence"], ["journal", "Journal"]];
 const $ = (s, el) => (el || document).querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -553,6 +553,28 @@ function rankCard(r) {
     ${held && held.checks ? `<p class="small">Registered checks: ${Object.entries(held.checks).map(([k, v]) => `${esc(k.replace(/_/g, " "))} ${v ? "✓" : "✗"}`).join(" · ")}</p>` : ""}
     <p class="warnbox small">Backtests overstate live results: live factor funds kept roughly 10–25% of their backtested edge (research/9.1c). Plan as if you will earn about the index’s return, and expect a worse fall than any shown here.</p></div>`;
 }
+
+V.under100 = async () => {
+  const [d, sp, r2] = await Promise.all([get("/api/under100"), get("/api/stockpatterns"), get("/api/rank2")]);
+  const runs = runButtons([["under100-daily", "Build today's list (and journal it)"], ["funnel-today", "Show the whole funnel"]]);
+  if (!d.picks) return `<div class="card"><h2>Under ₹100</h2><p class="muted">No list yet.</p>${runs}</div>`;
+  const kept = (sp.decision && sp.decision["A" + Math.round(d.cap)] || []).filter(x => x.kept);
+  return `<div class="card"><h2>Under ₹${num(d.cap, 0)}: research list for the close of ${esc(d.as_of)}</h2>
+    <p class="warnbox small"><b>Paper only.</b> ${esc(d.paper_only)}. A low price is a risk factor, not a bargain. No list, model or pattern here is safe to trust blindly.</p>
+    <p class="small">Funnel: ${d.funnel_size} shares pass the guards (liquid, not locked, no pump${d.dropped_by_surveillance.length ? ", " + d.dropped_by_surveillance.length + " more dropped by NSE GSM/ASM" : ""}).
+      Budget ${inr(d.budget, 0)} in ${d.positions} positions of ${inr(d.per_position, 0)} (Upstox's flat charges cost 3.05% a round trip at ₹2,500, 1.64% at ₹5,000).</p>
+    <p class="small"><b>What the tests found</b> (EXP-15, learned 2005–2018, checked once on 2019+): kept on cheap shares: ${kept.map(x => esc(x.pattern) + "/" + x.h + (x.transfers ? " (also works on costly shares)" : "")).join(", ") || "none"}.
+      Double tops are excluded (a reliable warning). EXP-16 (ranking with patterns): ${r2.passes_on_cheap === undefined ? "not run" : r2.passes_on_cheap ? "passed" : "did not pass every check, so the composite score is unproven"}.</p>
+    ${runs}</div>
+  <div class="card"><h2>Today's ten</h2>
+    ${table([["#", r => r.n], ["Share", r => `<b>${esc(r.symbol)}</b><input type="hidden" id="u100-${r.n}" value="${esc(r.symbol)}">`], ["Close", r => inr(r.close), "n"],
+      ["Shares", r => r.shares, "n"], ["Stop (risk)", r => `${inr(r.stop)}<div class="small muted">risk ${inr(r.risk_to_stop_rs, 0)}</div>`, "n"],
+      ["Why", r => (r.why || []).map(w => `<div class="small">${esc(w)}</div>`).join("")],
+      ["Risks", r => (r.risks || []).map(w => `<div class="small neg">${esc(w)}</div>`).join("")],
+      ["", r => `<button class="act" data-run="note" data-symbol="u100-${r.n}">Research note</button>`]], d.picks.map((r, i) => Object.assign({n: i + 1}, r)))}
+    <pre class="out" hidden></pre>
+    <p class="small muted">${esc(d.source)}. The stop is for sizing risk only (the tests held 20/60 sessions without a stop). Each pick is journaled and graded after 1 week and 1 month (Journal / Evidence tabs).</p></div>`;
+};
 async function chooseStyle(id) {
   try { await post("/api/style", {style: id}); load("lab"); } catch (err) { alert(err.message); }
 }
