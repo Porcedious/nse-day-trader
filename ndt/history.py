@@ -147,7 +147,8 @@ def parse_bse(text):
     Equity lines only (old files: SC_TYPE Q), groups in BSE_GROUP_CODE."""
     rows, isin, names = {}, {}, {}
     for r in csv.DictReader(io.StringIO(text)):
-        r = {(k or "").strip(): (v or "").strip() for k, v in r.items()}
+        # a line with extra commas puts the surplus under the key None as a list: ignore it
+        r = {(k or "").strip(): (v or "").strip() for k, v in r.items() if k is not None and isinstance(v, (str, type(None)))}
         if "FinInstrmId" in r:                                # UDiFF
             if r.get("FinInstrmTp") not in ("STK", ""):
                 continue

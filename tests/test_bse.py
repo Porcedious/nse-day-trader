@@ -49,6 +49,10 @@ class Parse(unittest.TestCase):
         self.assertEqual(names["500325"], "RELIANCE")
         self.assertEqual(isin, {})
 
+    def test_extra_fields_ignored(self):
+        rows, _, _ = H.parse_bse(OLD.splitlines()[0] + "\n500325,RELIANCE,A ,Q,1,2,1,2,2,1,3,4,5,,extra,more\n")
+        self.assertEqual(rows["500325"][3], 2.0)
+
     def test_udiff(self):
         rows, isin, names = H.parse_bse(UDIFF)
         self.assertEqual(rows["500325"][3], 3180.05)
