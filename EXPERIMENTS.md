@@ -344,3 +344,26 @@ protection measured (worst fall -13% in both COVID 2020 and the 2024-26 falls) a
 expectation after the research haircut (research/9.1c: 10-25% of the backtest excess kept): roughly the index's return
 plus 1-3 points, worst fall worse than -31%. Shown as a Strategy Lab card with these numbers; nothing changes
 automatically.
+
+## EXP-12 result (run 2026-10-25 09:44, tools/lab.py run --exchanges nse,bse; code as registered at d69fe9d plus
+## one data fix made before any result: parse_bse ignores surplus fields on a malformed 2022-02-07 BSE line)
+Data: NSE 2002-2026 plus BSE 5,093 sessions 2006-03-01..2026-10-23 -> 7,589 shares (NSE 4,220). BSE shares matched:
+2,703 by ISIN and 147 by prices to an NSE share (796 of those keep their pre-NSE years), 2,573 BSE-only, 451 ETFs and
+918 with < 252 sessions dropped. Rs 2 lakh, after charges; NSE-only (EXP-11) -> NSE + BSE:
+
+| style | CAGR | worst fall | label | BSE-only buys (share of buys) |
+|---|---|---|---|---|
+| nifty_hold / index_trend / allocation_60_20_20 | unchanged | unchanged | unchanged | 0 |
+| lowvol30 | 17.3% -> 17.6% | -54% -> -54% | beat it, with caveats (same) | 2 (0.5%) |
+| momentum30 | 20.5% -> 19.1% | -76% -> -78% | beat it, with caveats -> **mixed** | 19 (2.0%) |
+| momentum12_1 | 19.9% -> 16.1% | -83% -> -83% | beat it, with caveats -> **mixed** | 41 (5.2%) |
+| breakout_trail | 19.3% -> 19.0% | -57% -> -59% | beat it, with caveats (same) | 11 (6.3%) |
+| trend_template | 22.9% -> 22.6% | -53% -> -53% | beat it, with caveats (same) | 95 (5.5%) |
+
+Why the momentum styles lost (registered explanation): the BSE-only shares they bought were small companies whose
+traded value briefly put them in the top 200 after steep rises, then collapsed: momentum12_1's 25 BSE-only round trips
+averaged -28% (all its trips +12%), momentum30's 15 averaged -40% (all +22%); worst: RRIL -92% (Dec-2013..Jun-2014),
+TUNI TEXTILE -89%/-95% (2012-13), SVC RES -87% (2010-11), ESSAR SHIP -81% (2008), RADGLOBAL -78% (2013). Plain reading:
+BSE-only names add almost nothing to the non-momentum styles and hurt momentum, which chases exactly these runs; the
+NSE-only universe stays the default in the Strategy Lab, and BSE-only shares need a stricter liquidity/quality guard
+before any style uses them (a new registration). BSE-only returns also lack dividends (bias against them, small).

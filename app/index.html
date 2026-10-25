@@ -415,8 +415,8 @@ function styleCard(s, chosen, budget) {
 }
 
 V.lab = async () => {
-  const [d, st, stat, rk] = await Promise.all([get("/api/lab"), get("/api/style"), get("/api/status"), get("/api/rank")]);
-  return rankCard(rk) + await labBody(d, st, stat);
+  const [d, st, stat, rk, b] = await Promise.all([get("/api/lab"), get("/api/style"), get("/api/status"), get("/api/rank"), get("/api/lab_bse")]);
+  return rankCard(rk) + bseCard(d, b) + await labBody(d, st, stat);
 };
 async function labBody(d, st, stat) {
   const runs = runButtons([["history-sync", "Update NSE history"], ["lab-run", "Re-run the lab (10–20 min)"], ["lab-picks", "Record my style's picks in the journal"]]);
@@ -530,6 +530,16 @@ V.market = async () => {
    ${table([["Peak", d => esc(d.id)], ["Trough", d => esc(d.trough)], ["NIFTY", d => pct(100 * d.fall, 1), "n"], ["Median share", d => d.breadth ? pct(100 * d.breadth.median, 0) : "–", "n"],
      ["Part of", d => esc(d.inside_fall || "–")], ["Why", d => d.causes ? `${esc(d.causes.summary)}<div class="small muted">${esc((d.causes.category || []).join(", "))}</div>` : "–"]], (f.dips || []).slice().reverse())}</div>`;
 };
+function bseCard(a, b) {
+  if (!b || !b.styles || !a || !a.styles) return "";
+  const by = {}; b.styles.forEach(s => by[s.id] = s);
+  const rows = a.styles.filter(s => by[s.id]).map(s => ({s, t: by[s.id]}));
+  return `<details class="card"><summary><b>NSE + BSE (EXP-12)</b>: adding BSE-only shares changed little, and hurt momentum</summary>
+   <p class="small">Same styles with shares listed only on BSE allowed too (BSE data from March 2006). Momentum styles bought small BSE-only companies after steep rises that then fell 74–95% (RRIL, Tuni Textile, SVC Resources). The lab below stays NSE-only.</p>
+   ${table([["Style", x => esc(x.s.name)], ["NSE only", x => P1(x.s.metrics.full.cagr) + " / " + P0(x.s.metrics.full.max_dd), "n"],
+     ["NSE + BSE", x => P1(x.t.metrics.full.cagr) + " / " + P0(x.t.metrics.full.max_dd), "n"], ["BSE-only buys", x => x.t.metrics.trades.bse_buys || 0, "n"],
+     ["Verdict", x => esc(x.s.label) + (x.s.label !== x.t.label ? " → " + esc(x.t.label) : "")]], rows)}</details>`;
+}
 function rankCard(r) {
   const dev = r && r.dev, held = r && r.heldout;
   if (!dev) return "";

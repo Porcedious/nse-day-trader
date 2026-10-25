@@ -970,3 +970,10 @@ Working design (from the 2026-10-24/25 research; refine with 9.1): monthly cross
   + FII exit recurs (2008, 2013, 2018, 2026). Market tab lists every dip with its trigger.
 - 2026-10-25: Cowork plugin 1.2.0 (20 skills): added nse-portfolio (tools/holdings.py), nse-market (tools/conditions.py,
   tools/falls.py) and nse-rank (tools/rank.py) in tools/build_plugin.py; nse-day-trader.plugin rebuilt (44 KB).
+- 2026-10-25: **EXP-12 done (9.2 complete).** BSE sync finished (5,093 sessions 2006-03-01..2026-10-23, 383 MB, 0
+  failures; it stopped once at 2022-02-07 on a malformed line, fixed in parse_bse with a test, logged in EXPERIMENTS).
+  Merged panel 7,589 shares (2,573 BSE-only). Result: no change for index/allocation styles; lowvol30 17.3 -> 17.6%;
+  breakout/trend_template within 0.3 points; momentum30 20.5 -> 19.1% and momentum12_1 19.9 -> 16.1% (labels -> mixed),
+  because momentum bought small BSE-only shares after steep runs that then fell 74-95% (RRIL, TUNI TEXTILE, SVC RES).
+  Strategy Lab stays NSE-only; a BSE-only quality/liquidity guard would be a new registration. Dashboard: collapsible
+  EXP-12 card in the Strategy Lab (/api/lab_bse = data/lab/results-nse-bse.json).

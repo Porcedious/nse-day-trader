@@ -14,7 +14,7 @@ stays in the terminal or the chat.
 GET  /api/status /api/lab /api/style /api/watchlist /api/entry /api/plan /api/timemachine /api/orders /api/risk /api/broker /api/portfolio
      /api/alerts /api/news /api/results /api/insider /api/ipo /api/grades /api/backtest /api/reviews
      /api/blindtest /api/journal/suggestions?kind=&status= /api/journal/trades /api/journal/ipo-applications
-     /api/journal/notes /api/holdings /api/conditions /api/falls /api/rank
+     /api/journal/notes /api/holdings /api/conditions /api/falls /api/rank /api/lab_bse
 POST /api/journal/suggestions/<id>  {status, note}      /api/journal/notes  {text, symbol}
      /api/holdings  {symbol, buy_date, qty | amount, buy_price, charges?, note?}   (a share you bought: symbol,
                     date, quantity and prices only; no account details)
@@ -54,7 +54,8 @@ FILES = {"watchlist": data_path("watchlist.json"), "entry": data_path("entry.jso
          "timemachine": data_path("timemachine.json"), "orders": data_path("orders.json"),
          "risk": state_path("risk.json"), "broker": state_path("broker.json"), "portfolio": data_path("portfolio.json"),
          "alerts": data_path("alerts.json"), "news": data_path("news.json"), "insider": data_path("insider.json"),
-         "ipo": data_path("ipo.json"), "lab": data_path("lab", "results.json")}
+         "ipo": data_path("ipo.json"), "lab": data_path("lab", "results.json"),
+         "lab_bse": data_path("lab", "results-nse-bse.json")}
 RUN = {"scan-daily": ["scan.py", "daily"], "scan-orb": ["scan.py", "orb"], "news": ["news.py"],
        "deals": ["insider.py", "deals"], "ipo-list": ["ipo.py", "list"], "alerts-check": ["alerts.py", "check"],
        "paper-check": ["ticket.py", "paper-check"], "quote-plan": ["alerts.py", "quote", "--plan", "--write"],
