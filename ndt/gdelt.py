@@ -40,7 +40,7 @@ def articles(query, start, end, max_records=75, fetch=None):
         with open(path, encoding="utf-8") as fh:
             return json.load(fh)
     try:
-        raw = (fetch or (lambda u: net.get(u, {"User-Agent": net.UA}, retries=2, backoff=10.0)))(url)
+        raw = (fetch or (lambda u: net.get(u, {"User-Agent": net.UA}, retries=3, backoff=20.0)))(url)
     except net.HTTPError as e:
         raise NDTError("GDELT: %s" % e)
     text = raw.decode("utf-8", "replace").strip()
