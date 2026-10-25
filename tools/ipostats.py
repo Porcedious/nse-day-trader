@@ -378,6 +378,9 @@ def cmd_upcoming(a):
         out.append(plain_issue(it, live, stats, today, gmp.get(it["symbol"]), lot))
     res = {"created_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), "issues": out,
            "overall": (stats or {}).get("all"), "stats_issues": (stats or {}).get("issues"),
+           "buckets": [{k: b.get(k) for k in ("qib_from", "qib_to", "issues", "listed_above_issue",
+                                              "median_listing_gain", "beat_nifty_1y", "above_issue_after_1y")}
+                       for b in (stats or {}).get("qib_buckets", [])],
            "tests": {k: v["label"] for k, v in ((stats or {}).get("tests") or {}).items()},
            "source": "NSE (current/upcoming issues, live NSE bids), EXP-17 track record of mainboard IPOs since 2016"}
     write_json(UPCOMING, res)

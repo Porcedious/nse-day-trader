@@ -236,6 +236,11 @@ function ipoPlain(u) {
   return `<div class="card start"><h2>Upcoming IPOs in plain words</h2>
       <p class="small"><b>No one can tell in advance which IPO will do well.</b> The most useful clue is how much big institutions (QIBs) bid, and that is only known near the end of bidding: until then each card says "too early to tell".</p>
       ${o ? `<p class="small">How ${u.stats_issues} NSE mainboard IPOs since 2016 actually did: <b>${sh(o.listed_above_issue)}</b> listed above the issue price (middle listing-day gain ${pc(o.median_listing_gain)}, worst ${pc(o.worst_listing)}); a year later <b>${sh(o.above_issue_after_1y)}</b> were still above it, and only <b>${sh(o.beat_nifty_1y)}</b> beat simply holding NIFTY.</p>` : `<p class="small muted">The track record of past IPOs is still being measured (EXP-17).</p>`}
+      ${u.buckets && u.buckets.length ? `<p class="small" style="margin-top:10px"><b>The best clue is how much big institutions (QIBs) bid.</b> It has been a strong sign for the <b>listing day</b>, but not for holding the share afterwards:</p>
+        ${table([["QIBs bid", b => b.qib_to ? `${b.qib_from}–${b.qib_to} times` : `${b.qib_from}+ times`], ["Past IPOs", b => b.issues, "n"],
+          ["Listed above the issue price", b => sh(b.listed_above_issue), "n"], ["Middle listing-day gain", b => pc(b.median_listing_gain), "n"],
+          ["Beat NIFTY over the first year", b => sh(b.beat_nifty_1y), "n"]], u.buckets)}
+        <p class="small muted">NSE mainboard IPOs since 2016 (NSE-only final bids; EXP-17). Hot IPOs are heavily oversubscribed, so getting shares is a lottery.</p>` : ""}
       ${runButtons([["ipo-list", "1. Refresh the IPO list"], ["ipo-upcoming", "2. Explain each IPO"]])}</div>${cards}`;
 }
 V.ipo = async () => {
