@@ -382,3 +382,16 @@ before any style uses them (a new registration). BSE-only returns also lack divi
   > 0.25% (NIFTYBEES costs). 42 tests: about two false "bounce/continuation" labels are expected by chance.
 - Decision: evidence only, shown in the Market tab next to today's fired patterns; no rule changes automatically; a
   pattern becomes part of any style only through a new registration.
+
+## EXP-14 result (run 2026-10-25, code at registration commit 60a321c; NIFTYBEES 2005-01-03..2026-10-23)
+Of 42 pattern x horizon tests: 1 "bounce" (golden_cross, 5 sessions: held-out +1.39% vs an ordinary 5 days, t 2.0,
+only 6 events per half; development +0.12%), 0 "continuation", 22 "weak", 15 "no pattern", 4 "too few events".
+About two false labels were expected by chance, so the single hit is not evidence. Plain reading:
+- "Buy the dip" did not hold: after big_down (2%+ falls), streak3_down and gap_down the next 1-20 sessions were
+  slightly WORSE than an ordinary day in both halves (e.g. big_down 5 sessions: dev -0.52%, held-out -1.12%), but
+  never significantly (|t| <= 1.6).
+- rsi_oversold: small bounce in development, further falls in held-out -> no pattern. 52-week highs: slightly worse
+  next week in both halves (weak). Crossing above/below the 200-day average: weak bounce at 5 sessions only.
+- Next-day returns measured open-to-close are below average after almost every pattern, matching the known Indian
+  overnight-vs-intraday gap (most of NIFTY's gain arrives overnight; research note 2026-10-24).
+Decision as registered: evidence only; no pattern becomes a rule. Shown in the Market tab next to today's patterns.
