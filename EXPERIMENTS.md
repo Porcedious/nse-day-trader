@@ -274,3 +274,34 @@ that index. Decision as registered: evidence only; Utkarsh chooses in the dashbo
   the number and share of BSE-only buys, and the match counts (ISIN / price / BSE-only / ETF / short).
 - Decision: evidence only. If a style's label differs between EXP-11 and EXP-12, both are shown and the difference
   is explained (which BSE-only shares drove it). Nothing is tuned; nothing changes automatically.
+
+## EXP-13 Monthly stock ranking model (the best-evidenced prediction design)  [registered 2026-10-25]
+- Question (Utkarsh: "the best prediction model", "70/30 split", "protection"): does a monthly cross-sectional
+  ranking of NSE shares, built the way the out-of-sample and live evidence supports (research/9.1a), beat plain
+  12-1 momentum and NIFTYBEES after costs on years it never learned from, and which protection overlay cuts its
+  worst fall?
+- Code: ndt/rank.py + tools/rank.py at the commit of this registration; nothing is changed after a result is seen
+  (a bug fix that forces a re-run is logged in HANDOFF section 8 with its reason).
+- Data: EXP-11's NSE panel (2002-2026, delisted included, adjusted). Universe each month end: Market.liquidity
+  (top 500 by 126-session median traded value, >= 252 sessions, raw close >= Rs 20).
+- Features (ranked across shares, data to that close only): mom12_1, mom6_1, rev1, high52, vol60, beta (vs
+  NIFTYBEES, 252 sessions), maxret21, liq, amihud. Target: next open -> next month-end close, ranked.
+- Variants (5, fixed): M1 mom12_1 alone (benchmark); M2 fixed-sign composite (+mom12_1 +mom6_1 -rev1 +high52 -vol60
+  -beta -maxret21); M3 ridge (lambda 0.01 x rows); M4 boosted stumps (60 rounds, rate 0.05, 20 bins); M5 = mean of
+  M2 and M4 ranks. Learners refit every January on months ending before 1 December of the previous year (one-month
+  purge), first prediction January 2008 (5-year burn-in from 2003).
+- Portfolio: top 10 equal weight at the next open after each month end; a holding stays while in the top 30% of the
+  universe; ndt/lab.py Sim (Upstox delivery charges, slippage, whole shares, order cap, Rs 2 lakh, cash 6%).
+- Split (70/30): DEVELOPMENT 2008-01..2018-12 for every choice; HELD-OUT 2019-01..latest, run ONCE by
+  `tools/rank.py heldout` (refuses a second run).
+- Choice on development only: candidate = the model among M2-M5 with the highest development rank-IC t. Volatility
+  target for the overlay = the candidate's median 126-session book volatility over 2008-2018 (frozen).
+- Protection overlays on the candidate (3, fixed; research/9.1b): vol (exposure = min(1, target / book vol)),
+  trend (exposure = share of NIFTYBEES' 1/3/12-month returns beating cash), panic (hold NIFTYBEES while its 504-
+  session return < 0 and 126-session volatility > its running median).
+- Decision on HELD-OUT: the candidate is labelled "beat momentum" only if ALL hold: mean monthly rank-IC t >= 3;
+  top-10 CAGR after costs > M1's; beats M1 in >= 60% of rolling 3-year windows of monthly returns; deflated Sharpe
+  >= 0.95 (5 trials); PBO (CSCV, 16 blocks, the 5 variants) <= 0.10. An overlay counts as protection only if its
+  held-out worst fall is at least one third smaller than the candidate's and its CAGR is at most 2 points a year
+  lower. Otherwise the result is reported plainly and the simpler styles stay. Either way it becomes a Strategy Lab
+  card with its real numbers, and a backtest haircut is shown (research: tuned models' live Sharpe ~73% lower).
