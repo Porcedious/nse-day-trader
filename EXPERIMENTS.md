@@ -367,3 +367,18 @@ TUNI TEXTILE -89%/-95% (2012-13), SVC RES -87% (2010-11), ESSAR SHIP -81% (2008)
 BSE-only names add almost nothing to the non-momentum styles and hurt momentum, which chases exactly these runs; the
 NSE-only universe stays the default in the Strategy Lab, and BSE-only shares need a stricter liquidity/quality guard
 before any style uses them (a new registration). BSE-only returns also lack dividends (bias against them, small).
+
+## EXP-14 NIFTY price patterns: bounce or continuation?  [registered 2026-10-25]
+- Question (Utkarsh: "see the pattern of the trends ... if it will have gain or a drop"): after each of 14 fixed
+  NIFTY patterns, is the return over the next 1, 5 and 20 sessions different from an ordinary day's?
+- Code: tools/patterns.py at the commit of this registration (patterns, thresholds, horizons and labels in its
+  docstring); nothing is tuned after a result is seen.
+- Data: NIFTYBEES adjusted daily closes and opens (NSE bhavcopy) 2005-01-01 onward; India VIX from NSE's index files
+  where present. Signal at day t's close; outcome from t+1's open to t+h's close, minus the average of that return
+  over all days of the same half; events of a pattern closer than h sessions count once.
+- Split: development 2005-2018, held-out 2019 onward.
+- Labels: "bounce"/"continuation" = same sign in both halves and held-out |t| >= 2; "weak" = same sign, held-out
+  |t| < 2; "no pattern" = signs differ; "too few events" < 5 per half. "Worth trading" = a bounce with held-out excess
+  > 0.25% (NIFTYBEES costs). 42 tests: about two false "bounce/continuation" labels are expected by chance.
+- Decision: evidence only, shown in the Market tab next to today's fired patterns; no rule changes automatically; a
+  pattern becomes part of any style only through a new registration.
