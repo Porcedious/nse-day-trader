@@ -977,3 +977,45 @@ Working design (from the 2026-10-24/25 research; refine with 9.1): monthly cross
   because momentum bought small BSE-only shares after steep runs that then fell 74-95% (RRIL, TUNI TEXTILE, SVC RES).
   Strategy Lab stays NSE-only; a BSE-only quality/liquidity guard would be a new registration. Dashboard: collapsible
   EXP-12 card in the Strategy Lab (/api/lab_bse = data/lab/results-nse-bse.json).
+
+## 10. NEXT PLAN: "Under Rs 100" funnel + chart-pattern library + current-affairs research (Utkarsh, 2026-10-25)
+
+Utkarsh asked: analyse stocks under about Rs 100 (budget Rs 25,000, so 8-10 names are affordable), use their whole
+chart, the known profitable chart patterns, and current affairs of the stock's field to shortlist names he can buy.
+Be honest throughout: no model gets "all stocks correct"; target a shortlist that beats NIFTY a bit more often than
+not, worst fall shown next to every return. Low price is a RISK factor (operators, penny shares; EXP-12: small BSE-only
+runs fell 74-95%), so guards come first.
+
+10.1 Funnel (tools/funnel.py): NSE EQ, raw close Rs 20-100 (Utkarsh to confirm 100 or 150), 126-session median traded
+value >= Rs 2 crore, not ASM/GSM/T2T (BE/BZ), locked-circuit days < 10% of the last 126, pump guard (6-month rise >
+150% with value below Rs 5 crore -> out), >= 252 sessions. Point-in-time from data/history (survivorship-free).
+
+10.2 Pattern library (ndt/patterns_stock.py), each detector a pure function on adjusted daily OHLC + traded value,
+exact definitions written BEFORE testing: 52-week-high breakout, Darvas box breakout, volatility-contraction (VCP:
+2-4 shrinking pullbacks + breakout), cup and handle, double bottom (W), inverse head and shoulders, ascending
+triangle, bull flag / pennant, 200-day reclaim, golden cross, gap-up hold, NR7 inside-day breakout; bearish ones as
+warnings (head and shoulders top, double top, breakdown below 200-day). Sources for definitions: Bulkowski
+"Encyclopedia of Chart Patterns" (US stats, before costs), Lo-Mamaysky-Wang (2000) kernel method, Minervini (VCP),
+Darvas; BennyThadikaran/stock-pattern (GPL: copy ideas, not code). Add NSE delivery % (sec_bhavdata_full) as a
+feature (real buying vs intraday churn).
+
+10.3 Test every pattern (EXP-15, register first): events on the funnel universe AND on the top-500 universe,
+signal at close, buy next open, exits fixed in advance (hold 20/60 sessions, or the pattern's own stop/target), after
+Upstox charges. Development 2005-2018, held-out 2019+. Keep a pattern only if held-out excess vs same-day universe
+average > 0 with t >= 2 and same sign in both halves (expect ~5% false hits: say how many tested). EXP-14 already
+found NIFTY-level patterns useless; stock-level is a new question.
+
+10.4 Model: surviving patterns become features in the EXP-13 monthly ranking (plus delivery %, results surprise
+from NSE XBRL, sector relative strength), walk-forward, compared with M2 and NIFTY; register as EXP-16.
+
+10.5 Current-affairs layer (research, not a black box): GDELT (free, 15-min updates, 65 languages; check how far its
+history goes for a backtest) + NSE filings + Upstox News (when the token works) + the 4 publisher RSS feeds, tagged by
+sector and by the 5 outside drivers (USA rates/dollar/FII flows, China demand/stimulus, oil & Middle East, Japan
+rates/yen, Europe). When a funnel stock fires a surviving pattern, build a research note: company filings and
+results, sector news, the outside drivers that hit that sector (e.g. oil up -> paints/airlines/OMCs), past behaviour
+of that pattern on that stock and sector, risks. An LLM may summarise text; it never decides (the Alpha Illusion
+lesson). Output a probability band from history (e.g. "this pattern in this universe: 55% beat NIFTY over 60
+sessions, median +3%, worst -28%"), never a price promise.
+
+10.6 Dashboard tab "Under Rs 100": daily top 10 with reasons, risks, shares for the budget, suggested stop; every pick
+journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 months before Utkarsh uses money.
