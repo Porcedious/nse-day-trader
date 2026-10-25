@@ -6,6 +6,8 @@ shares only test what the cheap shares chose.
     python3 tools/stockpatterns.py run          # every event 2005-2026, all branches -> data/lab/stockpatterns.json
     python3 tools/stockpatterns.py show
     python3 tools/stockpatterns.py today [--cap 100]   # patterns completing at the latest close in the funnel
+    python3 tools/stockpatterns.py dist         # outcome ranges per pattern (beat share, median, 10th/90th
+                                                #   percentile, worst) -> data/lab/stockpatterns-dist.json
 
 Universes (point in time, from the latest month end on or before the event):
   cheap100 / cheap150   the Under-Rs-100 funnel (ndt/funnel.py) with a Rs 100 or Rs 150 cap
@@ -44,6 +46,7 @@ from ndt import patterns_stock as PS
 from ndt.util import DISCLAIMER, NDTError, data_path, write_json
 
 OUT = data_path("lab", "stockpatterns.json")
+DIST = data_path("lab", "stockpatterns-dist.json")
 FIRST = datetime.date(2005, 1, 1)
 DEV_END = "2018-12-31"
 HORIZONS = (20, 60)
@@ -303,6 +306,45 @@ def cmd_show(a):
     return 0
 
 
+def _q(xs, f):
+    return xs[min(len(xs) - 1, int(f * len(xs)))] if xs else None
+
+
+def cmd_dist(a):
+    """The same events as `run` (same scan, same benchmark), summarised as ranges for research notes. Adds nothing to
+    EXP-15's decision; it only describes the spread behind each average."""
+    p = H.panel_cached(first=datetime.date(2002, 1, 1))
+    mkt = L.Market(p)
+    mu = month_universes(mkt)
+    events = scan(mkt, mu, progress=_say)
+    bench = Bench(mkt, mu)
+    acc = {}
+    for pat, sym, i, inside, f in events:
+        half = "dev" if p.dates[i].isoformat() <= DEV_END else "held"
+        for name in inside:
+            for h in HORIZONS:
+                if f[h] is None:
+                    continue
+                b = bench.avg(name, i, h)
+                if b is None:
+                    continue
+                acc.setdefault((name, pat, h, half), []).append((f[h] - b, f[h]))
+    out = {}
+    for (name, pat, h, half), rows in acc.items():
+        ex = sorted(x for x, _ in rows)
+        raw = sorted(r for _, r in rows)
+        out.setdefault(name, {}).setdefault(pat, {}).setdefault(str(h), {})[half] = {
+            "events": len(rows), "beat_universe": sum(1 for x in ex if x > 0) / len(ex),
+            "excess_median": _q(ex, 0.5), "excess_p10": _q(ex, 0.1), "excess_p90": _q(ex, 0.9),
+            "return_median": _q(raw, 0.5), "return_p10": _q(raw, 0.1), "return_worst": raw[0], "return_best": raw[-1],
+            "positive_share": sum(1 for r in raw if r > 0) / len(raw)}
+    write_json(DIST, {"created_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), "dev_end": DEV_END,
+                      "note": "ranges of the EXP-15 events; returns are next open to the close h sessions later, "
+                              "before costs", "dist": out})
+    _say("saved %s" % DIST)
+    return 0
+
+
 def cmd_today(a):
     p = H.panel_cached(first=datetime.date(2002, 1, 1))
     i = len(p.dates) - 1
@@ -337,10 +379,11 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("run")
     sub.add_parser("show")
+    sub.add_parser("dist")
     q = sub.add_parser("today")
     q.add_argument("--cap", type=float)
     a = ap.parse_args()
-    return {"run": cmd_run, "show": cmd_show, "today": cmd_today}[a.cmd](a)
+    return {"run": cmd_run, "show": cmd_show, "today": cmd_today, "dist": cmd_dist}[a.cmd](a)
 
 
 if __name__ == "__main__":

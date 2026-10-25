@@ -1042,3 +1042,17 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   cross, 200-day reclaim; gap_up_hold LOSES in both halves. Only ~45% of high52 events beat the average (few big
   winners). Costs decide: Rs 2,500 positions (3.05% round trip) kill the high52 edge; Rs 5,000+ keep it.
   ndt/gdelt.py (GDELT DOC 2.0: timestamped headlines, dates back to at least 2020, paced 6 s, cached) added for 10.5.
+- 2026-10-25: **10.5 current-affairs layer.** ndt/gdelt.py (GDELT DOC 2.0, free: timestamped headlines from Indian
+  and world outlets, dates back to at least 2020, 429 when faster than 1 request / 5 s, paced 6 s, cached in
+  data/cache/gdelt/; market_day() = that IST day's Indian market headlines). ndt/drivers.py: NSE industry per share
+  from NSE's own constituent lists (ind_niftytotalmarket_list.csv + ind_niftymicrocap250_list.csv, 755 shares;
+  only 85 of the 195 Rs 20-150 funnel shares are listed: the rest say "industry not listed"), the five outside
+  drivers Utkarsh named (US rates/dollar/FII, China, oil/Middle East, Japan/yen, Europe) plus RBI, rupee, budget/tax,
+  monsoon, with GDELT queries and headline tags, and a rule-of-thumb industry-exposure map labelled untested.
+  tools/note.py SYMBOL: research note (price + funnel, patterns in the last 20 sessions with their EXP-15 record and
+  outcome range, EXP-13 percentile, NSE filings + GDELT company headlines, sector drivers + 3-day driver headlines,
+  market trend rule, plain risks) -> data/notes/SYM-date.json/.md. tools/stockpatterns.py dist -> outcome ranges per
+  pattern (beat share, median, 10th percentile, worst) from the same EXP-15 events (EXP-15's decision unchanged).
+  tools/drops.py proof -> research/raw/gdelt_proof.json: each past-year 1%+ move day's own market headlines with
+  times and categories (dated proof for the drops/gains sheet; the narrative research agents hit the usage limit).
+  Tests: tests/test_drivers_note.py (206 in all).

@@ -8,6 +8,8 @@ market now.
     python3 tools/drops.py sheet                   # merge research/past_year_drops.json -> research/past_year_drops.csv
                                                    #   and data/lab/drops.json (the drivers summary)
     python3 tools/drops.py show [--date 2026-03-19]
+    python3 tools/drops.py proof                   # GDELT: that day's Indian market headlines (timestamped) for
+                                                   #   every measured day -> research/raw/gdelt_proof.json
 
 What is measured (descriptive):
   days        NIFTY 50 close-to-close falls AND gains of --day % or more (NSE index file), with the opening gap, India VIX
@@ -21,6 +23,7 @@ NIFTY fall on those days. It is a log of what moved the market, not a forecast. 
 
 import argparse
 import csv
+import re
 import datetime
 import json
 import os
@@ -32,6 +35,9 @@ from ndt.util import NDTError, ROOT, data_path, write_json
 MEASURED = data_path("lab", "drops-measured.json")
 SHEET_JSON = data_path("lab", "drops.json")
 RESEARCH = os.path.join(ROOT, "research", "past_year_drops.json")
+PROOF = os.path.join(ROOT, "research", "raw", "gdelt_proof.json")
+MOVE_WORDS = re.compile(r"crash|plunge|tank|slump|fall|fell|drop|slide|tumble|sink|bleed|lose|lower|red|sell-?off|"
+                        r"rall|surge|jump|soar|gain|rise|rose|climb|zoom|higher|green|rebound|recover", re.I)
 SHEET_CSV = os.path.join(ROOT, "research", "past_year_drops.csv")
 SECTORS = ("Nifty Bank", "Nifty Financial Services", "Nifty IT", "Nifty Metal", "Nifty Auto", "Nifty Pharma",
            "Nifty FMCG", "Nifty Realty", "Nifty Energy", "Nifty Oil & Gas", "Nifty PSU Bank", "Nifty Media",
@@ -200,6 +206,52 @@ def cmd_sheet(a):
     return 0
 
 
+def _rank_headlines(arts, direction):
+    """Headlines that describe the market's move first (Sensex/Nifty + a move word), then the rest."""
+    def score(t):
+        t = t or ""
+        mk = bool(re.search(r"sensex|nifty|market|dalal", t, re.I))
+        mv = bool(MOVE_WORDS.search(t))
+        return (mk and mv) * 2 + mk + mv
+    return sorted(arts, key=lambda a: -score(a.get("title")))
+
+
+def cmd_proof(a):
+    from ndt import gdelt
+    import conditions as CO
+    if not os.path.exists(MEASURED):
+        raise NDTError("run tools/drops.py measure first")
+    with open(MEASURED, encoding="utf-8") as fh:
+        m = json.load(fh)
+    out = {}
+    if os.path.exists(PROOF):
+        with open(PROOF, encoding="utf-8") as fh:
+            out = json.load(fh)
+    for e in m["days"]:
+        if e["date"] in out:
+            continue
+        try:
+            arts = gdelt.market_day(_date(e["date"]))
+        except NDTError as err:
+            _say("  %s: %s" % (e["date"], err))
+            continue
+        top = _rank_headlines(arts, e["direction"])[:12]
+        cats = {}
+        for x in arts:
+            for c in CO.categories(x.get("title")):
+                cats[c] = cats.get(c, 0) + 1
+        out[e["date"]] = {"direction": e["direction"], "change": e["change"], "headlines": top,
+                          "categories": dict(sorted(cats.items(), key=lambda kv: -kv[1])), "articles": len(arts),
+                          "source": "GDELT DOC 2.0 (headlines seen that day, UTC times), query: Indian market"}
+        os.makedirs(os.path.dirname(PROOF), exist_ok=True)
+        with open(PROOF, "w", encoding="utf-8") as fh:
+            json.dump(out, fh, indent=1, ensure_ascii=False)
+        _say("  %s %+.2f%%: %d headlines; top: %s" % (e["date"], 100 * e["change"], len(arts),
+                                                     (top[0]["title"][:90] if top else "-")))
+    _say("saved %s (%d days)" % (PROOF, len(out)))
+    return 0
+
+
 def cmd_show(a):
     if not os.path.exists(SHEET_JSON):
         raise NDTError("run tools/drops.py sheet first")
@@ -224,10 +276,11 @@ def main():
     p.add_argument("--day", type=float, default=1.0)
     p.add_argument("--swing", type=float, default=3.0)
     sub.add_parser("sheet")
+    sub.add_parser("proof")
     p = sub.add_parser("show")
     p.add_argument("--date")
     a = ap.parse_args()
-    return {"measure": cmd_measure, "sheet": cmd_sheet, "show": cmd_show}[a.cmd](a)
+    return {"measure": cmd_measure, "sheet": cmd_sheet, "show": cmd_show, "proof": cmd_proof}[a.cmd](a)
 
 
 if __name__ == "__main__":
