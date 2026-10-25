@@ -151,12 +151,22 @@ async function decide(id, status) {
 }
 
 const V = {};
+function hourlyCard(h) {
+  const runs = runButtons([["hourly", "Check now"]]);
+  if (!h || !h.items) return `<div class="card start"><h2>Your plan for this hour</h2><p class="muted">No check yet.</p>${runs}</div>`;
+  const icon = {1: "⚠️ ", 2: "ℹ️ ", 3: ""};
+  return `<div class="card start"><h2>Your plan for this hour <span class="muted small">checked ${esc(h.checked_at)} IST</span></h2>
+    <p style="font-size:15px"><b>${esc(h.headline)}</b></p>
+    <ul class="plain">${h.items.map(x => `<li class="${x.priority === 1 ? "neg" : ""}">${icon[x.priority] || ""}<b>${esc(x.symbol)}: ${esc(x.action)}.</b> ${esc(x.why)} <span class="muted small">(${esc(x.source)})</span></li>`).join("")}</ul>
+    <p class="small muted">Prices: ${esc(h.prices_source)}. ${esc(h.note)} Runs every hour on market days when scheduled from your master account (python3 tools/hourly.py).</p>
+    ${runs}</div>`;
+}
 V.today = async () => {
-  const [st, rv, tr] = await Promise.all([get("/api/status"), get("/api/reviews"), get("/api/journal/trades")]);
+  const [st, rv, tr, hh] = await Promise.all([get("/api/status"), get("/api/reviews"), get("/api/journal/trades"), get("/api/hourly")]);
   const j = st.journal || {}, open = (tr || []).filter(t => t.status === "open");
   const files = Object.entries(st.files || {}).map(([k, v]) => ({k, v}));
   const op = rv.open, cl = rv.close;
-  return `<div class="grid">
+  return hourlyCard(hh) + `<div class="grid">
    <div class="card"><h2>Market</h2><p>${esc(st.market && st.market.reason)} · IST ${esc(st.now_ist)}</p>
      ${st.market && st.market.next_open ? `<p class="muted">Next open ${esc(st.market.next_open)} IST</p>` : ""}
      <p class="small muted">Data: ${st.upstox_token ? "Upstox (live)" : "Yahoo (free, delayed) + NSE"} · ${st.paper ? "PAPER trading" : "LIVE trading"}</p></div>

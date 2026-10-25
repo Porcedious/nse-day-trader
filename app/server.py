@@ -28,7 +28,7 @@ POST /api/journal/suggestions/<id>  {status, note}      /api/journal/notes  {tex
                                  quote-plan, grade-run, results (needs symbol), routine-open, routine-close,
                                  history-sync, lab-run, lab-picks (records your chosen style's picks),
                                  holdings-refresh, conditions-today, conditions-build, falls-find, under100-daily,
-                                 funnel-today, note (needs symbol), sameday-build, ipo-upcoming
+                                 funnel-today, note (needs symbol), sameday-build, ipo-upcoming, hourly
 """
 
 import argparse
@@ -61,7 +61,7 @@ FILES = {"watchlist": data_path("watchlist.json"), "entry": data_path("entry.jso
          "lab_bse": data_path("lab", "results-nse-bse.json"), "under100": data_path("under100", "today.json"),
          "stockpatterns": data_path("lab", "stockpatterns.json"), "rank2": data_path("lab", "rank2.json"),
          "sameday": data_path("lab", "sameday.json"), "ipo_upcoming": data_path("ipo", "upcoming.json"),
-         "ipo_stats": data_path("ipo", "stats.json")}
+         "ipo_stats": data_path("ipo", "stats.json"), "hourly": data_path("hourly", "latest.json")}
 RUN = {"scan-daily": ["scan.py", "daily"], "scan-orb": ["scan.py", "orb"], "news": ["news.py"],
        "deals": ["insider.py", "deals"], "ipo-list": ["ipo.py", "list"], "alerts-check": ["alerts.py", "check"],
        "paper-check": ["ticket.py", "paper-check"], "quote-plan": ["alerts.py", "quote", "--plan", "--write"],
@@ -71,12 +71,13 @@ RUN = {"scan-daily": ["scan.py", "daily"], "scan-orb": ["scan.py", "orb"], "news
        "holdings-refresh": ["holdings.py", "refresh"], "conditions-today": ["conditions.py", "today"],
        "conditions-build": ["conditions.py", "build"], "falls-find": ["falls.py", "find"],
        "under100-daily": ["under100.py", "daily"], "funnel-today": ["funnel.py", "today"], "note": ["note.py"],
-       "sameday-build": ["sameday.py", "build"], "ipo-upcoming": ["ipostats.py", "upcoming"]}
+       "sameday-build": ["sameday.py", "build"], "ipo-upcoming": ["ipostats.py", "upcoming"],
+       "hourly": ["hourly.py"]}
 NEEDS_SYMBOL = {"results", "note"}
 NEEDS_STYLE = {"lab-picks"}
 RUN_TIMEOUT = 900
 UPLOAD_MAX = 7 * 1024 * 1024      # a 5 MB report as base64 JSON (POST /api/holdings/import only)
-LONG_TIMEOUT = {"history-sync": 7200, "lab-run": 3600, "note": 900, "under100-daily": 900}
+LONG_TIMEOUT = {"history-sync": 7200, "lab-run": 3600, "note": 900, "under100-daily": 900, "hourly": 900}
 STYLE_FILE = state_path("style.json")
 _running = threading.Lock()
 
@@ -362,7 +363,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
             route = urllib.parse.urlparse(self.path).path
             cap = UPLOAD_MAX if route == "/api/holdings/import" else 100000
             if n > cap:
-                raise NDTError("request too large")
+                left = min(n, 64 * 1024 * 1024)       # read and drop it, so the browser gets a clean answer
+                while left > 0:
+                    chunk = self.rfile.read(min(left, 1 << 20))
+                    if not chunk:
+                        break
+                    left -= len(chunk)
+                raise NDTError("the request is too large (a report must be under 5 MB)")
             body = json.loads(self.rfile.read(n) or b"{}")
             out = post_route(route, body if isinstance(body, dict) else {})
         except (NDTError, ValueError) as e:

@@ -18,6 +18,7 @@ python3 tools/holdings.py add TCS --date 2026-10-21 --amount 10000 --price 3050 
 python3 tools/holdings.py sell 3 --date 2026-11-02 --price 1250
 python3 tools/holdings.py remove 3                  # entered by mistake
 python3 tools/holdings.py refresh                   # values, tax estimate and flags -> data/holdings.json
+python3 tools/holdings.py import ~/Downloads/holdings.xlsx   # an Upstox holdings report or tradebook (CSV/XLSX)
 ```
 
 The dashboard's My portfolio tab does the same with a form.

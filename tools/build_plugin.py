@@ -18,7 +18,7 @@ import _boot  # noqa: F401
 from ndt.util import ROOT
 
 PLUGIN = os.path.join(ROOT, "plugin")
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 
 HOW_TO_RUN = """## How to run
 
@@ -560,6 +560,7 @@ python3 tools/holdings.py add TCS --date 2026-10-21 --amount 10000 --price 3050 
 python3 tools/holdings.py sell 3 --date 2026-11-02 --price 1250
 python3 tools/holdings.py remove 3                  # entered by mistake
 python3 tools/holdings.py refresh                   # values, tax estimate and flags -> data/holdings.json
+python3 tools/holdings.py import ~/Downloads/holdings.xlsx   # an Upstox holdings report or tradebook (CSV/XLSX)
 ```
 
 The dashboard's My portfolio tab does the same with a form.
@@ -623,6 +624,30 @@ NIFTYBEES +11.0% / -36% and plain momentum +27.3% / -51%. Checks passed 2 of 5 (
 momentum, 3-year windows, PBO 0.66), so it is NOT adopted as "beat momentum". Trend overlay: worst fall -13% at +13.4%
 a year. Live factor funds keep about 10-25% of their backtested edge (research/9.1c): plan on roughly the index's
 return. `heldout` runs once; a new variant is a new registration. Never call it safe or something to trust blindly.
+""",
+    },
+    "nse-hourly": {
+        "hint": "(no arguments) | --show | --no-network",
+        "desc": """The hourly plan-of-action check: re-values Utkarsh's holdings with the latest prices, checks each one
+against its rule flags, exit idea, big moves and new NSE filings, and adds the market trend rule, today's Under-Rs-150
+ideas and IPOs bidding today, as a short plain "plan for this hour" (dashboard Today tab). Use when the user says
+"hourly check", "what should I do now", "abhi kya karu", "plan of action", "check my portfolio", or when a schedule
+runs it (every hour on market days, 9:30-15:30 IST, from the master account).""",
+        "body": """# nse-hourly
+
+```bash
+cd ~/nse-day-trader
+python3 tools/hourly.py               # one check -> data/hourly/latest.json and .md (+ the day's log)
+python3 tools/hourly.py --show        # the latest plan without a new check
+```
+
+## Rules
+
+1. Read the plan back in plain words: urgent items first (below the exit idea, a big move, a new filing, a rule
+   review), then market, ideas and IPOs. Give each item's reason as the tool states it.
+2. Signals are rules with past records, not advice. Never say "buy now" or "sell now"; say what the rule says and
+   why. Nothing here places orders, and a schedule never approves or places anything.
+3. Holdings come from My portfolio (typed in, or `python3 tools/holdings.py import FILE` for an Upstox report).
 """,
     },
     "nse-routine": {

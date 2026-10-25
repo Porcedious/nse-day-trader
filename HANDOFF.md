@@ -1124,3 +1124,16 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   report" upload (POST /api/holdings/import, base64 JSON, 5 MB cap, bytes never saved; the server's 100 KB body cap
   is raised only for this route). Tests: tests/test_importer.py. Not yet seen: a real Upstox export (column names are
   matched loosely; adjust ndt/importer.py synonyms if a real file is not recognised).
+- 2026-10-25: **Hourly plan-of-action check** (Utkarsh: "have an agent work on my portfolio hourly and suggest my
+  next plan of action"). tools/hourly.py [--show] [--no-network] -> data/hourly/latest.json + latest.md, appended to
+  data/hourly/<date>.jsonl. Re-values open holdings (Upstox live with a token, else Yahoo delayed, else NSE close),
+  then per holding: under its exit idea (under100.stop_for: 2 ATR20 under the last close, at most 10%; a rule of
+  thumb, not a tested exit), a 5%+ move today, important NSE filings in the last 3 hours, the holdings rule flag
+  (REVIEW -> urgent); plus the EXP-11 trend rule, NIFTY/VIX now, the top 3 Under ideas not held, and IPOs bidding or
+  closing today (live NSE bids refreshed only when one is bidding or the file is > 6 h old). Headline in plain words
+  ("No holdings yet ...", "N things need a look: ...", "Nothing urgent ..."). Dashboard Today tab: "Your plan for
+  this hour" card with a Check now button (run tool hourly). **Scheduling belongs to the master account** (Utkarsh's
+  2026-10-24 decision): run `cd ~/nse-day-trader && python3 tools/hourly.py` every hour 9:30-15:30 IST on market days;
+  it never places or approves orders. Plugin 1.3.0 (21 skills): nse-hourly added, nse-portfolio documents `import`.
+  Upload route tested over HTTP (token/origin required, oversize body drained then refused). Tests: test_hourly.py,
+  test_dashboard upload test (220 in all).

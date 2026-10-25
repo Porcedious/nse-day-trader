@@ -56,6 +56,25 @@ class Server(unittest.TestCase):
         finally:
             SV.STYLE_FILE = old
 
+    def test_report_upload(self):
+        import base64
+        import holdings as HO
+        from ndt import journal
+        old = HO.refresh
+        HO.refresh = lambda: {}                       # keep the real data/holdings.json untouched
+        try:
+            csv_bytes = b"Client Code,XY99\n\nSymbol,Net Qty,Avg. Price\nSBC,81,60.10\n"
+            body = {"filename": "holdings.csv", "content_b64": base64.b64encode(csv_bytes).decode()}
+            self.assertEqual(self.req("/api/holdings/import", "POST", body, {})[0], 403)
+            code, out = self.req("/api/holdings/import", "POST", body, self.good())
+            self.assertEqual(code, 200)
+            self.assertEqual(json.loads(out)["added"], 1)
+            self.assertEqual([h["symbol"] for h in journal.holdings()], ["SBC"])
+            big = {"filename": "x.csv", "content_b64": "A" * (8 * 1024 * 1024)}
+            self.assertEqual(self.req("/api/holdings/import", "POST", big, self.good())[0], 400)
+        finally:
+            HO.refresh = old
+
     def test_page_carries_the_token(self):
         code, body = self.req("/")
         self.assertEqual(code, 200)
