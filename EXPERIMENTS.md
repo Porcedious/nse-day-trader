@@ -491,3 +491,23 @@ the pattern flags cut the worst fall from -38% to -28% at the same return. Nothi
 Rs 100 list's pattern-first ordering is NOT the tested winner (R1 composite-only was) and says so. A composite-only
 cheap-share list would be a new registration, judged on forward paper grades. Live haircut (research/9.1c): expect
 10-25% of a backtested edge; plan for a worse fall than -43%.
+
+## EXP-17 IPO track record: what known at the close of bidding went with better results?  [registered 2026-10-25]
+- Question (Utkarsh: "a list of all upcoming IPOs which can perform good"): for NSE mainboard IPOs, which facts known
+  by the close of bidding went with a better listing day and a better first year?
+- Code: tools/ipostats.py at the commit of this registration.
+- Data: NSE public-past-issues (security type EQ, listed 2016-01-01 onward), each issue's ipo-detail record (final
+  NSE-ONLY bids by category: NSE no longer publishes the consolidated figure after the close; issue size text), NSE
+  bhavcopy for prices (listing-day open/close in rupees; later closes adjusted), NIFTYBEES for the market.
+- Predictors (fixed): QIB times bid, total times bid, retail times bid (NSE-only), market mood (NIFTYBEES return over
+  the 21 sessions before listing), crowding (mainboard listings in the previous 30 days), offer-for-sale only (no
+  fresh issue, from the issue size text), issue price.
+- Outcomes: listing-day close vs the issue price; excess over NIFTYBEES 126 and 252 sessions after listing (from the
+  listing-day close).
+- Split: development = listings 2016-2022; held-out = 2023 onward.
+- Labels per predictor x outcome (Spearman rank correlation, t = rho sqrt((n-2)/(1-rho^2))): "higher goes with
+  better/worse" when the sign agrees in both halves and held-out |t| >= 2; "weak" when the sign agrees but |t| < 2;
+  "no link" when the signs differ. 21 tests: about one false label is expected by chance.
+- Also reported: base rates (share listing above the issue price, median listing gain, share above the issue price a
+  year later, share beating NIFTYBEES over the first year) overall and by QIB bucket (<5x, 5-25x, 25-100x, >=100x).
+- Decision: evidence only, shown on the IPO cards; never "apply" or "skip". GMP (unofficial) is not part of the test.
