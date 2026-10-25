@@ -1152,3 +1152,9 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   price, median +30-35%; < 5x: 41%, -2%; rho 0.66 held-out, t 14.4) but has no link to the first year vs NIFTYBEES
   (all buckets beat it 40-47% of the time; overall median -8%). The IPO cards (data/ipo/upcoming.json, refreshed)
   now show the overall record, and during bidding the record of past IPOs with the same QIB demand.
+- 2026-10-25: **Private GitHub backup** (Utkarsh: "yes, push it to a new private GitHub repo"):
+  https://github.com/Porcedious/nse-day-trader (visibility PRIVATE, branch master, remote "origin"; created with gh,
+  the Mac's logged-in account Porcedious). Checked before pushing: no secrets/, config.json, tokens, PAN-style IDs or
+  client codes anywhere in history; the only data/ files ever committed are the three sealed blind-test files
+  (market predictions, committed on purpose). Largest file: tests/fixtures/probe/nse_ratios_JPL.zip, 24 MB. From now
+  on: commit as before, then `git push` (the master agent too).
