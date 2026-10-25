@@ -511,3 +511,23 @@ cheap-share list would be a new registration, judged on forward paper grades. Li
 - Also reported: base rates (share listing above the issue price, median listing gain, share above the issue price a
   year later, share beating NIFTYBEES over the first year) overall and by QIB bucket (<5x, 5-25x, 25-100x, >=100x).
 - Decision: evidence only, shown on the IPO cards; never "apply" or "skip". GMP (unofficial) is not part of the test.
+
+## EXP-17 result (run 2026-10-25, code at registration commit 362aeda; 468 NSE mainboard IPOs listed 2016-2026)
+Overall: 71% listed above the issue price (median listing-day close +11%, worst and best in data/ipo/stats.json); a
+year after listing 64% were still above the issue price, but only 43% beat NIFTYBEES over that year (median -8%).
+By final NSE-only QIB bids:
+| QIB bids | issues | listed above issue | median listing gain (dev / held-out) | beat NIFTYBEES over year 1 |
+|---|---|---|---|---|
+| < 5x | 157 | 41% | -2% (-3% / -1%) | 46% |
+| 5-25x | 94 | 70% | +9% (+10% / +8%) | 41% |
+| 25-100x | 151 | 95% | +35% (+41% / +29%) | 40% |
+| >= 100x | 48 | 96% | +30% (+65% / +29%) | 47% |
+Tests (Spearman, dev 2016-22 / held-out 2023+): QIB bids -> listing gain rho 0.74 / 0.66 (t 14.4): "higher goes with
+better"; total bids 0.68 / 0.65 (t 14.4) and retail bids 0.55 / 0.53 (t 10.4) the same; market mood (NIFTYBEES' prior
+21 sessions) 0.18 / 0.26 (t 4.4) the same, weaker. NO link from any bid level to the 6-month or 1-year excess over
+NIFTYBEES (|t| <= 1.3). Crowding, offer-for-sale-only and issue price: no link or weak.
+Plain reading: strong institutional demand has been a reliable sign of a good LISTING DAY (in 2023+ about 19 in 20
+issues with 25x+ QIB bids listed above the issue price, median +29%), but says nothing about holding the share: after
+the first day, hot and cold IPOs alike beat NIFTY in under half of years. The QIB figure is only final on the last
+bidding day, and hot issues are heavily oversubscribed, so retail allotment is a lottery. Decision as registered:
+evidence on the IPO cards; never "apply" or "skip".

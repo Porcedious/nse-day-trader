@@ -1147,3 +1147,8 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   move, sectors hit hardest, what the news was about, top headline with more in a fold) and the last-90-days
   drivers line. Themes are counted from headlines, not written analysis; the written research agents hit the usage
   limit and can be resumed later for narrative summaries.
+- 2026-10-25: **EXP-17 done.** 470 issue records fetched (data/ipo/history/, 2 without a listing session), 468
+  measured (data/ipo/stats.json). QIB demand strongly predicts the listing day (25x+: ~95% listed above the issue
+  price, median +30-35%; < 5x: 41%, -2%; rho 0.66 held-out, t 14.4) but has no link to the first year vs NIFTYBEES
+  (all buckets beat it 40-47% of the time; overall median -8%). The IPO cards (data/ipo/upcoming.json, refreshed)
+  now show the overall record, and during bidding the record of past IPOs with the same QIB demand.
