@@ -962,3 +962,9 @@ Working design (from the 2026-10-24/25 research; refine with 9.1): monthly cross
   research/market_falls.json (research agent, sources at the time; 2026 entries approximate); the 39 other dips are
   being researched. Tests: tests/test_holdings.py, test_rank.py (186 in all). Verified in the browser: Market and
   My portfolio tabs render, no console errors.
+- 2026-10-25: falls log complete: all 57 dips of 7% or more now have researched causes (research/market_falls.json
+  "dips"; second pass ran out of search budget, so several 2009-2023 legs cite event-level sources such as
+  Wikipedia, worth a spot-check; Sep-2003 and Jun-2004 dips have no press trace and may be NIFTYBEES thin-trading
+  artefacts). Patterns logged there: FII outflows in 16 of 18 falls; global crises deepest; RBI tightening started
+  or deepened ~8 dips and never ended a fall; Budget days started or deepened 5 dips; oil > $100 + record-weak rupee
+  + FII exit recurs (2008, 2013, 2018, 2026). Market tab lists every dip with its trigger.

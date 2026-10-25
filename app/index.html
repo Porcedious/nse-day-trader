@@ -525,7 +525,10 @@ V.market = async () => {
       <p><b>Visible before:</b> ${esc((e.causes.warning_signs || []).join("; "))}</p><p><b>What ended it:</b> ${esc(e.causes.what_ended_it)}</p>
       ${e.causes.fii_flows ? `<p><b>FII flows:</b> ${esc(e.causes.fii_flows)}</p>` : ""}` : "<p class='muted'>Causes not researched yet.</p>"}
       ${e.styles && Object.keys(e.styles).length ? `<p><b>How the styles held up</b> (peak to trough): ${Object.entries(e.styles).sort((a, b) => b[1].peak_to_trough - a[1].peak_to_trough).map(([k, v]) => esc(k) + " " + pct(100 * v.peak_to_trough, 0)).join(" · ")}</p>` : ""}
-      ${e.causes ? (e.causes.sources || []).slice(0, 4).map(u => `<div class="muted">${esc(u)}</div>`).join("") : ""}</div></details>`).join("")}</div>`;
+      ${e.causes ? (e.causes.sources || []).slice(0, 4).map(u => `<div class="muted">${esc(u)}</div>`).join("") : ""}</div></details>`).join("")}</div>
+   <div class="card"><h2>Every dip of 7% or more (${(f.dips || []).length})</h2><p class="small muted">Smaller dips, including legs inside longer falls, each with its researched trigger. Some 2009–2023 legs come from event-level sources and are worth a spot-check; the Sep-2003 and Jun-2004 dips have no press trace (NIFTYBEES traded thinly then).</p>
+   ${table([["Peak", d => esc(d.id)], ["Trough", d => esc(d.trough)], ["NIFTY", d => pct(100 * d.fall, 1), "n"], ["Median share", d => d.breadth ? pct(100 * d.breadth.median, 0) : "–", "n"],
+     ["Part of", d => esc(d.inside_fall || "–")], ["Why", d => d.causes ? `${esc(d.causes.summary)}<div class="small muted">${esc((d.causes.category || []).join(", "))}</div>` : "–"]], (f.dips || []).slice().reverse())}</div>`;
 };
 function rankCard(r) {
   const dev = r && r.dev, held = r && r.heldout;

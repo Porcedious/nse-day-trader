@@ -241,7 +241,7 @@ def _causes():
         return {}
     with open(CAUSES, encoding="utf-8") as fh:
         doc = json.load(fh)
-    return {c["id"]: c for c in doc.get("falls", [])}
+    return {c["id"]: c for c in doc.get("falls", []) + doc.get("dips", [])}
 
 
 def _pct(x, nd=0):
