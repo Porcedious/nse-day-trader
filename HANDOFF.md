@@ -968,3 +968,5 @@ Working design (from the 2026-10-24/25 research; refine with 9.1): monthly cross
   artefacts). Patterns logged there: FII outflows in 16 of 18 falls; global crises deepest; RBI tightening started
   or deepened ~8 dips and never ended a fall; Budget days started or deepened 5 dips; oil > $100 + record-weak rupee
   + FII exit recurs (2008, 2013, 2018, 2026). Market tab lists every dip with its trigger.
+- 2026-10-25: Cowork plugin 1.2.0 (20 skills): added nse-portfolio (tools/holdings.py), nse-market (tools/conditions.py,
+  tools/falls.py) and nse-rank (tools/rank.py) in tools/build_plugin.py; nse-day-trader.plugin rebuilt (44 KB).

@@ -1,6 +1,6 @@
 # nse-day-trader plugin
 
-17 skills (nse-*). Built by tools/build_plugin.py from the texts in that file; do not edit here. The code they run lives in ~/nse-day-trader.
+20 skills (nse-*). Built by tools/build_plugin.py from the texts in that file; do not edit here. The code they run lives in ~/nse-day-trader.
 
 - nse-scanner: Chart Scanner for NSE (India). Scans every NSE series-EQ stock for daily setups (20-day closing high, bull fla
 - nse-news: News Monitor for NSE stocks: the company's own NSE filings first (results, orders, acquisitions, ratings, resi
@@ -17,5 +17,8 @@
 - nse-dashboard: The local dashboard for the NSE toolkit: one page on Utkarsh's Mac with Today, Scanner, Trade, IPOs, Insider &
 - nse-evidence: Evidence for the NSE toolkit: is the prediction working? Forward grades of every suggestion (intraday plan rul
 - nse-lab: Strategy Lab for Utkarsh's day-to-day investing choice: slower published styles (NIFTY index hold, index + tre
+- nse-portfolio: Utkarsh's own holdings: the delivery shares he bought (symbol, date, quantity or amount, price), what they are
+- nse-market: Where the Indian market stands and why it fell before: the market readout (the registered trend rule plus valu
+- nse-rank: The monthly stock ranking model (EXP-13): 9 price signals ranked across the 500 most traded NSE shares, five f
 - nse-routine: The daily NSE routine: the pre-open brief (scan, news, deals, global cues, FII/DII flows) and the after-close 
 - nse-setup: Setup and doctor for the NSE toolkit: creates config.json and the locked-down Upstox token file if missing, th

@@ -18,7 +18,7 @@ import _boot  # noqa: F401
 from ndt.util import ROOT
 
 PLUGIN = os.path.join(ROOT, "plugin")
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 HOW_TO_RUN = """## How to run
 
@@ -542,6 +542,87 @@ python3 tools/lab.py check                          # our NIFTYBEES and clones v
 NIFTYBEES 14.3% a year, worst fall -60%. index_trend 13.3% / -30%; 60/20/20 11.2% / -39% (2007+); lowvol30 17.3% / -54%;
 momentum30 20.5% / -76%; momentum12_1 19.9% / -83%; breakout_trail 19.3% / -57%; trend_template 22.9% / -53% (costs 4% a
 year). Every active style beat NIFTYBEES in both halves but none passed t >= 2.7: "beat it, with caveats", not proof.
+""",
+    },
+    "nse-portfolio": {
+        "hint": "add SYMBOL --date D --qty N | --amount A --price P | sell ID | remove ID | list | refresh",
+        "desc": """Utkarsh's own holdings: the delivery shares he bought (symbol, date, quantity or amount, price), what
+they are worth at the latest NSE/BSE close, profit after Upstox charges, estimated tax (STCG 20% / LTCG 12.5% above
+Rs 1.25 lakh), and a rule flag per holding (BUY MORE / HOLD / REVIEW with reasons). Use when the user says "I bought",
+"maine liya", "add to my portfolio", "my holdings", "mera portfolio", "profit kitna hua", "should I sell", "kya bechu",
+"buy hold sell", or shares a contract note.""",
+        "body": """# nse-portfolio
+
+```bash
+cd ~/nse-day-trader
+python3 tools/holdings.py add RELIANCE --date 2026-10-20 --qty 8 --price 1190.50 [--charges 23.6]
+python3 tools/holdings.py add TCS --date 2026-10-21 --amount 10000 --price 3050     # quantity from the amount
+python3 tools/holdings.py sell 3 --date 2026-11-02 --price 1250
+python3 tools/holdings.py remove 3                  # entered by mistake
+python3 tools/holdings.py refresh                   # values, tax estimate and flags -> data/holdings.json
+```
+
+The dashboard's My portfolio tab does the same with a form.
+
+## Rules
+
+1. Store only symbol, date, quantity and prices. Never ask for or store a PAN, client code (UCC), demat or bank detail;
+   if a screenshot or contract note shows one, do not repeat it.
+2. Flags are rules, not advice: the EXP-13 ranking percentile (say "unproven" unless EXP-13 adopted it), the share's
+   200-day trend and fall from its 52-week high, and the EXP-11 market trend rule. Show the reasons with each flag.
+3. Prices are end-of-day closes (say the date); tax is an estimate under today's rules, not tax advice.
+""",
+    },
+    "nse-market": {
+        "hint": "conditions build | today | readout | falls find | show [--id 2008-01]",
+        "desc": """Where the Indian market stands and why it fell before: the market readout (the registered trend rule plus
+valuation, VIX, breadth, fall from the high, FII flows and headline themes, each with what followed in the past), the
+daily current-affairs log (market headlines tagged rbi_rates, oil, rupee, fii_flows, war, tariffs...), and the falls
+log (every NIFTY fall and 7%+ dip since 2002 with researched causes, warning signs, what ended it and how each style
+held up). Use when the user says "market kaisa hai", "should I buy now", "abhi invest karu", "is the market cheap",
+"why did the market fall", "2008 crash", "what is happening in the market", "current affairs", "FII selling".""",
+        "body": """# nse-market
+
+```bash
+cd ~/nse-day-trader
+python3 tools/conditions.py build       # daily history 2002+ from stored NSE data
+python3 tools/conditions.py today       # live snapshot: FII/DII flows, global cues, tagged market headlines
+python3 tools/conditions.py readout     # the Buy / Hold / Wait readout with each rule's past record
+python3 tools/falls.py find             # measure falls and dips, merge research/market_falls.json causes
+python3 tools/falls.py show [--id 2026-01]
+```
+
+## How to talk about it
+
+1. Only the trend rule (EXP-11) has a registered test; everything else is context with its past record. Market-timing
+   signals mostly fail out of sample (Welch & Goyal): never present a readout as a forecast.
+2. NIFTY P/E percentiles use 2021-03-31 onward only (NSE moved to consolidated earnings that day: 40.4 -> 33.2).
+3. Causes come from research/market_falls.json with sources; a new fall gets researched (dated sources) before its
+   cause is stated. Never invent a cause.
+""",
+    },
+    "nse-rank": {
+        "hint": "dev | heldout (once) | show | picks [--top 10]",
+        "desc": """The monthly stock ranking model (EXP-13): 9 price signals ranked across the 500 most traded NSE shares,
+five fixed variants (momentum, fixed-sign composite, ridge, boosted stumps, ensemble), learned 2003-2018 and tested
+once on 2019 onward, with three protection overlays. Use when the user says "prediction model", "best model", "which
+stocks to buy this month", "top 10 stocks", "kaunse stock lu", "ranking", "ML model", "machine learning".""",
+        "body": """# nse-rank
+
+```bash
+cd ~/nse-day-trader
+python3 tools/rank.py show              # development vs held-out, checks, overlays
+python3 tools/rank.py picks [--top 10]  # this month's top shares for the candidate model, shares for the budget
+python3 tools/rank.py dev               # only after a NEW registration in EXPERIMENTS.md
+```
+
+## What the evidence says (EXP-13, 2026-10-25)
+
+Held-out 2019-2026: candidate M2 (fixed-sign composite) rank IC 0.056 (t 3.0), +21.5% a year, worst fall -31%, vs
+NIFTYBEES +11.0% / -36% and plain momentum +27.3% / -51%. Checks passed 2 of 5 (IC and deflated Sharpe; failed: beat
+momentum, 3-year windows, PBO 0.66), so it is NOT adopted as "beat momentum". Trend overlay: worst fall -13% at +13.4%
+a year. Live factor funds keep about 10-25% of their backtested edge (research/9.1c): plan on roughly the index's
+return. `heldout` runs once; a new variant is a new registration. Never call it safe or something to trust blindly.
 """,
     },
     "nse-routine": {
