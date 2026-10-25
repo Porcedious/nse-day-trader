@@ -48,6 +48,10 @@ BUY_WAIT_DAYS = 5
 SLIP_TOP = 0.0010
 SLIP_OTHER = 0.0025
 SLIP_ETF = 0.0005
+SLIP_BSE_ONLY = 0.0050           # BSE-only shares (EXP-12): thin order books, so a wider spread is assumed
+BSE_EXCH_AB = 0.00375            # % per side, BSE groups A/B (BSE fee page, notice 20221109-7, read 2026-10-25)
+BSE_EXCH_X = 0.1                 # % per side, BSE groups X/XT/Z (Rs 10,000 a crore, same page)
+TRADABLE = (69, 88)              # series codes a universe may use: NSE EQ / BSE A,B (69), BSE X (88)
 STCG, LTCG, LTCG_EXEMPT = 0.20, 0.125, 125000.0
 SLAB = 0.30
 NIFTY_ETF, GOLD_ETF = "NIFTYBEES", "GOLDBEES"
@@ -182,7 +186,7 @@ class Market:
             k = s.upto(i)
             if k is None or k < MIN_HISTORY or i - s.day[k] > 5:
                 continue
-            if s.raw[k] < MIN_PRICE or s.series[k] != 69:
+            if s.raw[k] < MIN_PRICE or s.series[k] not in TRADABLE:
                 continue
             vals = sorted(s.value[k - LIQ_WINDOW + 1:k + 1])
             rows.append((s.symbol, vals[len(vals) // 2]))
@@ -275,8 +279,16 @@ class Sim:
     def slip(self, sym, i):
         if self.kind(sym) != "stock":
             return SLIP_ETF
+        if sym.startswith("BSE:"):
+            return SLIP_BSE_ONLY
         r = self.m.rank(i).get(sym)
         return SLIP_TOP if (r is not None and r <= 200) else SLIP_OTHER
+
+    def exch(self, sym, s, k):
+        """Exchange transaction charge (% per side) for this share's session, or None for NSE's default."""
+        if not sym.startswith("BSE:"):
+            return None
+        return BSE_EXCH_X if s.series[k] in (88, 66) else BSE_EXCH_AB
 
     # ---- orders (placed at the close of day i, filled at the next session's open)
     def buy(self, sym, rupees, i):
@@ -325,7 +337,8 @@ class Sim:
         slip = self.slip(sym, i)
         px_raw = raw_open * (1 - slip)
         value = units * s.o[k] * (1 - slip)
-        ch = costs.delivery_order(value, "sell", self.kind(sym), r=self.rates, dp=not dp_done)
+        ch = costs.delivery_order(value, "sell", self.kind(sym), r=self.rates, dp=not dp_done,
+                                  exchange_pct=self.exch(sym, s, k))
         self.cash += value - ch
         self.log["costs"] += ch
         self.log["slippage"] += units * s.o[k] * slip
@@ -354,7 +367,7 @@ class Sim:
         shares = int(max(rupees - 24.0, 0.0) / (px_raw * est))
         while shares > 0:
             value = shares * px_raw
-            ch = costs.delivery_order(value, "buy", self.kind(sym), r=self.rates)
+            ch = costs.delivery_order(value, "buy", self.kind(sym), r=self.rates, exchange_pct=self.exch(sym, s, k))
             if value + ch <= self.cash + 1e-6:
                 break
             shares -= 1
@@ -362,13 +375,16 @@ class Sim:
             self.log["unaffordable"] += 1
             return False
         value = shares * px_raw
-        ch = costs.delivery_order(value, "buy", self.kind(sym), r=self.rates)
+        ch = costs.delivery_order(value, "buy", self.kind(sym), r=self.rates, exchange_pct=self.exch(sym, s, k))
         units = shares / mult
         self.cash -= value + ch
         self.log["costs"] += ch
         self.log["slippage"] += shares * raw_open * slip
         self.log["turnover"] += value
         self.log["buys"] += 1
+        if sym.startswith("BSE:"):
+            self.log["bse_buys"] = self.log.get("bse_buys", 0) + 1
+            self.log["bse_turnover"] = self.log.get("bse_turnover", 0.0) + value
         self.units[sym] = self.units.get(sym, 0.0) + units
         self.lots.setdefault(sym, []).append([i, units, (value + ch) / units])
         if sym not in self.entry:
@@ -509,7 +525,10 @@ class Sim:
             if not px:
                 continue
             value = u * px * (1 - self.slip(sym, i))
-            ch = costs.delivery_order(value, "sell", self.kind(sym), r=self.rates)
+            s = self.series(sym)
+            k = s.upto(i) if s else None
+            ch = costs.delivery_order(value, "sell", self.kind(sym), r=self.rates,
+                                      exchange_pct=self.exch(sym, s, k) if k is not None else None)
             cash += value - ch
             self._realise(sym, u, (value - ch) / u, i)
         cash -= self._tax_due() if self.tax else 0.0
@@ -824,7 +843,7 @@ class Breakout(Strategy):
                 continue
             s = sim.series(sym)
             k = s.at(i)
-            if k is None or k < 252 or s.raw[k] < MIN_PRICE or s.series[k] != 69:
+            if k is None or k < 252 or s.raw[k] < MIN_PRICE or s.series[k] not in TRADABLE:
                 continue
             ind = m.ind(s)
             if s.c[k] >= ind.roll("maxc252")[k] and s.c[k] > s.c[k - 1]:
@@ -894,7 +913,7 @@ class TrendTemplate(Strategy):
         for pos, (st, sym, s, k) in enumerate(strengths):
             if (pos + 1) / float(n) < 0.70 or sym in sim.units or sym in sim.orders:
                 continue
-            if s.raw[k] < MIN_PRICE or s.series[k] != 69:
+            if s.raw[k] < MIN_PRICE or s.series[k] not in TRADABLE:
                 continue
             ind = m.ind(s)
             c = s.c[k]
@@ -1097,7 +1116,8 @@ def summarize(sim, bench_sim, strategy, dates):
                      "unaffordable": sim.log["unaffordable"], "circuit_waits": sim.log["circuit_waits"],
                      "capped": sim.log["capped"], "cancelled": sim.log["cancelled"],
                      "stopped_trading": sim.log["stopped_trading"][:50],
-                     "stopped_trading_count": len(sim.log["stopped_trading"]), "taxes": round(sim.log["taxes"], 2)}
+                     "stopped_trading_count": len(sim.log["stopped_trading"]), "taxes": round(sim.log["taxes"], 2),
+                     "bse_buys": sim.log.get("bse_buys", 0), "bse_turnover": round(sim.log.get("bse_turnover", 0.0), 2)}
     return out
 
 

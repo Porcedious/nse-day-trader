@@ -16,13 +16,16 @@ What is fetched (ndt/history.py has the URLs and file formats):
            archive has it from 2012 only (earlier dates answer 404)
   special  Muhurat and Saturday sessions the weekday sweep skips, found where a day's PREVCLOSE does not match
            the stored previous close for most shares
+  bse      BSE's equity bhavcopy for every weekday from March 2006 (BSE's public folder has nothing older) plus the
+           NSE special sessions; scrip code, group, ISIN (Dec 2016 onward); names in data/history/bse-names.json.
+           BSE answers a missing day with an HTML page, remembered like NSE's holidays. Pace 1 s per file.
 
 Prices in the files are NOT adjusted (NSE's PREVCLOSE is the unadjusted previous close even on ex-dates:
 RELIANCE 26-Nov-2009 prev 2194.70 close 1063.75; HDFCBANK 26-Aug-2025 prev 1964.10 close 973.40). The panel
 (ndt/history.py panel) applies corporate actions only when the prices confirm them; `check` shows the result.
 
-Pacing: NSE archives 0.5 s between files, the API 1 s between calls (ndt/net.py). A full first sync is about
-7,000 files, roughly 2 hours; re-runs fetch only what is missing. Run it on the Mac (NSE blocks cloud servers).
+Pacing: NSE archives 0.5 s between files, the API 1 s between calls (ndt/net.py). BSE 1 s. A full first sync is about
+12,000 files, roughly 3-4 hours; re-runs fetch only what is missing. Run it on the Mac (NSE blocks cloud servers).
 Exit code 0 when the command finished, 1 on an error.
 """
 
@@ -59,7 +62,7 @@ def _progress(kind, i, n, d):
 def cmd_sync(args):
     today = datetime.date.today()
     last = args.to or today
-    kinds = args.only.split(",") if args.only else ["renames", "ca", "bhav", "special", "index"]
+    kinds = args.only.split(",") if args.only else ["renames", "ca", "bhav", "special", "index", "bse"]
     for k in kinds:
         t0 = time.time()
         if k == "renames":
@@ -84,15 +87,23 @@ def cmd_sync(args):
                        extra_days=[d for d in days if d >= first and d.weekday() >= 5])
             _say("index: %d to fetch, %d stored, %d no file, %d failed" % (r["todo"], r["ok"], r["none"],
                                                                           len(r["failed"])))
+        elif k == "bse":
+            first = max(args.__dict__["from"] or H.BSE_FROM, H.BSE_FROM)
+            special = [d for d in H.stored_days("bhav") if d >= first and d.weekday() >= 5]
+            r = H.sync("bse", first, last, today=today, progress=_progress, extra_days=special)
+            _say("bse: %d to fetch, %d stored, %d no file, %d failed" % (r["todo"], r["ok"], r["none"],
+                                                                        len(r["failed"])))
+            for f in r["failed"][:10]:
+                _say("  failed", f)
         else:
-            raise NDTError("unknown kind %r (use renames, ca, bhav, special, index)" % k)
+            raise NDTError("unknown kind %r (use renames, ca, bhav, special, index, bse)" % k)
         _say("  (%s took %.0f s)" % (k, time.time() - t0))
     return 0
 
 
 def cmd_status(args):
     st = H._status()
-    for kind in ("bhav", "index"):
+    for kind in ("bhav", "index", "bse"):
         days = H.stored_days(kind)
         nones = len(st.get(kind, {}))
         if days:
@@ -149,7 +160,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("sync")
-    p.add_argument("--only", help="comma list of renames,ca,bhav,special,index")
+    p.add_argument("--only", help="comma list of renames,ca,bhav,special,index,bse")
     p.add_argument("--from", type=_date)
     p.add_argument("--to", type=_date)
     sub.add_parser("status")

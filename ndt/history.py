@@ -45,6 +45,23 @@ INDEX_URL = "https://nsearchives.nseindia.com/content/indices/ind_close_all_%d%m
 RENAMES_URL = "https://nsearchives.nseindia.com/content/equities/symbolchange.csv"
 FRESH_DAYS = 3                            # a missing file this recent may just not be published yet
 
+# BSE (probed from the Mac 2026-10-25): the public download folder has files from March 2006 only (2003-2006
+# dates answer BSE's HTML "not found" page with HTTP 200). Old CSV zips to 2024-07-05, with ISIN from Dec 2016;
+# UDiFF from 2024-07-08 (same columns as NSE's; FinInstrmId = BSE scrip code, SctySrs = BSE group).
+BSE_BASE = "https://www.bseindia.com/download/BhavCopy/Equity/"
+BSE_OLD = "EQ%d%m%y_CSV.ZIP"
+BSE_ISIN = "EQ_ISINCODE_%d%m%y.zip"
+BSE_UDIFF = "BhavCopy_BSE_CM_0_0_0_%Y%m%d_F_0000.CSV"
+BSE_ISIN_FROM = datetime.date(2016, 12, 1)
+BSE_FROM = datetime.date(2006, 3, 1)
+BSE_REFERER = {"Referer": "https://www.bseindia.com/"}
+# Groups kept, as the panel's series code: 69 = normal trading (A, B and the old B1/B2/S, ETFs in E),
+# 88 = group X (normal trading, but BSE charges Rs 10,000 a crore), 66 = trade-for-trade or restricted (T, XT, Z
+# and the old TS). Dropped: debt (F, FC, G, GC), SME (M, MT, MS), institutional platforms (IF, IT), P/ZP (Rs 1 lakh
+# a crore charges), and anything not listed (W, R, I ...).
+BSE_GROUP_CODE = {"A": 69, "B": 69, "B1": 69, "B2": 69, "S": 69, "E": 69, "X": 88, "XC": 88, "XD": 88,
+                  "T": 66, "TS": 66, "XT": 66, "Z": 66}
+
 
 # ---------------------------------------------------------------- files
 
@@ -125,6 +142,84 @@ def parse_bhav(text):
     return rows, isin
 
 
+def parse_bse(text):
+    """Either BSE format -> ({scrip code: [o, h, l, c, prev, qty, value_rs, group]}, {code: isin}, {code: name}).
+    Equity lines only (old files: SC_TYPE Q), groups in BSE_GROUP_CODE."""
+    rows, isin, names = {}, {}, {}
+    for r in csv.DictReader(io.StringIO(text)):
+        r = {(k or "").strip(): (v or "").strip() for k, v in r.items()}
+        if "FinInstrmId" in r:                                # UDiFF
+            if r.get("FinInstrmTp") not in ("STK", ""):
+                continue
+            code, grp, name, isn = r["FinInstrmId"], r.get("SctySrs", ""), r.get("FinInstrmNm", ""), r.get("ISIN")
+            vals = [r.get("OpnPric"), r.get("HghPric"), r.get("LwPric"), r.get("ClsPric"), r.get("PrvsClsgPric"),
+                    r.get("TtlTradgVol"), r.get("TtlTrfVal")]
+        else:
+            if r.get("SC_TYPE", "Q") != "Q":
+                continue
+            code, grp, name, isn = r.get("SC_CODE", ""), r.get("SC_GROUP", ""), r.get("SC_NAME", ""), r.get("ISIN_CODE")
+            vals = [r.get("OPEN"), r.get("HIGH"), r.get("LOW"), r.get("CLOSE"), r.get("PREVCLOSE"),
+                    r.get("NO_OF_SHRS"), r.get("NET_TURNOV")]
+        if grp not in BSE_GROUP_CODE or not code:
+            continue
+        v = [_num(x) for x in vals]
+        if v[3] is None or v[3] <= 0:
+            continue
+        o, h, l, c = (v[i] if v[i] and v[i] > 0 else v[3] for i in range(4))
+        rows[code] = [o, h, l, c, v[4], int(v[5] or 0), round(v[6] or 0.0, 2), grp]
+        if isn:
+            isin[code] = isn
+        if name:
+            names[code] = name
+    return rows, isin, names
+
+
+def bse_url(day):
+    if day >= UDIFF_FROM:
+        return BSE_BASE + day.strftime(BSE_UDIFF)
+    return BSE_BASE + day.strftime(BSE_ISIN if day >= BSE_ISIN_FROM else BSE_OLD)
+
+
+def _bse_text(raw):
+    """The CSV text of a BSE download, or None for BSE's HTML 'no file' page."""
+    if raw[:2] == b"PK":
+        return _unzip(raw)
+    head = raw[:20].lstrip()
+    if head.startswith(b"TradDt") or head.startswith(b"SC_CODE"):
+        return raw.decode("utf-8", "replace")
+    return None
+
+
+def bse_names_path():
+    return os.path.join(HIST, "bse-names.json")
+
+
+def load_bse_names():
+    """{scrip code: [latest name, first date seen, last date seen, latest ISIN or None]}."""
+    p = bse_names_path()
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as fh:
+            return json.load(fh)
+    return {}
+
+
+def _note_bse_names(book, day, names, isin):
+    d = day.isoformat()
+    for code, name in names.items():
+        e = book.get(code)
+        if e is None:
+            book[code] = [name, d, d, isin.get(code)]
+            continue
+        if d >= e[2]:
+            e[0], e[2] = name, d
+            if isin.get(code):
+                e[3] = isin[code]
+        if d < e[1]:
+            e[1] = d
+        if not e[3] and isin.get(code):
+            e[3] = isin[code]
+
+
 def parse_index(text):
     """ind_close_all -> {index name: [open, high, low, close, pe, pb, div_yield]}."""
     out = {}
@@ -151,6 +246,8 @@ def bhav_url(day):
 
 def fetch_day(kind, day, fetch=None):
     """Download and store one day's file. Returns "ok", or "none" when NSE has no file for that day."""
+    if kind == "bse":
+        return _fetch_bse(day, fetch)
     fetch = fetch or net.nse().archive
     url = bhav_url(day) if kind == "bhav" else day.strftime(INDEX_URL)
     try:
@@ -170,6 +267,49 @@ def fetch_day(kind, day, fetch=None):
             return "none"
         _save(_day_path("index", day), {"date": day.isoformat(), "rows": rows})
     return "ok"
+
+
+_bse_book = None
+
+
+def _fetch_bse(day, fetch=None):
+    """One BSE day: the ISIN file (Dec 2016 onward) or the plain CSV before it, UDiFF from 2024-07-08. BSE answers
+    a missing day with an HTML page (HTTP 200), so "not a zip and not a CSV header" means no file."""
+    global _bse_book
+    fetch = fetch or (lambda u: net.get(u, BSE_REFERER))
+    urls = [bse_url(day)]
+    if BSE_ISIN_FROM <= day < UDIFF_FROM:
+        urls.append(BSE_BASE + day.strftime(BSE_OLD))       # ISIN file missing: the plain one still has prices
+    text = None
+    for u in urls:
+        try:
+            raw = fetch(u)
+        except net.HTTPError as e:
+            if e.code == 404:
+                continue
+            raise NDTError("www.bseindia.com: %s for %s" % (e, u.rsplit("/", 1)[-1]))
+        text = _bse_text(raw)
+        if text is not None:
+            break
+    if text is None:
+        return "none"
+    rows, isin, names = parse_bse(text)
+    if not rows:
+        return "none"
+    _save(_day_path("bse", day), {"date": day.isoformat(), "rows": rows, "isin": isin})
+    if _bse_book is None:
+        _bse_book = load_bse_names()
+    _note_bse_names(_bse_book, day, names, isin)
+    return "ok"
+
+
+def save_bse_names():
+    if _bse_book is not None:
+        os.makedirs(HIST, exist_ok=True)
+        p = bse_names_path()
+        with open(p + ".tmp", "w", encoding="utf-8") as fh:
+            json.dump(_bse_book, fh, sort_keys=True)
+        os.replace(p + ".tmp", p)
 
 
 def weekdays(first, last):
@@ -206,9 +346,13 @@ def sync(kind, first, last, today=None, fetch=None, progress=None, extra_days=()
             none[d.isoformat()] = "none"
         if i % 25 == 0:
             _save_status(st)
+            if kind == "bse":
+                save_bse_names()
             if progress:
                 progress(kind, i, len(todo), d)
     _save_status(st)
+    if kind == "bse":
+        save_bse_names()
     done["todo"] = len(todo)
     return done
 
@@ -538,7 +682,7 @@ def match_split(closes, k, val, taken=()):
 
 
 def panel(first=None, last=None, dividends=True, keep=None, loader=None, days=None, actions=None, renames=None,
-          min_value=0.0, isins=None):
+          min_value=0.0, isins=None, series_codes=None):
     """Build the adjusted daily panel (one pass over the stored days, compact arrays).
 
     Each corporate action becomes a factor applied to every price BEFORE the session it takes effect:
@@ -551,7 +695,8 @@ def panel(first=None, last=None, dividends=True, keep=None, loader=None, days=No
     A session with no listed action goes through infer_unlisted(): NSE's corporate-action list misses many actions
     before about 2010, and an opening gap of 45% or more cannot be a normal market move, so it is treated as a
     hidden split/bonus/demerger; an ordinary open followed by a huge close is a real crash and is kept (noted).
-    keep(symbol) -> bool limits the shares; min_value drops shares that never traded Rs min_value in a day."""
+    keep(symbol) -> bool limits the shares; min_value drops shares that never traded Rs min_value in a day.
+    series_codes maps the file's series/group to the stored code (default NSE: EQ 69, BE 66, BZ 90)."""
     days = days if days is not None else stored_days("bhav")
     days = [d for d in days if (first is None or d >= first) and (last is None or d <= last)]
     loader = loader or (lambda d: load_day("bhav", d))
@@ -559,7 +704,7 @@ def panel(first=None, last=None, dividends=True, keep=None, loader=None, days=No
     rename = _resolve_renames(renames if renames is not None else load_renames())
     out = {}
     isin_seen = {}
-    code = {"EQ": 69, "BE": 66, "BZ": 90}
+    code = series_codes or {"EQ": 69, "BE": 66, "BZ": 90}
     for i, d in enumerate(days):
         doc = loader(d)
         rows = doc["rows"] if isinstance(doc, dict) and "rows" in doc else doc
@@ -697,6 +842,162 @@ def panel_cached(first=None, dividends=True, refresh=False):
         except Exception:
             pass
     p = panel(first=first, dividends=dividends, days=days)
+    with open(path + ".tmp", "wb") as fh:
+        pickle.dump((key, p), fh, protocol=pickle.HIGHEST_PROTOCOL)
+    os.replace(path + ".tmp", path)
+    return p
+
+
+# ---------------------------------------------------------------- NSE + BSE
+
+BSE_PREFIX = "BSE:"
+BSE_ETF_NAME = re.compile(r"ETF|BEES|\bGOLD (BEES|ETF)|LIQUID|GILT")
+MATCH_GRID = 10           # sample the panel every 10th session when matching a BSE share to an NSE share
+MATCH_PRICE = 0.01        # a sampled day matches when the two raw closes are within 1%
+MATCH_VERIFY = 0.02       # verification: within 2% on at least 80% of the sessions both traded
+MIN_SESSIONS = 252        # a BSE share with fewer sessions can never enter a Strategy Lab universe
+
+
+def match_bse(nse, bse, names=None, grid=MATCH_GRID, min_sessions=MIN_SESSIONS):
+    """Which BSE shares are the same company as an NSE share. A dual-listed company keeps its NSE prices (deeper
+    liquidity and NSE's corporate actions); only the BSE sessions BEFORE its first NSE session are kept, and only
+    when they alone have min_sessions. Matching: (1) the same ISIN (BSE files carry ISINs from Dec 2016, NSE's
+    from about 2011); (2) otherwise the prices: on sampled sessions an NSE share's raw close within 1% of the BSE
+    close, confirmed when the closes agree within 2% on >= 80% of all sessions both traded (>= 20 of them).
+    Returns {code: (how, nse symbol or None, k_cut)}; how is "isin", "price", "bse_only", "etf" or "short";
+    k_cut = number of the BSE share's sessions to keep (None: keep all)."""
+    names = names if names is not None else {}
+    by_isin = {}
+    for sym, s in nse.series.items():
+        if s.isin:
+            by_isin.setdefault(s.isin, sym)
+    grid_days = set(range(0, len(nse.dates), grid))
+    on_day = {}                                   # grid day -> sorted [(raw close, symbol)]
+    for sym, s in nse.series.items():
+        for k, i in enumerate(s.day):
+            if i in grid_days:
+                on_day.setdefault(i, []).append((s.raw[k], sym))
+    for v in on_day.values():
+        v.sort()
+    traded = {i: set(sym for _, sym in v) for i, v in on_day.items()}
+
+    def first_session(sym):
+        return nse.series[sym].day[0]
+
+    out = {}
+    for code, s in bse.series.items():
+        book = names.get(code) or [None, None, None, None]
+        isin = s.isin or book[3]
+        if (isin and isin.startswith("INF")) or (book[0] and BSE_ETF_NAME.search(book[0].upper())):
+            out[code] = ("etf", None, 0)
+            continue
+        if len(s) < min_sessions:
+            out[code] = ("short", None, 0)
+            continue
+        sym = by_isin.get(isin) if isin else None
+        how = "isin" if sym else None
+        if sym is None:
+            votes = {}
+            sampled = []
+            for k, i in enumerate(s.day):
+                if i not in grid_days or i not in on_day:
+                    continue
+                sampled.append(i)
+                px = s.raw[k]
+                lst = on_day[i]
+                j = bisect.bisect_left(lst, (px * (1 - MATCH_PRICE), ""))
+                while j < len(lst) and lst[j][0] <= px * (1 + MATCH_PRICE):
+                    votes[lst[j][1]] = votes.get(lst[j][1], 0) + 1
+                    j += 1
+            if votes:
+                best = max(votes, key=lambda x: votes[x])
+                n = sum(1 for i in sampled if best in traded[i])      # samples on which that share traded
+                if votes[best] >= max(3, 0.6 * n):
+                    ns = nse.series[best]
+                    both = agree = 0
+                    for k, i in enumerate(s.day):
+                        kk = ns.at(i)
+                        if kk is None:
+                            continue
+                        both += 1
+                        agree += abs(math.log(s.raw[k] / ns.raw[kk])) <= MATCH_VERIFY
+                    ns.pos = None                     # free the lookup built for this check
+                    if both >= 20 and agree >= 0.8 * both:
+                        sym, how = best, "price"
+        if sym is None:
+            out[code] = ("bse_only", None, None)
+            continue
+        k_cut = bisect.bisect_left(s.day, first_session(sym))
+        out[code] = (how, sym, k_cut if k_cut >= min_sessions else 0)
+    return out
+
+
+def _truncate(s, n, symbol):
+    t = Series(symbol)
+    t.day = s.day[:n]
+    t.o, t.h, t.l, t.c, t.raw, t.value = s.o[:n], s.h[:n], s.l[:n], s.c[:n], s.raw[:n], s.value[:n]
+    t.series = s.series[:n]
+    t.isin, t.etf = s.isin, False
+    return t
+
+
+def bse_panel(dates, loader=None):
+    """BSE shares on the NSE panel's dates (so day indices line up). No corporate-action feed is reachable for BSE
+    (its API answers 403): only the opening-gap inference of panel() adjusts splits/bonuses, and dividends are
+    missing, so BSE-only total returns are understated a little."""
+    have = set(stored_days("bse"))
+    loader = loader or (lambda d: load_day("bse", d) if d in have else {"rows": {}, "isin": {}})
+    return panel(days=list(dates), loader=loader, actions={}, renames=[], series_codes=BSE_GROUP_CODE)
+
+
+def merge_bse(nse, bse, matches):
+    """The NSE panel plus every BSE-only share (and the pre-NSE years of dual-listed ones) as "BSE:<code>"."""
+    counts = {}
+    for code, (how, sym, k_cut) in matches.items():
+        counts[how] = counts.get(how, 0) + 1
+        s = bse.series.get(code)
+        if s is None:
+            continue
+        if how == "bse_only":
+            t = _truncate(s, len(s), BSE_PREFIX + code)
+        elif how in ("isin", "price") and k_cut:
+            t = _truncate(s, k_cut, BSE_PREFIX + code)
+            counts["pre_nse_kept"] = counts.get("pre_nse_kept", 0) + 1
+        else:
+            continue
+        nse.series[t.symbol] = t
+    for k in ("inferred_splits", "inferred_gaps", "inferred_bonus", "suspect_moves"):
+        nse.notes["bse_" + k] = bse.notes.get(k, [])
+    nse.notes["bse_matches"] = counts
+    return nse
+
+
+def panel_nse_bse(first=None, refresh=False, progress=None):
+    """panel_cached() for NSE plus the BSE-only shares, cached in data/history/panel-nse-bse.pickle (rebuilt when
+    the NSE cache key or the stored BSE days change)."""
+    import hashlib
+    import pickle
+    bdays = stored_days("bse")
+    if not bdays:
+        raise NDTError("no BSE history stored yet: python3 tools/history.py sync --only bse")
+    nse = panel_cached(first=first, refresh=refresh)
+    h = hashlib.sha256(("%s|%d|%s|%s|%d|bse-v1" % (first, len(bdays), bdays[0], bdays[-1], len(nse.dates)))
+                       .encode())
+    key = h.hexdigest()[:16]
+    path = os.path.join(HIST, "panel-nse-bse.pickle")
+    if not refresh and os.path.exists(path):
+        try:
+            with open(path, "rb") as fh:
+                k, p = pickle.load(fh)
+            if k == key:
+                return p
+        except Exception:
+            pass
+    if progress:
+        progress("building the BSE panel (%d sessions)" % len(bdays))
+    bse = bse_panel(nse.dates)
+    matches = match_bse(nse, bse, load_bse_names())
+    p = merge_bse(nse, bse, matches)
     with open(path + ".tmp", "wb") as fh:
         pickle.dump((key, p), fh, protocol=pickle.HIGHEST_PROTOCOL)
     os.replace(path + ".tmp", path)

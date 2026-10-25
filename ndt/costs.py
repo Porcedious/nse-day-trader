@@ -100,11 +100,12 @@ def delivery_rates(cfg=None):
     return r
 
 
-def delivery_order(value, side, kind="stock", cfg=None, dp=True, r=None):
+def delivery_order(value, side, kind="stock", cfg=None, dp=True, r=None, exchange_pct=None):
     """Charges for ONE delivery order of `value` rupees. side "buy" or "sell"; kind "stock", "equity_etf"
     (NIFTYBEES and other equity ETFs) or "other_etf" (gold, silver, debt/liquid ETFs). dp=True adds the
     depository charge on a sell (once per scrip per day: pass dp=False for a second sell of the same scrip that
-    day). Returns the total in rupees (a float); slippage is not included."""
+    day). exchange_pct overrides the exchange transaction charge (% per side; BSE's depends on the scrip group).
+    Returns the total in rupees (a float); slippage is not included."""
     r = r or delivery_rates(cfg)
     v = float(value)
     if v <= 0:
@@ -117,7 +118,7 @@ def delivery_order(value, side, kind="stock", cfg=None, dp=True, r=None):
     else:
         stt = 0.0
     stamp = v * float(r["stamp_buy_pct"]) / 100.0 if side == "buy" else 0.0
-    exch = v * float(r["exchange_pct"]) / 100.0
+    exch = v * float(r["exchange_pct"] if exchange_pct is None else exchange_pct) / 100.0
     sebi = v * float(r["sebi_per_crore"]) / 1e7
     ipft = v * float(r["ipft_per_crore"]) / 1e7
     dpc = float(r["dp_per_scrip_sell"]) if (side == "sell" and dp) else 0.0

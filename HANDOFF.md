@@ -900,3 +900,23 @@ Working design (from the 2026-10-24/25 research; refine with 9.1): monthly cross
 - Upstox token (expected ~29 Oct): section 7.10 go-live checklist; re-run EXP-9 on Upstox history.
 - Daily routine: add `tools/history.py sync` (only new days) to routine close so the lab data stays current.
 - Keep every rule in sections 6 and 7: no orders, paper true, no F&O/short/margin, pre-register, log here.
+- 2026-10-25 (Claude Code session resumes from commit 755564c; section 9 in order): **9.2 BSE data layer.**
+  Probed from the Mac: BSE's public folder (www.bseindia.com/download/BhavCopy/Equity/, Referer bseindia.com)
+  has files from **March 2006 only** (every 2003-2006 name variant answers BSE's HTML not-found page, HTTP 200;
+  Utkarsh asked for 2003/2004: not available); EQDDMMYY_CSV.ZIP to 2024-07-05, EQ_ISINCODE_DDMMYY.zip (adds ISIN)
+  from Dec 2016, UDiFF BhavCopy_BSE_CM_0_0_0_YYYYMMDD_F_0000.CSV from 2024-07-08. ndt/history.py kind "bse"
+  (parse_bse, bse_url, names book data/history/bse-names.json), pace 1 s (net.MIN_GAP), `tools/history.py sync
+  --only bse` (also part of a plain sync). Groups kept as series codes: A/B/B1/B2/S/E -> 69, X/XC/XD -> 88
+  (normal trading, BSE charges Rs 10,000 a crore), T/TS/XT/Z -> 66 (trade-for-trade, never in a universe); dropped
+  debt F/FC/G/GC, SME M/MT/MS, IF/IT, P/ZP (Rs 1 lakh a crore), others. **BSE charges from BSE's own page**
+  (bseindia.com/static/members/tfequity, read 2026-10-25): A/B and non-exclusive Rs 375/crore (0.00375%), exclusive
+  E/F/G/I/W Rs 275, M/MT/TS/MS/IF/IT/R Rs 275, X/XT/Z Rs 10,000 (0.1%), P/ZP Rs 1,00,000 (1%); costs.delivery_order
+  takes exchange_pct. match_bse(): a BSE share is the same company as an NSE share by ISIN, else by prices (sampled
+  every 10th session within 1%, confirmed within 2% on >= 80% of common sessions, >= 20 of them); dual-listed
+  companies keep NSE prices, and their BSE sessions before the first NSE session are kept as "BSE:<code>" only
+  when >= 252 sessions; BSE shares with < 252 sessions are dropped (no universe can use them). panel_nse_bse()
+  caches data/history/panel-nse-bse.pickle. BSE-only shares: no corporate-action feed (BSE API 403) so only the
+  opening-gap inference adjusts them and dividends are missing (returns understated); lab slippage SLIP_BSE_ONLY
+  0.50% a side. lab.TRADABLE = (69, 88); NSE-only results are unchanged (no code 88 in NSE data). tools/lab.py
+  run/show/picks --exchanges nse,bse -> data/lab/results-nse-bse.json; `tools/lab.py compare`. Tests:
+  tests/test_bse.py (168 tests in all; the handoff's 160 was 159 when this session started).

@@ -9,6 +9,9 @@
                                                 #   in shares for your budget (config.json "budget")
     python3 tools/lab.py picks --style lowvol30 --record     # save that style's picks in the journal
     python3 tools/lab.py check                  # sanity checks: our NIFTYBEES and clones vs NSE's official indices
+    python3 tools/lab.py run --exchanges nse,bse    # EXP-12: the same styles on NSE + BSE-only shares
+    python3 tools/lab.py show --exchanges nse,bse   #   (saved as data/lab/results-nse-bse.json)
+    python3 tools/lab.py compare                # EXP-11 (NSE) vs EXP-12 (NSE + BSE) side by side
 
 Styles (rules, sources and the simulation rules are in ndt/lab.py; registered as EXP-11 in EXPERIMENTS.md before
 the first run):
@@ -22,6 +25,9 @@ Every result: signals at the close, fills at the next open, Upstox delivery char
 no survivorship bias, idle cash at an assumed 6% a year, development 2003-2014 vs held-out 2015 onward. The past
 does not promise the future; every style here has fallen 30-70% at some point. Nothing here places orders.
 Source label in every output: "NSE bhavcopy (end of day), simulated". Needs data/history (tools/history.py sync).
+NSE + BSE (EXP-12): a company listed on both uses its NSE prices; BSE-only shares (and the BSE years of a company
+before it listed on NSE) join as "BSE:<scrip code>" with BSE's group-wise exchange charges, 0.50% slippage a side
+and no dividends (BSE's corporate-action feed is not reachable). BSE files start in March 2006.
 Exit code 0 on success, 1 on an error.
 """
 
@@ -38,7 +44,9 @@ from ndt import lab as L
 from ndt.util import DISCLAIMER, NDTError, data_path, inr, load_config, write_json
 
 RESULTS = data_path("lab", "results.json")
+RESULTS_BSE = data_path("lab", "results-nse-bse.json")
 SOURCE = "NSE bhavcopy (end of day), simulated"
+SOURCE_BSE = "NSE + BSE bhavcopies (end of day), simulated"
 MAIN, SMALL, LARGE = 200000, 25000, 1000000
 REGISTRATION = "EXP-11"
 SIGNIFICANT_T = 2.7           # about a 5% Bonferroni bar for 8 styles (EXPERIMENTS.md EXP-11)
@@ -80,9 +88,18 @@ def label(style_id, m):
     return "did not beat", "Lower return than simply holding NIFTYBEES in both halves."
 
 
-def _load_market(refresh=False):
+def _with_bse(args):
+    ex = (getattr(args, "exchanges", None) or "nse").lower().replace(" ", "")
+    if ex not in ("nse", "nse,bse", "bse,nse"):
+        raise NDTError("--exchanges is nse or nse,bse")
+    return ex != "nse"
+
+
+def _load_market(refresh=False, bse=False):
     t0 = time.time()
-    p = H.panel_cached(first=datetime.date(2002, 1, 1), refresh=refresh)
+    first = datetime.date(2002, 1, 1)
+    p = H.panel_nse_bse(first=first, refresh=refresh, progress=_say) if bse else \
+        H.panel_cached(first=first, refresh=refresh)
     if not p.dates:
         raise NDTError("no NSE history stored yet: run python3 tools/history.py sync first")
     _say("panel: %d sessions %s .. %s, %d shares (%.0f s)" % (len(p.dates), p.dates[0], p.dates[-1],
@@ -91,7 +108,9 @@ def _load_market(refresh=False):
 
 
 def cmd_run(args):
-    mkt = _load_market(args.refresh)
+    bse = _with_bse(args)
+    mkt = _load_market(args.refresh, bse)
+    results = RESULTS_BSE if bse else RESULTS
     dates = mkt.dates
     only = set(args.only.split(",")) if args.only else None
     styles = [c for c in L.STRATEGIES if not only or c.id in only or c.id == "nifty_hold"]
@@ -104,8 +123,9 @@ def cmd_run(args):
             bench_cache[key] = b
         return bench_cache[key]
 
-    out = {"as_of": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), "registration": REGISTRATION,
-           "source": SOURCE, "data": {"first": dates[0].isoformat(), "last": dates[-1].isoformat(),
+    out = {"as_of": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
+           "registration": "EXP-12" if bse else REGISTRATION, "exchanges": "NSE+BSE" if bse else "NSE",
+           "source": SOURCE_BSE if bse else SOURCE, "data": {"first": dates[0].isoformat(), "last": dates[-1].isoformat(),
                                       "sessions": len(dates), "shares": len(mkt.p.series),
                                       "notes": {k: (v if isinstance(v, int) else len(v))
                                                 for k, v in mkt.p.notes.items()}},
@@ -117,8 +137,8 @@ def cmd_run(args):
                            "significant_t": SIGNIFICANT_T},
            "styles": [], "rejected": L.REJECTED}
     prev = {}
-    if only and os.path.exists(RESULTS):
-        with open(RESULTS, encoding="utf-8") as fh:
+    if only and os.path.exists(results):
+        with open(results, encoding="utf-8") as fh:
             prev = {s["id"]: s for s in json.load(fh).get("styles", [])}
     for cls in L.STRATEGIES:
         if cls not in styles:
@@ -162,20 +182,49 @@ def cmd_run(args):
             cls.id, dates[si], _pct(f["cagr"]), _pct(f["max_dd"], 0), _pct(f["vol"], 0),
             _pct(m.get("excess_per_year")), "%.1f" % m["excess_t"] if m.get("excess_t") is not None else "n/a",
             lab, time.time() - t0))
-    write_json(RESULTS, out)
-    _say("saved %s. %s" % (RESULTS, DISCLAIMER))
+    if bse:
+        out["assumptions"]["bse"] = {"slippage_bse_only": L.SLIP_BSE_ONLY, "exchange_pct_ab": L.BSE_EXCH_AB,
+                                     "exchange_pct_x": L.BSE_EXCH_X, "first_bse_day": H.BSE_FROM.isoformat(),
+                                     "matches": mkt.p.notes.get("bse_matches")}
+    write_json(results, out)
+    _say("saved %s. %s" % (results, DISCLAIMER))
     return 0
 
 
-def _results():
-    if not os.path.exists(RESULTS):
-        raise NDTError("no lab results yet: run python3 tools/lab.py run")
-    with open(RESULTS, encoding="utf-8") as fh:
+def _results(bse=False):
+    path = RESULTS_BSE if bse else RESULTS
+    if not os.path.exists(path):
+        raise NDTError("no lab results yet: run python3 tools/lab.py run%s" % (" --exchanges nse,bse" if bse else ""))
+    with open(path, encoding="utf-8") as fh:
         return json.load(fh)
 
 
+def cmd_compare(args):
+    """EXP-11 (NSE only) vs EXP-12 (NSE + BSE), style by style."""
+    a, b = _results(False), _results(True)
+    bb = {s["id"]: s for s in b["styles"]}
+    _say("NSE only (%s, run %s) vs NSE + BSE (%s, run %s); Rs 2 lakh, after charges and slippage" % (
+        a["registration"], a["as_of"], b["registration"], b["as_of"]))
+    _say("%-20s %18s %18s %10s %12s" % ("style", "NSE CAGR / fall", "NSE+BSE CAGR / fall", "BSE buys", "BSE share"))
+    for s in a["styles"]:
+        t = bb.get(s["id"])
+        if not t:
+            continue
+        f, g = s["metrics"]["full"], t["metrics"]["full"]
+        tr = t["metrics"]["trades"]
+        buys = tr.get("bse_buys", 0)
+        _say("%-20s %8s / %-7s %8s / %-7s %10d %11.1f%%" % (
+            s["id"], _pct(f["cagr"]), _pct(f["max_dd"], 0), _pct(g["cagr"]), _pct(g["max_dd"], 0), buys,
+            100.0 * buys / max(1, tr["buys"])))
+    m = (b.get("assumptions", {}).get("bse") or {}).get("matches")
+    if m:
+        _say("BSE shares: %s" % ", ".join("%s %s" % (k, v) for k, v in sorted(m.items())))
+    _say("BSE share = BSE-only buys as a share of all buys. Source: %s. %s" % (SOURCE_BSE, DISCLAIMER))
+    return 0
+
+
 def cmd_show(args):
-    res = _results()
+    res = _results(_with_bse(args))
     if args.json:
         print(json.dumps(res if not args.style else [s for s in res["styles"] if s["id"] == args.style], indent=1))
         return 0
@@ -228,7 +277,7 @@ def cmd_show(args):
 
 
 def cmd_picks(args):
-    res = _results()
+    res = _results(_with_bse(args))
     cfg = load_config()
     budget = args.budget or cfg.get("budget") or SMALL
     asof = res["data"]["last"]
@@ -339,16 +388,21 @@ def main():
     p.add_argument("--only", help="comma list of style ids (nifty_hold always runs as the yardstick)")
     p.add_argument("--quick", action="store_true", help="main capital, pre-tax only")
     p.add_argument("--refresh", action="store_true", help="rebuild the adjusted panel cache")
+    p.add_argument("--exchanges", default="nse", help="nse (EXP-11, default) or nse,bse (EXP-12)")
     p = sub.add_parser("show")
     p.add_argument("--style")
+    p.add_argument("--exchanges", default="nse")
     p.add_argument("--json", action="store_true")
     p = sub.add_parser("picks")
     p.add_argument("--style")
+    p.add_argument("--exchanges", default="nse")
     p.add_argument("--budget", type=float)
     p.add_argument("--record", action="store_true")
     sub.add_parser("check")
+    sub.add_parser("compare")
     args = ap.parse_args()
-    return {"run": cmd_run, "show": cmd_show, "picks": cmd_picks, "check": cmd_check}[args.cmd](args)
+    return {"run": cmd_run, "show": cmd_show, "picks": cmd_picks, "check": cmd_check,
+            "compare": cmd_compare}[args.cmd](args)
 
 
 if __name__ == "__main__":

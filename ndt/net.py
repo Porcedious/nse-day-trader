@@ -29,6 +29,7 @@ _last = {}          # host -> time of the last request, for pacing
 MIN_GAP = {         # seconds between requests to one host: be polite
     "www.nseindia.com": 1.0,
     "nsearchives.nseindia.com": 0.5,
+    "www.bseindia.com": 1.0,
     "query1.finance.yahoo.com": 0.3,
     "query2.finance.yahoo.com": 0.3,
     "news.google.com": 0.5,
