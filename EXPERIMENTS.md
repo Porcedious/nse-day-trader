@@ -447,3 +447,25 @@ Double top is a reliable warning. (4) The popular VCP, bull flag, double bottom 
 Decision as registered: high52_breakout, cup_handle (cheap shares only) and double_top (warning) are candidate
 features for EXP-16 and research triggers for the funnel; nothing trades automatically. Live expectation: research
 9.1c says expect 10-25% of a backtested edge.
+
+## EXP-16 Cheap-share ranking with chart-pattern features  [registered 2026-10-25]
+- Question (HANDOFF 10.4; Utkarsh: "make the model learn on low-budget stocks; if it passes, use it for costly
+  stocks; if not, revert to all stocks"): does adding EXP-15's kept patterns to the monthly ranking pick better
+  Rs 20-100 shares than EXP-13's composite alone, on years it never learned from?
+- Code: ndt/rank2.py + tools/rank2.py at the commit of this registration (ndt/rank.py untouched).
+- Universe: the funnel at each month end scored up to Rs 200; only shares at or below Rs 100 can be bought, and only
+  they are used for learning and for measuring skill; a holding is kept while in the top 30% of all scored shares.
+- Features: EXP-13's nine + p_high52, p_cup, p_dtop (completed in the last 20 sessions). Left out because they do not
+  exist for 2005-2018: delivery % (NSE files from 2020), results surprises, sector relative strength.
+- Variants (3): R1 = M2 composite (benchmark), R2 = composite + pattern flags (+high52 +cup -double top, fixed signs),
+  R3 = boosted stumps on 12 features (60 rounds, rate 0.05), refit each January with a one-month purge, first used
+  in 2010 (5-year burn-in from 2005).
+- Portfolio: top 5 equal weight (Rs 5,000 each from Rs 25,000: EXP-15 showed Rs 2,500 positions lose 3.05% a round
+  trip), next open, ndt/lab.py Sim at Rs 25,000 (Upstox charges, slippage, whole shares, cash 6%).
+- Split: development 2008-2018 for the choice; held-out 2019 onward, run once.
+- Choice: candidate = R2 or R3, whichever has the higher development rank-IC t.
+- Decision on held-out (cheap shares): PASSES only if ALL: mean monthly rank-IC t >= 3; top-5 CAGR after costs >
+  R1's; deflated Sharpe >= 0.95 (3 trials); PBO (CSCV, 8 blocks) <= 0.10. TRANSFER: the cheap-trained candidate
+  applied to costly shares (top 500 above Rs 100) in 2019+ has mean IC > 0 with t >= 2. FALLBACK: if the cheap test
+  fails, the same three models on all500 are reported (dev and held-out IC, top-5 at Rs 2 lakh) as the result.
+- Either way: worst fall next to every return; a backtest haircut stated (research/9.1c); nothing trades.
