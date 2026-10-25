@@ -1019,3 +1019,10 @@ sessions, median +3%, worst -28%"), never a price promise.
 
 10.6 Dashboard tab "Under Rs 100": daily top 10 with reasons, risks, shares for the budget, suggested stop; every pick
 journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 months before Utkarsh uses money.
+- 2026-10-25 (Claude Code, section 10 from commit ed328ee): **10.1 funnel** ndt/funnel.py + tools/funnel.py
+  today|why|history. Point-in-time guards: raw close Rs 20 to the cap (config "funnel_max_price", default 100; Utkarsh
+  left 100 vs 150 open, so EXP-15 tests both), series EQ, >= 252 sessions and traded in the last 5, 126-session median
+  traded value >= Rs 2 cr, locked at one price (high = low) on < 10% of 126 sessions, pump guard (6-month rise > 150%
+  with median value < Rs 5 cr); today also GSM/ASM via ndt/surveillance (blocked when listed). Close 2026-10-23:
+  110 pass at Rs 20-100 (+10 dropped by GSM/ASM), 195 at Rs 20-150; history 25-120 a year since 2004. NSE only
+  (EXP-12: BSE-only cheap runs collapsed). data/funnel/today.json. Tests: tests/test_funnel.py (193 in all).
