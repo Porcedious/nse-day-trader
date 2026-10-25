@@ -300,7 +300,7 @@ function showTip(host, x, y, rows) {          // rows: [[value, label, color, da
 function hideTip(host) { const t = host.querySelector(".vtip"); if (t) t.hidden = true; }
 
 function riskChart(styles, chosen) {
-  const W = 640, H = 340, L = 52, Rm = 18, T = 16, B = 40;
+  const W = 1000, H = 420, L = 60, Rm = 24, T = 16, B = 44;
   const pts = styles.map(s => ({id: s.id, name: s.name, x: -s.metrics.full.max_dd, y: s.metrics.full.cagr, v: s.metrics.full.vol, lab: s.label, bench: s.id === "nifty_hold"}));
   const xmax = Math.max(0.1, ...pts.map(p => p.x)) * 1.1, ymin = Math.min(0, ...pts.map(p => p.y)), ymax = Math.max(...pts.map(p => p.y)) * 1.15;
   const X = v => L + (W - L - Rm) * v / xmax, Y = v => T + (H - T - B) * (1 - (v - ymin) / (ymax - ymin));
@@ -310,12 +310,17 @@ function riskChart(styles, chosen) {
   g += `<line class="vbase" x1="${L}" x2="${W - Rm}" y1="${Y(Math.max(0, ymin))}" y2="${Y(Math.max(0, ymin))}"/>`;
   g += `<text class="vax" x="${(L + W - Rm) / 2}" y="${H - 6}" text-anchor="middle">worst fall from a peak →</text>`;
   g += `<text class="vax" x="12" y="${(T + H - B) / 2}" text-anchor="middle" transform="rotate(-90 12 ${(T + H - B) / 2})">return a year →</text>`;
+  const placed = [];
   pts.forEach((p, n) => {
     const cx = X(p.x), cy = Y(p.y), col = p.bench ? "var(--series-2)" : "var(--series-1)";
     const ring = p.id === chosen ? `<circle cx="${cx}" cy="${cy}" r="10" fill="none" stroke="var(--ink)" stroke-width="2"/>` : "";
-    const right = cx < W - 150;
+    const right = cx < W - 170, txt = SHORT[p.id] || p.id, w = 7 * txt.length;
+    const lx = right ? cx + 10 : cx - 10 - w;
+    let ly = cy + 4;
+    for (let k = 0; k < 8 && placed.some(b => lx < b[0] + b[2] && b[0] < lx + w && Math.abs(ly - b[1]) < 14); k++) ly += (k % 2 ? -1 : 1) * 14 * (k + 1);
+    placed.push([lx, ly, w]);
     g += `${ring}<circle cx="${cx}" cy="${cy}" r="${p.bench ? 6 : 5}" fill="${col}" stroke="var(--panel)" stroke-width="2"/>
-      <text class="vlab" x="${cx + (right ? 10 : -10)}" y="${cy + 4 + (n % 2 ? 9 : -3)}" text-anchor="${right ? "start" : "end"}">${esc(SHORT[p.id] || p.id)}</text>
+      <text class="vlab" x="${lx}" y="${ly}">${esc(txt)}</text>
       <circle class="vhit" data-i="${n}" cx="${cx}" cy="${cy}" r="14" tabindex="0"/>`;
   });
   setTimeout(() => {
@@ -333,7 +338,7 @@ function riskChart(styles, chosen) {
 }
 
 function growthChart(id, curve, name) {
-  const W = 640, H = 260, L = 56, Rm = 96, T = 12, B = 26;
+  const W = 1000, H = 340, L = 56, Rm = 130, T = 12, B = 26;
   const pts = curve.filter(r => r[1] > 0);
   if (pts.length < 3) return "";
   const s0 = pts[0][1], b0 = pts.find(r => r[2])?.[2];
