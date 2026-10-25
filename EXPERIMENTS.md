@@ -395,3 +395,26 @@ About two false labels were expected by chance, so the single hit is not evidenc
 - Next-day returns measured open-to-close are below average after almost every pattern, matching the known Indian
   overnight-vs-intraday gap (most of NIFTY's gain arrives overnight; research note 2026-10-24).
 Decision as registered: evidence only; no pattern becomes a rule. Shown in the Market tab next to today's patterns.
+
+## EXP-15 Stock chart patterns, learned on cheap shares first  [registered 2026-10-25]
+- Question (Utkarsh, HANDOFF 10.3: "known profitable chart patterns" for shares under about Rs 100; and "make the model
+  learn on low-budget stocks; if it passes, use it for costly stocks; if not, revert to all stocks"): do the 15
+  patterns of ndt/patterns_stock.py pick shares that beat the other shares of their universe?
+- Code: ndt/patterns_stock.py (definitions fixed at commit c78dae2), ndt/funnel.py, tools/stockpatterns.py at the
+  commit of this registration. Nothing is changed after a result is seen; a bug fix forcing a re-run is logged.
+- Data: NSE panel 2005-01-01..latest (delisted included, adjusted). Universes at the latest month end: cheap100 /
+  cheap150 (the funnel with a Rs 100 / Rs 150 cap; Utkarsh left the cap open, so both are tested), costly100 /
+  costly150 (top 500 by traded value with raw close above that cap), all500.
+- Event: the pattern's first completion session; repeats of the same pattern on the same share within 20 sessions
+  are ignored. Outcome: next open to the close 20 and 60 sessions later, minus the same-day equal-weight universe
+  average ("excess"); t over day-averaged excess (same-day events are not independent).
+- Split: development 2005-2018, held-out 2019 onward.
+- Decision path: A (per cap) CHOOSE a bullish pattern when its development excess on cheap shares is > 0 with
+  t >= 2 (bearish: < 0, t <= -2); KEEP it when its held-out excess on cheap shares has the same sign with |t| >= 2;
+  it TRANSFERS when its held-out excess on costly shares has the same sign with |t| >= 2. B: if nothing is kept in A
+  with the Rs 100 cap, the same choose/keep on all500 is the result (otherwise B is information only). Worth trading
+  at a size: kept and held-out excess minus that size's Upstox round trip (3.05% at Rs 2,500, 1.64% at Rs 5,000,
+  0.51% at Rs 25,000) and 0.50% slippage > 0.
+- About 150 choose/keep tests in all (15 patterns x 2 horizons x 5 checks): roughly 1 in 20 can pass by chance; the
+  count is reported with the result. Decision: evidence only; kept patterns become candidate features for EXP-16
+  (10.4) and research triggers for the funnel (10.5/10.6); nothing trades automatically.
