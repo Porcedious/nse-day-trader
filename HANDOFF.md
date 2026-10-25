@@ -1026,3 +1026,11 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   with median value < Rs 5 cr); today also GSM/ASM via ndt/surveillance (blocked when listed). Close 2026-10-23:
   110 pass at Rs 20-100 (+10 dropped by GSM/ASM), 195 at Rs 20-150; history 25-120 a year since 2004. NSE only
   (EXP-12: BSE-only cheap runs collapsed). data/funnel/today.json. Tests: tests/test_funnel.py (193 in all).
+- 2026-10-25: **10.2 stock pattern library** ndt/patterns_stock.py: 12 bullish detectors (high52_breakout,
+  darvas_breakout, vcp_breakout, cup_handle, double_bottom, inverse_hs, ascending_tri, bull_flag, reclaim_200,
+  golden_cross, gap_up_hold, nr7_breakout) and 3 bearish warnings (double_top, hs_top, break_200), exact definitions
+  in the module docstring written before any test; each fires on the first completion session using sessions <= k
+  only (swing points = close extremes of +-5 sessions, usable only 5 sessions later; a 2-session look-ahead in the
+  first draft was caught by tests/test_patterns_stock.py and fixed before any run). Delivery % (sec_bhavdata_full)
+  exists only from 2020, so it cannot be a development-period feature; noted for 10.4. Cost fact for 10.3: Upstox
+  delivery round trip is 3.05% on a Rs 2,500 position (Rs 25k / 10 names), 1.64% on Rs 5,000, 0.51% on Rs 25,000.
