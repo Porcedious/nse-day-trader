@@ -223,3 +223,31 @@ after-cost, survivorship-free NSE evidence; the published rules below are the on
 - Checks reported with the result (`tools/lab.py check`): NIFTYBEES vs NSE's NIFTY 50 closes, and the lowvol30 /
   momentum30 clones vs NSE's official NIFTY100 Low Volatility 30 / NIFTY200 Momentum 30 closes (2012 onward;
   correlation of monthly returns and CAGR gap). A clone that tracks badly is reported as such, not tuned.
+
+## EXP-11 result (run 2026-10-25 07:39 IST, tools/lab.py run, code at commit 1a143d7 + same-day split/bonus fix)
+Data: 6,168 sessions 2002-01-01..2026-10-23, 4,220 shares (delisted included), 340 MB. Adjustments: 1,351 listed
+splits/bonuses confirmed by prices, 41 dropped, 631 + 468 + 576 inferred from opening gaps (NSE's list misses many
+pre-2010 actions, e.g. INFY's 3:1 bonus of Jul-2004, TATASTEEL 1:2 Aug-2004, ITC split+bonus Sep-2005), 23,381
+dividends, 312 rights, 231 demergers; 908 suspect moves kept as real (mostly penny shares; SATYAMCOMP 7-Jan-2009).
+Rs 2 lakh, after Upstox delivery charges and slippage, cash 6%; NIFTYBEES same dates in brackets:
+
+| style | CAGR | worst fall | 2003-14 | 2015+ | excess t | after tax | label |
+|---|---|---|---|---|---|---|---|
+| nifty_hold | 14.3% | -60% | 18.7% | 10.0% | - | 13.7% | yardstick |
+| index_trend | 13.3% | -30% | 19.2% (18.7) | 7.7% (10.0) | -0.7 | 11.9% (13.7) | mixed |
+| allocation_60_20_20 (2007+) | 11.2% (10.4) | -39% | 11.7% (11.0) | 10.9% (10.0) | -0.2 | 10.3% (9.8) | beat it, with caveats |
+| lowvol30 | 17.3% | -54% | 23.6% (18.3) | 11.2% (10.0) | 1.7 | 16.5% (13.5) | beat it, with caveats |
+| momentum30 | 20.5% | -76% | 20.9% (18.3) | 20.1% (10.0) | 2.2 | 18.2% | beat it, with caveats |
+| momentum12_1 | 19.9% | -83% (recovered 2020) | 20.0% | 19.7% | 1.8 | 17.3% | beat it, with caveats |
+| breakout_trail | 19.3% | -57% | 26.0% | 12.9% | 1.3 | 17.8% | beat it, with caveats |
+| trend_template | 22.9% | -53% (2021-23) | 30.4% | 15.6% | 1.8 | 20.2% | beat it, with caveats |
+
+No style reaches the registered t >= 2.7, so none is labelled "beat the index": every margin could still be luck
+(8 styles tested). Low-risk styles: the trend filter halved the worst fall (-30% vs -60%) but cost 1 point a year
+(2.3 after tax) and lagged since 2015; the 60/20/20 mix cut the worst fall to -39% at about the index's return.
+SIP Rs 10,000/month into NIFTYBEES since 2003: XIRR 11.7%; of all 5-year SIPs, 1% ended below zero, 21% below 8%.
+Checks (tools/lab.py check): NIFTYBEES vs NSE's NIFTY 50 monthly correlation 0.998 (+11.2% vs +10.1% price index,
+the gap is dividends); lowvol30 clone vs official NIFTY100 Low Vol 30 correlation 0.971 (11.7% vs 10.2%, price
+index, no costs); momentum30 clone vs official NIFTY200 Momentum 30 correlation only 0.507 since Aug-2020 (equal
+weights and a liquidity universe instead of free-float caps and NIFTY 200): it is a momentum style, NOT a copy of
+that index. Decision as registered: evidence only; Utkarsh chooses in the dashboard; nothing changes automatically.

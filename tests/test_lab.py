@@ -79,6 +79,14 @@ class Adjustments(unittest.TestCase):
         self.assertEqual(len(p.notes["splits_dropped"]), 1)
         self.assertAlmostEqual(p.series["AAA"].c[0], 100.0)
 
+    def test_split_and_bonus_same_day(self):
+        cl = [1000.0] * 10 + [101.0] * 10                           # 1/5 split and 1:1 bonus together: 1/10
+        ex = weekdays(20)[10]
+        p = make_panel({"AAA": cl}, actions={"AAA": {ex: [("split", 0.2), ("bonus", 0.5)]}})
+        self.assertEqual(p.notes["splits_used"], 2)
+        self.assertEqual(p.notes["splits_dropped"], [])
+        self.assertAlmostEqual(p.series["AAA"].c[9], 100.0)
+
     def test_dividend_total_return(self):
         cl = [100.0] * 10 + [95.0] * 10                               # Rs 5 dividend
         ex = weekdays(20)[10]

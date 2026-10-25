@@ -40,6 +40,22 @@ class Server(unittest.TestCase):
     def good(self, origin="http://localhost:%d"):
         return {"X-NDT-Token": SV.TOKEN, "Origin": origin % self.port, "Content-Type": "application/json"}
 
+    def test_style_choice(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        old = SV.STYLE_FILE
+        SV.STYLE_FILE = os.path.join(d, "style.json")
+        try:
+            code, body = self.req("/api/run", "POST", {"tool": "lab-picks"}, self.good())
+            self.assertEqual(code, 400)                     # no style chosen yet: nothing runs
+            self.assertEqual(self.req("/api/style", "POST", {"style": "lowvol30"}, {})[0], 403)
+            self.assertEqual(self.req("/api/style", "POST", {"style": "../../etc"}, self.good())[0], 400)
+            code, body = self.req("/api/style", "POST", {"style": "lowvol30"}, self.good())
+            self.assertEqual(code, 200)
+            self.assertEqual(json.loads(self.req("/api/style")[1])["style"], "lowvol30")
+        finally:
+            SV.STYLE_FILE = old
+
     def test_page_carries_the_token(self):
         code, body = self.req("/")
         self.assertEqual(code, 200)

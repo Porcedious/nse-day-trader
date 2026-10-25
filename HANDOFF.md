@@ -770,3 +770,61 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   orders from schedules, token only in secrets/). No code inside the plugin. Verified: all 81 documented commands use
   real subcommands and flags (checked against each tool's --help); tests/test_plugin.py. Package: 19 files, 35 KB,
   /tmp/nse-day-trader.plugin and ~/nse-day-trader/nse-day-trader.plugin (*.plugin is git-ignored).
+- 2026-10-25 (Cowork session takes over from the Claude Code session; same rules): **research round** (Utkarsh
+  asked for the most-starred, best-reviewed models to be found and replicated). Seven research passes, findings:
+  (1) Indian algo repos (marketcalls/openalgo 2.9k stars, zerodha/pykiteconnect, Screeni-py, PKScreener, jugaad-data,
+  nsepython) are plumbing or screeners; none publishes an after-cost, survivorship-free NSE result. (2) Momentum:
+  NSE's NIFTY200 Momentum 30 formula (R6/R12 over sigma, z-scores, top 30, buffer 15/45, June/Dec) has 18.8% CAGR
+  vs 13.6% NIFTY 50 (Apr 2005-Jun 2026, before costs, pre-2020 is NSE's backtest) and -67.7% in 2008; IIMA WML
+  +10.65%/yr long-short. (3) Low-vol: NIFTY100 Low Vol 30 edge shrank from ~4.5 pts/yr (backtest) to ~1 pt live;
+  Quality 30 live edge ~0 (needs fundamentals; screener.in terms forbid copying). (4) ML: Qlib (49.7k stars) best
+  IC 0.045 on China (LightGBM beats LSTM/Transformer); FinRL tunes on test data; huseinzol05/Stock-Prediction-Models
+  fits its scaler on the test window; TradingAgents' headline claim fails a recheck; Gu-Kelly-Xiu real edges are
+  monthly, cross-sectional, small, and shrink after costs. (5) Swing: Wilcox-Crittenden all-time-high + 10 ATR trail
+  is the best-evidenced (survivorship-free US 1983-2004, updated 2025 with a smaller edge); RSI(2) mean reversion
+  weak since 2016; no NSE repo backtest includes costs. (6) Method: signal at close / fill next open, raw vs
+  adjusted prices, no current-constituent universes, DSR/PBO/t>3, NIFTYBEES 10:1 split ex 19-Dec-2019. (7) Low risk:
+  SPIVA India mid-2026 (74-85% of large-cap funds lag over 3-10 yrs), SEBI FY23 intraday 71% losers, F&O FY26
+  87.7% losers, tax STCG 20% / LTCG 12.5% above Rs 1.25 lakh, Upstox delivery Rs 20/order + Rs 20+GST DP per sold
+  scrip (verified on upstox.com/brokerage-charges 2026-10-25).
+- 2026-10-25: **ndt/history.py + tools/history.py (20+ years of NSE daily data).** Probed from the Mac: old bhavcopy
+  works back to 2000, UDiFF from 2024-07-08, holidays answer 404 (remembered in status.json), ind_close_all only from
+  2012 (earlier 404), corporate actions API back to 2002 (sparse before ~2010), symbolchange.csv. PREVCLOSE is NEVER
+  adjusted (RELIANCE 26-Nov-2009 bonus, 20-Jul-2023 JFS demerger, HDFCBANK 26-Aug-2025 bonus all show the plain
+  previous close). Sync 2002-01-01 onward: ~6,474 weekday files, about 55 min at the archive pace. Panel rebuilt for
+  32 GB but kept compact (arrays, one pass, pickle cache keyed on stored days + CA files): splits/bonuses only when the
+  prices confirm (nearest of k-3..k+3 within max(6%, 35% of |ln f|) in log terms; tiny factors on the ex-date),
+  dividends 1 - D/prev, rights by TERP, demergers zero-return; `infer_unlisted()` treats an OPENING gap >= 45%
+  (impossible under NSE bands) as a missing action (clean ratio within 8%, else the gap itself), a 25-45% gap within
+  4% of 2/3 or 3/4 as a bonus, and keeps an ordinary open followed by a crash as real (SATYAMCOMP 7-Jan-2009 type).
+  Found while testing: NSE's CA list misses many pre-2010 actions (BERGEPAINT Aug-2004 10:2 split, AMTEKAUTO
+  Oct-2004 1:5, ALEMBICLTD Mar-2004 0.307 gap). ETFs flagged by ISIN 'INF' (old files have no ISIN: name pattern).
+  NIFTYBEES from 2002-01-08, JUNIORBEES 2003, LIQUIDBEES 2003, BANKBEES 2004, GOLDBEES 2007-03-19.
+- 2026-10-25: **ndt/costs.py delivery_order()** (Upstox CNC: Rs 20 brokerage, DP Rs 20 + GST once per scrip per sell
+  day, STT 0.1% both sides on shares, equity ETF 0.001% on sale only, gold/debt ETF none, stamp 0.015% buy, NSE
+  0.00307%, SEBI Rs 10/cr, GST 18%). Round trips: Rs 10k 0.93%, Rs 25k 0.51%, Rs 1 lakh 0.29%, NIFTYBEES Rs 25k 0.31%.
+- 2026-10-25: **EXP-11 registered (commit 3645184) before any result: ndt/lab.py + tools/lab.py Strategy Lab**, 8
+  published styles (nifty_hold, index_trend, allocation_60_20_20, lowvol30, momentum30, momentum12_1,
+  breakout_trail, trend_template), next-open fills, circuit locks, whole shares, order cap 2% of median value,
+  slippage 0.10/0.25/0.05%, cash 6%/yr assumed, development 2003-2014 / held-out 2015+, after-tax variant (today's
+  rules every year), Rs 25k / 2 lakh / 10 lakh, SIP study (Rs 10,000 a month, every 5- and 10-year window XIRR).
+  Labels are the registered rule (tools/lab.py label). The infer_unlisted data fix (commit 1a143d7) went in after the
+  registration but before any result was looked at (only a crash test on 2002-2006 counted trades).
+- 2026-10-25: **Dashboard "Strategy Lab" tab** (second tab): disclaimer that no style is safe to trust blindly,
+  return-vs-worst-fall scatter (hover tooltips, NIFTYBEES in orange), one table of every style, a card per style in
+  three risk tiers (stats, halves vs NIFTYBEES, consistency t, growth-of-1 chart vs NIFTYBEES on a log scale with a
+  crosshair, year by year, exact rules and sources, today's holdings in shares for the config budget), "Choose this
+  style" (POST /api/style: token + origin, validated against ndt/lab.py BY_ID, saved to data/state/style.json and
+  noted in the journal; nothing else changes), run buttons history-sync / lab-run / lab-picks (records the chosen
+  style's picks as journal kind "lab", as_of "<style> <date>"). Tests: tests/test_lab.py (19), test_dashboard style test.
+- 2026-10-25 07:40 IST: **history sync finished** (0 failures): bhav 6,168 sessions 2002-01-01..2026-10-23 incl. 30
+  special/Muhurat sessions found by prev-close mismatch, index files 3,624 days from 2012-02-21, 298 CA months;
+  data/history 340 MB (bhav 317 MB). Same-day split + bonus pairs (BAJFINANCE 2016, ONGC/NATIONALUM 2011) are now
+  matched as one combined factor (dropped 144 -> 41). **EXP-11 result** (EXPERIMENTS.md table): no style reaches
+  t >= 2.7; lowvol30 17.3%/-54%, momentum30 20.5%/-76%, momentum12_1 19.9%/-83% (12 years under water),
+  breakout_trail 19.3%/-57%, trend_template 22.9%/-53% (4% a year in costs), index_trend 13.3%/-30%,
+  60/20/20 11.2%/-39% (from 2007) vs NIFTYBEES 14.3%/-60%. Clone checks: lowvol30 tracks NSE's index (0.971),
+  momentum30 does NOT (0.507: equal weights, liquidity universe). TradingAgents (TauricResearch, 113k stars) reviewed
+  at Utkarsh's request: not adopted (paper's buy-and-hold baseline wrong sign per an independent recheck; "The Alpha
+  Illusion" 2026: Sharpe 0.43 -> 0.22 after costs, lost to buy-and-hold on 4 of 5 stocks; LLM memorisation of the
+  test period); its useful idea (LLM only reads text, rules decide) is how news/results/ipo tools already work.

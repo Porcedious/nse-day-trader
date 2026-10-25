@@ -269,17 +269,17 @@ def cmd_check(args):
     if not idx_days:
         raise NDTError("no NSE index files stored: python3 tools/history.py sync --only index")
 
+    closes = {}
+    for d in idx_days:
+        try:
+            rows = H.load_day("index", d)["rows"]
+        except Exception:
+            continue
+        for k, v in rows.items():
+            closes.setdefault(k.lower(), {})[d] = v[3]
+
     def index_curve(name):
-        out = {}
-        for d in idx_days:
-            try:
-                rows = H.load_day("index", d)["rows"]
-            except Exception:
-                continue
-            for k, v in rows.items():
-                if k.lower() == name.lower():
-                    out[d] = v[3]
-        return out
+        return closes.get(name.lower(), {})
 
     def monthly(series_by_date):
         ms = {}

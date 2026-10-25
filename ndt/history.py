@@ -596,6 +596,18 @@ def panel(first=None, last=None, dividends=True, keep=None, loader=None, days=No
         n = len(s.c)
         factor_on = {}
         for ex, lst in sorted(actions.get(sym, {}).items()):
+            sb = [(kind, val) for kind, val in lst if kind in ("split", "bonus")]
+            if len(sb) > 1:                   # a split and a bonus on the same day (BAJFINANCE 2016: 1/5 x 1/2)
+                k = _first_session(s, days, ex, SPLIT_SEARCH_DAYS)
+                both = 1.0
+                for _, val in sb:
+                    both *= val
+                if k:
+                    kk, how = match_split(s.raw, k, both, taken=factor_on)
+                    if kk is not None:
+                        factor_on[kk] = factor_on.get(kk, 1.0) * both
+                        notes["splits_small" if how == "small" else "splits_used"] += len(sb)
+                        lst = [a for a in lst if a[0] not in ("split", "bonus")]
             for kind, val in lst:
                 if kind in ("split", "bonus"):
                     k = _first_session(s, days, ex, SPLIT_SEARCH_DAYS)
@@ -663,7 +675,7 @@ def panel_cached(first=None, dividends=True, refresh=False):
     import pickle
     days = [d for d in stored_days("bhav") if first is None or d >= first]
     h = hashlib.sha256()
-    h.update(("%s|%s|%d|%s|%s|v3" % (first, dividends, len(days), days[0] if days else "", days[-1] if days else ""))
+    h.update(("%s|%s|%d|%s|%s|v4" % (first, dividends, len(days), days[0] if days else "", days[-1] if days else ""))
              .encode())
     for sub in ("ca", ):
         base = os.path.join(HIST, sub)

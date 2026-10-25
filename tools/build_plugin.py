@@ -18,7 +18,7 @@ import _boot  # noqa: F401
 from ndt.util import ROOT
 
 PLUGIN = os.path.join(ROOT, "plugin")
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 HOW_TO_RUN = """## How to run
 
@@ -505,6 +505,45 @@ filter beat costs on held-out days; shorts lose too. The Time Machine's odds bea
 0.619 held-out) and are shown calibrated. Short-horizon direction (15-60 min) has no skill. Keep paper trading.
 """,
     },
+    "nse-lab": {
+        "hint": "history sync | lab run | show | picks [--style ID] [--record] | check",
+        "desc": """Strategy Lab for Utkarsh's day-to-day investing choice: slower published styles (NIFTY index hold,
+index + trend filter, NIFTY/gold/cash mix, low volatility 30, momentum 30, monthly momentum, 52-week-high breakout,
+trend template) replayed on 20+ years of NSE's own daily data with Upstox delivery charges, compared with holding
+NIFTYBEES, plus the SIP study. Use when the user says "which strategy is best", "low risk investing", "kam risk wala
+option", "long term", "SIP", "momentum", "low volatility", "swing trading", "kaunsa style choose karun", "strategy
+lab", "best model", "trust karne layak", or wants today's holdings of a style.""",
+        "body": """# nse-lab
+
+```bash
+cd ~/nse-day-trader
+python3 tools/history.py sync                       # NSE bhavcopy 2002+ (first time ~1 hour; later only new days)
+python3 tools/history.py status
+python3 tools/history.py check RELIANCE             # raw vs adjusted closes around each corporate action
+python3 tools/history.py notes                      # adjustments used, dropped, inferred; suspect moves
+python3 tools/lab.py run                            # every style, ~10-20 min -> data/lab/results.json
+python3 tools/lab.py show [--style momentum30]
+python3 tools/lab.py picks [--style lowvol30] [--record]    # holdings now, shares for the config budget
+python3 tools/lab.py check                          # our NIFTYBEES and clones vs NSE's official index closes
+```
+
+## How to talk about it
+
+1. Lead with the registered label (EXPERIMENTS.md EXP-11) and the WORST FALL next to the return, every time.
+2. Compare with NIFTYBEES over the same dates; say which half (2003-2014 / 2015+) a style won or lost.
+3. Never call any style safe, guaranteed, or something to trust blindly. Every style here fell 30-70% at some point.
+4. At Rs 25,000 a 30-share style is impractical (whole shares, Rs 20 brokerage + Rs 23.60 DP per sale): say so and
+   point to the ETF version (NIFTYBEES; low-vol and momentum index funds/ETFs exist) where one exists.
+5. A new variant (other lookback, cap, filter) is a NEW registration in EXPERIMENTS.md before it runs; never tune on
+   the results.
+
+## What the evidence says (EXP-11, 2026-10-25; Rs 2 lakh, after charges, 2003-2026)
+
+NIFTYBEES 14.3% a year, worst fall -60%. index_trend 13.3% / -30%; 60/20/20 11.2% / -39% (2007+); lowvol30 17.3% / -54%;
+momentum30 20.5% / -76%; momentum12_1 19.9% / -83%; breakout_trail 19.3% / -57%; trend_template 22.9% / -53% (costs 4% a
+year). Every active style beat NIFTYBEES in both halves but none passed t >= 2.7: "beat it, with caveats", not proof.
+""",
+    },
     "nse-routine": {
         "hint": "open | close [--force] [--no-backtest]",
         "desc": """The daily NSE routine: the pre-open brief (scan, news, deals, global cues, FII/DII flows) and the
@@ -588,7 +627,7 @@ def build():
     manifest = {"name": "nse-day-trader", "version": VERSION,
                 "description": "NSE (India) day-trading and IPO toolkit for Utkarsh: scanner, news, entry, exit, Time "
                                "Machine, sizing, risk, tickets (paper by default), alerts, results, insider and "
-                               "bulk/block deals, IPO intel, the dashboard, daily routine and evidence. Long-only "
+                               "bulk/block deals, IPO intel, the dashboard, daily routine, evidence and the Strategy Lab (slower investing styles on 20+ years of NSE data). Long-only "
                                "intraday, cash segment; no tool places an order. Runs the code in ~/nse-day-trader.",
                 "author": {"name": "Utkarsh"}, "license": "MIT",
                 "keywords": ["nse", "india", "day-trading", "ipo", "upstox", "paper-trading", "opening-range-breakout"]}

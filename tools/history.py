@@ -135,10 +135,11 @@ def cmd_notes(args):
     n = p.notes
     _say("panel: %d sessions, %d shares" % (len(p.dates), len(p.series)))
     _say("splits/bonuses confirmed %d, small (applied on the ex-date) %d, dropped (prices did not confirm) %d, "
-         "demergers/schemes %d, inferred splits %d, dividends %d (skipped %d), rights %d, suspect moves %d"
+         "demergers/schemes %d, inferred splits %d, inferred gaps %d, inferred bonuses %d, dividends %d (skipped %d), "
+         "rights %d, suspect moves %d"
          % (n["splits_used"], n["splits_small"], len(n["splits_dropped"]), len(n["events"]),
-            len(n["inferred_splits"]), n["dividends"], n["dividends_skipped"], n["rights"], len(n["suspect_moves"])))
-    for k in ("splits_dropped", "events", "inferred_splits", "suspect_moves"):
+            len(n["inferred_splits"]), len(n["inferred_gaps"]), len(n["inferred_bonus"]), n["dividends"], n["dividends_skipped"], n["rights"], len(n["suspect_moves"])))
+    for k in ("splits_dropped", "events", "inferred_splits", "inferred_gaps", "inferred_bonus", "suspect_moves"):
         for x in n[k][:args.limit]:
             _say("  %s: %s" % (k, x))
     return 0
