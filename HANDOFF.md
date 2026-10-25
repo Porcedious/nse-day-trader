@@ -920,3 +920,23 @@ Working design (from the 2026-10-24/25 research; refine with 9.1): monthly cross
   0.50% a side. lab.TRADABLE = (69, 88); NSE-only results are unchanged (no code 88 in NSE data). tools/lab.py
   run/show/picks --exchanges nse,bse -> data/lab/results-nse-bse.json; `tools/lab.py compare`. Tests:
   tests/test_bse.py (168 tests in all; the handoff's 160 was 159 when this session started).
+- 2026-10-25: **Market falls log + market conditions log** (Utkarsh: "if the market was all over down, search for the
+  reason"; "keep all reasons in logs so it can help predict future problems and how much it would affect"; "logs
+  of current affairs ... buy/sell/do nothing"). **tools/falls.py find|show** -> data/lab/falls.json: NIFTYBEES
+  (dividends included) swings of >= 10%, down-swings merged while no rally beats the starting peak; >= 20% = bear
+  market. 17 falls 2002-2026: 7 bear markets (2002-03 -21%, 2004 -29%, 2006 -30%, 2008 -60% with the median top-500
+  share -73%, 2010-11 -27%, 2015-16 -22%, 2020 -36%) and 10 corrections, incl. **2026-01-02 -> 2026-03-30 -14.8%, not
+  recovered by 2026-10-23**. Each: breadth (top-500 median, share down > 20% / 40%), Midcap/Smallcap 100 (2012+),
+  NIFTY P/E-P/B-yield at peak and trough (2012+), each lab style's damage, and causes merged from
+  research/market_falls.json (being researched with sources; never guessed). **tools/conditions.py
+  build|today|readout**: data/conditions/history.json (daily 2002+: NIFTYBEES, % from high, 10-month and 200-day
+  trend, NIFTY P/E/PB/DY/VIX 2012+, weekly breadth = share of top 500 above their 200-day average) and
+  data/conditions/log.jsonl (one live snapshot per run: FII/DII net, global cues, ~120 market headlines from the 4
+  publisher RSS feeds tagged into 14 categories). Readout: the ONE registered rule (EXP-11 trend) plus context, each
+  with what followed in the past (next-12-month NIFTYBEES median / worst / share negative, months and distinct
+  years). Found: NSE switched NIFTY P/E to consolidated earnings on 31-Mar-2021 (40.4 -> 33.2 overnight, index flat),
+  so valuation percentiles use 2021-03-31 onward only. First readout (close 2026-10-23): trend rule OUT (below the
+  10-month average); P/E 19.1 = lowest since the basis change; 13.6% below the high; breadth 38%. Honest record of
+  the trend rule's state: next-12-month median after OUT days +16% vs +14% after IN days (it protects only by
+  skipping the worst falls, not by timing). research/9.1a and 9.1b hold the prediction and protection passes.
+  Tests: tests/test_falls_conditions.py (174 in all).
