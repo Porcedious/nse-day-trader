@@ -1074,3 +1074,14 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   pattern-first order is not the tested winner, shows the outcome ranges (data/lab/stockpatterns-dist.json), and has a
   "How to read this table" box (Utkarsh asked whether these are stocks to buy: no, a paper-tracked research list;
   the stop column is "Stop if held", untested). Today's list journaled (kind under100, as_of 2026-10-23).
+- 2026-10-25: **Under Rs 100 tab rewritten in plain language** (Utkarsh: "make it user friendly, I am not able to
+  understand how to read this table"). One card per share: name and industry (NSE lists, else universe.json names),
+  price, a "watch on paper" tag; "Why it is on the list" in plain sentences; "If you track it on paper" (shares for
+  one part of the budget, the exit idea and the rupees lost there, the automatic 1-week and 1-month check dates from
+  grade.next_sessions); "How similar picks did before" (10-dot picture: about 6 in 10 made money; typical +5%, 1 in 10
+  lost 20%+, worst -73%, from stockpatterns-dist.json; for score-only picks EXP-16 R1's +23%/yr, worst -43% vs NIFTY
+  +11%, -36%); "What could go wrong" in plain words; a research-note button. A 3-step "start here" box on top
+  (ideas to watch, not to buy; tracked on paper; check the Evidence tab after 3 months); the technical how-it-works
+  text moved into a "Details for experts" fold. tools/under100.py adds the plain fields (name, industry, plain_why,
+  record, plain_risks, check_dates). Checked in the browser at desktop and phone width: no console errors, no
+  sideways scroll.

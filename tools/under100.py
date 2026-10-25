@@ -75,6 +75,76 @@ def composite_today(p, syms, i):
             for pos, j in enumerate(order)}
 
 
+PLAIN_PATTERN = {
+    "high52_breakout": ("Closed at its highest price in a year %s.",
+                        "Cheap shares (Rs 20-100) that hit a new 1-year high, 2019 to 2026, held about 3 months"),
+    "cup_handle": ("Broke out of a 'cup and handle' shape %s (a slow rounded dip, a short pause, then a jump).",
+                   "Cheap shares (Rs 20-100) after a cup-and-handle breakout, 2019 to 2026, held about 3 months"),
+}
+
+
+_UNI = None
+
+
+def _universe_name(sym):
+    """Company name from data/universe.json (NSE EQUITY_L names), for shares outside NSE's index lists."""
+    global _UNI
+    if _UNI is None:
+        try:
+            with open(data_path("universe.json"), encoding="utf-8") as fh:
+                _UNI = {r["symbol"]: r.get("name") for r in json.load(fh).get("rows", [])}
+        except (OSError, ValueError):
+            _UNI = {}
+    return _UNI.get(sym)
+
+
+def _ago(n):
+    return "today" if n == 0 else "yesterday" if n == 1 else "%d trading days ago" % n
+
+
+def plain(r, dist, exp16, names, day):
+    """Fields in plain words for the dashboard (the technical fields stay alongside)."""
+    meta = names.get(r["symbol"], {})
+    r["name"] = meta.get("company") or _universe_name(r["symbol"]) or r["symbol"]
+    r["industry"] = meta.get("industry")
+    why = [PLAIN_PATTERN[n][0] % _ago(ago) for n, ago in r["patterns"] if n in PLAIN_PATTERN]
+    why.append("Its price trend scores %s out of %s among the cheap shares checked today (steady rise, calmer swings)."
+               % (r["composite_rank"], r["composite_of"]))
+    r["plain_why"] = why
+    rec = None
+    for n, _ in r["patterns"]:
+        x = ((dist.get(n) or {}).get("60") or {}).get("held")
+        if x:
+            rec = {"kind": "pattern", "what": PLAIN_PATTERN[n][1], "count": x["events"],
+                   "made_money": x["positive_share"], "typical": x["return_median"], "bad_case": x["return_p10"],
+                   "worst": x["return_worst"], "best": x["return_best"]}
+            break
+    if rec is None and exp16 and (exp16.get("held") or {}).get("R1"):
+        pf = exp16["held"]["R1"]["portfolio"]
+        rec = {"kind": "score", "what": "A 5-share list rebuilt every month from this trend score alone, 2019 to 2026, "
+                                        "after Upstox charges",
+               "per_year": pf.get("cagr"), "worst_fall": pf.get("max_dd"), "nifty_per_year": pf.get("bench_cagr"),
+               "nifty_worst_fall": pf.get("bench_max_dd")}
+    r["record"] = rec
+    risks = []
+    if r["close"] < 50:
+        risks.append("Very cheap share: its price jumps around more, and big players can push it more easily.")
+    if r["median_value_cr"] < 5:
+        risks.append("Not much trading (about Rs %.1f crore a day): it can be hard to sell quickly at a fair price."
+                     % r["median_value_cr"])
+    if r["change_6m"] > 0.8:
+        risks.append("Already up %.0f%% in 6 months: shares that ran this far often fall back hard." % (
+            100 * r["change_6m"]))
+    risks.append("A stop-loss is not guaranteed: the price can open far below it.")
+    r["plain_risks"] = risks
+    try:
+        import grade as G
+        d0 = datetime.date.fromisoformat(day)
+        r["check_dates"] = [G.next_sessions(d0, 5)[-1].isoformat(), G.next_sessions(d0, 20)[-1].isoformat()]
+    except Exception:
+        r["check_dates"] = None
+
+
 def stop_for(s, k):
     """Two average true ranges (20 sessions) under the close, never more than 10% under it, on a Rs 0.05 tick."""
     tr = []
@@ -102,6 +172,11 @@ def daily(cap, positions, budget, record=True, lists=None):
         with open(EXP16, encoding="utf-8") as fh:
             exp16 = json.load(fh)
     syms = [s for s, _ in members if not guards.get(s)]
+    try:
+        from ndt import drivers
+        names = drivers.industries()
+    except NDTError:
+        names = {}
     comp = composite_today(p, syms, i)
     rows = []
     for sym, facts in members:
@@ -156,6 +231,7 @@ def daily(cap, positions, budget, record=True, lists=None):
             risks.append("up %.0f%% in 6 months: late-stage runs reverse hard" % (100 * r["change_6m"]))
         risks.append("a stop is not guaranteed: gaps and circuit locks can skip it")
         r["risks"] = risks
+        plain(r, dist, exp16, names, day)
     doc = {"as_of": day, "cap": cap, "positions": positions, "budget": budget, "per_position": per,
            "funnel_size": len(members), "dropped_by_surveillance": [s for s, g in guards.items() if g],
            "kept_patterns": sorted(keep), "picks": picks, "source": SOURCE,
