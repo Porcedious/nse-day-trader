@@ -1112,3 +1112,15 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   exist; then the record of past IPOs with similar QIB bids. Dashboard IPOs tab: the plain section on top, the full
   detail cards below. Upcoming at 2026-10-25: EDELALTS (26-28 Oct), BLSPOLY and SFCTECH (27-29 Oct), MKSONS
   (28-30 Oct); one lot ~Rs 15,000 each. Tests: tests/test_ipostats.py.
+- 2026-10-25: **Upstox report import** (Utkarsh: "if I buy/sell using Upstox, can you fetch it?"). Facts checked:
+  the Analytics Token reads portfolio/funds only from a registered static IP and not the order book (Upstox API
+  overview); the daily OAuth token can read holdings/orders but must be renewed daily. So step one is a file import:
+  ndt/importer.py reads an Upstox holdings report or tradebook (CSV, or .xlsx via stdlib zip/XML), finds the table
+  by its column names (rows above it, with the client's name and code, are skipped unread), keeps only share (symbol,
+  or ISIN -> NSE symbol via universe.json), quantity, price, date and side. Holdings report -> one row per symbol
+  (ref holdings:SYM, a newer report updates it); tradebook -> buys as lots, sells close the oldest lots first
+  (FIFO, partial lots split); every row has a content ref so a re-import never duplicates (journal holdings gains a
+  ref column, migrated in place). tools/holdings.py import FILE; dashboard My portfolio: "Bring in your Upstox
+  report" upload (POST /api/holdings/import, base64 JSON, 5 MB cap, bytes never saved; the server's 100 KB body cap
+  is raised only for this route). Tests: tests/test_importer.py. Not yet seen: a real Upstox export (column names are
+  matched loosely; adjust ndt/importer.py synonyms if a real file is not recognised).

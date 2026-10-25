@@ -8,6 +8,8 @@ what the tested rules say about each one: buy more, hold, or review for selling.
     python3 tools/holdings.py remove 3                      # entered by mistake (kept in the database as removed)
     python3 tools/holdings.py list
     python3 tools/holdings.py refresh                       # value + flags -> data/holdings.json (the dashboard)
+    python3 tools/holdings.py import ~/Downloads/holdings.xlsx [--date 2026-10-20]   # Upstox holdings or tradebook
+                                                            #   report (CSV or Excel); see ndt/importer.py
 
 Only the symbol, date, quantity and prices are stored (data/journal.db, table holdings): never a PAN, client code,
 bank or demat detail. Prices: the latest stored NSE (or BSE) end-of-day close (tools/history.py sync keeps it
@@ -241,6 +243,29 @@ def cmd_refresh(a):
     return 0
 
 
+def import_file(path=None, raw=None, name=None, default_date=None):
+    from ndt import importer
+    parsed = importer.parse(path, raw=raw, name=name, default_date=default_date)
+    res = importer.apply(parsed, journal)
+    res["kind"] = parsed["kind"]
+    res["rows"] = len(parsed["rows"])
+    return res
+
+
+def cmd_import(a):
+    path = os.path.expanduser(a.file)
+    if not os.path.exists(path):
+        raise NDTError("no such file: %s" % path)
+    res = import_file(path, default_date=a.date)
+    _say("%s report: %d rows read; %d added, %d updated, %d lots sold, %d already imported" % (
+        res["kind"], res["rows"], res["added"], res["updated"], res["sold"], res["already"]))
+    for n in res["notes"][:20]:
+        _say("  note: %s" % n)
+    refresh()
+    _say("Values and flags refreshed (data/holdings.json). Only share, quantity, price and date were read.")
+    return 0
+
+
 def cmd_list(a):
     for h in journal.holdings():
         _say("[%d] %-12s %-6s bought %s: %s x %s%s" % (h["id"], h["symbol"], h["status"], h["buy_date"], h["qty"],
@@ -271,8 +296,12 @@ def main():
     p.add_argument("id", type=int)
     sub.add_parser("list")
     sub.add_parser("refresh")
+    p = sub.add_parser("import")
+    p.add_argument("file")
+    p.add_argument("--date", help="buy date for a holdings report without dates (default today)")
     a = ap.parse_args()
-    return {"add": cmd_add, "sell": cmd_sell, "remove": cmd_remove, "list": cmd_list, "refresh": cmd_refresh}[a.cmd](a)
+    return {"add": cmd_add, "sell": cmd_sell, "remove": cmd_remove, "list": cmd_list, "refresh": cmd_refresh,
+            "import": cmd_import}[a.cmd](a)
 
 
 if __name__ == "__main__":

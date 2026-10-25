@@ -20,7 +20,7 @@ DB = data_path("journal.db")
 STATUSES = ("new", "watching", "applied", "traded", "skipped", "closed")
 HOLDING_STATUSES = ("open", "sold", "removed")
 HOLDING_FIELDS = ("symbol", "buy_date", "qty", "buy_price", "charges", "via", "note", "status", "sold_date",
-                  "sold_price", "sold_charges")
+                  "sold_price", "sold_charges", "ref")
 IPO_STATUSES = ("planned", "applied", "allotted", "partly_allotted", "not_allotted", "withdrawn", "listed", "sold")
 
 SCHEMA = """
@@ -86,7 +86,8 @@ CREATE TABLE IF NOT EXISTS holdings (
   charges REAL,                  -- buy-side charges if known (else estimated in the view)
   via TEXT, note TEXT,
   status TEXT NOT NULL DEFAULT 'open',   -- open, sold, removed
-  sold_date TEXT, sold_price REAL, sold_charges REAL
+  sold_date TEXT, sold_price REAL, sold_charges REAL,
+  ref TEXT                       -- import reference (ndt/importer.py): the same file never adds a row twice
 );
 CREATE TABLE IF NOT EXISTS grades (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -106,6 +107,10 @@ def connect():
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA journal_mode=WAL")
     con.executescript(SCHEMA)
+    cols = [r[1] for r in con.execute("PRAGMA table_info(holdings)")]
+    if "ref" not in cols:                          # databases created before imports existed
+        con.execute("ALTER TABLE holdings ADD COLUMN ref TEXT")
+        con.commit()
     return con
 
 
@@ -360,11 +365,13 @@ def update_holding(hid, **kw):
         con.close()
 
 
-def holdings(status=None):
+def holdings(status=None, include_removed=False):
     con = connect()
     try:
         if status:
             rows = con.execute("SELECT * FROM holdings WHERE status=? ORDER BY buy_date, id", (status,))
+        elif include_removed:
+            rows = con.execute("SELECT * FROM holdings ORDER BY buy_date, id")
         else:
             rows = con.execute("SELECT * FROM holdings WHERE status!='removed' ORDER BY buy_date, id")
         return [dict(r) for r in rows.fetchall()]

@@ -19,6 +19,8 @@ POST /api/journal/suggestions/<id>  {status, note}      /api/journal/notes  {tex
      /api/holdings  {symbol, buy_date, qty | amount, buy_price, charges?, note?}   (a share you bought: symbol,
                     date, quantity and prices only; no account details)
      /api/holdings/<id>  {status: sold, sold_date, sold_price} | {status: removed}
+     /api/holdings/import  {filename, content_b64}   (an Upstox holdings or tradebook report, CSV or .xlsx, up to
+                    5 MB: only share, quantity, price and date are read; the uploaded bytes are never saved)
      /api/style  {style}     (your chosen investing style from the Strategy Lab; saved in data/state/style.json and
                              noted in the journal; it changes nothing else and places nothing)
      /api/journal/ipo-applications/<id>  {status, allotted_shares, note}
@@ -73,6 +75,7 @@ RUN = {"scan-daily": ["scan.py", "daily"], "scan-orb": ["scan.py", "orb"], "news
 NEEDS_SYMBOL = {"results", "note"}
 NEEDS_STYLE = {"lab-picks"}
 RUN_TIMEOUT = 900
+UPLOAD_MAX = 7 * 1024 * 1024      # a 5 MB report as base64 JSON (POST /api/holdings/import only)
 LONG_TIMEOUT = {"history-sync": 7200, "lab-run": 3600, "note": 900, "under100-daily": 900}
 STYLE_FILE = state_path("style.json")
 _running = threading.Lock()
@@ -205,6 +208,23 @@ def conditions():
         return {"error": str(e)}
 
 
+def import_holdings(body):
+    import base64
+    import holdings as HO
+    name = str(body.get("filename") or "")[:200]
+    try:
+        raw = base64.b64decode(str(body.get("content_b64") or ""), validate=True)
+    except (ValueError, TypeError):
+        raise NDTError("the file could not be read")
+    if not raw:
+        raise NDTError("the file is empty")
+    if len(raw) > 5 * 1024 * 1024:
+        raise NDTError("the file is larger than 5 MB: export a shorter period")
+    res = HO.import_file(raw=raw, name=name, default_date=body.get("date") or None)
+    HO.refresh()
+    return res
+
+
 def add_holding(body):
     try:
         price = float(body.get("buy_price"))
@@ -277,6 +297,8 @@ def post_route(path, body):
         return run_tool(body)
     if path == "/api/style":
         return choose_style(body)
+    if path == "/api/holdings/import":
+        return import_holdings(body)
     if path == "/api/holdings":
         return add_holding(body)
     if parts[:2] == ["api", "holdings"] and len(parts) == 3 and parts[2].isdigit():
@@ -337,8 +359,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self._send(403, {"error": "forbidden: token or origin missing"})
         try:
             n = int(self.headers.get("Content-Length") or 0)
-            body = json.loads(self.rfile.read(min(n, 100000)) or b"{}")
-            out = post_route(urllib.parse.urlparse(self.path).path, body if isinstance(body, dict) else {})
+            route = urllib.parse.urlparse(self.path).path
+            cap = UPLOAD_MAX if route == "/api/holdings/import" else 100000
+            if n > cap:
+                raise NDTError("request too large")
+            body = json.loads(self.rfile.read(n) or b"{}")
+            out = post_route(route, body if isinstance(body, dict) else {})
         except (NDTError, ValueError) as e:
             return self._send(400, {"error": str(e)})
         if out is None:

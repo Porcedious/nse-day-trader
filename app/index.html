@@ -486,7 +486,12 @@ V.portfolio = async () => {
   const open = hs.filter(h => h.status === "open"), sold = hs.filter(h => h.status === "sold");
   const pending = (d.journal || []).filter(j => j.status === "open" && !hs.some(h => h.id === j.id));
   const today = new Date().toISOString().slice(0, 10);
-  return `<div class="card"><h2>Add a share you bought</h2>
+  return `<div class="card"><h2>Bring in your Upstox report</h2>
+    <p class="small">In Upstox (app or website), open <b>Reports</b> and download your <b>Holdings</b> report or your <b>Tradebook</b> as CSV or Excel. Then choose the file here.
+      Only the share, quantity, price and date are read. Your name, client code and anything else in the file are ignored and never saved, and importing the same file twice adds nothing.</p>
+    <div class="row"><input type="file" id="imp-file" accept=".csv,.xlsx"><button class="act" onclick="importReport()">Import</button></div>
+    <p class="small" id="imp-out"></p></div>
+  <div class="card"><h2>Add a share you bought</h2>
     <p class="small muted">Only the stock, date, quantity and prices are saved on this computer (data/journal.db). Never enter a PAN, client code or bank detail.</p>
     <div class="row">
       <input id="h-sym" placeholder="Symbol e.g. RELIANCE" size="14">
@@ -518,6 +523,20 @@ V.portfolio = async () => {
   ${sold.length ? `<div class="card"><h2>Sold</h2>${table([["Stock", h => esc(h.symbol)], ["Bought", h => esc(h.buy_date) + " @ " + inr(h.buy_price)], ["Sold", h => esc(h.sold_date) + " @ " + inr(h.sold_price)],
      ["Qty", h => h.qty, "n"], ["Profit after charges", h => `<span class="${h.pnl_after_charges >= 0 ? "pos" : "neg"}">${inr(h.pnl_after_charges, 0)}</span>`, "n"], ["Tax est.", h => inr(h.tax_estimate, 0), "n"]], sold)}</div>` : ""}`;
 };
+async function importReport() {
+  const f = ($("#imp-file") || {}).files && $("#imp-file").files[0], out = $("#imp-out");
+  if (!f) { out.textContent = "Choose a file first."; return; }
+  if (f.size > 5 * 1024 * 1024) { out.textContent = "The file is larger than 5 MB: export a shorter period."; return; }
+  out.textContent = "Reading " + f.name + "…";
+  const buf = new Uint8Array(await f.arrayBuffer());
+  let bin = ""; for (let i = 0; i < buf.length; i += 32768) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 32768));
+  try {
+    const r = await post("/api/holdings/import", {filename: f.name, content_b64: btoa(bin)});
+    out.innerHTML = `${esc(r.kind)} report: ${r.rows} rows read · <b>${r.added} added</b>, ${r.updated} updated, ${r.sold} sold lots, ${r.already} already here.` +
+      (r.notes && r.notes.length ? `<br><span class="muted">${r.notes.slice(0, 6).map(esc).join("<br>")}</span>` : "");
+    setTimeout(() => load("portfolio"), 2500);
+  } catch (err) { out.textContent = "Not imported: " + err.message; }
+}
 async function addHolding() {
   const v = id => ($("#" + id) || {}).value;
   try {
