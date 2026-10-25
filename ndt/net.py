@@ -30,7 +30,7 @@ MIN_GAP = {         # seconds between requests to one host: be polite
     "www.nseindia.com": 1.0,
     "nsearchives.nseindia.com": 0.5,
     "www.bseindia.com": 1.0,
-    "api.gdeltproject.org": 6.0,     # GDELT asks for at most one request every 5 seconds
+    "api.gdeltproject.org": 10.0,    # GDELT asks for one request every 5 seconds; 6 s still drew HTTP 429
     "query1.finance.yahoo.com": 0.3,
     "query2.finance.yahoo.com": 0.3,
     "news.google.com": 0.5,

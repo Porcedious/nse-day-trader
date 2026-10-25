@@ -1137,3 +1137,13 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   it never places or approves orders. Plugin 1.3.0 (21 skills): nse-hourly added, nse-portfolio documents `import`.
   Upload route tested over HTTP (token/origin required, oversize body drained then refused). Tests: test_hourly.py,
   test_dashboard upload test (220 in all).
+- 2026-10-25: **Past-year moves with dated proof** (Utkarsh's request: every drop and gain of the year with its news
+  and proof, saved for later analysis). tools/drops.py measure (29 down + 23 up days of 1%+, 10 swings of 3%+, with
+  sectors, gap, VIX, breadth), proof (GDELT: each day's Indian market headlines with publish times; GDELT throttles
+  harder than its stated 1 request / 5 s, so ndt/net.py now paces it at 10 s and the proof run resumes the missing
+  days), sheet -> research/past_year_drops.csv (committed) and data/lab/drops.json: per day the headline themes
+  (categories with >= 2 headlines), the top 5 headlines as proof, and a drivers summary by direction ("down:oil",
+  "up:earnings" ...) over the year and the last 90 days. Market tab: "The past year, day by day" table (day, NIFTY
+  move, sectors hit hardest, what the news was about, top headline with more in a fold) and the last-90-days
+  drivers line. Themes are counted from headlines, not written analysis; the written research agents hit the usage
+  limit and can be resumed later for narrative summaries.

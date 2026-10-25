@@ -571,8 +571,25 @@ function evLine(e) {
   if (!e) return "no past cases";
   return `next 12 months: median ${pct(100 * e.median_12m, 0)}, worst ${pct(100 * e.worst_12m, 0)}, negative ${num(100 * e.share_negative, 0)}% of the time (${e.months} months in ${e.years} years)`;
 }
+function pastYear(dr) {
+  if (!dr || !dr.entries) return "";
+  const days = dr.entries.filter(e => e.kind === "day").slice().reverse();
+  const recent = Object.entries(dr.drivers || {}).filter(([k, v]) => v.recent_days > 0 && !k.endsWith("not researched"))
+    .sort((a, b) => b[1].recent_days - a[1].recent_days).slice(0, 6);
+  const tw = {rbi_rates: "RBI / rates", inflation: "inflation", budget_tax: "budget / tax", election: "elections", oil: "oil prices", rupee: "the rupee", fii_flows: "foreign money", war_geopolitics: "war / geopolitics", tariffs_trade: "tariffs / trade", global_markets: "global markets", credit_default: "credit / defaults", regulation: "SEBI / rules", earnings: "company results", pandemic: "pandemic"};
+  const name = k => { const [dir, cat] = k.split(":"); return (dir === "down" ? "falls: " : "rises: ") + (tw[cat] || cat); };
+  return `<div class="card"><h2>The past year, day by day: every 1% move and what the news said</h2>
+    <p class="small">${dr.total} moves from ${esc(dr.from)} to ${esc(dr.to)}. ${dr.entries.filter(e => e.proof).length} days have that day's market headlines as proof (GDELT, with the time each was published). "What the news was about" is counted from those headlines, not a written analysis.</p>
+    ${recent.length ? `<p class="small"><b>In the last 90 days the big moves came with news about:</b> ${recent.map(([k, v]) => `${esc(name(k))} (${v.recent_days} day${v.recent_days > 1 ? "s" : ""})`).join(" · ")}</p>` : ""}
+    ${table([["Day", e => esc(e.date)], ["NIFTY", e => `<span class="${e.change < 0 ? "neg" : "pos"}">${pct(100 * e.change, 2)}</span>`, "n"],
+      ["Hit hardest", e => esc((e.direction === "down" ? e.weakest_sectors : e.strongest_sectors || []).slice(0, 2).map(x => x[0].replace("Nifty ", "")).join(", "))],
+      ["What the news was about", e => esc((e.theme_words || []).join(", ") || (e.cause ? e.cause.summary : e.proof ? "no clear theme in the headlines" : "not fetched yet"))],
+      ["Top headline (proof)", e => e.proof && e.proof.length ? `${esc(e.proof[0].title)} <span class="muted small">(${esc(e.proof[0].domain)}, ${esc(e.proof[0].time)} UTC)</span>` +
+        (e.proof.length > 1 ? `<details><summary>${e.proof.length - 1} more</summary>${e.proof.slice(1).map(h => `<div class="small">${esc(h.title)} <span class="muted">(${esc(h.domain)}, ${esc(h.time)})</span></div>`).join("")}</details>` : "") : "–"]], days)}
+    ${runButtons([["drops-sheet", "Rebuild this table"]])}</div>`;
+}
 V.market = async () => {
-  const [c, f] = await Promise.all([get("/api/conditions"), get("/api/falls")]);
+  const [c, f, dr] = await Promise.all([get("/api/conditions"), get("/api/falls"), get("/api/drops")]);
   const rules = (c.rules || []).map(r => `<div class="card"><h2>${esc(r.name)}: <span class="pill ${/^IN/.test(r.state) ? "good" : "warn"}">${esc(r.state)}</span></h2>
      <p>${esc(r.detail)} ${esc(r.record)}</p><p class="small">After IN days: ${evLine(r.after_in)}<br>After OUT days: ${evLine(r.after_out)}</p></div>`).join("");
   const ctx = (c.context || []).map(x => `<tr><td><b>${esc(x.name)}</b><div class="small">${esc(x.detail || "")}</div></td><td class="small">${
@@ -593,7 +610,7 @@ V.market = async () => {
       ${e.causes ? (e.causes.sources || []).slice(0, 4).map(u => `<div class="muted">${esc(u)}</div>`).join("") : ""}</div></details>`).join("")}</div>
    <div class="card"><h2>Every dip of 7% or more (${(f.dips || []).length})</h2><p class="small muted">Smaller dips, including legs inside longer falls, each with its researched trigger. Some 2009–2023 legs come from event-level sources and are worth a spot-check; the Sep-2003 and Jun-2004 dips have no press trace (NIFTYBEES traded thinly then).</p>
    ${table([["Peak", d => esc(d.id)], ["Trough", d => esc(d.trough)], ["NIFTY", d => pct(100 * d.fall, 1), "n"], ["Median share", d => d.breadth ? pct(100 * d.breadth.median, 0) : "–", "n"],
-     ["Part of", d => esc(d.inside_fall || "–")], ["Why", d => d.causes ? `${esc(d.causes.summary)}<div class="small muted">${esc((d.causes.category || []).join(", "))}</div>` : "–"]], (f.dips || []).slice().reverse())}</div>`;
+     ["Part of", d => esc(d.inside_fall || "–")], ["Why", d => d.causes ? `${esc(d.causes.summary)}<div class="small muted">${esc((d.causes.category || []).join(", "))}</div>` : "–"]], (f.dips || []).slice().reverse())}</div>` + pastYear(dr);
 };
 function bseCard(a, b) {
   if (!b || !b.styles || !a || !a.styles) return "";

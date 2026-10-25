@@ -61,7 +61,8 @@ FILES = {"watchlist": data_path("watchlist.json"), "entry": data_path("entry.jso
          "lab_bse": data_path("lab", "results-nse-bse.json"), "under100": data_path("under100", "today.json"),
          "stockpatterns": data_path("lab", "stockpatterns.json"), "rank2": data_path("lab", "rank2.json"),
          "sameday": data_path("lab", "sameday.json"), "ipo_upcoming": data_path("ipo", "upcoming.json"),
-         "ipo_stats": data_path("ipo", "stats.json"), "hourly": data_path("hourly", "latest.json")}
+         "ipo_stats": data_path("ipo", "stats.json"), "hourly": data_path("hourly", "latest.json"),
+         "drops": data_path("lab", "drops.json")}
 RUN = {"scan-daily": ["scan.py", "daily"], "scan-orb": ["scan.py", "orb"], "news": ["news.py"],
        "deals": ["insider.py", "deals"], "ipo-list": ["ipo.py", "list"], "alerts-check": ["alerts.py", "check"],
        "paper-check": ["ticket.py", "paper-check"], "quote-plan": ["alerts.py", "quote", "--plan", "--write"],
@@ -72,7 +73,7 @@ RUN = {"scan-daily": ["scan.py", "daily"], "scan-orb": ["scan.py", "orb"], "news
        "conditions-build": ["conditions.py", "build"], "falls-find": ["falls.py", "find"],
        "under100-daily": ["under100.py", "daily"], "funnel-today": ["funnel.py", "today"], "note": ["note.py"],
        "sameday-build": ["sameday.py", "build"], "ipo-upcoming": ["ipostats.py", "upcoming"],
-       "hourly": ["hourly.py"]}
+       "hourly": ["hourly.py"], "drops-sheet": ["drops.py", "sheet"]}
 NEEDS_SYMBOL = {"results", "note"}
 NEEDS_STYLE = {"lab-picks"}
 RUN_TIMEOUT = 900

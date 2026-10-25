@@ -6,7 +6,8 @@ for market moves and as the current-affairs feed (HANDOFF 10.5).
 
 Endpoint: https://api.gdeltproject.org/api/v2/doc/doc?query=...&mode=artlist&format=json&startdatetime=...
 &enddatetime=...&maxrecords=... (checked from the Mac 2026-10-25: Indian outlets, Hindi and English, dates back to at
-least 2020; HTTP 429 when asked faster than one request every 5 seconds, so ndt/net.py paces it at 6 s). GDELT
+least 2020; HTTP 429 when asked faster than one request every 5 seconds, and still at 6 s, so ndt/net.py paces it at
+10 s). GDELT
 lists what it SAW (seendate, UTC), not what is true: a headline is evidence of what was reported, and every use
 names the outlet and time. Results are cached in data/cache/gdelt/ (a past window never changes).
 """

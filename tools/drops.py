@@ -148,14 +148,28 @@ def _research():
     return {(r.get("kind", "day"), r["date"]): r for r in doc.get("drops", []) + doc.get("gains", [])}
 
 
+THEME_WORDS = {"rbi_rates": "RBI / interest rates", "inflation": "inflation", "budget_tax": "budget and tax",
+               "election": "elections", "oil": "oil prices", "rupee": "the rupee", "fii_flows": "foreign investors' money",
+               "war_geopolitics": "war and geopolitics", "tariffs_trade": "tariffs and trade",
+               "global_markets": "global markets", "credit_default": "credit and defaults", "regulation": "SEBI and rules",
+               "earnings": "company results", "pandemic": "pandemic"}
+
+
+def themes(proof, top=3, min_count=2):
+    """The day's main headline themes from GDELT categories (count >= min_count), most frequent first."""
+    cats = (proof or {}).get("categories") or {}
+    return [c for c, n in sorted(cats.items(), key=lambda kv: -kv[1]) if n >= min_count][:top]
+
+
 def drivers(entries, asof, recent_days=90):
-    """Per cause category: count, total and average NIFTY change, over the year and the last `recent_days`."""
+    """Per cause category: count, total and average NIFTY change, over the year and the last `recent_days`.
+    A researched cause is used when there is one, else the day's headline themes (GDELT), labelled by source."""
     out = {}
     cut = (asof - datetime.timedelta(days=recent_days)).isoformat()
     for e in entries:
         if e["kind"] != "day":
             continue
-        cats = (e.get("cause") or {}).get("category") or ["not researched"]
+        cats = (e.get("cause") or {}).get("category") or e.get("themes") or ["not researched"]
         for c in cats:
             c = "%s:%s" % (e.get("direction", "down"), c)
             x = out.setdefault(c, {"days": 0, "sum_change": 0.0, "recent_days": 0, "last_seen": None})
@@ -175,10 +189,21 @@ def cmd_sheet(a):
     with open(MEASURED, encoding="utf-8") as fh:
         m = json.load(fh)
     res = _research()
+    proof = {}
+    if os.path.exists(PROOF):
+        with open(PROOF, encoding="utf-8") as fh:
+            proof = json.load(fh)
     entries = []
     for e in m["days"] + m["swings"]:
         c = res.get((e["kind"], e["date"]))
-        entries.append(dict(e, cause=c))
+        p = proof.get(e["date"]) if e["kind"] == "day" else None
+        extra = {}
+        if p:
+            th = themes(p)
+            extra = {"themes": th, "theme_words": [THEME_WORDS.get(t, t) for t in th],
+                     "proof": [{k: h.get(k) for k in ("time", "domain", "title", "url")} for h in p["headlines"][:5]],
+                     "proof_articles": p.get("articles")}
+        entries.append(dict(e, cause=c, **extra))
     asof = _date(m["to"])
     drv = drivers(entries, asof)
     doc = {"created_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), "from": m["from"], "to": m["to"],
@@ -196,10 +221,13 @@ def cmd_sheet(a):
                         "%.0f" % (100 * e["vix_change"]) if e.get("vix_change") is not None else "",
                         "%.0f" % (100 * e["breadth_down"]) if e.get("breadth_down") is not None else "",
                         "; ".join("%s %.1f%%" % (n, 100 * x) for n, x in e.get("weakest_sectors") or []),
-                        ", ".join(c.get("category") or []), c.get("summary", "NOT RESEARCHED"),
-                        " | ".join(c.get("triggers") or []), " ".join(c.get("sources") or [])])
-    _say("sheet: %d of %d drops have sourced causes -> %s and %s" % (doc["researched"], doc["total"], SHEET_CSV,
-                                                                     SHEET_JSON))
+                        ", ".join(c.get("category") or e.get("themes") or []),
+                        c.get("summary") or ("Headlines that day were mostly about: %s" % ", ".join(e["theme_words"])
+                                             if e.get("theme_words") else "NOT RESEARCHED"),
+                        " | ".join(c.get("triggers") or [h["title"] for h in e.get("proof", [])[:3]]),
+                        " ".join(c.get("sources") or [h["url"] for h in e.get("proof", [])[:3] if h.get("url")])])
+    _say("sheet: %d of %d moves have researched causes, %d have that day's headlines as proof -> %s and %s" % (
+        doc["researched"], doc["total"], sum(1 for e in entries if e.get("proof")), SHEET_CSV, SHEET_JSON))
     for k, x in drv.items():
         _say("  %-22s %2d days (%d in the last 90), avg NIFTY %+.2f%% that day, last %s" % (
             k, x["days"], x["recent_days"], 100 * x["avg_change"], x["last_seen"]))
