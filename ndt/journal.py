@@ -18,6 +18,9 @@ from .util import NDTError, data_path
 
 DB = data_path("journal.db")
 STATUSES = ("new", "watching", "applied", "traded", "skipped", "closed")
+HOLDING_STATUSES = ("open", "sold", "removed")
+HOLDING_FIELDS = ("symbol", "buy_date", "qty", "buy_price", "charges", "via", "note", "status", "sold_date",
+                  "sold_price", "sold_charges")
 IPO_STATUSES = ("planned", "applied", "allotted", "partly_allotted", "not_allotted", "withdrawn", "listed", "sold")
 
 SCHEMA = """
@@ -72,6 +75,18 @@ CREATE TABLE IF NOT EXISTS notes (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   created_at TEXT NOT NULL,
   symbol TEXT, text TEXT NOT NULL, tags TEXT
+);
+CREATE TABLE IF NOT EXISTS holdings (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at TEXT NOT NULL,
+  symbol TEXT NOT NULL,          -- NSE symbol, or BSE:<scrip code>
+  buy_date TEXT NOT NULL,
+  qty REAL NOT NULL,
+  buy_price REAL NOT NULL,       -- rupees a share, as filled (contract note)
+  charges REAL,                  -- buy-side charges if known (else estimated in the view)
+  via TEXT, note TEXT,
+  status TEXT NOT NULL DEFAULT 'open',   -- open, sold, removed
+  sold_date TEXT, sold_price REAL, sold_charges REAL
 );
 CREATE TABLE IF NOT EXISTS grades (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -288,6 +303,71 @@ def ipo_applications(symbol=None):
         else:
             rows = con.execute("SELECT * FROM ipo_applications ORDER BY id DESC")
         return [_row(r) for r in rows.fetchall()]
+    finally:
+        con.close()
+
+
+def _holding_values(kw):
+    kw = {k: v for k, v in kw.items() if k in HOLDING_FIELDS and v is not None}
+    if kw.get("status") and kw["status"] not in HOLDING_STATUSES:
+        raise NDTError("holding status must be one of %s" % ", ".join(HOLDING_STATUSES))
+    for k in ("qty", "buy_price", "charges", "sold_price", "sold_charges"):
+        if k in kw:
+            try:
+                kw[k] = float(kw[k])
+            except (TypeError, ValueError):
+                raise NDTError("%s must be a number" % k)
+            if kw[k] < 0 or (k in ("qty", "buy_price") and kw[k] <= 0):
+                raise NDTError("%s must be above zero" % k)
+    for k in ("buy_date", "sold_date"):
+        if k in kw:
+            try:
+                datetime.date.fromisoformat(str(kw[k]))
+            except ValueError:
+                raise NDTError("%s must be YYYY-MM-DD" % k)
+    return kw
+
+
+def add_holding(**kw):
+    """A share Utkarsh bought (delivery). Only the symbol, date, quantity and prices: never account details."""
+    kw = _holding_values(kw)
+    for k in ("symbol", "buy_date", "qty", "buy_price"):
+        if k not in kw:
+            raise NDTError("a holding needs %s" % k)
+    kw["symbol"] = str(kw["symbol"]).upper().strip()
+    cols = ["created_at"] + list(kw)
+    con = connect()
+    try:
+        cur = con.execute("INSERT INTO holdings(%s) VALUES (%s)" % (",".join(cols), ",".join("?" * len(cols))),
+                          [_now()] + list(kw.values()))
+        con.commit()
+        return cur.lastrowid
+    finally:
+        con.close()
+
+
+def update_holding(hid, **kw):
+    kw = _holding_values(kw)
+    if kw.get("status") == "sold" and ("sold_price" not in kw or "sold_date" not in kw):
+        raise NDTError("a sale needs sold_price and sold_date")
+    if not kw:
+        return
+    con = connect()
+    try:
+        con.execute("UPDATE holdings SET %s WHERE id=?" % ",".join("%s=?" % k for k in kw), list(kw.values()) + [hid])
+        con.commit()
+    finally:
+        con.close()
+
+
+def holdings(status=None):
+    con = connect()
+    try:
+        if status:
+            rows = con.execute("SELECT * FROM holdings WHERE status=? ORDER BY buy_date, id", (status,))
+        else:
+            rows = con.execute("SELECT * FROM holdings WHERE status!='removed' ORDER BY buy_date, id")
+        return [dict(r) for r in rows.fetchall()]
     finally:
         con.close()
 

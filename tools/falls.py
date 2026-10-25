@@ -39,6 +39,7 @@ OUT = data_path("lab", "falls.json")
 CAUSES = os.path.join(ROOT, "research", "market_falls.json")
 LAB = data_path("lab", "results.json")
 REVERSAL = 0.10
+DIP = 0.07                 # every down-swing of 7% or more is also listed on its own (Utkarsh: smaller dips too)
 BEAR = 0.20
 TOP = 500
 
@@ -205,15 +206,32 @@ def cmd_find(args):
         c = causes.get(e["id"])
         e["causes"] = c
         out.append(e)
+    dips = []
+    piv = swings(pts, DIP)
+    for a, b in zip(piv, piv[1:]):
+        if b[1] >= a[1]:
+            continue
+        pk, tr = dates[a[0]], dates[b[0]]
+        parent = next((e["id"] for e in out if e["peak"] <= pk.isoformat() <= e["trough"]
+                       or (e["peak"] <= pk.isoformat() and (e["recovered"] or "9999") >= tr.isoformat())), None)
+        did = pk.isoformat()
+        dips.append({"id": did, "peak": pk.isoformat(), "trough": tr.isoformat(), "fall": b[1] / a[1] - 1,
+                     "sessions_down": b[0] - a[0], "inside_fall": parent,
+                     "breadth": breadth(p, s.day[a[0]], s.day[b[0]]),
+                     "causes": causes.get(did) or causes.get(pk.strftime("%Y-%m"))})
     doc = {"created_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
            "source": "NSE bhavcopy (NIFTYBEES adjusted closes, end of day); NSE index files 2012+; "
                      "research/market_falls.json for causes",
            "rule": "swing reversals >= %d%%, down-swings merged while no rally beats the starting peak; >= %d%% = "
                    "bear market" % (REVERSAL * 100, BEAR * 100),
-           "data_last": dates[-1].isoformat(), "falls": out}
+           "data_last": dates[-1].isoformat(), "falls": out, "dips": dips,
+           "dip_rule": "every down-swing of %d%% or more (swing reversals of %d%%), listed even inside a longer fall"
+                       % (DIP * 100, DIP * 100)}
     write_json(OUT, doc)
     for e in out:
         _line(e)
+    _say("%d dips of %d%% or more; %d have researched causes" % (len(dips), DIP * 100,
+                                                            sum(1 for d in dips if d["causes"])))
     _say("saved %s (%d falls)" % (OUT, len(out)))
     return 0
 

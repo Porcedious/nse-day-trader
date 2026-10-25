@@ -80,7 +80,7 @@ details summary { cursor: pointer; color: var(--accent); font-size: 13px; margin
 <script>
 "use strict";
 const TOKEN = "__NDT_TOKEN__";
-const TABS = [["today", "Today"], ["lab", "Strategy Lab"], ["scanner", "Scanner"], ["trade", "Trade"], ["ipo", "IPOs"], ["insider", "Insider & deals"],
+const TABS = [["today", "Today"], ["portfolio", "My portfolio"], ["market", "Market"], ["lab", "Strategy Lab"], ["scanner", "Scanner"], ["trade", "Trade"], ["ipo", "IPOs"], ["insider", "Insider & deals"],
               ["news", "News"], ["results", "Results"], ["evidence", "Evidence"], ["journal", "Journal"]];
 const $ = (s, el) => (el || document).querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -415,7 +415,10 @@ function styleCard(s, chosen, budget) {
 }
 
 V.lab = async () => {
-  const [d, st, stat] = await Promise.all([get("/api/lab"), get("/api/style"), get("/api/status")]);
+  const [d, st, stat, rk] = await Promise.all([get("/api/lab"), get("/api/style"), get("/api/status"), get("/api/rank")]);
+  return rankCard(rk) + await labBody(d, st, stat);
+};
+async function labBody(d, st, stat) {
   const runs = runButtons([["history-sync", "Update NSE history"], ["lab-run", "Re-run the lab (10–20 min)"], ["lab-picks", "Record my style's picks in the journal"]]);
   if (!d.styles || !d.styles.length) return `<div class="card"><h2>Strategy Lab</h2><p class="muted">No results yet. Update the NSE history (the first time takes about 2 hours), then run the lab.</p>${runs}</div>`;
   const budget = stat.budget || 25000, chosen = st.style;
@@ -440,6 +443,103 @@ V.lab = async () => {
    <h3 class="tierh">Tested and rejected</h3>
    ${(d.rejected || []).map(r => `<div class="card"><h2>${esc(r.name)} <span class="pill bad">rejected</span></h2><p>${esc(r.summary)}</p><p class="small">${esc(r.evidence)}</p>${(r.sources || []).map(x => `<p class="small muted">${esc(x)}</p>`).join("")}</div>`).join("")}`;
 };
+
+const FLAG_CLASS = {"BUY MORE": "good", "HOLD": "", "REVIEW": "bad", "?": "warn"};
+V.portfolio = async () => {
+  const d = await get("/api/holdings"), hs = d.holdings || [], s = d.summary || {};
+  const open = hs.filter(h => h.status === "open"), sold = hs.filter(h => h.status === "sold");
+  const pending = (d.journal || []).filter(j => j.status === "open" && !hs.some(h => h.id === j.id));
+  const today = new Date().toISOString().slice(0, 10);
+  return `<div class="card"><h2>Add a share you bought</h2>
+    <p class="small muted">Only the stock, date, quantity and prices are saved on this computer (data/journal.db). Never enter a PAN, client code or bank detail.</p>
+    <div class="row">
+      <input id="h-sym" placeholder="Symbol e.g. RELIANCE" size="14">
+      <input id="h-date" type="date" value="${today}">
+      <input id="h-qty" type="number" min="1" step="1" placeholder="Quantity" style="width:100px">
+      <span class="muted small">or</span>
+      <input id="h-amt" type="number" min="1" step="1" placeholder="Amount ₹" style="width:110px">
+      <input id="h-px" type="number" min="0.01" step="0.01" placeholder="Buy price ₹" style="width:110px">
+      <input id="h-ch" type="number" min="0" step="0.01" placeholder="Charges ₹ (optional)" style="width:150px">
+      <button class="act" onclick="addHolding()">Add</button>
+    </div><p class="small neg" id="h-err"></p></div>
+  <div class="card"><h2>My holdings</h2>
+    ${pending.length ? `<p class="warnbox small">${pending.length} new entr${pending.length > 1 ? "ies are" : "y is"} not valued yet: press “Refresh values and flags”.</p>` : ""}
+    <div class="stats"><div><span class="muted small">Invested (with charges)</span><b>${inr(s.invested, 0)}</b></div>
+      <div><span class="muted small">Worth now</span><b>${inr(s.value, 0)}</b></div>
+      <div><span class="muted small">Profit after charges</span><b class="${(s.pnl_after_charges || 0) >= 0 ? "pos" : "neg"}">${inr(s.pnl_after_charges, 0)}</b></div>
+      <div><span class="muted small">Tax if sold today (est.)</span><b>${inr(s.tax_if_sold_today, 0)}</b></div>
+      <div><span class="muted small">Booked profit (sold)</span><b>${inr(s.realised_after_charges, 0)}</b></div></div>
+    ${table([["Stock", h => `<b>${esc(h.symbol)}</b><div class="small muted">bought ${esc(h.buy_date)} · ${h.days_held != null ? h.days_held + " days, " + h.term + "-term" : ""}</div>`],
+      ["Qty", h => h.qty, "n"], ["Buy", h => inr(h.buy_price), "n"], ["Close", h => `${inr(h.close)}<div class="small muted">${esc(h.close_date || "")}</div>`, "n"],
+      ["Value", h => inr(h.value, 0), "n"], ["Profit after charges", h => `<span class="${(h.pnl_after_charges || 0) >= 0 ? "pos" : "neg"}">${inr(h.pnl_after_charges, 0)} (${pct(100 * (h.pnl_pct || 0), 1)})</span>`, "n"],
+      ["Tax est.", h => inr(h.tax_estimate, 0), "n"],
+      ["Rule flag", h => `<span class="pill ${FLAG_CLASS[h.flag] || ""}">${esc(h.flag || "–")}</span><div class="small muted">${esc((h.reasons || []).join(" · "))}</div>`],
+      ["", h => `<div class="row"><input id="sp-${h.id}" type="number" step="0.01" placeholder="sold at ₹" style="width:90px"><input id="sd-${h.id}" type="date" value="${today}">
+         <button class="act" onclick="sellHolding(${h.id})">Mark sold</button><button class="act" onclick="removeHolding(${h.id})">Remove</button></div>`]],
+      open, "No holdings yet: add one above.")}
+    ${runButtons([["holdings-refresh", "Refresh values and flags"]])}
+    <p class="small muted">${esc(d.source || "")}. Flags come from rules (the ranking model ${d.model ? esc(d.model.name + " of " + d.model.date) + (d.model.adopted ? "" : ", not proven on held-out years") : "not run yet"}; the share's 200-day trend; the market trend rule ${d.market_trend && d.market_trend.in != null ? (d.market_trend.in ? "IN" : "OUT") : "–"}). They are not advice, and no rule here is safe to follow blindly.</p></div>
+  ${sold.length ? `<div class="card"><h2>Sold</h2>${table([["Stock", h => esc(h.symbol)], ["Bought", h => esc(h.buy_date) + " @ " + inr(h.buy_price)], ["Sold", h => esc(h.sold_date) + " @ " + inr(h.sold_price)],
+     ["Qty", h => h.qty, "n"], ["Profit after charges", h => `<span class="${h.pnl_after_charges >= 0 ? "pos" : "neg"}">${inr(h.pnl_after_charges, 0)}</span>`, "n"], ["Tax est.", h => inr(h.tax_estimate, 0), "n"]], sold)}</div>` : ""}`;
+};
+async function addHolding() {
+  const v = id => ($("#" + id) || {}).value;
+  try {
+    await post("/api/holdings", {symbol: v("h-sym"), buy_date: v("h-date"), qty: v("h-qty") || undefined, amount: v("h-amt") || undefined,
+                                 buy_price: v("h-px"), charges: v("h-ch") || undefined});
+    await post("/api/run", {tool: "holdings-refresh"}).catch(() => {});
+    load("portfolio");
+  } catch (err) { $("#h-err").textContent = err.message; }
+}
+async function sellHolding(id) {
+  const px = ($("#sp-" + id) || {}).value, d = ($("#sd-" + id) || {}).value;
+  if (!px) { alert("Enter the price you sold at"); return; }
+  try { await post("/api/holdings/" + id, {status: "sold", sold_price: px, sold_date: d}); await post("/api/run", {tool: "holdings-refresh"}).catch(() => {}); load("portfolio"); }
+  catch (err) { alert(err.message); }
+}
+async function removeHolding(id) {
+  if (!confirm("Remove this entry (entered by mistake)?")) return;
+  try { await post("/api/holdings/" + id, {status: "removed"}); await post("/api/run", {tool: "holdings-refresh"}).catch(() => {}); load("portfolio"); }
+  catch (err) { alert(err.message); }
+}
+function evLine(e) {
+  if (!e) return "no past cases";
+  return `next 12 months: median ${pct(100 * e.median_12m, 0)}, worst ${pct(100 * e.worst_12m, 0)}, negative ${num(100 * e.share_negative, 0)}% of the time (${e.months} months in ${e.years} years)`;
+}
+V.market = async () => {
+  const [c, f] = await Promise.all([get("/api/conditions"), get("/api/falls")]);
+  const rules = (c.rules || []).map(r => `<div class="card"><h2>${esc(r.name)}: <span class="pill ${/^IN/.test(r.state) ? "good" : "warn"}">${esc(r.state)}</span></h2>
+     <p>${esc(r.detail)} ${esc(r.record)}</p><p class="small">After IN days: ${evLine(r.after_in)}<br>After OUT days: ${evLine(r.after_out)}</p></div>`).join("");
+  const ctx = (c.context || []).map(x => `<tr><td><b>${esc(x.name)}</b><div class="small">${esc(x.detail || "")}</div></td><td class="small">${
+       Object.entries(x).filter(([k]) => k.startsWith("after_")).map(([k, v]) => `${esc(k.replace(/_/g, " "))}: ${evLine(v)}`).join("<br>")}${
+       x.headline_categories ? "Headline themes: " + esc(Object.entries(x.headline_categories).sort((a, b) => b[1] - a[1]).map(([k, v]) => k + " " + v).join(", ")) + (x.fii_net_crore != null ? `<br>FII net ₹${num(x.fii_net_crore, 0)} cr` : "") : ""}</td></tr>`).join("");
+  const falls = (f.falls || []).slice().reverse();
+  return `<div class="card"><h2>Where the market stands (close of ${esc(c.as_of || "–")})</h2>
+     <p class="small muted">${esc(c.error || "Only the trend rule has a registered test. Everything else is context with its past record, not a forecast. Market-timing signals mostly fail out of sample.")}</p>
+     ${runButtons([["conditions-today", "Take today's snapshot (flows, global, headlines)"], ["conditions-build", "Rebuild history"], ["falls-find", "Re-measure falls"]])}</div>
+   ${rules}
+   <div class="card"><h2>Context</h2><div class="tw"><table><tbody>${ctx}</tbody></table></div></div>
+   <div class="card"><h2>Market falls since 2002 and why</h2><p class="small muted">${esc(f.rule || "")}. Causes from research/market_falls.json (sources dated at the time). ${(f.dips || []).length} dips of 7% or more are also logged.</p>
+   ${falls.map(e => `<details><summary><b>${esc(e.id)}</b> ${esc(e.kind)}: NIFTY ${pct(100 * e.fall, 1)} (${esc(e.peak)} → ${esc(e.trough)}), median share ${e.breadth ? pct(100 * e.breadth.median, 0) : "–"}, ${e.recovered ? "recovered " + esc(e.recovered) : "<b>not recovered yet</b>"}${e.causes ? " · " + esc((e.causes.category || []).join(", ")) : ""}</summary>
+      <div class="small" style="margin:6px 0 10px 14px">${e.causes ? `<p>${esc(e.causes.summary)}</p><ul>${(e.causes.triggers || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      <p><b>Visible before:</b> ${esc((e.causes.warning_signs || []).join("; "))}</p><p><b>What ended it:</b> ${esc(e.causes.what_ended_it)}</p>
+      ${e.causes.fii_flows ? `<p><b>FII flows:</b> ${esc(e.causes.fii_flows)}</p>` : ""}` : "<p class='muted'>Causes not researched yet.</p>"}
+      ${e.styles && Object.keys(e.styles).length ? `<p><b>How the styles held up</b> (peak to trough): ${Object.entries(e.styles).sort((a, b) => b[1].peak_to_trough - a[1].peak_to_trough).map(([k, v]) => esc(k) + " " + pct(100 * v.peak_to_trough, 0)).join(" · ")}</p>` : ""}
+      ${e.causes ? (e.causes.sources || []).slice(0, 4).map(u => `<div class="muted">${esc(u)}</div>`).join("") : ""}</div></details>`).join("")}</div>`;
+};
+function rankCard(r) {
+  const dev = r && r.dev, held = r && r.heldout;
+  if (!dev) return "";
+  const rows = Object.entries(dev.models).map(([m, v]) => ({m, d: v, h: held && held.models[m]}));
+  return `<div class="card" id="style-rank"><h2>Monthly ranking model (EXP-13) ${held ? (held.adopted ? '<span class="pill good">passed held-out test</span>' : '<span class="pill warn">did not pass every held-out check</span>') : '<span class="pill">held-out test not run</span>'}</h2>
+    <p class="small">Each month ranks the 500 most traded NSE shares by 9 price signals and holds the top 10. Learned and chosen on 2008–2018 (about 70%); tested once on 2019 onward (about 30%). Candidate: <b>${esc(dev.candidate)}</b>.</p>
+    ${table([["Model", x => esc(x.m)], ["Skill 2008–18 (IC, t)", x => num(x.d.ic.mean_ic, 3) + " (t " + num(x.d.ic.ic_t, 1) + ")", "n"], ["Return 2008–18", x => pct(100 * x.d.portfolio.cagr, 1), "n"], ["Worst fall 2008–18", x => pct(100 * x.d.portfolio.max_dd, 0), "n"],
+      ["Skill 2019+ (IC, t)", x => x.h ? num(x.h.ic.mean_ic, 3) + " (t " + num(x.h.ic.ic_t, 1) + ")" : "–", "n"], ["Return 2019+", x => x.h ? pct(100 * x.h.portfolio.cagr, 1) : "–", "n"], ["Worst fall 2019+", x => x.h ? pct(100 * x.h.portfolio.max_dd, 0) : "–", "n"],
+      ["NIFTYBEES 2019+", x => x.h ? pct(100 * x.h.portfolio.bench_cagr, 1) + " / " + pct(100 * x.h.portfolio.bench_max_dd, 0) : "–", "n"]], rows)}
+    ${held && held.overlays ? `<p class="small"><b>Protection overlays on ${esc(held.candidate)}, 2019+:</b> ${Object.entries(held.overlays).map(([k, v]) => `${esc(k)} ${pct(100 * v.cagr, 1)} a year, worst fall ${pct(100 * v.max_dd, 0)}${held.protection && held.protection[k] && held.protection[k].passes ? " ✓" : ""}`).join(" · ")}</p>` : ""}
+    ${held && held.checks ? `<p class="small">Registered checks: ${Object.entries(held.checks).map(([k, v]) => `${esc(k.replace(/_/g, " "))} ${v ? "✓" : "✗"}`).join(" · ")}</p>` : ""}
+    <p class="warnbox small">Backtests overstate live results: live factor funds kept roughly 10–25% of their backtested edge (research/9.1c). Plan as if you will earn about the index’s return, and expect a worse fall than any shown here.</p></div>`;
+}
 async function chooseStyle(id) {
   try { await post("/api/style", {style: id}); load("lab"); } catch (err) { alert(err.message); }
 }

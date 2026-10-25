@@ -305,3 +305,42 @@ that index. Decision as registered: evidence only; Utkarsh chooses in the dashbo
   held-out worst fall is at least one third smaller than the candidate's and its CAGR is at most 2 points a year
   lower. Otherwise the result is reported plainly and the simpler styles stay. Either way it becomes a Strategy Lab
   card with its real numbers, and a backtest haircut is shown (research: tuned models' live Sharpe ~73% lower).
+
+## EXP-13 result (dev run 2026-10-25 08:26, held-out run 08:29; code unchanged since registration commit 6d670d1:
+## `git diff 6d670d1 -- ndt/rank.py tools/rank.py ndt/lab.py ndt/history.py` is empty; the files record HEAD bd68c76,
+## a research-notes commit made while dev ran)
+Development 2008-01..2018-12 (132 months), Rs 2 lakh, top 10, after charges and slippage (NIFTYBEES +5.7%/yr):
+
+| model | rank IC (t) | CAGR | worst fall |
+|---|---|---|---|
+| M1 momentum | 0.050 (3.1) | +1.7% | -82% |
+| M2 composite | 0.097 (5.0) | +13.1% | -47% |
+| M3 ridge | 0.100 (4.7) | +4.1% | -64% |
+| M4 stumps | 0.093 (4.8) | +8.6% | -69% |
+| M5 ensemble | 0.100 (5.0) | +9.8% | -54% |
+Candidate (highest development IC t among M2-M5): **M2**; volatility target 13.3%. Overlays on M2 (dev): vol +12.9%
+/ -41%, trend +13.1% / -18%, panic +17.4% / -47%.
+
+HELD-OUT 2019-01..2026-10 (92 months; NIFTYBEES +11.0%/yr, worst fall -36%, COVID 2020):
+
+| model | rank IC (t) | CAGR | worst fall | volatility | Sharpe (rf 6%) | excess t vs NIFTYBEES |
+|---|---|---|---|---|---|---|
+| M1 momentum | 0.044 (2.7) | +27.3% | -51% | 28% | 0.80 | 2.2 |
+| **M2 composite** | **0.056 (3.0)** | **+21.5%** | **-31%** | **15%** | **0.98** | **2.1** |
+| M3 ridge | 0.058 (2.7) | +16.7% | -28% | 15% | 0.73 | 1.1 |
+| M4 stumps | 0.060 (3.0) | +18.9% | -31% | 19% | 0.71 | 1.6 |
+| M5 ensemble | 0.061 (3.0) | +24.2% | -28% | 16% | 1.08 | 2.5 |
+Overlays on M2 (held-out): vol +18.5% / -33%; **trend +13.4% / -13%**; panic +23.8% / -30%.
+
+Registered checks for M2: IC t >= 3 PASS (3.0); CAGR > M1 FAIL (21.5% < 27.3%); beats M1 in >= 60% of 3-year
+windows FAIL (2%); deflated Sharpe >= 0.95 PASS (0.998); PBO <= 0.10 FAIL (0.66). **Not adopted as "beat momentum".**
+Protection rule (worst fall cut by >= 1/3 AND CAGR loss <= 2 points): trend cut the fall from -31% to -13% but cost 8.1
+points a year -> fails; vol and panic did not cut the fall by a third -> fail. **No overlay passes as registered.**
+Plain reading: the ranking skill is real and held up out of sample (IC t 3.0, positive in both periods), and M2 earned
+about 10 points a year more than NIFTYBEES with a smaller worst fall (-31% vs -36%) and half of momentum's volatility;
+but plain 12-1 momentum earned more in 2019-2026 (with a -51% fall), the margin over NIFTYBEES is not significant
+(t 2.1 < 2.7), and the in-sample winner is unstable across variants (PBO 0.66). The trend overlay is the strongest
+protection measured (worst fall -13% in both COVID 2020 and the 2024-26 falls) at a large cost in return. Live
+expectation after the research haircut (research/9.1c: 10-25% of the backtest excess kept): roughly the index's return
+plus 1-3 points, worst fall worse than -31%. Shown as a Strategy Lab card with these numbers; nothing changes
+automatically.

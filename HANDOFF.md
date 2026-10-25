@@ -940,3 +940,25 @@ Working design (from the 2026-10-24/25 research; refine with 9.1): monthly cross
   the trend rule's state: next-12-month median after OUT days +16% vs +14% after IN days (it protects only by
   skipping the worst falls, not by timing). research/9.1a and 9.1b hold the prediction and protection passes.
   Tests: tests/test_falls_conditions.py (174 in all).
+- 2026-10-25: **9.1 research done** (research/9.1a prediction, 9.1b protection, 9.1c live vs backtest: live factor
+  funds kept ~10-25% of their backtested edge; NIFTY200 Momentum 30 ~13% since its 2020 launch; plan as if earning the
+  index). **9.3 EXP-13 monthly ranking model** (ndt/rank.py, tools/rank.py dev|heldout|show|picks; registered with
+  frozen code at 6d670d1, 70/30 split per Utkarsh: learn 2003-2018, test once 2019+). Result in EXPERIMENTS.md:
+  candidate M2 (fixed-sign composite of 7 price signals) held-out IC 0.056 t 3.0, +21.5%/yr, worst fall -31%, Sharpe
+  0.98 vs NIFTYBEES +11.0% / -36%; plain momentum +27.3% / -51%; checks 2 of 5 pass -> not adopted as "beat
+  momentum"; trend overlay -13% worst fall at +13.4%/yr (fails the registered 2-point cost limit). data/lab/
+  rank-dev.json, rank-heldout.json (the held-out command refuses a second run), rank-scores.json (walk-forward scores).
+  **My portfolio** (Utkarsh: "tell you which stocks I bought and how much, so you do the maths; buy/hold/sell"):
+  journal table holdings (symbol, buy date, qty, buy price, optional charges; never account details);
+  tools/holdings.py add|sell|remove|list|refresh -> data/holdings.json: value at the latest stored NSE/BSE close,
+  Upstox delivery charges both ways, profit after charges, tax estimate (STCG 20% <= 12 months, LTCG 12.5% above
+  Rs 1.25 lakh a year), rule flags BUY MORE / HOLD / REVIEW with reasons (EXP-13 M2 percentile labelled unproven,
+  200-day trend and 52-week-high distance, the EXP-11 market trend rule). Dashboard: new tabs **My portfolio** (add /
+  mark sold / remove form, totals, flags) and **Market** (conditions readout + falls log with causes and each
+  style's damage), and an EXP-13 card on top of the Strategy Lab; server routes GET /api/holdings /api/conditions
+  /api/falls /api/rank, POST /api/holdings and /api/holdings/<id> (token + origin), run tools holdings-refresh,
+  conditions-today, conditions-build, falls-find. .claude/launch.json now uses port 8790 (8787 is taken).
+  Falls log: 7% dips tier (Utkarsh asked for smaller dips): 57 dips, causes for the 17 falls + 2013 in
+  research/market_falls.json (research agent, sources at the time; 2026 entries approximate); the 39 other dips are
+  being researched. Tests: tests/test_holdings.py, test_rank.py (186 in all). Verified in the browser: Market and
+  My portfolio tabs render, no console errors.

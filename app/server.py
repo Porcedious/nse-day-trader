@@ -14,14 +14,18 @@ stays in the terminal or the chat.
 GET  /api/status /api/lab /api/style /api/watchlist /api/entry /api/plan /api/timemachine /api/orders /api/risk /api/broker /api/portfolio
      /api/alerts /api/news /api/results /api/insider /api/ipo /api/grades /api/backtest /api/reviews
      /api/blindtest /api/journal/suggestions?kind=&status= /api/journal/trades /api/journal/ipo-applications
-     /api/journal/notes
+     /api/journal/notes /api/holdings /api/conditions /api/falls /api/rank
 POST /api/journal/suggestions/<id>  {status, note}      /api/journal/notes  {text, symbol}
+     /api/holdings  {symbol, buy_date, qty | amount, buy_price, charges?, note?}   (a share you bought: symbol,
+                    date, quantity and prices only; no account details)
+     /api/holdings/<id>  {status: sold, sold_date, sold_price} | {status: removed}
      /api/style  {style}     (your chosen investing style from the Strategy Lab; saved in data/state/style.json and
                              noted in the journal; it changes nothing else and places nothing)
      /api/journal/ipo-applications/<id>  {status, allotted_shares, note}
      /api/run  {tool, symbol?}   tools: scan-daily, scan-orb, news, deals, ipo-list, alerts-check, paper-check,
                                  quote-plan, grade-run, results (needs symbol), routine-open, routine-close,
-                                 history-sync, lab-run, lab-picks (records your chosen style's picks)
+                                 history-sync, lab-run, lab-picks (records your chosen style's picks),
+                                 holdings-refresh, conditions-today, conditions-build, falls-find
 """
 
 import argparse
@@ -56,7 +60,9 @@ RUN = {"scan-daily": ["scan.py", "daily"], "scan-orb": ["scan.py", "orb"], "news
        "paper-check": ["ticket.py", "paper-check"], "quote-plan": ["alerts.py", "quote", "--plan", "--write"],
        "grade-run": ["grade.py", "run"], "results": ["results.py"], "routine-open": ["routine.py", "open"],
        "routine-close": ["routine.py", "close", "--no-backtest"], "history-sync": ["history.py", "sync"],
-       "lab-run": ["lab.py", "run"], "lab-picks": ["lab.py", "picks", "--record"]}
+       "lab-run": ["lab.py", "run"], "lab-picks": ["lab.py", "picks", "--record"],
+       "holdings-refresh": ["holdings.py", "refresh"], "conditions-today": ["conditions.py", "today"],
+       "conditions-build": ["conditions.py", "build"], "falls-find": ["falls.py", "find"]}
 NEEDS_SYMBOL = {"results"}
 NEEDS_STYLE = {"lab-picks"}
 RUN_TIMEOUT = 900
@@ -169,7 +175,42 @@ def get_route(path, query):
         return journal.ipo_applications()
     if path == "/api/journal/notes":
         return journal.notes()
+    if path == "/api/holdings":
+        doc = read_json(data_path("holdings.json"), "holdings", required=False) or {}
+        doc["journal"] = journal.holdings()
+        return doc
+    if path == "/api/conditions":
+        return conditions()
+    if path == "/api/falls":
+        return read_json(data_path("lab", "falls.json"), "falls", required=False) or {}
+    if path == "/api/rank":
+        return {k: read_json(data_path("lab", "rank-%s.json" % k), "rank", required=False)
+                for k in ("dev", "heldout")}
     return None
+
+
+def conditions():
+    """The readout (tools/conditions.py) from the stored history and the latest live snapshot."""
+    import conditions as C
+    try:
+        return C.readout()
+    except NDTError as e:
+        return {"error": str(e)}
+
+
+def add_holding(body):
+    try:
+        price = float(body.get("buy_price"))
+    except (TypeError, ValueError):
+        raise NDTError("buy_price must be a number")
+    qty = body.get("qty")
+    if qty in (None, "") and body.get("amount") not in (None, ""):
+        qty = int(float(body["amount"]) // price)
+    sym = str(body.get("symbol") or "").strip().upper()
+    sym = sym if (sym.startswith("BSE:") and sym[4:].isdigit()) else clean_symbol(sym)
+    hid = journal.add_holding(symbol=sym, buy_date=body.get("buy_date"), qty=qty, buy_price=price,
+                              charges=body.get("charges") or None, note=(str(body.get("note") or "")[:500] or None))
+    return {"id": hid}
 
 
 def run_tool(body):
@@ -229,6 +270,12 @@ def post_route(path, body):
         return run_tool(body)
     if path == "/api/style":
         return choose_style(body)
+    if path == "/api/holdings":
+        return add_holding(body)
+    if parts[:2] == ["api", "holdings"] and len(parts) == 3 and parts[2].isdigit():
+        upd = {k: body[k] for k in ("status", "sold_date", "sold_price", "sold_charges", "note") if k in body}
+        journal.update_holding(int(parts[2]), **upd)
+        return {"ok": True}
     return None
 
 
