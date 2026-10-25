@@ -828,3 +828,75 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   at Utkarsh's request: not adopted (paper's buy-and-hold baseline wrong sign per an independent recheck; "The Alpha
   Illusion" 2026: Sharpe 0.43 -> 0.22 after costs, lost to buy-and-hold on 4 of 5 stocks; LLM memorisation of the
   test period); its useful idea (LLM only reads text, rules decide) is how news/results/ipo tools already work.
+
+## 9. NEXT PLAN (written 2026-10-25 by the Cowork session for the next agent; Utkarsh approved "do it for BSE and NSE")
+
+State at handoff: everything above is committed (last commit 98de950). data/history (NSE 2002-2026, 340 MB),
+data/lab/results.json (EXP-11), Strategy Lab tab working (verified by a rendered screenshot, light and dark, no JS
+errors). Tests: 160 pass (`python3 -m unittest discover -s tests`). Nothing is running in the background.
+
+Utkarsh's current requests, in order:
+1. WORLDWIDE research (not India-only) for the best stock PREDICTION model with real out-of-sample / live /
+   competition proof, and the best CAPITAL-PROTECTION rules. He said the motive is "the best model for protection"
+   (read: prediction that protects capital). Then train/test the winner on Indian data.
+2. Do it for BOTH NSE and BSE.
+3. He rejected TradingAgents (TauricResearch) after our review (see change log 2026-10-25); do not add it.
+
+### 9.1 Research (run first; 3 parallel research passes, read-only, primary sources, no invented numbers)
+a) Prediction evidence worldwide: M6 forecasting competition (2022-23) results, Numerai (meta-model, era-wise
+   validation, feature neutralisation), Kaggle JPX Tokyo Stock Exchange Prediction (2022; live-period vs leaderboard),
+   Jane Street, Optiver, Ubiquant, G-Research; international replications of Gu-Kelly-Xiu (China: Leippold-Wang-Zhou
+   2021; international: Tobek-Hronec 2021; Europe: Drobetz-Otto; India if any); time-series foundation models
+   (Chronos, TimesFM, Moirai, TimeGPT) on stock RETURNS; simple-beats-complex (DeMiguel 1/N, Welch-Goyal).
+   Already known (do not repeat): Qlib best = LightGBM IC 0.045 on CSI300; Gu-Kelly-Xiu US monthly R2 ~0.4%;
+   Avramov-Cheng-Metzker ML payoff -62..80% ex microcaps/distressed; Chen-Hanauer-Kalsbach 1,056 variants.
+b) Protection evidence: volatility targeting (Moreira-Muir 2017 and Cederburg et al. 2020 critique; Harvey et al.
+   2018 Man Group), volatility-managed momentum (Barroso & Santa-Clara 2015; Daniel-Moskowitz 2016), trend following
+   (Faber 10-month OOS since 2007; Hurst-Ooi-Pedersen century of trend), stop-losses (Kaminski & Lo 2014; Han-Zhou-Zhu
+   2016), equity/gold/bond rebalancing incl. 2022, regime models (HMM) out of sample, diversification / Kelly.
+c) Live track records: Wiecki et al. 2016 (888 Quantopian algos, backtest vs live), McLean-Pontiff 2016 decay,
+   Jensen-Kelly-Pedersen 2023, live factor ETFs (MTUM, USMV, QUAL, AQR funds, QMOM), Indian factor funds since
+   launch, SG Trend index. Output: how much to haircut backtests.
+
+### 9.2 BSE data (probed from the Mac 2026-10-25; curl with UA "nse-day-trader/1.0 (personal research tool)" and
+Referer https://www.bseindia.com/ works; www.bseindia.com/api returned 403 earlier, the download folder does not)
+- UDiFF: https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_YYYYMMDD_F_0000.CSV (plain CSV,
+  ~880 KB, 5,150 rows on 2026-10-23; same columns as NSE UDiFF; FinInstrmId = BSE scrip code, TckrSymb, SctySrs =
+  BSE group A/B/T/X/XT/M/MT/Z/F(debt)/G..., ISIN). Verify from which date it exists (probably 2024-07-08).
+- Old: .../EQDDMMYY_CSV.ZIP (works for 2008-01-03, 2010, 2012, 2016, 2018, 2020, 2022; zip with SC_CODE, SC_NAME,
+  SC_GROUP, SC_TYPE, OPEN, HIGH, LOW, CLOSE, LAST, PREVCLOSE, NO_TRADES, NO_OF_SHRS, NET_TURNOV, TDCLOINDI; no ISIN).
+  .../EQ_ISINCODE_DDMMYY.zip (adds ISIN) works from about 2018 (2016 and earlier answered HTML).
+- A missing day answers HTTP 200 with an HTML page (~14 KB starting "<!"): treat "not PK / not TradDt" as no file.
+  2005 dates answered HTML: find the first available year (2007?) by probing.
+- Plan: ndt/history.py kind "bse" (pace www.bseindia.com >= 1 s, add to net.MIN_GAP), stored like bhav under
+  data/history/bse/YYYY/; key = "BSE:<scrip code>"; keep SC_TYPE Q (equity) and groups A/B/T/X/XT/M/MT/Z (drop F/G
+  debt, check others); map scrip code -> ISIN from the ISIN files and UDiFF; ISIN -> NSE symbol from NSE bhav ISINs.
+  Panel: a dual-listed company uses NSE prices (deeper liquidity); a BSE-ONLY company enters the panel as
+  "BSE:<code>" (survivorship-free too). BSE has no corporate-action feed we can reach (API 403): BSE-only shares rely
+  on infer_unlisted (opening-gap inference) and get no dividends: note this bias (BSE-only total returns understated).
+  Costs: BSE transaction charge differs from NSE's (look it up on upstox.com/brokerage-charges, BSE row; group-wise
+  rates) and BSE circuit/T2T rules (groups T, XT, MT, Z = trade-for-trade, delivery only).
+- Re-run EXP-11 as EXP-12 "NSE+BSE universe" (new registration; same styles, universe = shares from both
+  exchanges) and report the difference. Most strategies use top-200/500 by traded value, so BSE-only names will
+  rarely enter; say so if that is what happens.
+
+### 9.3 Build the best-evidenced prediction model (after 9.1; register in EXPERIMENTS.md BEFORE running)
+Working design (from the 2026-10-24/25 research; refine with 9.1): monthly cross-sectional ranking, long-only.
+- Universe at each month end: top 500 by 60/126-day median traded value, >= 12 months history, raw price >= Rs 20.
+- Features (percentile ranks per month, data up to that close only): 12-1 and 6-1 month momentum, 1-month reversal,
+  distance to 52-week high, 60-day volatility, 252-day beta vs NIFTYBEES, log traded value, Amihud illiquidity, max
+  daily return last month. Target: rank of next month's return.
+- Models: M1 12-1 momentum alone (benchmark); M2 equal-weight blend of feature ranks with signs fixed in advance;
+  M3 ridge regression in pure Python (normal equations, lambda fixed), expanding window, refit every January after a
+  5-year burn-in, one-month purge between training labels and the prediction date; optional M4 small gradient-
+  boosted stumps in pure Python only if 9.1 says trees beat linear (Qlib: LightGBM > linear > LSTM).
+- Portfolio: top 10 equal weight, next open, hold while in top 30%; Upstox charges; protection overlay from 9.1
+  (e.g. NIFTYBEES 10-month filter or vol targeting) as a separate pre-registered variant.
+- Held-out: lock 2019 (or 2023) onward, run once at the end. Adopt M3 only if IC t >= 3, beats M1 after costs in the
+  held-out period and in >= 60% of rolling 3-year windows, deflated Sharpe >= 0.95, PBO <= 0.10. Otherwise say so
+  plainly and keep the simpler style. Add the result as a style card in the Strategy Lab (tier by its worst fall).
+
+### 9.4 Then
+- Upstox token (expected ~29 Oct): section 7.10 go-live checklist; re-run EXP-9 on Upstox history.
+- Daily routine: add `tools/history.py sync` (only new days) to routine close so the lab data stays current.
+- Keep every rule in sections 6 and 7: no orders, paper true, no F&O/short/margin, pre-register, log here.
