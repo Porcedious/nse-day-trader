@@ -469,3 +469,25 @@ features for EXP-16 and research triggers for the funnel; nothing trades automat
   applied to costly shares (top 500 above Rs 100) in 2019+ has mean IC > 0 with t >= 2. FALLBACK: if the cheap test
   fails, the same three models on all500 are reported (dev and held-out IC, top-5 at Rs 2 lakh) as the result.
 - Either way: worst fall next to every return; a backtest haircut stated (research/9.1c); nothing trades.
+
+## EXP-16 result (run 2026-10-25 14:23, code at registration commit c8d9357)
+Cheap shares (funnel Rs 20-100, scored to Rs 200, buys at <= Rs 100), top 5 at Rs 25,000 after Upstox charges:
+| model | dev 2008-18 IC (t) | dev CAGR / worst fall | 2019+ IC (t) | 2019+ CAGR / worst fall |
+|---|---|---|---|---|
+| R1 composite (benchmark) | 0.075 (3.9) | +7.0% / -66% | 0.093 (5.0) | **+23.0% / -43%** |
+| R2 composite + patterns | 0.079 (4.1) | +10.3% / -68% | 0.095 (5.1) | +18.3% / -50% |
+| R3 stumps, 12 features (candidate) | 0.077 (4.6) | +7.3% / -60% | **0.110 (6.6)** | +17.4% / -54% |
+NIFTYBEES same dates: dev +5.7% / -60%; 2019+ +11.0% / -36% (at Rs 25,000).
+Checks for R3: IC t >= 3 PASS (6.6); beats R1 after costs FAIL (17.4% < 23.0%); deflated Sharpe >= 0.95 PASS (0.974);
+PBO <= 0.10 FAIL (1.0: across the three variants the in-sample winner always lost out of sample). **Does not pass on
+cheap shares.** Transfer (cheap-trained R3 on costly shares 2019+): IC 0.036, t 2.006 -> "transfers" by the rule, at
+the margin. Registered fallback, all500 (top 5 at Rs 2 lakh, 2019+): R1 IC 0.056 (t 3.0) +23.6% / -38%; R2 0.059
+(3.1) +22.8% / -28%; R3 0.058 (2.9) +22.5% / -27%.
+Plain reading: on cheap shares the ranking skill is real and strong out of sample (every variant IC t >= 5 in 2019+,
+higher than on the 500 most traded shares), but turning it into a 5-share portfolio is noisy: the plain composite
+(R1) earned the most (+23.0% a year at Rs 25,000 with real charges, worst fall -43%, vs NIFTYBEES +11.0% / -36%),
+and adding pattern flags or trees raised the rank skill without raising the portfolio's return. On all 500 shares
+the pattern flags cut the worst fall from -38% to -28% at the same return. Nothing changes automatically; the Under
+Rs 100 list's pattern-first ordering is NOT the tested winner (R1 composite-only was) and says so. A composite-only
+cheap-share list would be a new registration, judged on forward paper grades. Live haircut (research/9.1c): expect
+10-25% of a backtested edge; plan for a worse fall than -43%.

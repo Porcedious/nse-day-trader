@@ -1067,3 +1067,10 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   "Under ₹100" tab (paper-only banner, what the tests found, today's ten, a Research note button per pick running
   tools/note.py), server FILES under100/stockpatterns/rank2 and run tools under100-daily, funnel-today, note.
   Tests: tests/test_under100.py.
+- 2026-10-25: **EXP-16 done (10.4).** Cheap-share ranking: rank skill strong out of sample (2019+ IC t 5.0-6.6), but
+  the candidate R3 (stumps + patterns) earned less than the plain composite R1 (top 5 at Rs 25,000: +17.4% / -54% vs
+  R1 +23.0% / -43%; NIFTYBEES +11.0% / -36%); PBO 1.0 -> does not pass. Transfer to costly shares IC t 2.0 (marginal).
+  Fallback all500: R2 (patterns) +22.8% / -28% vs R1 +23.6% / -38% at Rs 2 lakh. Under Rs 100 tab now says its
+  pattern-first order is not the tested winner, shows the outcome ranges (data/lab/stockpatterns-dist.json), and has a
+  "How to read this table" box (Utkarsh asked whether these are stocks to buy: no, a paper-tracked research list;
+  the stop column is "Stop if held", untested). Today's list journaled (kind under100, as_of 2026-10-23).
