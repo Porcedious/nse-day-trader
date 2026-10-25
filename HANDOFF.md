@@ -1101,3 +1101,14 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   first-half top tenth fell from 47.5% to 38.5% (half-to-half correlation 0.27). Tab: plain answer ("No"), the four
   numbers, the "lucky streaks do not last" table, a lookup box per share, SEBI's 71% intraday-loser figure.
   Tests: tests/test_sameday.py.
+- 2026-10-25: **Upcoming IPOs in plain words** (Utkarsh: "a list of all upcoming IPOs which can perform good").
+  tools/ipostats.py fetch|measure|show|upcoming. NSE no longer publishes the consolidated subscription after an
+  issue closes, but ipo-detail still has each past issue's final NSE-ONLY bids by category (QIB, NII, retail,
+  total) and the issue size text: fetch caches 472 mainboard issues listed since 2016 in data/ipo/history/ (NSE
+  answers slowly, ~15-20 s each, so the first fetch takes ~2 hours; resumable). EXP-17 registered (commit 362aeda):
+  which bidding-time facts went with better listings and first years (Spearman, dev 2016-2022, held-out 2023+), plus
+  base rates by QIB bucket. `upcoming` -> data/ipo/upcoming.json: each current/upcoming issue with its facts (dates,
+  band, one lot from the live Bid Lot), live NSE-only bids, and a plain headline: "too early to tell" until QIB bids
+  exist; then the record of past IPOs with similar QIB bids. Dashboard IPOs tab: the plain section on top, the full
+  detail cards below. Upcoming at 2026-10-25: EDELALTS (26-28 Oct), BLSPOLY and SFCTECH (27-29 Oct), MKSONS
+  (28-30 Oct); one lot ~Rs 15,000 each. Tests: tests/test_ipostats.py.

@@ -5,6 +5,8 @@ by the close of bidding went with better listings.
     python3 tools/ipostats.py fetch         # NSE past issues + each issue's final bids -> data/ipo/history/ (cached)
     python3 tools/ipostats.py measure       # listing-day and later returns from NSE bhavcopy -> data/ipo/stats.json
     python3 tools/ipostats.py show
+    python3 tools/ipostats.py upcoming      # every current/upcoming issue in data/ipo.json, in plain words, with the
+                                            #   record of past IPOs like it -> data/ipo/upcoming.json
 
 Data (all NSE, public):
   public-past-issues      every past issue: symbol, issue price, listing date, security type (EQ = mainboard)
@@ -24,6 +26,7 @@ import datetime
 import json
 import math
 import os
+import re
 
 import _boot  # noqa: F401
 from ndt import history as H
@@ -302,6 +305,89 @@ def _print(doc):
             h["n"], v["label"]))
 
 
+UPCOMING = data_path("ipo", "upcoming.json")
+
+
+def bucket_for(stats, qib):
+    for b in (stats or {}).get("qib_buckets", []):
+        hi = b["qib_to"] if b["qib_to"] is not None else 1e18
+        if b["qib_from"] <= qib < hi:
+            return b
+    return None
+
+
+def _days(a, b):
+    return (datetime.date.fromisoformat(b) - datetime.date.fromisoformat(a)).days
+
+
+def plain_issue(it, live_bids, stats, today, gmp=None, lot=None):
+    """Plain-language summary of one current/upcoming issue."""
+    out = {"symbol": it["symbol"], "name": it.get("name"), "type": it.get("type"), "status": it.get("status"),
+           "open": it.get("open"), "close": it.get("close"), "price_low": it.get("price_low"),
+           "price_high": it.get("price_high"), "lot": lot, "one_lot": (lot * it["price_high"]) if lot and
+           it.get("price_high") else None, "bids_nse": live_bids or {}, "gmp": (gmp or [])[-3:]}
+    status = it.get("status")
+    if it.get("type") == "sme":
+        out["stage"] = "sme"
+        out["headline"] = ("An SME issue: a separate, smaller market with thin trading. The track record here covers "
+                           "mainboard IPOs only.")
+    elif status == "upcoming" or (status == "open" and not (live_bids or {}).get("qib")):
+        out["stage"] = "too_early"
+        out["headline"] = ("Too early to tell. The most useful fact, how much big institutions (QIBs) bid, is known only "
+                           "near the end of bidding on %s." % it.get("close"))
+    else:
+        q = (live_bids or {}).get("qib")
+        b = bucket_for(stats, q) if q is not None else None
+        out["stage"] = "bidding" if status == "open" else "closed"
+        out["qib"] = q
+        out["bucket"] = b
+        if b:
+            out["headline"] = ("Big institutions (QIBs) bid %.1f times the shares offered to them (NSE bids%s). Past IPOs "
+                               "with QIB bids of %s-%s times: %s listed above the issue price, middle listing gain %s; "
+                               "%s beat NIFTY over their first year." % (
+                                   q, ", still bidding" if status == "open" else ", final", b["qib_from"],
+                                   b["qib_to"] or "more", _sh(b["listed_above_issue"]), _pc(b["median_listing_gain"]),
+                                   _sh(b["beat_nifty_1y"])))
+        else:
+            out["headline"] = "QIBs bid %.1f times (NSE). The past record is not measured yet." % q if q else ""
+    out["overall"] = (stats or {}).get("all")
+    return out
+
+
+def cmd_upcoming(a):
+    from ndt.util import read_json
+    doc = read_json(data_path("ipo.json"), "ipo", required=False) or {}
+    stats = read_json(STATS, "ipo stats", required=False)
+    gmp = read_json(data_path("ipo", "gmp.json"), "gmp", required=False) or {}
+    det = doc.get("details") or {}
+    today = datetime.date.today().isoformat()
+    out = []
+    for it in doc.get("issues", []):
+        if it.get("status") == "listed":
+            continue
+        live, lot = {}, (det.get(it["symbol"]) or {}).get("lot")
+        try:
+            d = net.nse().api("ipo-detail?symbol=%s&series=%s" % (it["symbol"], it.get("series") or "EQ"))
+            live = bids(d)
+            info = {x.get("title"): x.get("value") for x in ((d.get("issueInfo") or {}).get("dataList") or [])}
+            m = re.search(r"(\d[\d,]*)\s*Equity", info.get("Bid Lot") or "")
+            if m and not lot:
+                lot = int(m.group(1).replace(",", ""))
+        except NDTError:
+            pass
+        out.append(plain_issue(it, live, stats, today, gmp.get(it["symbol"]), lot))
+    res = {"created_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), "issues": out,
+           "overall": (stats or {}).get("all"), "stats_issues": (stats or {}).get("issues"),
+           "tests": {k: v["label"] for k, v in ((stats or {}).get("tests") or {}).items()},
+           "source": "NSE (current/upcoming issues, live NSE bids), EXP-17 track record of mainboard IPOs since 2016"}
+    write_json(UPCOMING, res)
+    for x in out:
+        _say("%-10s %-9s %s to %s  Rs %s-%s  one lot %s\n   %s" % (
+            x["symbol"], x["status"], x["open"], x["close"], x["price_low"], x["price_high"],
+            "Rs %.0f" % x["one_lot"] if x["one_lot"] else "n/a", x["headline"]))
+    return 0
+
+
 def cmd_show(a):
     if not os.path.exists(STATS):
         raise NDTError("run tools/ipostats.py measure first")
@@ -316,8 +402,9 @@ def main():
     sub.add_parser("fetch")
     sub.add_parser("measure")
     sub.add_parser("show")
+    sub.add_parser("upcoming")
     a = ap.parse_args()
-    return {"fetch": cmd_fetch, "measure": cmd_measure, "show": cmd_show}[a.cmd](a)
+    return {"fetch": cmd_fetch, "measure": cmd_measure, "show": cmd_show, "upcoming": cmd_upcoming}[a.cmd](a)
 
 
 if __name__ == "__main__":

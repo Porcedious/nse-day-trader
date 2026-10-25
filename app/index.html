@@ -204,8 +204,32 @@ V.trade = async () => {
   <div class="card"><h2>Decision log</h2>${table([["When", r => esc(r.at)], ["Status", r => esc(r.status)], ["Order", r => esc(r.plain || (r.side + " " + r.qty + " " + r.symbol))], ["Fill", r => r.fill_price ? num(r.fill_price) : "", "n"]], (bk.orders || []).slice().reverse())}
    <p class="small muted">Portfolio (${esc(pf.mode || "paper")}): cash ${inr(pf.cash)} · ${(pf.positions || []).map(p => esc(p.symbol + " " + p.qty + " @ " + num(p.avg_price))).join(", ") || "no positions"}</p></div>`;
 };
+function ipoPlain(u) {
+  if (!u || !u.issues) return `<div class="card"><h2>Upcoming IPOs in plain words</h2><p class="muted">Not built yet.</p>${runButtons([["ipo-list", "1. Refresh the IPO list"], ["ipo-upcoming", "2. Explain each IPO"]])}</div>`;
+  const pc = x => (x == null || isNaN(x)) ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(100 * x).toFixed(0) + "%";
+  const sh = x => (x == null || isNaN(x)) ? "–" : (100 * x).toFixed(0) + "%";
+  const fd = x => x ? new Date(x + "T00:00:00").toLocaleDateString("en-IN", {day: "numeric", month: "short"}) : "–";
+  const o = u.overall;
+  const cards = u.issues.map(x => {
+    const stage = {too_early: ["too early to tell", "warn"], bidding: ["bidding now", "good"], closed: ["bidding closed", ""], sme: ["SME issue", "warn"]}[x.stage] || [x.stage, ""];
+    const b = x.bucket;
+    return `<div class="card pick"><div class="pickhead"><div><b class="psym">${esc(x.symbol)}</b> <span class="muted">${esc(x.name || "")}</span></div>
+        <div><span class="pill ${stage[1]}">${stage[0]}</span></div></div>
+      <div class="pgrid">
+        <div><h3>The facts</h3><p>Bidding <b>${fd(x.open)} to ${fd(x.close)}</b></p><p>Price band ₹${num(x.price_low, 0)}–₹${num(x.price_high, 0)}</p>
+          <p>One lot ≈ <b>${x.one_lot ? inr(x.one_lot, 0) : "–"}</b>${x.lot ? ` (${x.lot} shares)` : ""}</p></div>
+        <div><h3>What we can say</h3><p>${esc(x.headline)}</p>
+          ${b ? `<p class="small">Past IPOs like it (${b.issues}): a year later ${sh(b.above_issue_after_1y)} were still above the issue price.</p>` : ""}</div>
+        ${x.gmp && x.gmp.length ? `<div><h3>Grey market (unofficial)</h3><p class="small">${x.gmp.map(g => "₹" + esc(g.gmp) + " (" + esc(g.source) + ", " + esc(g.at) + ")").join("; ")}</p><p class="small muted">Unregulated and can swing a lot; not a forecast.</p></div>` : ""}
+      </div></div>`;
+  }).join("");
+  return `<div class="card start"><h2>Upcoming IPOs in plain words</h2>
+      <p class="small"><b>No one can tell in advance which IPO will do well.</b> The most useful clue is how much big institutions (QIBs) bid, and that is only known near the end of bidding: until then each card says "too early to tell".</p>
+      ${o ? `<p class="small">How ${u.stats_issues} NSE mainboard IPOs since 2016 actually did: <b>${sh(o.listed_above_issue)}</b> listed above the issue price (middle listing-day gain ${pc(o.median_listing_gain)}, worst ${pc(o.worst_listing)}); a year later <b>${sh(o.above_issue_after_1y)}</b> were still above it, and only <b>${sh(o.beat_nifty_1y)}</b> beat simply holding NIFTY.</p>` : `<p class="small muted">The track record of past IPOs is still being measured (EXP-17).</p>`}
+      ${runButtons([["ipo-list", "1. Refresh the IPO list"], ["ipo-upcoming", "2. Explain each IPO"]])}</div>${cards}`;
+}
 V.ipo = async () => {
-  const [d, apps] = await Promise.all([get("/api/ipo"), get("/api/journal/ipo-applications")]);
+  const [d, apps, up] = await Promise.all([get("/api/ipo"), get("/api/journal/ipo-applications"), get("/api/ipo_upcoming")]);
   const det = d.details || {};
   const cards = (d.issues || []).filter(i => i.status !== "listed").map(i => {
     const s = (det[i.symbol] || {}).subscription || i.subscription || {}, L = (det[i.symbol] || {}).lots, g = (d.gmp || {})[i.symbol] || [], n = (d.notes || {})[i.symbol];
@@ -220,7 +244,7 @@ V.ipo = async () => {
       ${n ? (() => { const fs = Object.entries(n.files || {}), rhp = fs.filter(([f]) => /RHP/i.test(f)), use = rhp.length ? rhp : fs;
              return `<p class="small muted">RHP sections: ${use.map(([f, v]) => Object.entries(v.sections || {}).map(([k, x]) => k + " p" + x.page + (x.how === "ocr" ? " (OCR)" : "")).join(", ")).join(" | ")}</p>`; })() : ""}</div>`;
   }).join("");
-  return `<div class="grid">${cards || '<div class="card"><p class="muted">No open or upcoming IPOs in data/ipo.json.</p></div>'}</div>
+  return ipoPlain(up) + `<h3 class="tierh">Full details (subscription by category, lots, grey market log, RHP notes)</h3><div class="grid">${cards || '<div class="card"><p class="muted">No open or upcoming IPOs in data/ipo.json.</p></div>'}</div>
    <div class="card"><h2>Your applications</h2>${table([["IPO", a => esc(a.symbol)], ["Category", a => esc(a.category)], ["Lots", a => a.lots, "n"], ["Amount", a => inr(a.amount), "n"],
      ["Status", a => esc(a.status)], ["Allotted", a => a.allotted_shares == null ? "–" : a.allotted_shares, "n"], ["Listing close", a => num(a.listing_close), "n"], ["Applied", a => esc(a.applied_on)]], apps, "No applications recorded (ipo.py apply).")}
      <p class="small muted">Allotment is checked by you on the registrar's site with your PAN; this dashboard never asks for it.</p>${runButtons([["ipo-list", "Refresh IPO list"]])}</div>`;
