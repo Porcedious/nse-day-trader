@@ -251,3 +251,26 @@ the gap is dividends); lowvol30 clone vs official NIFTY100 Low Vol 30 correlatio
 index, no costs); momentum30 clone vs official NIFTY200 Momentum 30 correlation only 0.507 since Aug-2020 (equal
 weights and a liquidity universe instead of free-float caps and NIFTY 200): it is a momentum style, NOT a copy of
 that index. Decision as registered: evidence only; Utkarsh chooses in the dashboard; nothing changes automatically.
+
+---
+
+# Registrations, round 4 (2026-10-25, before any of these results is seen)
+
+## EXP-12 Strategy Lab on NSE + BSE  [registered 2026-10-25]
+- Question (Utkarsh: "do it for BSE and NSE"): do the EXP-11 styles change when shares listed only on BSE can be
+  chosen too?
+- Data: EXP-11's NSE panel plus BSE bhavcopies March 2006 onward (BSE's public folder has nothing older), merged
+  by ndt/history.py panel_nse_bse at commit d69fe9d: a company on both exchanges keeps its NSE prices; BSE-only
+  shares (and a company's BSE years before its NSE listing, when >= 252 sessions) join as "BSE:<code>". BSE-only
+  prices are adjusted only by the opening-gap inference and get no dividends (no reachable BSE corporate-action
+  feed): a bias AGAINST them, stated with the result.
+- Styles, parameters, universe rule, simulation, capital, split (development 2003-2014, held-out 2015+), metrics
+  and labels: exactly EXP-11's (ndt/lab.py STRATEGIES unchanged). The universe now ranks NSE and BSE-only shares
+  together by median traded value (each on its own exchange); BSE group X counts as tradable, trade-for-trade
+  groups do not (as NSE's BE/BZ).
+- BSE-only costs: BSE's exchange charge by group (A/B 0.00375%, X/XT/Z 0.1% a side; BSE fee page), slippage 0.50%
+  a side (assumption: thin order books); everything else as EXP-11.
+- Reported: each style's CAGR, worst fall, halves, t and label under EXP-12 next to EXP-11 (tools/lab.py compare),
+  the number and share of BSE-only buys, and the match counts (ISIN / price / BSE-only / ETF / short).
+- Decision: evidence only. If a style's label differs between EXP-11 and EXP-12, both are shown and the difference
+  is explained (which BSE-only shares drove it). Nothing is tuned; nothing changes automatically.
