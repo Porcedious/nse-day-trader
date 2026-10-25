@@ -588,7 +588,7 @@ function pastYear(dr) {
     ${recent.length ? `<p class="small"><b>In the last 90 days the big moves came with news about:</b> ${recent.map(([k, v]) => `${esc(name(k))} (${v.recent_days} day${v.recent_days > 1 ? "s" : ""})`).join(" · ")}</p>` : ""}
     ${table([["Day", e => esc(e.date)], ["NIFTY", e => `<span class="${e.change < 0 ? "neg" : "pos"}">${pct(100 * e.change, 2)}</span>`, "n"],
       ["Hit hardest", e => esc((e.direction === "down" ? e.weakest_sectors : e.strongest_sectors || []).slice(0, 2).map(x => x[0].replace("Nifty ", "")).join(", "))],
-      ["What the news was about", e => esc((e.theme_words || []).join(", ") || (e.cause ? e.cause.summary : e.proof ? "no clear theme in the headlines" : "not fetched yet"))],
+      ["What the news was about", e => esc((e.theme_words || []).join(", ") || (e.cause ? e.cause.summary : e.proof_note ? "" : e.proof ? "no clear theme in the headlines" : "not fetched yet")) + (e.proof_note ? `<div class="small muted">${esc(e.proof_note)}</div>` : "")],
       ["Top headline (proof)", e => e.proof && e.proof.length ? `${esc(e.proof[0].title)} <span class="muted small">(${esc(e.proof[0].domain)}, ${esc(e.proof[0].time)} UTC)</span>` +
         (e.proof.length > 1 ? `<details><summary>${e.proof.length - 1} more</summary>${e.proof.slice(1).map(h => `<div class="small">${esc(h.title)} <span class="muted">(${esc(h.domain)}, ${esc(h.time)})</span></div>`).join("")}</details>` : "") : "–"]], days)}
     ${runButtons([["drops-sheet", "Rebuild this table"]])}</div>`;

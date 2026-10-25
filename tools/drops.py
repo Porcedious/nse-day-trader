@@ -157,6 +157,8 @@ THEME_WORDS = {"rbi_rates": "RBI / interest rates", "inflation": "inflation", "b
 
 def themes(proof, top=3, min_count=2):
     """The day's main headline themes from GDELT categories (count >= min_count), most frequent first."""
+    if (proof or {}).get("themes") is not None:          # a web-search entry names its themes from the reports
+        return list(proof["themes"])[:top]
     cats = (proof or {}).get("categories") or {}
     return [c for c, n in sorted(cats.items(), key=lambda kv: -kv[1]) if n >= min_count][:top]
 
@@ -202,7 +204,8 @@ def cmd_sheet(a):
             th = themes(p)
             extra = {"themes": th, "theme_words": [THEME_WORDS.get(t, t) for t in th],
                      "proof": [{k: h.get(k) for k in ("time", "domain", "title", "url")} for h in p["headlines"][:5]],
-                     "proof_articles": p.get("articles")}
+                     "proof_articles": p.get("articles"), "proof_source": p.get("source"),
+                     "proof_note": p.get("note")}
         entries.append(dict(e, cause=c, **extra))
     asof = _date(m["to"])
     drv = drivers(entries, asof)

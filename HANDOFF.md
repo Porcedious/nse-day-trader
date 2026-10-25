@@ -1161,3 +1161,11 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
 - 2026-10-25: past-year headline proof finished for 47 of 52 move days (45 with articles; GDELT still answered 429 for
   5 days even at 10 s pacing with 20 s backoff: `python3 tools/drops.py proof` again fills them, then `sheet`).
   research/past_year_drops.csv and research/raw/gdelt_proof.json updated.
+- 2026-10-25: past-year headline proof completed as far as the sources allow: GDELT answered for 12 May and 5 March
+  on slower retries (60 s apart after a 2-minute cool-down), then kept refusing 13 Mar, 27 Mar and 13 Oct (HTTP 429 /
+  timeout). Those three came from web searches instead (source labelled "web search ... GDELT refused these
+  dates", titles exactly as the search listed them, themes taken from the reports): 27 Mar -2.09% (US-Iran conflict,
+  Brent > $109, rupee record 94.82, FII selling; 2 headlines), 13 Oct +1.60% (IT rally after HCLTech's results,
+  firmer rupee; 2 headlines). 13 Mar -2.06%: no report dated that day found, marked as such with only the week's
+  context. tools/drops.py themes() accepts a web entry's named themes; the Market tab shows an entry's note.
+  Result: 52 of 52 days have an entry, 49 with headlines as proof (13 Mar and two GDELT days with 0 articles have none).
