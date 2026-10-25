@@ -1158,3 +1158,6 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   client codes anywhere in history; the only data/ files ever committed are the three sealed blind-test files
   (market predictions, committed on purpose). Largest file: tests/fixtures/probe/nse_ratios_JPL.zip, 24 MB. From now
   on: commit as before, then `git push` (the master agent too).
+- 2026-10-25: past-year headline proof finished for 47 of 52 move days (45 with articles; GDELT still answered 429 for
+  5 days even at 10 s pacing with 20 s backoff: `python3 tools/drops.py proof` again fills them, then `sheet`).
+  research/past_year_drops.csv and research/raw/gdelt_proof.json updated.
