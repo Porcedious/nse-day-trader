@@ -418,3 +418,32 @@ Decision as registered: evidence only; no pattern becomes a rule. Shown in the M
 - About 150 choose/keep tests in all (15 patterns x 2 horizons x 5 checks): roughly 1 in 20 can pass by chance; the
   count is reported with the result. Decision: evidence only; kept patterns become candidate features for EXP-16
   (10.4) and research triggers for the funnel (10.5/10.6); nothing trades automatically.
+
+## EXP-15 result (run 2026-10-25, code at registration commit d485b67; 167,191 events 2005-01-01..2026-10-23)
+Excess = return from the next open over 20/60 sessions minus the same-day universe average; t over day-averages.
+Path A, Rs 100 cap (cheap100 = the funnel), as registered:
+| pattern / sessions | cheap 2005-18 | cheap 2019+ | costly 2019+ (transfer) | share of events beating, 2019+ cheap |
+|---|---|---|---|---|
+| high52_breakout / 20 | +1.95% t 3.8 | **+1.21% t 3.4** | +0.44% t 1.9 (no) | 46% |
+| high52_breakout / 60 | +4.10% t 5.1 | **+2.60% t 3.9** | **+1.38% t 4.4 (transfers)** | 45% |
+| cup_handle / 60 | +2.46% t 2.2 | **+5.44% t 3.4** | -0.30% t -1.5 (no) | 47% |
+| double_top / 20 (warning) | -1.08% t -2.7 | **-1.68% t -4.4** | **-0.64% t -3.4 (transfers)** | - |
+| double_top / 60 (warning) | -2.40% t -4.0 | **-2.30% t -3.7** | -0.67% t -1.8 (no) | - |
+Chosen in development but NOT kept in 2019+: darvas_breakout/60 (+6.50% -> +2.61% t 1.1), vcp_breakout/20 and /60
+(+4.04% -> -0.79%). Never chosen: double_bottom, inverse_hs, ascending_tri, bull_flag (dev -4.93% t -3.0 at 20),
+reclaim_200, golden_cross, nr7_breakout, hs_top, break_200. gap_up_hold is a bullish pattern that LOST in both halves
+(cheap: -2.15% t -2.6 / -1.43% t -2.4 at 20 sessions): gap-ups that hold their gap tended to fade.
+Rs 150 cap (A150): the same three plus cup_handle/20 kept; high52_breakout/60 and double_top/20 transfer.
+Path B (all500) is information only (A kept patterns): high52_breakout 60 +2.45% t 9.4 / +1.54% t 4.8; double_top
+and break_200 kept as warnings; cup_handle not kept there (+1.68% -> +0.18%).
+After costs (2019+ cheap100 excess minus round trip and 0.50% slippage): high52_breakout/60 +0.46% at Rs 5,000,
++1.59% at Rs 25,000, NEGATIVE at Rs 2,500 (-0.95%); high52_breakout/20 only at Rs 25,000; cup_handle/60 +1.89% at
+Rs 2,500. 90 choose/keep tests in all.
+Plain reading: (1) the 52-week-high breakout is the one pattern that held in both periods, on cheap AND costly shares
+(matches George & Hwang 2004); it beats the funnel average on only ~45% of events: the gain comes from a minority of
+big winners, so single trades disappoint more often than not. (2) Cup-and-handle works on cheap shares only. (3)
+Double top is a reliable warning. (4) The popular VCP, bull flag, double bottom and inverse H&S did not survive.
+(5) With Rs 25,000 split ten ways, Upstox's flat charges eat the edge: 4-5 positions of Rs 5,000+ are the minimum.
+Decision as registered: high52_breakout, cup_handle (cheap shares only) and double_top (warning) are candidate
+features for EXP-16 and research triggers for the funnel; nothing trades automatically. Live expectation: research
+9.1c says expect 10-25% of a backtested edge.

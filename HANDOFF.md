@@ -1034,3 +1034,11 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   first draft was caught by tests/test_patterns_stock.py and fixed before any run). Delivery % (sec_bhavdata_full)
   exists only from 2020, so it cannot be a development-period feature; noted for 10.4. Cost fact for 10.3: Upstox
   delivery round trip is 3.05% on a Rs 2,500 position (Rs 25k / 10 names), 1.64% on Rs 5,000, 0.51% on Rs 25,000.
+- 2026-10-25: **10.3 EXP-15 done** (tools/stockpatterns.py run|show|today; data/lab/stockpatterns.json; registered
+  at d485b67 with Utkarsh's path: learn on cheap shares, keep on 2019+, transfer to costly, fallback all500). Kept on
+  the Rs 20-100 funnel: high52_breakout (60 sessions: +4.10% dev / +2.60% held-out vs the funnel average, t 3.9;
+  transfers to costly shares +1.38% t 4.4), cup_handle (60: +2.46% / +5.44%, cheap shares only), double_top as a
+  warning (-2.40% / -2.30%). Not kept: darvas, VCP, bull flag, double bottom, inverse H&S, triangle, NR7, golden
+  cross, 200-day reclaim; gap_up_hold LOSES in both halves. Only ~45% of high52 events beat the average (few big
+  winners). Costs decide: Rs 2,500 positions (3.05% round trip) kill the high52 edge; Rs 5,000+ keep it.
+  ndt/gdelt.py (GDELT DOC 2.0: timestamped headlines, dates back to at least 2020, paced 6 s, cached) added for 10.5.
