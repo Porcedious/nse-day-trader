@@ -1092,3 +1092,12 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   (EXP-16). Journal: the 10 Rs 100-cap picks of 2026-10-23 were closed with a note (still graded); the Rs 150 list's
   10 picks are open with details.cap = 150 (6 names were in both lists and were reopened). Funnel at the close of
   2026-10-23: 206 shares at Rs 20-150.
+- 2026-10-25: **"Same-day odds" tab** (Utkarsh asked for a tab of "stock names which will give profit in a day from
+  market start to market close, even a few rupees"). No such list can honestly exist, so the tab shows the record
+  instead: tools/sameday.py build|show -> data/lab/sameday.json. Last 12 months (2025-10-24..2026-10-23), 1,173
+  liquid NSE shares (EQ, median value >= Rs 2 cr, close >= Rs 20), 286,755 share-days: open -> close made money on
+  43.1% of share-days before charges and 37.3% after Upstox intraday charges (Rs 13.57 per Rs 5,000 round trip;
+  slippage not included); average day -0.16%; 0 of 1,173 shares won on 60%+ of days in the last six months; the
+  first-half top tenth fell from 47.5% to 38.5% (half-to-half correlation 0.27). Tab: plain answer ("No"), the four
+  numbers, the "lucky streaks do not last" table, a lookup box per share, SEBI's 71% intraday-loser figure.
+  Tests: tests/test_sameday.py.

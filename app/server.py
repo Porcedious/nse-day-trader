@@ -26,7 +26,7 @@ POST /api/journal/suggestions/<id>  {status, note}      /api/journal/notes  {tex
                                  quote-plan, grade-run, results (needs symbol), routine-open, routine-close,
                                  history-sync, lab-run, lab-picks (records your chosen style's picks),
                                  holdings-refresh, conditions-today, conditions-build, falls-find, under100-daily,
-                                 funnel-today, note (needs symbol)
+                                 funnel-today, note (needs symbol), sameday-build
 """
 
 import argparse
@@ -57,7 +57,8 @@ FILES = {"watchlist": data_path("watchlist.json"), "entry": data_path("entry.jso
          "alerts": data_path("alerts.json"), "news": data_path("news.json"), "insider": data_path("insider.json"),
          "ipo": data_path("ipo.json"), "lab": data_path("lab", "results.json"),
          "lab_bse": data_path("lab", "results-nse-bse.json"), "under100": data_path("under100", "today.json"),
-         "stockpatterns": data_path("lab", "stockpatterns.json"), "rank2": data_path("lab", "rank2.json")}
+         "stockpatterns": data_path("lab", "stockpatterns.json"), "rank2": data_path("lab", "rank2.json"),
+         "sameday": data_path("lab", "sameday.json")}
 RUN = {"scan-daily": ["scan.py", "daily"], "scan-orb": ["scan.py", "orb"], "news": ["news.py"],
        "deals": ["insider.py", "deals"], "ipo-list": ["ipo.py", "list"], "alerts-check": ["alerts.py", "check"],
        "paper-check": ["ticket.py", "paper-check"], "quote-plan": ["alerts.py", "quote", "--plan", "--write"],
@@ -66,7 +67,8 @@ RUN = {"scan-daily": ["scan.py", "daily"], "scan-orb": ["scan.py", "orb"], "news
        "lab-run": ["lab.py", "run"], "lab-picks": ["lab.py", "picks", "--record"],
        "holdings-refresh": ["holdings.py", "refresh"], "conditions-today": ["conditions.py", "today"],
        "conditions-build": ["conditions.py", "build"], "falls-find": ["falls.py", "find"],
-       "under100-daily": ["under100.py", "daily"], "funnel-today": ["funnel.py", "today"], "note": ["note.py"]}
+       "under100-daily": ["under100.py", "daily"], "funnel-today": ["funnel.py", "today"], "note": ["note.py"],
+       "sameday-build": ["sameday.py", "build"]}
 NEEDS_SYMBOL = {"results", "note"}
 NEEDS_STYLE = {"lab-picks"}
 RUN_TIMEOUT = 900

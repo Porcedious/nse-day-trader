@@ -92,7 +92,7 @@ details summary { cursor: pointer; color: var(--accent); font-size: 13px; margin
 <script>
 "use strict";
 const TOKEN = "__NDT_TOKEN__";
-const TABS = [["today", "Today"], ["under100", "Under ₹100"], ["portfolio", "My portfolio"], ["market", "Market"], ["lab", "Strategy Lab"], ["scanner", "Scanner"], ["trade", "Trade"], ["ipo", "IPOs"], ["insider", "Insider & deals"],
+const TABS = [["today", "Today"], ["under100", "Under ₹100"], ["sameday", "Same-day odds"], ["portfolio", "My portfolio"], ["market", "Market"], ["lab", "Strategy Lab"], ["scanner", "Scanner"], ["trade", "Trade"], ["ipo", "IPOs"], ["insider", "Insider & deals"],
               ["news", "News"], ["results", "Results"], ["evidence", "Evidence"], ["journal", "Journal"]];
 const $ = (s, el) => (el || document).querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -617,6 +617,37 @@ V.under100 = async () => {
       <p class="small">Tests: EXP-15 kept the 52-week-high breakout and cup-and-handle on cheap shares (learned 2005–2018, checked on 2019–2026). EXP-16: ${r2.passes_on_cheap ? "passed" : "did not pass; the trend score alone did best, and this list's shape-first order is not that tested winner"}.
       The exit idea is 2 average daily price ranges below the close (at most 10%); the tests themselves held for 20 or 60 days without a stop. Source: ${esc(d.source)}.</p></details>`;
 };
+
+V.sameday = async () => {
+  const d = await get("/api/sameday");
+  if (!d.summary) return `<div class="card"><h2>Same-day odds</h2><p class="muted">Not measured yet.</p>${runButtons([["sameday-build", "Measure the last 12 months"]])}</div>`;
+  const s = d.summary, P = x => (100 * x).toFixed(0) + "%";
+  window._sameday = d.shares;
+  return `<div class="card start"><h2>Is there a share that makes money from market open to market close?</h2>
+      <p style="font-size:16px"><b>No.</b> Over the last 12 months (${esc(d.from)} to ${esc(d.to)}), no liquid NSE share made money on most days by buying at the open and selling at the close. No model can promise a same-day profit, not even a few rupees.</p>
+      <div class="stats">
+        <div><span class="muted small">Days that made money, before charges</span><b>${P(s.win_before_charges)}</b></div>
+        <div><span class="muted small">Days that made money, after Upstox charges</span><b class="neg">${P(s.win_after_charges)}</b></div>
+        <div><span class="muted small">Shares that won on 6 or more days in 10, last 6 months</span><b class="neg">${s.shares_60pct_second_half} of ${s.shares}</b></div>
+        <div><span class="muted small">Average day, open to close</span><b class="neg">${pct(100 * s.avg_move, 2)}</b></div>
+      </div>
+      <p class="small">Upstox's intraday charges are about <b>${inr(d.charges_rupees)}</b> on every ${inr(d.position, 0)} bought and sold the same day, so a gain of a few rupees turns into a loss. ${esc(d.sebi)}.</p></div>
+    <div class="card"><h2>Lucky streaks do not last</h2>
+      <p class="small">The 10 shares that made money most often in the first six months, and what happened in the next six months (after charges):</p>
+      ${table([["Share", r => `<b>${esc(r.symbol)}</b>`], ["First 6 months", r => P(r.first), "n"], ["Next 6 months", r => `<span class="neg">${P(r.second)}</span>`, "n"]], s.streaks)}
+      <p class="small">The best tenth of all shares fell from winning ${P(s.top_tenth.first)} of days to ${P(s.top_tenth.second)}, about the same as any share (${P(s.win_after_charges)}).</p></div>
+    <div class="card"><h2>Check any share</h2>
+      <div class="row"><input id="sd-sym" placeholder="Symbol, e.g. SBC" size="16"><button class="act" onclick="sameDayLookup()">Check</button></div>
+      <p id="sd-out" class="small"></p>
+      <p class="small muted">${esc(d.source)}. A past record is not a forecast.</p></div>`;
+};
+function sameDayLookup() {
+  const sym = (($("#sd-sym") || {}).value || "").trim().toUpperCase(), r = (window._sameday || {})[sym], out = $("#sd-out");
+  if (!sym) return;
+  if (!r) { out.textContent = sym + " is not among the liquid shares measured (it may trade too little, cost under ₹20, or have a different symbol)."; return; }
+  const P = x => (100 * x).toFixed(0) + "%";
+  out.innerHTML = `<b>${esc(sym)}</b>: bought at the open and sold at the close, it made money on <b>${P(r.win_after_charges)}</b> of ${r.days} days after charges (${P(r.win_before_charges)} before charges). First six months ${P(r.win_first_half)}, next six months ${P(r.win_second_half)}. Average day ${pct(100 * r.avg_move, 2)}; best day ${pct(100 * r.best_day, 1)}, worst day ${pct(100 * r.worst_day, 1)}.`;
+}
 async function chooseStyle(id) {
   try { await post("/api/style", {style: id}); load("lab"); } catch (err) { alert(err.message); }
 }
