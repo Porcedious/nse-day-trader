@@ -1085,3 +1085,10 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   text moved into a "Details for experts" fold. tools/under100.py adds the plain fields (name, industry, plain_why,
   record, plain_risks, check_dates). Checked in the browser at desktop and phone width: no console errors, no
   sideways scroll.
+- 2026-10-25: **Utkarsh chose the Rs 150 cap.** config.json "funnel_max_price": 150 (config.example.json gains the key
+  with the default 100). The Under tab's label, the funnel, notes and the list follow the config; the plain record
+  uses the matching EXP-15 universe (cheap150: 52-week-high breakouts 2019+ held ~3 months: about 6 in 10 made money,
+  typical +5%, 1 in 10 lost 19%+, worst -75%, 2,023 cases); the score-only record says it was tested on Rs 20-100
+  (EXP-16). Journal: the 10 Rs 100-cap picks of 2026-10-23 were closed with a note (still graded); the Rs 150 list's
+  10 picks are open with details.cap = 150 (6 names were in both lists and were reopened). Funnel at the close of
+  2026-10-23: 206 shares at Rs 20-150.

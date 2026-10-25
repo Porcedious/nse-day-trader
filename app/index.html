@@ -641,6 +641,7 @@ async function header() {
 $("#tabs").innerHTML = TABS.map(([k, v]) => `<button data-tab="${k}">${v}</button>`).join("");
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("button[data-tab]"); if (b) load(b.dataset.tab); });
 header(); load("today");
+get("/api/under100").then(d => { const b = document.querySelector('nav button[data-tab="under100"]'); if (b && d && d.cap) b.textContent = "Under ₹" + Math.round(d.cap); });
 setInterval(() => { header(); if (current === "today") load("today"); }, 60000);
 </script>
 </body>

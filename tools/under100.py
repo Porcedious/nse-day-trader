@@ -77,9 +77,9 @@ def composite_today(p, syms, i):
 
 PLAIN_PATTERN = {
     "high52_breakout": ("Closed at its highest price in a year %s.",
-                        "Cheap shares (Rs 20-100) that hit a new 1-year high, 2019 to 2026, held about 3 months"),
+                        "Cheap shares (Rs 20-%g) that hit a new 1-year high, 2019 to 2026, held about 3 months"),
     "cup_handle": ("Broke out of a 'cup and handle' shape %s (a slow rounded dip, a short pause, then a jump).",
-                   "Cheap shares (Rs 20-100) after a cup-and-handle breakout, 2019 to 2026, held about 3 months"),
+                   "Cheap shares (Rs 20-%g) after a cup-and-handle breakout, 2019 to 2026, held about 3 months"),
 }
 
 
@@ -102,7 +102,7 @@ def _ago(n):
     return "today" if n == 0 else "yesterday" if n == 1 else "%d trading days ago" % n
 
 
-def plain(r, dist, exp16, names, day):
+def plain(r, dist, exp16, names, day, cap=FN.CAP):
     """Fields in plain words for the dashboard (the technical fields stay alongside)."""
     meta = names.get(r["symbol"], {})
     r["name"] = meta.get("company") or _universe_name(r["symbol"]) or r["symbol"]
@@ -115,14 +115,14 @@ def plain(r, dist, exp16, names, day):
     for n, _ in r["patterns"]:
         x = ((dist.get(n) or {}).get("60") or {}).get("held")
         if x:
-            rec = {"kind": "pattern", "what": PLAIN_PATTERN[n][1], "count": x["events"],
+            rec = {"kind": "pattern", "what": PLAIN_PATTERN[n][1] % cap, "count": x["events"],
                    "made_money": x["positive_share"], "typical": x["return_median"], "bad_case": x["return_p10"],
                    "worst": x["return_worst"], "best": x["return_best"]}
             break
     if rec is None and exp16 and (exp16.get("held") or {}).get("R1"):
         pf = exp16["held"]["R1"]["portfolio"]
         rec = {"kind": "score", "what": "A 5-share list rebuilt every month from this trend score alone, 2019 to 2026, "
-                                        "after Upstox charges",
+                                        "after Upstox charges (tested on Rs 20-100 shares)",
                "per_year": pf.get("cagr"), "worst_fall": pf.get("max_dd"), "nifty_per_year": pf.get("bench_cagr"),
                "nifty_worst_fall": pf.get("bench_max_dd")}
     r["record"] = rec
@@ -231,7 +231,7 @@ def daily(cap, positions, budget, record=True, lists=None):
             risks.append("up %.0f%% in 6 months: late-stage runs reverse hard" % (100 * r["change_6m"]))
         risks.append("a stop is not guaranteed: gaps and circuit locks can skip it")
         r["risks"] = risks
-        plain(r, dist, exp16, names, day)
+        plain(r, dist, exp16, names, day, cap)
     doc = {"as_of": day, "cap": cap, "positions": positions, "budget": budget, "per_position": per,
            "funnel_size": len(members), "dropped_by_surveillance": [s for s, g in guards.items() if g],
            "kept_patterns": sorted(keep), "picks": picks, "source": SOURCE,
@@ -243,7 +243,7 @@ def daily(cap, positions, budget, record=True, lists=None):
         for r in picks:
             journal.record_suggestion("under100", r["symbol"], "Under Rs %g: %s" % (
                 cap, ", ".join(n for n, _ in r["patterns"]) or "composite score"),
-                {"close_date": day, "price": r["close"], "setups": [n for n, _ in r["patterns"]] or ["composite"],
+                {"close_date": day, "price": r["close"], "cap": cap, "setups": [n for n, _ in r["patterns"]] or ["composite"],
                  "stop": r["stop"], "shares": r["shares"], "composite_pct": r["composite_pct"]}, SOURCE, day)
     return doc
 
