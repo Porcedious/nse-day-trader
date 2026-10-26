@@ -43,10 +43,10 @@ import hashlib
 import json
 import math
 import os
-import subprocess
 
 import _boot  # noqa: F401
 from ndt import costs as C
+from ndt import gitsync
 from ndt.clock import OPEN, market_status, now_ist, session
 from ndt.util import DISCLAIMER, NDTError, ROOT, data_path, inr, read_json, write_json
 
@@ -523,16 +523,16 @@ def learning_md(s):
          "Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason "
          "with `python3 tools/live.py note`). Updated %s IST." % s["updated_ist"], "",
          "## How any agent continues this", "",
-         "1. Just after the open (09:20 IST) and every market hour 10:00 to 15:00 IST, Monday to Friday: `cd "
-         "~/nse-day-trader && python3 tools/live.py predict --commit && python3 tools/hourly.py`. It does nothing on "
-         "holidays or outside market hours.",
-         "2. After 15:20 IST: `python3 tools/live.py grade --commit`. It grades every sealed day not graded yet "
-         "(also days missed while the Mac was off, up to 55 days back), rebuilds this file, commits and pushes.",
-         "3. Every evening after NSE publishes the day's files (about 20:00 IST): `python3 tools/history.py sync && "
-         "python3 tools/under100.py daily && python3 tools/grade.py run`, so the next morning forecasts the fresh "
-         "Under list.",
-         "4. Find the day's main market reason in dated news (NSE, Reuters, Economic Times, GDELT) and add it: "
-         "`python3 tools/live.py note --text \"...\" --source URL --commit`.",
+         "The jobs run on GitHub Actions (works with every laptop off; SCHEDULES.md has the times, the backup prompts "
+         "for the Mac or the master agent's account, and the data snapshot). Every runner uses the same commands:",
+         "1. 09:20 IST, then every market hour 10:00 to 15:00, Monday to Friday: `python3 tools/cloud.py run open` / "
+         "`run hourly` (forecasts and the holdings check). Nothing happens on holidays or outside market hours.",
+         "2. After 15:20 IST: `python3 tools/cloud.py run close`. It grades every sealed day not graded yet (up to 55 "
+         "days back) and rebuilds this file.",
+         "3. About 20:00 IST: `python3 tools/cloud.py run evening` (NSE's end-of-day files, then the Under list the next "
+         "morning forecasts).",
+         "4. The day's main market reason from a dated report (a Claude routine: schedules/claude-cloud-reason.md): "
+         "`python3 tools/live.py note --text \"...\" --source URL --commit`. Every run is logged in cloud/runs.md.",
          "5. The models, the shares and the 15:15 target are FROZEN until the review at %d graded trading days. Do not "
          "tune them on these days. A change (wider ranges, a market term, other shares) is a NEW experiment "
          "registered in EXPERIMENTS.md first, then tested on new days." % REVIEW_DAYS,
@@ -660,26 +660,11 @@ def add_note(text, source=None, day=None):
 
 # ---- git, display -------------------------------------------------------------------------------------------------
 
-def git_commit(paths, message):
-    """Commit only `paths`, then push. -> list of plain messages (failures are reported, not raised)."""
-    said = []
-    rel = [os.path.relpath(p, ROOT) for p in paths if os.path.exists(p)]
-    if not rel:
-        return ["nothing to commit"]
-    try:
-        subprocess.run(["git", "add", "--"] + rel, cwd=ROOT, check=True, capture_output=True, timeout=60)
-        r = subprocess.run(["git", "commit", "-q", "-m", message, "--"] + rel, cwd=ROOT, capture_output=True,
-                           text=True, timeout=60)
-        if r.returncode != 0:
-            out = (r.stdout + r.stderr).strip()
-            return ["not committed: %s" % (out.splitlines()[-1] if out else "git commit failed")]
-        said.append("committed: %s" % message)
-        r = subprocess.run(["git", "push", "-q"], cwd=ROOT, capture_output=True, text=True, timeout=120)
-        said.append("pushed" if r.returncode == 0 else "push failed (commit kept locally): %s" % (
-            (r.stderr or "").strip().splitlines()[-1:] or [""])[0][:160])
-    except (OSError, subprocess.SubprocessError) as e:
-        said.append("git failed: %s" % e)
-    return said
+def git_commit(paths, message, kind=None, result=None):
+    """Commit only `paths` (plus a line in the shared run log when `kind` is given), then push."""
+    if kind:
+        paths = list(paths) + [gitsync.log_run(kind, result or message)]
+    return gitsync.commit([p for p in paths if os.path.exists(p)], message)
 
 
 def plain_forecast(doc):
@@ -742,16 +727,20 @@ def main():
     sub.add_parser("show")
     a = ap.parse_args()
     if a.cmd == "predict":
+        if a.commit:
+            _say(gitsync.pull())                       # another runner may have sealed this hour already
         doc, msg = predict(force=a.force)
         _say(msg)
         if doc:
             write_latest(doc)
             _say(plain_forecast(doc))
-            if a.commit:
-                path = os.path.join(day_dir(doc["day"]), "%s.json" % doc["made_ist"][11:16].replace(":", ""))
-                for x in git_commit([path], "%s sealed forecasts %s %s IST" % (EXPERIMENT, doc["day"],
-                                                                                 doc["made_ist"][11:16])):
-                    _say(x)
+        if a.commit and (doc or "market not open" not in msg):
+            path = os.path.join(day_dir(doc["day"]), "%s.json" % doc["made_ist"][11:16].replace(":", "")) if doc \
+                else None
+            for x in git_commit([path] if path else [], "%s sealed forecasts %s %s IST" % (
+                    EXPERIMENT, doc["day"], doc["made_ist"][11:16]) if doc else "%s run log: %s" % (EXPERIMENT, msg[:60]),
+                    kind="live predict", result=msg):
+                _say(x)
     elif a.cmd == "grade":
         done = grade(force=a.force)
         _say("graded %d day%s: %s" % (len(done), "" if len(done) == 1 else "s",
@@ -767,7 +756,9 @@ def main():
             paths = [os.path.join(day_dir(g["day"]), "grade.json") for g in done]
             paths += [os.path.join(OUT, "learning.json"), LEARNING]
             for x in git_commit(paths, "%s graded %s; learning updated" % (
-                    EXPERIMENT, ", ".join(g["day"] for g in done) or "nothing new")):
+                    EXPERIMENT, ", ".join(g["day"] for g in done) or "nothing new"), kind="live grade",
+                    result="graded %d day(s): %s" % (len(done), ", ".join(
+                        "%s %d forecasts" % (g["day"], len(g["rows"])) for g in done) or "none due")):
                 _say(x)
     elif a.cmd == "learn":
         s = learn()
@@ -780,7 +771,8 @@ def main():
         _say("noted for %s: %s" % (row["day"], row["text"]))
         if a.commit:
             for x in git_commit([NOTES, os.path.join(OUT, "learning.json"), LEARNING],
-                                "%s market note for %s" % (EXPERIMENT, row["day"])):
+                                "%s market note for %s" % (EXPERIMENT, row["day"]), kind="live note",
+                                result="%s: %s" % (row["day"], row["text"][:120])):
                 _say(x)
     else:
         doc = (read_json(LATEST, "live latest", required=False) or {}).get("forecast")

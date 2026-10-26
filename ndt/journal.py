@@ -14,9 +14,13 @@ import os
 import sqlite3
 
 from .clock import now_ist
-from .util import NDTError, data_path
+from .util import NDTError, ROOT, data_path
 
 DB = data_path("journal.db")
+# Holdings live in a file in the repo (Utkarsh, 2026-10-26: "store holdings in the repo") so the GitHub cloud jobs,
+# the Mac and the master agent share one copy. Only symbol, dates, quantities, prices, charges, via, note, status and
+# the import ref: never account details. Callers that change holdings commit it (tools/holdings.py, app/server.py).
+HOLDINGS = os.path.join(ROOT, "cloud", "holdings.json")
 STATUSES = ("new", "watching", "applied", "traded", "skipped", "closed")
 HOLDING_STATUSES = ("open", "sold", "removed")
 HOLDING_FIELDS = ("symbol", "buy_date", "qty", "buy_price", "charges", "via", "note", "status", "sold_date",
@@ -333,6 +337,36 @@ def _holding_values(kw):
     return kw
 
 
+def _load_holdings():
+    """{"next_id", "updated_ist", "holdings": [...]}; the first time, rows from the old journal table move over."""
+    if os.path.exists(HOLDINGS):
+        with open(HOLDINGS, encoding="utf-8") as fh:
+            return json.load(fh)
+    doc = {"next_id": 1, "updated_ist": None, "holdings": []}
+    if os.path.exists(DB):
+        con = connect()
+        try:
+            rows = [dict(r) for r in con.execute("SELECT * FROM holdings ORDER BY id").fetchall()]
+        finally:
+            con.close()
+        if rows:
+            doc["holdings"] = rows
+            doc["next_id"] = max(r["id"] for r in rows) + 1
+            _save_holdings(doc)
+    return doc
+
+
+def _save_holdings(doc):
+    doc["updated_ist"] = _now()
+    d = os.path.dirname(HOLDINGS)
+    os.makedirs(d, exist_ok=True)
+    tmp = HOLDINGS + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, indent=1, sort_keys=True)
+        fh.write("\n")
+    os.replace(tmp, HOLDINGS)
+
+
 def add_holding(**kw):
     """A share Utkarsh bought (delivery). Only the symbol, date, quantity and prices: never account details."""
     kw = _holding_values(kw)
@@ -340,15 +374,14 @@ def add_holding(**kw):
         if k not in kw:
             raise NDTError("a holding needs %s" % k)
     kw["symbol"] = str(kw["symbol"]).upper().strip()
-    cols = ["created_at"] + list(kw)
-    con = connect()
-    try:
-        cur = con.execute("INSERT INTO holdings(%s) VALUES (%s)" % (",".join(cols), ",".join("?" * len(cols))),
-                          [_now()] + list(kw.values()))
-        con.commit()
-        return cur.lastrowid
-    finally:
-        con.close()
+    doc = _load_holdings()
+    row = {k: None for k in HOLDING_FIELDS}
+    row.update(kw)
+    row.update(id=doc["next_id"], created_at=_now(), status=kw.get("status") or "open")
+    doc["holdings"].append(row)
+    doc["next_id"] += 1
+    _save_holdings(doc)
+    return row["id"]
 
 
 def update_holding(hid, **kw):
@@ -357,26 +390,20 @@ def update_holding(hid, **kw):
         raise NDTError("a sale needs sold_price and sold_date")
     if not kw:
         return
-    con = connect()
-    try:
-        con.execute("UPDATE holdings SET %s WHERE id=?" % ",".join("%s=?" % k for k in kw), list(kw.values()) + [hid])
-        con.commit()
-    finally:
-        con.close()
+    doc = _load_holdings()
+    for h in doc["holdings"]:
+        if h["id"] == int(hid):
+            h.update(kw)
+            _save_holdings(doc)
+            return
+    raise NDTError("no holding with id %s" % hid)
 
 
 def holdings(status=None, include_removed=False):
-    con = connect()
-    try:
-        if status:
-            rows = con.execute("SELECT * FROM holdings WHERE status=? ORDER BY buy_date, id", (status,))
-        elif include_removed:
-            rows = con.execute("SELECT * FROM holdings ORDER BY buy_date, id")
-        else:
-            rows = con.execute("SELECT * FROM holdings WHERE status!='removed' ORDER BY buy_date, id")
-        return [dict(r) for r in rows.fetchall()]
-    finally:
-        con.close()
+    rows = sorted(_load_holdings()["holdings"], key=lambda h: (h["buy_date"], h["id"]))
+    if status:
+        return [dict(h) for h in rows if h["status"] == status]
+    return [dict(h) for h in rows if include_removed or h["status"] != "removed"]
 
 
 def add_note(text, symbol=None, tags=None):

@@ -240,12 +240,19 @@ def daily(cap, positions, budget, record=True, lists=None):
     write_json(os.path.join(OUT_DIR, "%s.json" % day), doc)
     write_json(os.path.join(OUT_DIR, "today.json"), doc)
     if record:
-        for r in picks:
-            journal.record_suggestion("under100", r["symbol"], "Under Rs %g: %s" % (
-                cap, ", ".join(n for n, _ in r["patterns"]) or "composite score"),
-                {"close_date": day, "price": r["close"], "cap": cap, "setups": [n for n, _ in r["patterns"]] or ["composite"],
-                 "stop": r["stop"], "shares": r["shares"], "composite_pct": r["composite_pct"]}, SOURCE, day)
+        record_picks(doc)
     return doc
+
+
+def record_picks(doc):
+    """Journal a day's list for grading (tools/grade.py, kind under100); a list recorded twice adds nothing.
+    Also used by tools/cloud.py pull for lists the GitHub cloud built while the Mac was off."""
+    cap, day = doc["cap"], doc["as_of"]
+    for r in doc["picks"]:
+        journal.record_suggestion("under100", r["symbol"], "Under Rs %g: %s" % (
+            cap, ", ".join(n for n, _ in r["patterns"]) or "composite score"),
+            {"close_date": day, "price": r["close"], "cap": cap, "setups": [n for n, _ in r["patterns"]] or ["composite"],
+             "stop": r["stop"], "shares": r["shares"], "composite_pct": r["composite_pct"]}, SOURCE, day)
 
 
 def _print(doc):

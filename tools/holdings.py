@@ -34,7 +34,7 @@ import json
 import os
 
 import _boot  # noqa: F401
-from ndt import costs, journal
+from ndt import costs, gitsync, journal
 from ndt import history as H
 from ndt.util import DISCLAIMER, NDTError, clean_symbol, data_path, inr, write_json
 
@@ -57,7 +57,14 @@ def _symbol(s):
     return clean_symbol(s)
 
 
+def share(what):
+    """Commit and push cloud/holdings.json so the GitHub cloud jobs and other agents see the change."""
+    for x in gitsync.commit([journal.HOLDINGS], "Holdings: %s" % what):
+        _say("  git: %s" % x)
+
+
 def cmd_add(a):
+    gitsync.pull()
     if a.qty is None and a.amount is None:
         raise NDTError("give --qty or --amount")
     qty = a.qty if a.qty is not None else int(a.amount // a.price)
@@ -66,18 +73,23 @@ def cmd_add(a):
     hid = journal.add_holding(symbol=_symbol(a.symbol), buy_date=a.date, qty=qty, buy_price=a.price,
                               charges=a.charges, via=a.via, note=a.note)
     _say("holding %d: %s %s shares at %s on %s" % (hid, _symbol(a.symbol), qty, inr(a.price), a.date))
+    share("added %s" % _symbol(a.symbol))
     return 0
 
 
 def cmd_sell(a):
+    gitsync.pull()
     journal.update_holding(a.id, status="sold", sold_date=a.date, sold_price=a.price, sold_charges=a.charges)
     _say("holding %d marked sold at %s on %s" % (a.id, inr(a.price), a.date))
+    share("holding %d sold" % a.id)
     return 0
 
 
 def cmd_remove(a):
+    gitsync.pull()
     journal.update_holding(a.id, status="removed")
     _say("holding %d removed" % a.id)
+    share("holding %d removed" % a.id)
     return 0
 
 
@@ -256,7 +268,9 @@ def cmd_import(a):
     path = os.path.expanduser(a.file)
     if not os.path.exists(path):
         raise NDTError("no such file: %s" % path)
+    gitsync.pull()
     res = import_file(path, default_date=a.date)
+    share("imported a %s report" % res["kind"])
     _say("%s report: %d rows read; %d added, %d updated, %d lots sold, %d already imported" % (
         res["kind"], res["rows"], res["added"], res["updated"], res["sold"], res["already"]))
     for n in res["notes"][:20]:

@@ -1,0 +1,66 @@
+# Evening refresh on GitHub's servers: sync NSE's end-of-day files, rebuild the Under list for the next session.
+# 14:30 UTC = 20:00 IST. The price history lives in the Actions cache (seeded once from the private release
+# data-snapshot) and the NSE part of the release is refreshed every Friday as the durable backup.
+# Run by hand from the GitHub app: Actions > evening > Run workflow.
+name: evening
+on:
+  schedule:
+    - cron: "30 14 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nse-cloud
+  cancel-in-progress: false
+env:
+  TZ: Asia/Kolkata
+  PYTHONUNBUFFERED: "1"
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Restore the price history
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: data-latest
+          restore-keys: data-
+      - name: Seed the price history from the private release (cache empty)
+        if: steps.cache.outputs.cache-matched-key == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download data-snapshot -p history-nse.tar -p data-rest.tar.gz -D "$RUNNER_TEMP/snap"
+          tar -xf "$RUNNER_TEMP/snap/history-nse.tar"
+          tar -xzf "$RUNNER_TEMP/snap/data-rest.tar.gz"
+      - name: Run
+        run: python3 tools/cloud.py run evening
+      - name: Keep the updated price history for the next runs
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: data-${{ github.run_id }}
+      - name: Friday backup of the NSE history to the private release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date +%u)" = "5" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            tar -cf "$RUNNER_TEMP/history-nse.tar" data/history/bhav data/history/ca data/history/index data/history/status.json data/history/symbolchange.csv
+            gh release upload data-snapshot "$RUNNER_TEMP/history-nse.tar" --clobber
+          else
+            echo "not Friday: release backup skipped"
+          fi

@@ -1202,3 +1202,26 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   sync` (~30 s), `history.py status` to confirm today's bhavcopy arrived, `under100.py daily` (~1 min), `grade.py
   run`). nse-live-close's prompt now reports whether the open-run Under-list buys made money after charges. Full
   daily cycle: 09:21 open forecasts -> hourly 10:00-15:00 -> ~15:52 grade + learn + note -> ~20:07 data + new list.
+- 2026-10-26 07:10 IST: EVERYTHING SCHEDULED MOVED TO THE CLOUD (Utkarsh: "run all things in cloud ... works even
+  when my laptop is off ... run it from mobile"; "save all the data so that i can even run these scheduler with
+  master agent so keep log for it as well"). Probe first: a GitHub Actions runner reached Yahoo 5m bars, NSE
+  archives, the NSE website API, BSE and Google News (GDELT answered 429 as usual). Built:
+  * tools/cloud.py `run open|hourly|close|evening|auto` (every runner uses it: pull, job, cloud/STATUS.md, a line in
+    cloud/runs.md, commit only its own files, push), `pull` (Mac: cloud work into data/ and the journal), `backup`
+    (Mac: data/ to the private release data-snapshot), `needs-data`. ndt/gitsync.py: pull/commit/push with 3
+    rebase retries, runner name (github-actions / $NDT_RUNNER / mac), log_run. .gitattributes: union merge for
+    cloud/runs.md and forward/notes.jsonl.
+  * .github/workflows/live.yml (09:20, 10:00-15:00 hourly, 15:45 IST) and evening.yml (20:00 IST: NSE sync, Under list
+    -> cloud/under100/<date>.json, Actions cache save, Friday refresh of history-nse.tar in the release). TZ
+    Asia/Kolkata, concurrency group nse-cloud, contents: write.
+  * RULE CHANGE at Utkarsh's request: holdings now live in cloud/holdings.json (committed to the PRIVATE repo; symbol,
+    dates, qty, prices, charges, via, note, status, import ref; never account details). ndt/journal.py holdings
+    functions read/write that file (old table rows move over once); tools/holdings.py and app/server.py pull
+    before a change and commit + push after it. data/ stays uncommitted.
+  * DATA SAVED: private release data-snapshot = history-nse.tar (354 MB), history-bse.tar (401 MB), data-rest.tar.gz
+    (105 MB: journal, research results, IPO files, caches); scanned first: no tokens or PAN-style IDs.
+  * SCHEDULES.md (the cycle, where results are, running from the master agent's account, data restore, limits);
+    schedules/claude-app-{open,hourly,close,evening}.md (backup prompts for any Claude account, NDT_RUNNER names
+    the runner); schedules/claude-cloud-reason.md (the daily market-reason routine).
+  * Under list: tools/under100.py record_picks() (used by cloud.py pull to journal lists the cloud built).
+  Tests: tests/test_cloud.py (4); holdings/importer tests point at temp holdings files. 234 tests OK.

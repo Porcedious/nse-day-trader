@@ -1,0 +1,4 @@
+# Append-only logs written by several runners (GitHub Actions, the Mac, the master agent, a Claude cloud routine):
+# keep both sides' lines instead of a merge conflict.
+cloud/runs.md merge=union
+forward/notes.jsonl merge=union

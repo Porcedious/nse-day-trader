@@ -50,12 +50,13 @@ def temp_journal(test):
     from ndt import journal
     fd, path = tempfile.mkstemp(suffix=".db")
     os.close(fd)
-    old = journal.DB
+    old, old_h = journal.DB, journal.HOLDINGS
     journal.DB = path
+    journal.HOLDINGS = path + ".holdings.json"
 
     def undo():
-        journal.DB = old
-        for p in (path, path + "-wal", path + "-shm"):
+        journal.DB, journal.HOLDINGS = old, old_h
+        for p in (path, path + "-wal", path + "-shm", path + ".holdings.json"):
             if os.path.exists(p):
                 os.remove(p)
     test.addCleanup(undo)

@@ -47,7 +47,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
-from ndt import journal, upstox  # noqa: E402
+from ndt import gitsync, journal, upstox  # noqa: E402
 from ndt.clock import market_status, now_ist  # noqa: E402
 from ndt.util import NDTError, clean_symbol, data_path, read_json, state_path, write_json  # noqa: E402
 
@@ -301,14 +301,26 @@ def post_route(path, body):
     if path == "/api/style":
         return choose_style(body)
     if path == "/api/holdings/import":
-        return import_holdings(body)
+        gitsync.pull()
+        return share_holdings(import_holdings(body), "imported a report from the dashboard")
     if path == "/api/holdings":
-        return add_holding(body)
+        gitsync.pull()
+        return share_holdings(add_holding(body), "added %s from the dashboard" % str(body.get("symbol") or "")[:20])
     if parts[:2] == ["api", "holdings"] and len(parts) == 3 and parts[2].isdigit():
         upd = {k: body[k] for k in ("status", "sold_date", "sold_price", "sold_charges", "note") if k in body}
+        gitsync.pull()
         journal.update_holding(int(parts[2]), **upd)
-        return {"ok": True}
+        return share_holdings({"ok": True}, "holding %s changed from the dashboard" % parts[2])
     return None
+
+
+def share_holdings(result, what):
+    """Push cloud/holdings.json in the background so the GitHub cloud jobs see the change (a failure only logs)."""
+    def push():
+        for x in gitsync.commit([journal.HOLDINGS], "Holdings: %s" % what):
+            sys.stderr.write("holdings git: %s\n" % x)
+    threading.Thread(target=push, daemon=True).start()
+    return result
 
 
 class Handler(http.server.BaseHTTPRequestHandler):

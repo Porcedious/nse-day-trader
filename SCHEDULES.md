@@ -1,0 +1,68 @@
+# Schedules: what runs, where, and how any agent runs them
+
+Set up on 2026-10-26 at Utkarsh's request: "run all things in cloud ... so that it works even when my laptop is off",
+and "save all the data so that I can even run these schedulers with the master agent, and keep a log for it".
+
+## The daily cycle (Monday to Friday, NSE holidays skip themselves)
+
+| IST | Job | Main runner | Command every runner uses |
+|---|---|---|---|
+| 09:20 | First forecasts of the day (EXP-18) and holdings check | GitHub Actions `live` (cron `50 3 * * 1-5` UTC) | `python3 tools/cloud.py run open` |
+| 10:00-15:00 hourly | Forecasts and holdings check | GitHub Actions `live` (`30 4-9 * * 1-5`) | `python3 tools/cloud.py run hourly` |
+| 15:45 | Grade the day, rebuild LEARNING.md | GitHub Actions `live` (`15 10 * * 1-5`) | `python3 tools/cloud.py run close` |
+| about 16:30 | The day's market reason with a dated source | Claude cloud routine (prompt: `schedules/claude-cloud-reason.md`) | `python3 tools/live.py note ... --commit` |
+| 20:00 | Sync NSE end-of-day files, rebuild the Under Rs 150 list | GitHub Actions `evening` (`30 14 * * 1-5`) | `python3 tools/cloud.py run evening` |
+
+GitHub can start a scheduled run 5-20 minutes late when it is busy, and rarely skips one. The tools handle it: one
+forecast file per hour, nothing is forecast after 15:15, and grading catches up on any missed day (up to 55 days).
+
+## Where the results are (read them on the phone in the GitHub app)
+
+- `cloud/STATUS.md`: the latest forecasts, holdings check, Under list and learning, in plain words.
+- `cloud/runs.md`: the run log, one line per run from ANY runner (GitHub Actions, the Mac, the master agent's
+  account, a Claude cloud routine): time, runner, job, result.
+- `LEARNING.md`: the EXP-18 scoreboard and day log. `forward/`: the sealed forecasts and grades.
+- `cloud/under100/<date>.json`: each evening's Under list. `cloud/holdings.json`: holdings, the one shared copy.
+
+To run a job by hand from the phone: GitHub app > the repository > Actions > `live` or `evening` > Run workflow
+(the `job` box takes auto, open, hourly or close).
+
+## Running the same schedules from another account (the master agent) or the Mac
+
+GitHub Actions does not depend on any Claude account: it runs while every laptop is off. A Claude account (the
+master agent's, or Utkarsh's on the Mac) can ALSO run the jobs as a backup or by hand:
+
+1. Work in `~/nse-day-trader` on the Mac (NSE answers the Mac and GitHub's servers; Anthropic's Cowork sandbox was
+   blocked in October 2026).
+2. Create a scheduled task per job with the prompt in `schedules/claude-app-<job>.md`, set the runner name in the
+   prompt's step 2 (`NDT_RUNNER=master` in the master agent's account), and use these LOCAL (IST) crons:
+   open `20 9 * * 1-5`, hourly `0 10-15 * * 1-5`, close `45 15 * * 1-5`, evening `0 20 * * 1-5`.
+3. A backup run and a GitHub run in the same hour do not double-count: every run pulls first, and the forecast
+   step skips an hour that already has a sealed file. Two runs at the same minute could both seal: keep the
+   backups OFF while GitHub Actions is running normally (`cloud/runs.md` shows whether it is).
+4. The daily market reason: one Claude routine only (`schedules/claude-cloud-reason.md`), so the note is not
+   written twice.
+
+Utkarsh's account has the four Claude-app tasks (nse-live-open, nse-live-hourly, nse-live-close,
+nse-evening-refresh) saved with these prompts and switched OFF while GitHub Actions runs; switch them on in the
+Claude app (Scheduled) if GitHub stops.
+
+## The data (data/ is never committed)
+
+- The private GitHub release `data-snapshot` holds the data/ folder: `history-nse.tar` (NSE bhavcopy 2002 onward,
+  corporate actions, index files, sync status), `history-bse.tar` (BSE bhavcopy 2006 onward), `data-rest.tar.gz`
+  (everything else: journal, research results, IPO files, caches). Rebuildable pickles are left out.
+- Restore on any machine: `gh release download data-snapshot` in `~/nse-day-trader`, then `tar -xf history-nse.tar`,
+  `tar -xf history-bse.tar`, `tar -xzf data-rest.tar.gz`.
+- The GitHub jobs keep their working copy in the Actions cache (seeded from the release the first time); the
+  evening job refreshes `history-nse.tar` in the release every Friday. From the Mac, `python3 tools/cloud.py backup`
+  replaces all three files; `python3 tools/cloud.py pull` brings the cloud's work (forecasts, Under lists, holdings)
+  into the Mac's data/ and journal for the dashboard.
+
+## Limits and costs
+
+- GitHub's free plan gives a private repository 2,000 Actions minutes a month; this cycle needs roughly 300-600
+  (more when there are holdings, because the hourly check then loads the price history).
+- GitHub turns off scheduled workflows after 60 days without a commit; the jobs commit every market day.
+- Prices come from Yahoo (free, can lag) until the Upstox token is saved; a token would live only on the Mac
+  (secrets/), so the cloud keeps using Yahoo.

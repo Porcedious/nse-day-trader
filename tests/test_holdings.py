@@ -14,11 +14,13 @@ import holdings as HO
 
 class Journal(unittest.TestCase):
     def setUp(self):
-        self.old = journal.DB
-        journal.DB = os.path.join(tempfile.mkdtemp(), "j.db")
+        self.old = (journal.DB, journal.HOLDINGS)
+        d = tempfile.mkdtemp()
+        journal.DB = os.path.join(d, "j.db")
+        journal.HOLDINGS = os.path.join(d, "holdings.json")
 
     def tearDown(self):
-        journal.DB = self.old
+        journal.DB, journal.HOLDINGS = self.old
 
     def test_add_sell_remove(self):
         a = journal.add_holding(symbol="reliance", buy_date="2026-10-20", qty=8, buy_price=1190.5)

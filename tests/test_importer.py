@@ -35,11 +35,13 @@ def xlsx(rows):
 
 class Import(unittest.TestCase):
     def setUp(self):
-        self.old = journal.DB
-        journal.DB = os.path.join(tempfile.mkdtemp(), "j.db")
+        self.old = (journal.DB, journal.HOLDINGS)
+        d = tempfile.mkdtemp()
+        journal.DB = os.path.join(d, "j.db")
+        journal.HOLDINGS = os.path.join(d, "holdings.json")
 
     def tearDown(self):
-        journal.DB = self.old
+        journal.DB, journal.HOLDINGS = self.old
 
     def test_holdings_csv_skips_client_rows(self):
         p = IM.parse(raw=HOLDINGS_CSV, name="h.csv", default_date="2026-10-20", isins={"INE040H01021": "SUZLON"})

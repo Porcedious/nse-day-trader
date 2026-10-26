@@ -567,6 +567,8 @@ evidence on the IPO cards; never "apply" or "skip".
 - Amendment (2026-10-26 06:45 IST, BEFORE any live forecast was sealed; tools/live.py VERSION 2, the code at the
   amendment commit): the 09:20 open run and the profit check were added at Utkarsh's request. The three models,
   the shares, the 15:15 target, the scores and the review rule are unchanged.
+- Runner (2026-10-26 07:10 IST, still before any live forecast): the jobs run on GitHub Actions (tools/cloud.py,
+  SCHEDULES.md) so they work with the Mac off; the Claude-app tasks are backups. Same code, data source and times.
 - Decision: measurement only. Forecasts are shown on the Today tab and in LEARNING.md as tested numbers, never as
   tips; no trading rule, size or order follows from them. A model that passes is proposed for display (with its
   record), never adopted automatically.

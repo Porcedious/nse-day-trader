@@ -1,0 +1,67 @@
+# Live forecasts (EXP-18), holdings check and the close-of-day grading, on GitHub's servers (works with the Mac off).
+# Times are UTC: IST = UTC + 5:30. GitHub may start a scheduled run 5-20 minutes late at busy times; the tools
+# handle it (one forecast file per hour, nothing forecast after 15:15, grading catches up on missed days).
+# Run by hand from the GitHub app: Actions > live > Run workflow (job: auto, open, hourly or close).
+name: live
+on:
+  schedule:
+    - cron: "50 3 * * 1-5"     # 09:20 IST: first forecasts of the day
+    - cron: "30 4-9 * * 1-5"   # 10:00-15:00 IST: hourly forecasts + holdings check
+    - cron: "15 10 * * 1-5"    # 15:45 IST: grade the day, rebuild LEARNING.md
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "auto (by the clock), open, hourly or close"
+        required: false
+        default: auto
+permissions:
+  contents: write
+concurrency:
+  group: nse-cloud
+  cancel-in-progress: false
+env:
+  TZ: Asia/Kolkata
+  PYTHONUNBUFFERED: "1"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Which job
+        id: job
+        run: |
+          case "${{ github.event.schedule }}" in
+            "50 3 * * 1-5") echo "job=open" >> "$GITHUB_OUTPUT" ;;
+            "30 4-9 * * 1-5") echo "job=hourly" >> "$GITHUB_OUTPUT" ;;
+            "15 10 * * 1-5") echo "job=close" >> "$GITHUB_OUTPUT" ;;
+            *) echo "job=${{ inputs.job || 'auto' }}" >> "$GITHUB_OUTPUT" ;;
+          esac
+          if python3 tools/cloud.py needs-data; then echo "data=yes" >> "$GITHUB_OUTPUT"; else echo "data=no" >> "$GITHUB_OUTPUT"; fi
+      - name: Restore the price history (only when there are open holdings)
+        id: cache
+        if: steps.job.outputs.data == 'yes'
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: data-latest
+          restore-keys: data-
+      - name: Seed the price history from the private release (cache empty)
+        if: steps.job.outputs.data == 'yes' && steps.cache.outputs.cache-matched-key == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download data-snapshot -p history-nse.tar -p data-rest.tar.gz -D "$RUNNER_TEMP/snap"
+          tar -xf "$RUNNER_TEMP/snap/history-nse.tar"
+          tar -xzf "$RUNNER_TEMP/snap/data-rest.tar.gz"
+      - name: Run
+        run: python3 tools/cloud.py run "${{ steps.job.outputs.job }}"
