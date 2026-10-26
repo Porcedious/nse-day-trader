@@ -1,19 +1,6 @@
 # Latest status
 
-Updated 2026-10-26 20:00 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
-
-## Under Rs 150 list for the next session (close of 2026-10-26; research on paper, not buys)
-
-1. **MUFIN** Rs 128.95: Closed at its highest price in a year 4 trading days ago.
-2. **SBC** Rs 63.71: Closed at its highest price in a year 4 trading days ago.
-3. **SOUTHBANK** Rs 52.70: Closed at its highest price in a year 4 trading days ago.
-4. **DHANBANK** Rs 30.91: Closed at its highest price in a year 2 trading days ago.
-5. **CCAVENUE** Rs 119.81: Closed at its highest price in a year 4 trading days ago.
-6. **IDFCFIRSTB** Rs 71.74: Its price trend scores 1 out of 194 among the cheap shares checked today (steady rise, calmer swings).
-7. **BLSE** Rs 142.40: Its price trend scores 2 out of 194 among the cheap shares checked today (steady rise, calmer swings).
-8. **NMDC** Rs 66.49: Its price trend scores 5 out of 194 among the cheap shares checked today (steady rise, calmer swings).
-9. **KAMDHENU** Rs 32.88: Its price trend scores 6 out of 194 among the cheap shares checked today (steady rise, calmer swings).
-10. **GEOJITFSL** Rs 67.81: Its price trend scores 7 out of 194 among the cheap shares checked today (steady rise, calmer swings).
+Updated 2026-10-26 22:19 IST by github-actions (close run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 ## What the forecasts have learned
 
