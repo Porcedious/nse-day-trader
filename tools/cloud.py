@@ -179,7 +179,7 @@ def run(kind, now=None):
         import under100 as U
         a = argparse.Namespace(only=HISTORY_KINDS, to=None, **{"from": None})
         _, text, err = quiet(HT.cmd_sync, a)
-        last = (text.strip().splitlines() or [""])[-1]
+        last = ([x for x in text.splitlines() if x.startswith("bhav:")] or [""])[-1]
         if err:
             notes.append("history sync failed: %s" % err)
         from ndt import history as H

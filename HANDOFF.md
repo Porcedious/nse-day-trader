@@ -1225,3 +1225,13 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
     the runner); schedules/claude-cloud-reason.md (the daily market-reason routine).
   * Under list: tools/under100.py record_picks() (used by cloud.py pull to journal lists the cloud built).
   Tests: tests/test_cloud.py (4); holdings/importer tests point at temp holdings files. 234 tests OK.
+- 2026-10-26 07:20 IST: cloud verified on GitHub. `live` (job close, manual) committed and pushed from the runner;
+  `evening` (manual) seeded data/ from the release in 14 s, synced NSE, built the Under list (as of 23 Oct: the
+  same 10 picks, stops, funnel of 206 and 11 surveillance drops as the Mac's own run) and saved the Actions cache,
+  2 min 20 s in all. Claude-app tasks in Utkarsh's account: nse-live-open, nse-live-hourly and nse-evening-refresh
+  now carry the schedules/claude-app-*.md backup prompts (`NDT_RUNNER=mac python3 tools/cloud.py run ...`) and are
+  switched OFF; nse-live-close became the 16:30 IST daily market-reason job (Mac stand-in). The Claude cloud
+  routine for the reason (schedules/claude-cloud-reason.md) is NOT created yet: Utkarsh's Claude account has no
+  GitHub connection (claude.ai/connect-github) and only "bridge" environments that run on the Mac; once both exist,
+  create it for 11:00 UTC weekdays and switch the Mac task off. Dashboard: pulls the cloud's work at start, "Sync
+  with cloud" button (tools/cloud.py pull: Under lists into data/ and the journal, cloud/hourly.json, latest forecast).
