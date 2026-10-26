@@ -1195,3 +1195,10 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   Oct (09:21 and 11:00, real data, not part of the test): 0 of 17 open buys made money after charges on a falling
   day (Under list net -Rs 427 on Rs 24,721). Note: app/server.py keeps index.html in memory; restart the dashboard
   after editing it.
+- 2026-10-26 06:50 IST: two more Claude app scheduled tasks (Utkarsh asked for a market-open start and an evening
+  data refresh): nse-live-open, cron "20 9 * * 1-5" (the app dispatches at 09:21; `tools/live.py predict --commit`,
+  one retry after 3 minutes if Yahoo lags, then `tools/hourly.py`; reports the Under-list profit chances; notifies
+  this session); nse-evening-refresh, cron "0 20 * * 1-5" (dispatched 20:07; `tools/alerts.py clock`, `history.py
+  sync` (~30 s), `history.py status` to confirm today's bhavcopy arrived, `under100.py daily` (~1 min), `grade.py
+  run`). nse-live-close's prompt now reports whether the open-run Under-list buys made money after charges. Full
+  daily cycle: 09:21 open forecasts -> hourly 10:00-15:00 -> ~15:52 grade + learn + note -> ~20:07 data + new list.
