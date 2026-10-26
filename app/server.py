@@ -74,7 +74,7 @@ RUN = {"scan-daily": ["scan.py", "daily"], "scan-orb": ["scan.py", "orb"], "news
        "conditions-build": ["conditions.py", "build"], "falls-find": ["falls.py", "find"],
        "under100-daily": ["under100.py", "daily"], "funnel-today": ["funnel.py", "today"], "note": ["note.py"],
        "sameday-build": ["sameday.py", "build"], "ipo-upcoming": ["ipostats.py", "upcoming"],
-       "hourly": ["hourly.py"], "drops-sheet": ["drops.py", "sheet"]}
+       "hourly": ["hourly.py"], "drops-sheet": ["drops.py", "sheet"], "cloud-pull": ["cloud.py", "pull"]}
 NEEDS_SYMBOL = {"results", "note"}
 NEEDS_STYLE = {"lab-picks"}
 RUN_TIMEOUT = 900
@@ -393,6 +393,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
         return self._send(200, out)
 
 
+def pull_cloud():
+    """At start: bring in what the GitHub cloud jobs did while this Mac was off (tools/cloud.py pull)."""
+    if not gitsync.enabled():
+        return
+    p = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "cloud.py"), "pull"], cwd=ROOT,
+                       capture_output=True, text=True, timeout=300)
+    sys.stderr.write("cloud pull: %s\n" % ((p.stdout or p.stderr).strip().splitlines() or ["done"])[0][:200])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--port", type=int, default=8787)
@@ -404,6 +413,7 @@ def main():
               % (a.port, e.strerror, a.port + 3), file=sys.stderr)
         return 1
     print("NSE day-trader dashboard: http://127.0.0.1:%d  (this computer only; Ctrl+C stops it)" % a.port, flush=True)
+    threading.Thread(target=pull_cloud, daemon=True).start()
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

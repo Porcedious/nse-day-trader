@@ -38,6 +38,7 @@ from ndt.util import CONFIG, DISCLAIMER, NDTError, ROOT, data_path, inr, load_co
 
 CLOUD = os.path.join(ROOT, "cloud")
 STATUS = os.path.join(CLOUD, "STATUS.md")
+HOURLY = os.path.join(CLOUD, "hourly.json")         # the latest holdings check, for the Mac dashboard after a pull
 SETTINGS = os.path.join(CLOUD, "settings.json")
 UNDER = os.path.join(CLOUD, "under100")
 LOCAL_UNDER = data_path("under100", "today.json")
@@ -145,11 +146,18 @@ def run(kind, now=None):
         if doc:
             L.write_latest(doc)
             paths.append(os.path.join(L.day_dir(doc["day"]), "%s.json" % doc["made_ist"][11:16].replace(":", "")))
+        if plan:
+            write_json(HOURLY, plan)
+            paths.append(HOURLY)
         result = "%s; %s" % (msg, said)
         if not doc and not plan and "market not open" in msg:
             _say(result)
             return {"kind": kind, "result": result, "git": []}     # weekend or holiday: nothing to keep
-        paths.append(status_md(kind, now, forecast=doc, plan=plan, learning=learning))
+        shown = doc
+        if not shown and L.sealed_files(now.date()):                   # sealed earlier this hour by another runner
+            with open(L.sealed_files(now.date())[-1], encoding="utf-8") as fh:
+                shown = json.load(fh)
+        paths.append(status_md(kind, now, forecast=shown, plan=plan, learning=learning))
     elif kind == "close":
         done = L.grade(now)
         learning = L.learn()
@@ -232,6 +240,10 @@ def pull():
     if files:
         with open(files[-1], encoding="utf-8") as fh:
             L.write_latest(json.load(fh), learning)
+    plan = read_json(HOURLY, "cloud hourly check", required=False)
+    local = data_path("hourly", "latest.json")
+    if plan and plan.get("checked_at", "") > (read_json(local, "hourly", required=False) or {}).get("checked_at", ""):
+        write_json(local, plan)
     _say("Under lists from the cloud recorded for grading: %d day file(s); latest forecast for the dashboard: %s" % (
         n, os.path.relpath(files[-1], ROOT) if files else "none"))
     return 0

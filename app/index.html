@@ -152,13 +152,13 @@ async function decide(id, status) {
 
 const V = {};
 function hourlyCard(h) {
-  const runs = runButtons([["hourly", "Check now"]]);
+  const runs = runButtons([["cloud-pull", "Sync with cloud"], ["hourly", "Check now on this Mac"]]);
   if (!h || !h.items) return `<div class="card start"><h2>Your plan for this hour</h2><p class="muted">No check yet.</p>${runs}</div>`;
   const icon = {1: "⚠️ ", 2: "ℹ️ ", 3: ""};
   return `<div class="card start"><h2>Your plan for this hour <span class="muted small">checked ${esc(h.checked_at)} IST</span></h2>
     <p style="font-size:15px"><b>${esc(h.headline)}</b></p>
     <ul class="plain">${h.items.map(x => `<li class="${x.priority === 1 ? "neg" : ""}">${icon[x.priority] || ""}<b>${esc(x.symbol)}: ${esc(x.action)}.</b> ${esc(x.why)} <span class="muted small">(${esc(x.source)})</span></li>`).join("")}</ul>
-    <p class="small muted">Prices: ${esc(h.prices_source)}. ${esc(h.note)} Runs every market hour (10:00 to 15:00 IST) from the schedule in the Claude app, while the app is open (python3 tools/hourly.py).</p>
+    <p class="small muted">Prices: ${esc(h.prices_source)}. ${esc(h.note)} Runs on GitHub's servers at 09:20 and every market hour 10:00 to 15:00 IST, even with this Mac off; "Sync with cloud" brings the latest here (also read cloud/STATUS.md in the GitHub app).</p>
     ${runs}</div>`;
 }
 function openRun(s) {
