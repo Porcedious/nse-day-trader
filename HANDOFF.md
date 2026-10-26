@@ -1235,3 +1235,4 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   GitHub connection (claude.ai/connect-github) and only "bridge" environments that run on the Mac; once both exist,
   create it for 11:00 UTC weekdays and switch the Mac task off. Dashboard: pulls the cloud's work at start, "Sync
   with cloud" button (tools/cloud.py pull: Under lists into data/ and the journal, cloud/hourly.json, latest forecast).
+- 2026-10-26 (market reason, Mac): EXP-18 day 1 of 20; Brier coin 0.2500 / same time of day 0.2844 / same kind of morning 0.2554; inside the 90% range 68.2%; open-run Under-list buys 1 of 5 made money after charges (net -Rs 683.43); market: Sensex +0.66%, Nifty +0.68% in choppy trade, ending a four-day fall; metals and pharma led, crude and geopolitics capped gains (Business Standard).
