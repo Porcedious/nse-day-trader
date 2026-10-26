@@ -5,9 +5,16 @@
 name: live
 on:
   schedule:
+    # GitHub drops or delays some scheduled runs (it skipped 09:20 and 10:00 IST on 2026-10-26), so every slot has
+    # back-up triggers a few minutes later; a back-up finds the hour already sealed and only refreshes the status.
     - cron: "50 3 * * 1-5"     # 09:20 IST: first forecasts of the day
+    - cron: "58 3 * * 1-5"     # 09:28 IST back-up
+    - cron: "7 4 * * 1-5"      # 09:37 IST back-up
     - cron: "30 4-9 * * 1-5"   # 10:00-15:00 IST: hourly forecasts + holdings check
+    - cron: "43 4-9 * * 1-5"   # 10:13-15:13 IST back-up
     - cron: "15 10 * * 1-5"    # 15:45 IST: grade the day, rebuild LEARNING.md
+    - cron: "35 10 * * 1-5"    # 16:05 IST back-up
+    - cron: "5 11 * * 1-5"     # 16:35 IST back-up
   workflow_dispatch:
     inputs:
       job:
@@ -41,9 +48,9 @@ jobs:
         id: job
         run: |
           case "${{ github.event.schedule }}" in
-            "50 3 * * 1-5") echo "job=open" >> "$GITHUB_OUTPUT" ;;
-            "30 4-9 * * 1-5") echo "job=hourly" >> "$GITHUB_OUTPUT" ;;
-            "15 10 * * 1-5") echo "job=close" >> "$GITHUB_OUTPUT" ;;
+            "50 3 * * 1-5"|"58 3 * * 1-5"|"7 4 * * 1-5") echo "job=open" >> "$GITHUB_OUTPUT" ;;
+            "30 4-9 * * 1-5"|"43 4-9 * * 1-5") echo "job=hourly" >> "$GITHUB_OUTPUT" ;;
+            "15 10 * * 1-5"|"35 10 * * 1-5"|"5 11 * * 1-5") echo "job=close" >> "$GITHUB_OUTPUT" ;;
             *) echo "job=${{ inputs.job || 'auto' }}" >> "$GITHUB_OUTPUT" ;;
           esac
           if python3 tools/cloud.py needs-data; then echo "data=yes" >> "$GITHUB_OUTPUT"; else echo "data=no" >> "$GITHUB_OUTPUT"; fi
