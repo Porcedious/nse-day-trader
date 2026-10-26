@@ -1177,3 +1177,12 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   them); data/live/latest.json feeds a new "Live forecasts" card on the Today tab. Registered in EXPERIMENTS.md
   before the first live run; tests/test_live.py (9 tests). Replay check on 23 Oct 11:00 (real Yahoo data, not
   part of the test): 17 forecasts, 88% inside the 90% range, both models worse than the coin that day.
+- 2026-10-26 06:40 IST: SCHEDULES NOW LIVE IN THIS ACCOUNT (Utkarsh, 2026-10-26: "put the scheduler in your system";
+  this replaces the 2026-10-24 decision that schedules belong to the master account). Claude app scheduled tasks
+  (~/.claude/scheduled-tasks/): nse-live-hourly, cron "0 10-15 * * 1-5" (runs `python3 tools/live.py predict
+  --commit` then `python3 tools/hourly.py`, reports in plain words); nse-live-close, cron "45 15 * * 1-5" (the app
+  adds a few minutes; `python3 tools/live.py grade --commit`, a dated market-reason note with a source via
+  `tools/live.py note --commit`, one HANDOFF line, commit + push). Both prompts carry the safety rules (no orders, no
+  secrets, frozen models, not advice). They run only while the Claude desktop app is open; a missed run fires at
+  the next launch (predict then does nothing after 15:15; grade catches up on any missed day). If the master
+  account also schedules hourly.py, the duplicate is harmless (predict keeps one sealed file per hour).

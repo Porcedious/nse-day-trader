@@ -632,7 +632,7 @@ return. `heldout` runs once; a new variant is a new registration. Never call it 
 against its rule flags, exit idea, big moves and new NSE filings, and adds the market trend rule, today's Under-Rs-150
 ideas and IPOs bidding today, as a short plain "plan for this hour" (dashboard Today tab). Use when the user says
 "hourly check", "what should I do now", "abhi kya karu", "plan of action", "check my portfolio", or when a schedule
-runs it (every hour on market days, 9:30-15:30 IST, from the master account).""",
+runs it (every market hour, 10:00-15:00 IST, task nse-live-hourly in the Claude app).""",
         "body": """# nse-hourly
 
 ```bash

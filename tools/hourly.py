@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Hourly check (nse-hourly): your holdings, the market, today's ideas and IPOs, turned into a short plain-language
-"plan for this hour". Made to be scheduled every hour on market days (9:30 to 15:30 IST) from the master account:
+"plan for this hour". Scheduled every market hour (10:00 to 15:00 IST, Mon-Fri) in the Claude app (task nse-live-hourly,
+which also seals the EXP-18 forecasts with tools/live.py):
 
     cd ~/nse-day-trader && python3 tools/hourly.py
 
