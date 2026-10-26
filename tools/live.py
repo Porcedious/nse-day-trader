@@ -2,7 +2,7 @@
 """Live forecasts that learn (nse-live, EXP-18): every market hour, seal a forecast for the rest of the day; after
 the close, grade it; keep a running record any agent can continue from.
 
-    python3 tools/live.py predict            # during market hours: seal forecasts -> forward/<date>/<HHMM>.json
+    python3 tools/live.py predict            # at 09:20 and each hour 10:00-15:00: seal -> forward/<date>/<HHMM>.json
     python3 tools/live.py predict --commit   # ... and git-commit + push the sealed file (proves it came first)
     python3 tools/live.py grade              # after 15:20 IST: grade every sealed day not graded yet, then learn
     python3 tools/live.py grade --commit     # ... and commit + push forward/ and LEARNING.md
@@ -21,6 +21,10 @@ last real bar of the day; the official close is an average of 15:00-15:30 and is
                   above or below that day's 09:15 open), pulled toward 50% by 10 sessions (few cases count less)
   ranges for the 15:15 price: the middle half (25-75%) and 90% (5-95%) of those past sessions' moves, applied to
   the price now
+  profit after charges: whole shares for Rs 5,000 bought now and sold at 15:15, after Upstox's intraday charges
+  (ndt/costs.py; no slippage): the share of those past moves that would have made money, and the price needed
+  to cover the charges. Graded the same way: did that paper buy make money? The day's FIRST run (09:20, just
+  after the open) is the "bought at the open" check of the suggested shares.
 Shares: a fixed panel (NIFTYBEES and BANKBEES for the market, ten large companies) plus the first five shares of
 the latest Under list (tools/under100.py). Holdings are NOT included: forward/ is committed to git and your holdings
 stay out of it (tools/hourly.py checks them every hour).
@@ -42,11 +46,12 @@ import os
 import subprocess
 
 import _boot  # noqa: F401
+from ndt import costs as C
 from ndt.clock import OPEN, market_status, now_ist, session
 from ndt.util import DISCLAIMER, NDTError, ROOT, data_path, inr, read_json, write_json
 
 EXPERIMENT = "EXP-18"
-VERSION = 1
+VERSION = 2                # 2: open run (09:20) and the profit-after-charges check, both added before any live data
 OUT = os.path.join(ROOT, "forward")
 LEARNING = os.path.join(ROOT, "LEARNING.md")
 NOTES = os.path.join(OUT, "notes.jsonl")
@@ -54,6 +59,7 @@ LATEST = data_path("live", "latest.json")          # for the dashboard (data/ is
 MARKET = ("NIFTYBEES", "BANKBEES")
 PANEL = ("RELIANCE", "HDFCBANK", "ICICIBANK", "INFY", "TCS", "SBIN", "ITC", "LT", "BHARTIARTL", "SUNPHARMA")
 UNDER_MAX = 5
+POSITION = 5000.0          # the paper buy for the profit check: whole shares for Rs 5,000 (Rs 25,000 / 5 positions)
 STEP_S = 300
 END_SLOT = 71              # the 15:10 bar (slot 0 = 09:15), which closes at 15:15
 END_TIME = "15:15"
@@ -68,6 +74,7 @@ MODELS = ("coin", "history", "same_morning")
 REVIEW_DAYS = 20
 PASS_T = 2.0
 BUCKETS = ((0.0, 0.35), (0.35, 0.45), (0.45, 0.55), (0.55, 0.65), (0.65, 1.0001))
+PROFIT_BUCKETS = ((0.0, 0.2), (0.2, 0.35), (0.35, 0.5), (0.5, 0.65), (0.65, 1.0001))
 
 
 def _say(*a):
@@ -138,8 +145,18 @@ def quantile(sorted_xs, q):
     return sorted_xs[lo] + (sorted_xs[hi] - sorted_xs[lo]) * (pos - lo)
 
 
+def shares_for(price):
+    return max(1, int(POSITION // price))
+
+
+def net_pnl(qty, buy, sell):
+    """Rupees after Upstox intraday charges (ndt/costs.py), no slippage."""
+    return qty * (sell - buy) - C.round_trip(qty, buy, sell)["total"]
+
+
 def forecast(days, today, slot, price, open_today):
-    """The three models and the ranges from past sessions strictly before `today`. -> dict or None (too few)."""
+    """The three models, the ranges and the chance of a profit after charges, from past sessions strictly before
+    `today`. -> dict or None (too few)."""
     past = []
     for d in sorted(x for x in days if x < today)[-LOOKBACK:]:
         day = days[d]
@@ -155,6 +172,11 @@ def forecast(days, today, slot, price, open_today):
     up_same = sum(1 for r in same if r > 1)
     p_same = (up_same + 0.5 * SHRINK) / (len(same) + SHRINK)
     tick = 0.05
+    qty = shares_for(price)
+    profit = sum(1 for r in ratios if net_pnl(qty, price, price * r) > 0)
+    breakeven = price
+    while net_pnl(qty, price, breakeven) <= 0 and breakeven < price * 1.2:
+        breakeven = round(breakeven + tick, 2)
 
     def px(r):
         return round(round(price * r / tick) * tick, 2)
@@ -163,7 +185,8 @@ def forecast(days, today, slot, price, open_today):
             "p": {"coin": 0.5, "history": round(up_all / len(past), 4), "same_morning": round(p_same, 4)},
             "median": px(quantile(ratios, 0.5)),
             "band50": [px(quantile(ratios, 0.25)), px(quantile(ratios, 0.75))],
-            "band90": [px(quantile(ratios, 0.05)), px(quantile(ratios, 0.95))]}
+            "band90": [px(quantile(ratios, 0.05)), px(quantile(ratios, 0.95))],
+            "qty": qty, "breakeven": breakeven, "p_profit": round(profit / len(past), 4)}
 
 
 def yahoo_bars(symbol):
@@ -290,7 +313,10 @@ def grade_day(day, fetch=yahoo_bars, now=None):
                          "p": p["p"], "brier": {m: round((p["p"][m] - up) ** 2, 5) for m in MODELS},
                          "median": p["median"], "band50": p["band50"], "band90": p["band90"],
                          "in50": p["band50"][0] <= end <= p["band50"][1],
-                         "in90": p["band90"][0] <= end <= p["band90"][1]})
+                         "in90": p["band90"][0] <= end <= p["band90"][1],
+                         "qty": p.get("qty"), "p_profit": p.get("p_profit"),
+                         "net": round(net_pnl(p["qty"], p["price"], end), 2) if p.get("qty") else None,
+                         "first_run": path == files[0]})
     nifty = cache.get("NIFTYBEES")
     g = {"experiment": EXPERIMENT, "kind": "live grade", "day": d.isoformat(),
          "graded_ist": now.strftime("%Y-%m-%d %H:%M:%S"), "files": [os.path.basename(p) for p in files],
@@ -374,6 +400,30 @@ def band_scale_needed(rows, cover=0.9):
     return round(quantile(f, cover), 2) if f else None
 
 
+def paper(rs):
+    """Buy each at its forecast price, sell at 15:15: how many made money after charges, and the rupees."""
+    rs = [r for r in rs if r.get("net") is not None]
+    if not rs:
+        return None
+    return {"n": len(rs), "wins": sum(1 for r in rs if r["net"] > 0), "net": round(sum(r["net"] for r in rs), 2),
+            "invested": round(sum(r["qty"] * r["price"] for r in rs), 2)}
+
+
+def open_view(rs):
+    first = [r for r in rs if r.get("first_run")]
+    if not first:
+        return None
+    groups = {}
+    for gname in ("under", "panel", "market"):
+        v = paper([r for r in first if r["group"] == gname])
+        if v:
+            groups[gname] = v
+    return {"made": first[0]["made"], "by_group": groups,
+            "rows": [{"symbol": r["symbol"], "group": r["group"], "price": r["price"], "end": r["end"],
+                      "qty": r["qty"], "net": r["net"], "p_profit": r["p_profit"]} for r in first
+                     if r.get("net") is not None]}
+
+
 def summarise(grades, notes=()):
     rows_by_day = {g["day"]: g["rows"] for g in grades if g["rows"]}
     rows = [r for d in sorted(rows_by_day) for r in rows_by_day[d]]
@@ -407,6 +457,19 @@ def summarise(grades, notes=()):
             out["calibration"].append({"from": lo, "to": min(hi, 1.0), "n": len(rs),
                                        "said": round(_mean(r["p"]["history"] for r in rs), 3),
                                        "happened": round(_mean(r["up"] for r in rs), 3)})
+    pr = [r for r in rows if r.get("net") is not None and r.get("p_profit") is not None]
+    if pr:
+        cal = []
+        for lo, hi in PROFIT_BUCKETS:
+            rs = [r for r in pr if lo <= r["p_profit"] < hi]
+            if rs:
+                cal.append({"from": lo, "to": min(hi, 1.0), "n": len(rs), "said": round(_mean(r["p_profit"] for r in rs), 3),
+                            "happened": round(_mean(1 if r["net"] > 0 else 0 for r in rs), 3)})
+        firsts = [r for r in pr if r.get("first_run")]
+        out["profit"] = {"forecasts": len(pr), "made_profit": round(_mean(1 if r["net"] > 0 else 0 for r in pr), 3),
+                         "said": round(_mean(r["p_profit"] for r in pr), 3), "calibration": cal,
+                         "open_run": {g: paper([r for r in firsts if r["group"] == g]) for g in ("under", "panel", "market")
+                                      if paper([r for r in firsts if r["group"] == g])}}
     by_note = {}
     for n in notes:
         by_note.setdefault(n["day"], []).append(n)
@@ -423,6 +486,7 @@ def summarise(grades, notes=()):
             "nifty": [{"made": r["made"], "price": r["price"], "end": r["end"], "p": r["p"]["history"]} for r in nb],
             "misses": [{"symbol": r["symbol"], "made": r["made"], "price": r["price"], "end": r["end"],
                         "band90": r["band90"]} for r in misses],
+            "open_run": open_view(rs),
             "refused_edited": g.get("refused_edited", []), "notes": by_note.get(g["day"], [])})
     return out
 
@@ -459,21 +523,26 @@ def learning_md(s):
          "Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason "
          "with `python3 tools/live.py note`). Updated %s IST." % s["updated_ist"], "",
          "## How any agent continues this", "",
-         "1. Every market hour (10:00 to 15:00 IST, Monday to Friday): `cd ~/nse-day-trader && python3 tools/hourly.py "
-         "&& python3 tools/live.py predict --commit`. It does nothing on holidays or outside market hours.",
+         "1. Just after the open (09:20 IST) and every market hour 10:00 to 15:00 IST, Monday to Friday: `cd "
+         "~/nse-day-trader && python3 tools/live.py predict --commit && python3 tools/hourly.py`. It does nothing on "
+         "holidays or outside market hours.",
          "2. After 15:20 IST: `python3 tools/live.py grade --commit`. It grades every sealed day not graded yet "
          "(also days missed while the Mac was off, up to 55 days back), rebuilds this file, commits and pushes.",
-         "3. Find the day's main market reason in dated news (NSE, Reuters, Economic Times, GDELT) and add it: "
+         "3. Every evening after NSE publishes the day's files (about 20:00 IST): `python3 tools/history.py sync && "
+         "python3 tools/under100.py daily && python3 tools/grade.py run`, so the next morning forecasts the fresh "
+         "Under list.",
+         "4. Find the day's main market reason in dated news (NSE, Reuters, Economic Times, GDELT) and add it: "
          "`python3 tools/live.py note --text \"...\" --source URL --commit`.",
-         "4. The models, the shares and the 15:15 target are FROZEN until the review at %d graded trading days. Do not "
+         "5. The models, the shares and the 15:15 target are FROZEN until the review at %d graded trading days. Do not "
          "tune them on these days. A change (wider ranges, a market term, other shares) is a NEW experiment "
          "registered in EXPERIMENTS.md first, then tested on new days." % REVIEW_DAYS,
-         "5. Never place orders from these forecasts; they are measurements, not advice.", "",
+         "6. Never place orders from these forecasts; they are measurements, not advice.", "",
          "## What is forecast", "",
-         "Each market hour, for NIFTYBEES and BANKBEES (the market), ten large companies (%s) and the first five "
-         "shares of the latest Under list: the chance the price at 15:15 IST ends ABOVE the price now, and the range "
-         "it should land in. Prices: Yahoo 5-minute bars (free, can lag). Three fixed models: %s." % (
-             ", ".join(PANEL), "; ".join("%s" % PLAIN[m] for m in MODELS)),
+         "Just after the open and each market hour, for NIFTYBEES and BANKBEES (the market), ten large companies (%s) "
+         "and the first five shares of the latest Under list: the chance the price at 15:15 IST ends ABOVE the price "
+         "now, the range it should land in, and the chance that whole shares for %s bought now and sold at 15:15 make "
+         "money after Upstox's intraday charges. Prices: Yahoo 5-minute bars (free, can lag). Three fixed models: %s." % (
+             ", ".join(PANEL), inr(POSITION, 0), "; ".join("%s" % PLAIN[m] for m in MODELS)),
          "",
          "A Brier score measures a chance forecast: 0 is perfect, 0.25 is what always saying 50% earns. Lower is "
          "better. Earlier tests (EXP-2) found no skill at calling the direction 15 to 60 minutes ahead, so the "
@@ -511,6 +580,22 @@ def learning_md(s):
             L.append("| %s | %d | %.4f | %.4f | %.4f | %s | %s |" % (g, v["n"], v["coin"], v["history"],
                                                                        v["same_morning"], pct(v["in90"]),
                                                                        pct(v["share_up"])))
+        pf = s.get("profit")
+        if pf:
+            GN = {"under": "Under-list shares", "panel": "Large companies", "market": "Market ETFs"}
+            L += ["", "### Would the shares have made money the same day?", "",
+                  "Paper check, not a trade: at the day's FIRST run (just after the open), buy whole shares for about "
+                  "%s of each, sell at the 15:15 price, after Upstox's intraday charges (slippage not included)." % inr(
+                      POSITION, 0), ""]
+            for g, v in pf["open_run"].items():
+                L.append("- %s: %d of %d buys made money (%s); net %s on %s bought in all." % (
+                    GN[g], v["wins"], v["n"], pct(v["wins"] / v["n"], 0), inr(v["net"]), inr(v["invested"])))
+            L += ["- Over every forecast (all hours): the forecasts gave %s on average for a profit after charges; %s "
+                  "made one." % (pct(pf["said"]), pct(pf["made_profit"])), "",
+                  "| Profit chance said | Forecasts | Average said | Actually made money |", "|---|---|---|---|"]
+            for c in pf["calibration"]:
+                L.append("| %s to %s | %d | %s | %s |" % (pct(c["from"], 0), pct(c["to"], 0), c["n"], pct(c["said"]),
+                                                          pct(c["happened"])))
         L += ["", "### Does \"x% chance\" come true x% of the time? (same-time-of-day model)", "",
               "| Chance said | Forecasts | Average said | Actually ended above |", "|---|---|---|---|"]
         for c in s["calibration"]:
@@ -529,6 +614,12 @@ def learning_md(s):
         if d["nifty"]:
             L.append("- NIFTYBEES: " + "; ".join("at %s %s -> %s at 15:15 (said %s up)" % (
                 n["made"], inr(n["price"]), inr(n["end"]), pct(n["p"], 0)) for n in d["nifty"]) + ".")
+        ov = d.get("open_run")
+        if ov and ov["by_group"].get("under"):
+            u = ov["by_group"]["under"]
+            L.append("- Under-list shares bought at the %s run and sold at 15:15: %d of %d made money after charges, "
+                     "net %s (%s)." % (ov["made"], u["wins"], u["n"], inr(u["net"]), "; ".join(
+                         "%s %s" % (r["symbol"], inr(r["net"], sign=True)) for r in ov["rows"] if r["group"] == "under")))
         if d["misses"]:
             L.append("- Outside the 90% range: " + "; ".join("%s from %s at %s to %s (90%% range %s-%s)" % (
                 m["symbol"], inr(m["price"]), m["made"], inr(m["end"]), inr(m["band90"][0]), inr(m["band90"][1]))
@@ -597,10 +688,11 @@ def plain_forecast(doc):
         h = p["p"]["history"]
         lean = "leans up" if h >= 0.5 + CALL else "leans down" if h <= 0.5 - CALL else "no lean"
         L.append("  %-11s now %s (%+.1f%% since 09:15, as of %s): %s up by 15:15 (%s; same-kind-of-morning %s); "
-                 "likely %s to %s, 90%% range %s to %s" % (
+                 "likely %s to %s, 90%% range %s to %s%s" % (
                      p["symbol"], inr(p["price"]), 100 * p["move_so_far"], p["price_time"], pct(h, 0), lean,
                      pct(p["p"]["same_morning"], 0), inr(p["band50"][0]), inr(p["band50"][1]), inr(p["band90"][0]),
-                     inr(p["band90"][1])))
+                     inr(p["band90"][1]), "; profit after charges on %d shares (needs %s): %s" % (
+                         p["qty"], inr(p["breakeven"]), pct(p["p_profit"], 0)) if p.get("qty") else ""))
     for x in doc.get("skipped", []):
         L.append("  %-11s skipped: %s" % (x["symbol"], x["why"]))
     L.append("These are measurements under test (EXP-18), not tips: earlier tests found no reliable short-term "
@@ -612,11 +704,14 @@ def plain_learning(s):
     if not s.get("forecasts"):
         return "Learning so far: no graded day yet."
     m = s["models"]
+    u = ((s.get("days_log") or [{}])[0].get("open_run") or {}).get("by_group", {}).get("under")
+    today = (" Latest day: %d of %d Under-list shares bought at the first run made money by 15:15 after charges (net "
+             "%s)." % (u["wins"], u["n"], inr(u["net"]))) if u else ""
     return ("Learning so far (%d day%s, %d forecasts): Brier coin %.4f, same time of day %.4f (%s), same kind of "
             "morning %.4f (%s). Inside the 90%% range: %s (should be ~90%%)." % (
                 s["days"], "" if s["days"] == 1 else "s", s["forecasts"], m["coin"]["brier"], m["history"]["brier"],
                 m["history"]["verdict"], m["same_morning"]["brier"], m["same_morning"]["verdict"],
-                pct(s["bands"]["in90"])))
+                pct(s["bands"]["in90"])) + today)
 
 
 def write_latest(doc=None, s=None):

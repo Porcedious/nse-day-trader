@@ -137,6 +137,30 @@ class Loop(unittest.TestCase):
         self.assertIn("NIFTY rose with global markets", text)
         self.assertIn("FROZEN", text)
 
+    def test_profit_check_and_open_run(self):
+        first = datetime.datetime.combine(TODAY, datetime.time(9, 21))
+        doc, msg = L.predict(first, self.fetch_at(first), symbols=[("AAA", "under")])
+        self.assertIsNotNone(doc, msg)
+        p = doc["predictions"][0]
+        self.assertEqual(p["slot"], 0)                          # the 09:15 bar, closed at 09:20
+        self.assertEqual(p["qty"], int(L.POSITION // p["price"]))
+        self.assertGreater(p["breakeven"], p["price"])          # charges must be covered first
+        self.assertGreater(L.net_pnl(p["qty"], p["price"], p["breakeven"]), 0)
+        self.assertTrue(0 <= p["p_profit"] <= p["p"]["history"])
+        later = datetime.datetime.combine(TODAY, datetime.time(11, 0, 20))
+        L.predict(later, self.fetch_at(later), symbols=[("AAA", "under")])
+        after = datetime.datetime.combine(TODAY, datetime.time(15, 40))
+        g = L.grade(after, self.fetch_at(after))[0]
+        self.assertEqual([r["first_run"] for r in g["rows"]], [True, False])
+        r = g["rows"][0]
+        self.assertAlmostEqual(r["net"], L.net_pnl(r["qty"], r["price"], r["end"]), places=2)
+        self.assertGreater(r["net"], 0)                         # +1.5% on the day beats the charges
+        s = L.summarise([g])
+        u = s["days_log"][0]["open_run"]["by_group"]["under"]
+        self.assertEqual((u["n"], u["wins"]), (1, 1))
+        self.assertEqual(s["profit"]["forecasts"], 2)
+        self.assertIn("made money after charges", L.learning_md(s))
+
     def test_edited_file_is_refused(self):
         now = datetime.datetime.combine(TODAY, datetime.time(10, 0, 30))
         doc, _ = L.predict(now, self.fetch_at(now), symbols=[("AAA", "panel")])

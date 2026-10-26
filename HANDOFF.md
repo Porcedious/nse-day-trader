@@ -1186,3 +1186,12 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   secrets, frozen models, not advice). They run only while the Claude desktop app is open; a missed run fires at
   the next launch (predict then does nothing after 15:15; grade catches up on any missed day). If the master
   account also schedules hourly.py, the duplicate is harmless (predict keeps one sealed file per hour).
+- 2026-10-26 06:45 IST: EXP-18 amended BEFORE any live forecast (Utkarsh: "start scheduler just at time of market
+  open so that you can predict and see your suggested stocks made profit or not for that day"): tools/live.py
+  VERSION 2 adds a 09:20 open run and a profit check per forecast (whole shares for Rs 5,000 bought at the forecast
+  price, sold at 15:15, Upstox intraday charges, no slippage: chance from the same past moves, the price needed to
+  cover charges, graded in rupees). The day's first run is reported as "bought at the open" by group in
+  LEARNING.md, the close summary and the Today card. Models, shares, target and review rule unchanged. Replay of 23
+  Oct (09:21 and 11:00, real data, not part of the test): 0 of 17 open buys made money after charges on a falling
+  day (Under list net -Rs 427 on Rs 24,721). Note: app/server.py keeps index.html in memory; restart the dashboard
+  after editing it.

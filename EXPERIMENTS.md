@@ -537,8 +537,9 @@ evidence on the IPO cards; never "apply" or "skip".
   NEW live days, do simple history-based forecasts of the rest of the session beat a coin, and are their ranges honest?
 - Code: tools/live.py at the commit of this registration (VERSION 1). Frozen until the review; any change to the
   models, shares, target or thresholds is a new experiment.
-- When: each market hour 10:00-15:00 IST on regular sessions (scheduled in the Claude app; a run late in the hour
-  still counts, one file per hour; a run after 15:15 forecasts nothing). Grading after 15:20 IST.
+- When: just after the open (09:20 IST, task nse-live-open) and each market hour 10:00-15:00 IST on regular
+  sessions (scheduled in the Claude app; a run late in the hour still counts, one file per hour; a run after 15:15
+  forecasts nothing). Grading after 15:20 IST.
 - Shares: NIFTYBEES, BANKBEES (market); RELIANCE, HDFCBANK, ICICIBANK, INFY, TCS, SBIN, ITC, LT, BHARTIARTL,
   SUNPHARMA (panel); the first five shares of the latest Under list (data/under100/today.json). Holdings are left
   out (forward/ is committed to git).
@@ -549,6 +550,12 @@ evidence on the IPO cards; never "apply" or "skip".
   their price at the same slot; same_morning = the same over past sessions whose morning (price at the slot vs the
   09:15 open) went the same way as today's, shrunk toward 50% by 10 sessions. Ranges: 25-75% and 5-95% of the past
   sessions' slot-to-15:15 moves, applied to the price now.
+- Profit check (Utkarsh: "see your suggested stocks made profit or not for that day"): each forecast also gives
+  the chance that whole shares for Rs 5,000 (at least one share) bought at the forecast price and sold at 15:15 make
+  money after Upstox's intraday charges (ndt/costs.round_trip; slippage NOT included), from the same past moves,
+  and the price needed to cover the charges. Graded: did that paper buy make money (rupees after charges)? The
+  day's FIRST sealed run is reported as "bought at the open" by group (Under list, large companies, market ETFs);
+  the profit chances get a reliability table (said vs happened). Measurement only, no pass mark.
 - Sealing: each file in forward/<date>/<HHMM>.json carries a sha256 of its content and is committed and pushed at
   once (git timestamps prove it came before the close); grade refuses edited files.
 - Scores: Brier per model; skill = the coin's Brier minus the model's, averaged per day; t over days (forecasts
@@ -557,6 +564,9 @@ evidence on the IPO cards; never "apply" or "skip".
 - Review at 20 graded trading days (not earlier): a model "beats the coin" only with t >= 2.0 over days AND a positive
   gain in both the first and the second half of the days. Ranges are "honest" if the 90% range holds 85-95% and the
   50% range 40-60%. Expected from EXP-2 (no direction skill at 15-60 minutes): "no edge"; that is a valid result.
+- Amendment (2026-10-26 06:45 IST, BEFORE any live forecast was sealed; tools/live.py VERSION 2, the code at the
+  amendment commit): the 09:20 open run and the profit check were added at Utkarsh's request. The three models,
+  the shares, the 15:15 target, the scores and the review rule are unchanged.
 - Decision: measurement only. Forecasts are shown on the Today tab and in LEARNING.md as tested numbers, never as
   tips; no trading rule, size or order follows from them. A model that passes is proposed for display (with its
   record), never adopted automatically.
