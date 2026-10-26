@@ -15,3 +15,4 @@ One line per scheduled run, from any runner (GitHub Actions, the Mac, the master
 - 2026-10-26 14:52 IST | github-actions | open | already sealed this hour: forward/2026-10-26/1420.json; no open holdings in cloud/holdings.json
 - 2026-10-26 15:20 IST | github-actions | close | graded 1 day(s): 2026-10-26 85 forecasts
 - 2026-10-26 15:50 IST | github-actions | close | graded 0 day(s): none due
+- 2026-10-26 17:07 IST | mac | live note | 2026-10-26: Sensex rose about 483 points (0.66%) and Nifty about 0.68% in a choppy session, ending a four-day losing streak; metal a

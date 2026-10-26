@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-10-26 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-10-26 17:07 IST.
 
 ## How any agent continues this
 
@@ -81,6 +81,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 10:03 Rs 258.63 -> Rs 259.40 at 15:15 (said 47% up); at 11:40 Rs 257.62 -> Rs 259.40 at 15:15 (said 44% up); at 12:20 Rs 258.02 -> Rs 259.40 at 15:15 (said 47% up); at 13:20 Rs 258.67 -> Rs 259.40 at 15:15 (said 61% up); at 14:20 Rs 259.17 -> Rs 259.40 at 15:15 (said 59% up).
 - Under-list shares bought at the 10:03 run and sold at 15:15: 1 of 5 made money after charges, net -Rs 683.43 (MUFIN -Rs 29.64; SBC -Rs 4.92; SOUTHBANK -Rs 26.64; DHANBANK -Rs 646.84; CCAVENUE +Rs 24.61).
 - Outside the 90% range: DHANBANK from Rs 34.71 at 13:20 to Rs 31.17 (90% range Rs 34.45-Rs 35.30); DHANBANK from Rs 33.62 at 14:20 to Rs 31.17 (90% range Rs 33.35-Rs 34.15); DHANBANK from Rs 34.74 at 11:40 to Rs 31.17 (90% range Rs 34.30-Rs 35.80).
+- Market reason (noted 2026-10-26 17:07): Sensex rose about 483 points (0.66%) and Nifty about 0.68% in a choppy session, ending a four-day losing streak; metal and pharma shares led, while high crude prices and geopolitical worries kept gains measured. (source: https://www.business-standard.com/markets/news/stock-market-live-october-26-nse-bse-sensex-today-nifty50-gift-nifty-brent-crude-oil-prices-eaa-india-ipo-126102600053_1.html)
 
 ---
 
