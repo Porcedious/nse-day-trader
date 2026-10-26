@@ -1236,3 +1236,15 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   create it for 11:00 UTC weekdays and switch the Mac task off. Dashboard: pulls the cloud's work at start, "Sync
   with cloud" button (tools/cloud.py pull: Under lists into data/ and the journal, cloud/hourly.json, latest forecast).
 - 2026-10-26 (market reason, Mac): EXP-18 day 1 of 20; Brier coin 0.2500 / same time of day 0.2844 / same kind of morning 0.2554; inside the 90% range 68.2%; open-run Under-list buys 1 of 5 made money after charges (net -Rs 683.43); market: Sensex +0.66%, Nifty +0.68% in choppy trade, ending a four-day fall; metals and pharma led, crude and geopolitics capped gains (Business Standard).
+- 2026-10-26 21:45 IST: UPSTOX TOKEN LIVE on the Mac (Utkarsh saved his Analytics Token, valid to 24/10/2027, in
+  secrets/upstox.json himself, with a clipboard command that never shows it; never committed). tools/setup.py: every
+  check OK, Upstox LTP RELIANCE 1201.8. Section 5 item 7 done, every Upstox path tested live: full quotes (data keyed
+  "NSE_EQ:RELIANCE", mapped back by instrument_token; circuit limits present), LTP (cp = previous close), intraday 5m
+  (75 bars 09:15-15:25, sorted), historical 5m (a week, holidays absent) and daily, news (dict per instrument key;
+  heading, summary, published_time in ms, article_link: matches tools/news.py), IPOs (open 5, upcoming 25; issue_type
+  "regular"/"sme"), fundamentals (income_statement, full_statement). Fixes: ndt/net.py tries IPv4 first (this
+  network's IPv6 does not route: Upstox and Yahoo over IPv6 timed out, IPv4 answered in 0.13 s; Python waited 30 s
+  an address, so setup.py hung); tools/ipo.py from_upstox() keeps Upstox's bidding dates and price band (SME issues
+  had none) and the list says "dates not announced" when Upstox has none. Static IP not needed (holdings come from
+  the report import); no Algo Trading app (orders stay manual). The GitHub cloud jobs keep using Yahoo (the token
+  stays on the Mac; EXP-18 is frozen on Yahoo anyway). Test added: tests/test_ipo.py FromUpstox.

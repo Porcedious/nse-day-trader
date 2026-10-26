@@ -262,16 +262,36 @@ def listings(status, days):
         for st in ("open", "upcoming"):
             try:
                 for x in upstox.ipos(st):
-                    sym = str(x.get("symbol") or x.get("trading_symbol") or "").upper()
-                    if sym and sym not in issues:
-                        issues[sym] = {"symbol": sym, "name": x.get("name"), "status": st,
-                                       "type": "sme" if "sme" in str(x.get("issue_type") or "").lower() else "mainboard",
-                                       "upstox_id": x.get("id"), "source": "Upstox IPO API"}
+                    it = from_upstox(x, st)
+                    if it and it["symbol"] not in issues:
+                        issues[it["symbol"]] = it
             except NDTError as e:
                 errors.append("Upstox IPOs: %s" % e)
     else:
         errors.append("SME open/upcoming issues need the Upstox token (NSE's SME endpoints return the mainboard list)")
     return list(issues.values()), errors
+
+
+def from_upstox(x, status):
+    """One Upstox IPO API row -> an issue: name, SME or mainboard, bidding dates and price band (fields checked against
+    the live API on 2026-10-26: bidding_start_date / bidding_end_date as YYYY-MM-DD, minimum_price / maximum_price in
+    rupees, issue_type "regular" or "sme"). None when Upstox has not given it a symbol yet."""
+    sym = str(x.get("symbol") or x.get("trading_symbol") or "").upper()
+    if not sym or sym == "NONE":
+        return None
+
+    def day(k):
+        try:
+            return datetime.date.fromisoformat(str(x.get(k))[:10]).isoformat()
+        except ValueError:
+            return None
+
+    it = {"symbol": sym, "name": x.get("name"), "status": status,
+          "type": "sme" if "sme" in str(x.get("issue_type") or "").lower() else "mainboard",
+          "open": day("bidding_start_date"), "close": day("bidding_end_date"),
+          "price_low": _num(x.get("minimum_price")), "price_high": _num(x.get("maximum_price")),
+          "upstox_id": x.get("id"), "source": "Upstox IPO API"}
+    return {k: v for k, v in it.items() if v is not None}
 
 
 def subscription(sym):
@@ -309,8 +329,9 @@ def cmd_list(a):
     print("IPOs at %s IST (NSE; subscription = consolidated NSE+BSE):" % now.strftime("%Y-%m-%d %H:%M"))
     for it in issues:
         sub = it.get("subscription") or {}
-        print("  %-9s %-11s %-9s %s to %s  Rs %s-%s%s%s" % (
-            it["status"].upper(), it["symbol"], it["type"], it.get("open"), it.get("close"),
+        when = "%s to %s" % (it["open"], it["close"]) if it.get("open") and it.get("close") else "dates not announced"
+        print("  %-9s %-11s %-9s %-24s  Rs %s-%s%s%s" % (
+            it["status"].upper(), it["symbol"], it["type"], when,
             _p(it.get("price_low")), _p(it.get("price_high")),
             ("  subscribed %.2fx (retail %s, NSE %s)" % (sub["total"], _x(sub.get("retail")), sub.get("update_time")))
             if sub.get("total") else "", ("  listed %s" % it["listing_date"]) if it.get("listing_date") else ""))

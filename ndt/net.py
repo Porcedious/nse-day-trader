@@ -11,6 +11,7 @@ import gzip
 import http.cookiejar
 import json
 import os
+import socket
 import ssl
 import time
 import urllib.error
@@ -23,6 +24,17 @@ from .util import NDTError
 UA = "nse-day-trader/1.0 (personal research tool)"
 YAHOO_UA = "Mozilla/5.0 (compatible; nse-day-trader/1.0)"
 TIMEOUT = 30
+
+
+def ipv4_first(infos):
+    """getaddrinfo results with IPv4 addresses first. Some Indian mobile and home connections hand out IPv6
+    addresses that do not route (2026-10-26: Upstox and Yahoo over IPv6 timed out, IPv4 answered in 0.13 s), and
+    Python tries each address in order with the full timeout. Every host these tools use has an IPv4 address."""
+    return sorted(infos, key=lambda r: r[0] != socket.AF_INET)
+
+
+_getaddrinfo = socket.getaddrinfo
+socket.getaddrinfo = lambda *a, **k: ipv4_first(_getaddrinfo(*a, **k))
 
 _ctx = None
 _last = {}          # host -> time of the last request, for pacing

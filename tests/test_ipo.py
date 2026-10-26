@@ -75,6 +75,19 @@ class Parse(unittest.TestCase):
         self.assertEqual((s["offer_structure"]["page"], s["financials"]["page"]), (72, 74))
 
 
+class FromUpstox(unittest.TestCase):
+    def test_row_fields(self):            # a row as the live Upstox IPO API sent it on 2026-10-26
+        row = {"name": "Wiscon IPO", "symbol": "WISCON", "issue_type": "sme", "status": "open", "id": "x1",
+               "bidding_start_date": "2026-10-27", "bidding_end_date": "2026-10-29", "minimum_price": 194.0,
+               "maximum_price": 204.0, "issue_size": 110.0, "total_subscription": "0.0"}
+        it = IP.from_upstox(row, "open")
+        self.assertEqual((it["symbol"], it["type"], it["open"], it["close"], it["price_low"], it["price_high"]),
+                         ("WISCON", "sme", "2026-10-27", "2026-10-29", 194.0, 204.0))
+        self.assertEqual(IP.from_upstox(dict(row, issue_type="regular"), "open")["type"], "mainboard")
+        self.assertIsNone(IP.from_upstox(dict(row, symbol=None), "upcoming"))     # no symbol given yet
+        self.assertNotIn("open", IP.from_upstox(dict(row, bidding_start_date=""), "open"))
+
+
 class Apply(unittest.TestCase):
     def setUp(self):
         import contextlib
