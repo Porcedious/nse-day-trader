@@ -531,3 +531,32 @@ issues with 25x+ QIB bids listed above the issue price, median +29%), but says n
 the first day, hot and cold IPOs alike beat NIFTY in under half of years. The QIB figure is only final on the last
 bidding day, and hot issues are heavily oversubscribed, so retail allotment is a lottery. Decision as registered:
 evidence on the IPO cards; never "apply" or "skip".
+
+## EXP-18 Live forecasts every market hour, graded at the close (forward test)  [registered 2026-10-26 06:35 IST]
+- Question (Utkarsh, 2026-10-26: "do the analysis over live stock market, make predictions and learn from them"): on
+  NEW live days, do simple history-based forecasts of the rest of the session beat a coin, and are their ranges honest?
+- Code: tools/live.py at the commit of this registration (VERSION 1). Frozen until the review; any change to the
+  models, shares, target or thresholds is a new experiment.
+- When: each market hour 10:00-15:00 IST on regular sessions (scheduled in the Claude app; a run late in the hour
+  still counts, one file per hour; a run after 15:15 forecasts nothing). Grading after 15:20 IST.
+- Shares: NIFTYBEES, BANKBEES (market); RELIANCE, HDFCBANK, ICICIBANK, INFY, TCS, SBIN, ITC, LT, BHARTIARTL,
+  SUNPHARMA (panel); the first five shares of the latest Under list (data/under100/today.json). Holdings are left
+  out (forward/ is committed to git).
+- Data: Yahoo 5-minute bars (range 60d), used only once CLOSED by the run time (and by Yahoo's own data time); the
+  same source grades. Target: the price at 15:15 IST (close of the 15:10 bar, Yahoo's last real bar), y = 1 when it
+  is ABOVE the price at forecast time.
+- Models (fixed): coin 50%; history = share of the last 60 sessions (at least 20 usable) whose 15:15 price was above
+  their price at the same slot; same_morning = the same over past sessions whose morning (price at the slot vs the
+  09:15 open) went the same way as today's, shrunk toward 50% by 10 sessions. Ranges: 25-75% and 5-95% of the past
+  sessions' slot-to-15:15 moves, applied to the price now.
+- Sealing: each file in forward/<date>/<HHMM>.json carries a sha256 of its content and is committed and pushed at
+  once (git timestamps prove it came before the close); grade refuses edited files.
+- Scores: Brier per model; skill = the coin's Brier minus the model's, averaged per day; t over days (forecasts
+  within a day are not independent); call hit rates (up at >= 55%, down at <= 45%); share of 15:15 prices inside the
+  50% and 90% ranges; by hour, by group, and a reliability table.
+- Review at 20 graded trading days (not earlier): a model "beats the coin" only with t >= 2.0 over days AND a positive
+  gain in both the first and the second half of the days. Ranges are "honest" if the 90% range holds 85-95% and the
+  50% range 40-60%. Expected from EXP-2 (no direction skill at 15-60 minutes): "no edge"; that is a valid result.
+- Decision: measurement only. Forecasts are shown on the Today tab and in LEARNING.md as tested numbers, never as
+  tips; no trading rule, size or order follows from them. A model that passes is proposed for display (with its
+  record), never adopted automatically.

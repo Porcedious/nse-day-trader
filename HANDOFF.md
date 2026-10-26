@@ -1169,3 +1169,11 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   firmer rupee; 2 headlines). 13 Mar -2.06%: no report dated that day found, marked as such with only the week's
   context. tools/drops.py themes() accepts a web entry's named themes; the Market tab shows an entry's note.
   Result: 52 of 52 days have an entry, 49 with headlines as proof (13 Mar and two GDELT days with 0 articles have none).
+- 2026-10-26 06:35 IST: EXP-18 live forecast-and-learn loop (Utkarsh: "make predictions [on the live market] and learn
+  from them ... learning saved so other agents can keep on learning"). tools/live.py: predict (each market hour,
+  sealed sha256 file forward/<date>/<HHMM>.json, --commit commits + pushes it), grade (after 15:20, every sealed day
+  not graded, up to 55 days back), learn (forward/learning.json + LEARNING.md: scoreboard, by hour/group, reliability,
+  day log), note (the day's market reason with a source). forward/ and LEARNING.md ARE committed (no holdings in
+  them); data/live/latest.json feeds a new "Live forecasts" card on the Today tab. Registered in EXPERIMENTS.md
+  before the first live run; tests/test_live.py (9 tests). Replay check on 23 Oct 11:00 (real Yahoo data, not
+  part of the test): 17 forecasts, 88% inside the 90% range, both models worse than the coin that day.

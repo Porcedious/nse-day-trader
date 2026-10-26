@@ -158,15 +158,29 @@ function hourlyCard(h) {
   return `<div class="card start"><h2>Your plan for this hour <span class="muted small">checked ${esc(h.checked_at)} IST</span></h2>
     <p style="font-size:15px"><b>${esc(h.headline)}</b></p>
     <ul class="plain">${h.items.map(x => `<li class="${x.priority === 1 ? "neg" : ""}">${icon[x.priority] || ""}<b>${esc(x.symbol)}: ${esc(x.action)}.</b> ${esc(x.why)} <span class="muted small">(${esc(x.source)})</span></li>`).join("")}</ul>
-    <p class="small muted">Prices: ${esc(h.prices_source)}. ${esc(h.note)} Runs every hour on market days when scheduled from your master account (python3 tools/hourly.py).</p>
+    <p class="small muted">Prices: ${esc(h.prices_source)}. ${esc(h.note)} Runs every market hour (10:00 to 15:00 IST) from the schedule in the Claude app, while the app is open (python3 tools/hourly.py).</p>
     ${runs}</div>`;
 }
+function liveCard(lv) {
+  const f = lv && lv.forecast, s = lv && lv.learning;
+  const intro = `<p class="small">Each market hour the system writes down, and locks, where it expects each share to be at 15:15; after the close it checks itself and keeps score in LEARNING.md, so any agent can carry on. These are <b>not tips</b>: earlier tests found no reliable short-term direction skill, and this live test (EXP-18) checks that again on new days.</p>`;
+  if (!f) return `<div class="card"><h2>Live forecasts (test EXP-18)</h2>${intro}<p class="muted">No forecast yet: the first one is sealed at 10:00 IST on a market day.</p></div>`;
+  const m = s && s.models, lean = p => p >= 0.55 ? "leans up" : p <= 0.45 ? "leans down" : "no lean";
+  const score = !s || !s.forecasts ? "No graded day yet (grading runs at 15:45 IST)." :
+    `${s.days} of ${s.review_at_days} test days graded (${s.forecasts} forecasts). Score (lower is better; 0.25 = a coin): same time of day ${num(m.history.brier, 4)}, same kind of morning ${num(m.same_morning.brier, 4)}. Landed inside the 90% range: ${num(100 * s.bands.in90, 0)}% (should be about 90%). Verdict: ${esc(m.history.verdict)}.`;
+  return `<div class="card"><h2>Live forecasts (test EXP-18) <span class="muted small">sealed ${esc(f.made_ist)} IST</span></h2>${intro}
+    ${table([["Share", p => `<b>${esc(p.symbol)}</b> <span class="muted small">${esc(p.group)}</span>`], ["Now", p => num(p.price), "n"],
+      ["Since 09:15", p => pct(100 * p.move_so_far), "n"], ["Chance above now at 15:15", p => `${num(100 * p.p.history, 0)}% <span class="muted small">${lean(p.p.history)}</span>`, "n"],
+      ["Likely at 15:15", p => `${num(p.band50[0])} to ${num(p.band50[1])}`, "n"], ["90% range", p => `${num(p.band90[0])} to ${num(p.band90[1])}`, "n"]], f.predictions, "None.")}
+    <p class="small"><b>What it has learned so far:</b> ${score}</p>
+    <p class="small muted">Prices: Yahoo 5-minute bars (free, can lag). Not advice; nothing here places an order.</p></div>`;
+}
 V.today = async () => {
-  const [st, rv, tr, hh] = await Promise.all([get("/api/status"), get("/api/reviews"), get("/api/journal/trades"), get("/api/hourly")]);
+  const [st, rv, tr, hh, lv] = await Promise.all([get("/api/status"), get("/api/reviews"), get("/api/journal/trades"), get("/api/hourly"), get("/api/live")]);
   const j = st.journal || {}, open = (tr || []).filter(t => t.status === "open");
   const files = Object.entries(st.files || {}).map(([k, v]) => ({k, v}));
   const op = rv.open, cl = rv.close;
-  return hourlyCard(hh) + `<div class="grid">
+  return hourlyCard(hh) + liveCard(lv) + `<div class="grid">
    <div class="card"><h2>Market</h2><p>${esc(st.market && st.market.reason)} · IST ${esc(st.now_ist)}</p>
      ${st.market && st.market.next_open ? `<p class="muted">Next open ${esc(st.market.next_open)} IST</p>` : ""}
      <p class="small muted">Data: ${st.upstox_token ? "Upstox (live)" : "Yahoo (free, delayed) + NSE"} · ${st.paper ? "PAPER trading" : "LIVE trading"}</p></div>
