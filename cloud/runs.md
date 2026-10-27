@@ -29,3 +29,4 @@ One line per scheduled run, from any runner (GitHub Actions, the Mac, the master
 - 2026-10-27 12:20 IST | github-actions | hourly | sealed forward/2026-10-27/1220.json: 17 forecasts (sha256 57f8cf4d35ceaf35); no open holdings in cloud/holdings.json
 - 2026-10-27 13:20 IST | github-actions | hourly | sealed forward/2026-10-27/1320.json: 17 forecasts (sha256 926d10751fa5fab9); no open holdings in cloud/holdings.json
 - 2026-10-27 14:20 IST | github-actions | hourly | sealed forward/2026-10-27/1420.json: 17 forecasts (sha256 2b26bf05999b5c5f); no open holdings in cloud/holdings.json
+- 2026-10-27 14:51 IST | github-actions | open | already sealed this hour: forward/2026-10-27/1420.json; no open holdings in cloud/holdings.json
