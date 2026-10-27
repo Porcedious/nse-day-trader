@@ -1,26 +1,26 @@
 # Latest status
 
-Updated 2026-10-27 12:20 IST by github-actions (hourly run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-10-27 13:20 IST by github-actions (hourly run). Measurements and rule checks under test, not tips; nothing here places an order.
 
-## Forecasts sealed at 12:20 IST (for the price at 15:15)
+## Forecasts sealed at 13:20 IST (for the price at 15:15)
 
-- **NIFTYBEES** Rs 259.66 (+0.1% since 09:15): 47% chance above now at 15:15, likely Rs 259.35 to Rs 260.15; Rs 5,000 bought now makes money after charges in 15% of past days (needs Rs 260.41).
-- **BANKBEES** Rs 562.20 (-0.1% since 09:15): 39% chance above now at 15:15, likely Rs 561.35 to Rs 562.80; Rs 5,000 bought now makes money after charges in 12% of past days (needs Rs 563.75).
-- **RELIANCE** Rs 1,193.20 (-0.2% since 09:15): 42% chance above now at 15:15, likely Rs 1,189.40 to Rs 1,197.00; Rs 5,000 bought now makes money after charges in 27% of past days (needs Rs 1,196.45).
-- **HDFCBANK** Rs 684.75 (-0.7% since 09:15): 46% chance above now at 15:15, likely Rs 682.70 to Rs 685.90; Rs 5,000 bought now makes money after charges in 22% of past days (needs Rs 686.65).
-- **ICICIBANK** Rs 1,386.70 (-0.9% since 09:15): 49% chance above now at 15:15, likely Rs 1,383.80 to Rs 1,390.25; Rs 5,000 bought now makes money after charges in 24% of past days (needs Rs 1,390.50).
-- **INFY** Rs 1,160.20 (+0.7% since 09:15): 51% chance above now at 15:15, likely Rs 1,156.05 to Rs 1,164.30; Rs 5,000 bought now makes money after charges in 32% of past days (needs Rs 1,163.40).
-- **TCS** Rs 2,498.50 (-0.7% since 09:15): 46% chance above now at 15:15, likely Rs 2,486.45 to Rs 2,507.45; Rs 5,000 bought now makes money after charges in 37% of past days (needs Rs 2,505.30).
-- **SBIN** Rs 955.75 (-0.2% since 09:15): 46% chance above now at 15:15, likely Rs 952.60 to Rs 958.50; Rs 5,000 bought now makes money after charges in 27% of past days (needs Rs 958.35).
-- **ITC** Rs 257.65 (-0.8% since 09:15): 44% chance above now at 15:15, likely Rs 256.55 to Rs 258.35; Rs 5,000 bought now makes money after charges in 25% of past days (needs Rs 258.40).
-- **LT** Rs 3,690.80 (+0.3% since 09:15): 47% chance above now at 15:15, likely Rs 3,675.85 to Rs 3,702.80; Rs 5,000 bought now makes money after charges in 31% of past days (needs Rs 3,700.85).
-- **BHARTIARTL** Rs 1,964.10 (+2.6% since 09:15): 41% chance above now at 15:15, likely Rs 1,955.15 to Rs 1,968.55; Rs 5,000 bought now makes money after charges in 22% of past days (needs Rs 1,969.45).
-- **SUNPHARMA** Rs 1,757.30 (+0.7% since 09:15): 46% chance above now at 15:15, likely Rs 1,751.50 to Rs 1,763.45; Rs 5,000 bought now makes money after charges in 32% of past days (needs Rs 1,762.10).
-- **MUFIN** Rs 129.01 (-0.1% since 09:15): 31% chance above now at 15:15, likely Rs 127.85 to Rs 129.15; Rs 5,000 bought now makes money after charges in 15% of past days (needs Rs 129.41).
-- **SBC** Rs 65.94 (+3.5% since 09:15): 53% chance above now at 15:15, likely Rs 65.65 to Rs 66.30; Rs 5,000 bought now makes money after charges in 34% of past days (needs Rs 66.14).
-- **SOUTHBANK** Rs 53.90 (+2.1% since 09:15): 53% chance above now at 15:15, likely Rs 53.60 to Rs 54.20; Rs 5,000 bought now makes money after charges in 37% of past days (needs Rs 54.05).
-- **DHANBANK** Rs 31.21 (-0.6% since 09:15): 54% chance above now at 15:15, likely Rs 31.05 to Rs 31.45; Rs 5,000 bought now makes money after charges in 44% of past days (needs Rs 31.31).
-- **CCAVENUE** Rs 121.65 (+2.1% since 09:15): 40% chance above now at 15:15, likely Rs 120.70 to Rs 122.10; Rs 5,000 bought now makes money after charges in 27% of past days (needs Rs 122.00).
+- **NIFTYBEES** Rs 259.11 (-0.1% since 09:15): 61% chance above now at 15:15, likely Rs 258.90 to Rs 259.50; Rs 5,000 bought now makes money after charges in 12% of past days (needs Rs 259.86).
+- **BANKBEES** Rs 561.00 (-0.3% since 09:15): 56% chance above now at 15:15, likely Rs 560.10 to Rs 561.70; Rs 5,000 bought now makes money after charges in 10% of past days (needs Rs 562.55).
+- **RELIANCE** Rs 1,190.90 (-0.4% since 09:15): 44% chance above now at 15:15, likely Rs 1,187.70 to Rs 1,193.30; Rs 5,000 bought now makes money after charges in 22% of past days (needs Rs 1,194.15).
+- **HDFCBANK** Rs 682.00 (-1.1% since 09:15): 47% chance above now at 15:15, likely Rs 680.60 to Rs 683.00; Rs 5,000 bought now makes money after charges in 20% of past days (needs Rs 683.90).
+- **ICICIBANK** Rs 1,382.70 (-1.2% since 09:15): 58% chance above now at 15:15, likely Rs 1,380.10 to Rs 1,386.45; Rs 5,000 bought now makes money after charges in 25% of past days (needs Rs 1,386.50).
+- **INFY** Rs 1,160.40 (+0.7% since 09:15): 54% chance above now at 15:15, likely Rs 1,158.15 to Rs 1,164.90; Rs 5,000 bought now makes money after charges in 32% of past days (needs Rs 1,163.60).
+- **TCS** Rs 2,491.80 (-1.0% since 09:15): 49% chance above now at 15:15, likely Rs 2,481.20 to Rs 2,499.20; Rs 5,000 bought now makes money after charges in 29% of past days (needs Rs 2,498.60).
+- **SBIN** Rs 951.35 (-0.7% since 09:15): 47% chance above now at 15:15, likely Rs 949.10 to Rs 953.50; Rs 5,000 bought now makes money after charges in 24% of past days (needs Rs 953.95).
+- **ITC** Rs 257.20 (-1.0% since 09:15): 42% chance above now at 15:15, likely Rs 256.45 to Rs 257.80; Rs 5,000 bought now makes money after charges in 24% of past days (needs Rs 257.90).
+- **LT** Rs 3,677.70 (-0.0% since 09:15): 51% chance above now at 15:15, likely Rs 3,668.80 to Rs 3,690.50; Rs 5,000 bought now makes money after charges in 32% of past days (needs Rs 3,687.75).
+- **BHARTIARTL** Rs 1,964.50 (+2.6% since 09:15): 39% chance above now at 15:15, likely Rs 1,957.45 to Rs 1,966.35; Rs 5,000 bought now makes money after charges in 19% of past days (needs Rs 1,969.85).
+- **SUNPHARMA** Rs 1,762.00 (+1.0% since 09:15): 46% chance above now at 15:15, likely Rs 1,757.00 to Rs 1,767.60; Rs 5,000 bought now makes money after charges in 29% of past days (needs Rs 1,766.80).
+- **MUFIN** Rs 128.60 (-0.4% since 09:15): 29% chance above now at 15:15, likely Rs 127.75 to Rs 128.65; Rs 5,000 bought now makes money after charges in 17% of past days (needs Rs 128.95).
+- **SBC** Rs 66.28 (+4.1% since 09:15): 39% chance above now at 15:15, likely Rs 66.05 to Rs 66.50; Rs 5,000 bought now makes money after charges in 27% of past days (needs Rs 66.48).
+- **SOUTHBANK** Rs 54.14 (+2.5% since 09:15): 54% chance above now at 15:15, likely Rs 53.95 to Rs 54.40; Rs 5,000 bought now makes money after charges in 36% of past days (needs Rs 54.29).
+- **DHANBANK** Rs 30.89 (-1.6% since 09:15): 51% chance above now at 15:15, likely Rs 30.80 to Rs 31.10; Rs 5,000 bought now makes money after charges in 44% of past days (needs Rs 30.99).
+- **CCAVENUE** Rs 120.68 (+1.3% since 09:15): 35% chance above now at 15:15, likely Rs 120.00 to Rs 120.90; Rs 5,000 bought now makes money after charges in 20% of past days (needs Rs 121.03).
 
 ## What the forecasts have learned
 
