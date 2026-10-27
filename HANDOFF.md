@@ -1248,3 +1248,13 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   had none) and the list says "dates not announced" when Upstox has none. Static IP not needed (holdings come from
   the report import); no Algo Trading app (orders stay manual). The GitHub cloud jobs keep using Yahoo (the token
   stays on the Mac; EXP-18 is frozen on Yahoo anyway). Test added: tests/test_ipo.py FromUpstox.
+- 2026-10-27 13:00 IST: TRIGGER = CRON-JOB.ORG. Utkarsh set up cron-job.org on 2026-10-26 (after GitHub skipped the
+  09:20 and 10:00 IST runs) to start the workflows through GitHub's API: `live` at :20 past each hour 09:20-15:20
+  IST and 15:50, `evening` at 20:00 IST (first call 12:20 IST on 26 Oct; read back from the workflow_dispatch run
+  history). GitHub's own crons (incl. the back-up crons added in 4d750c3) stay as a slow backup: their runs arrived
+  22:19-02:06 IST on 26/27 Oct and changed nothing. Forecast slots are therefore 09:20-14:20 (one per hour; the 15:00
+  slot is lost because 15:20 is past the 15:15 target), which EXP-18's "a run late in the hour still counts" covers.
+  The cron-job.org token is Utkarsh's; it never enters the repo. SCHEDULES.md has a section on it. Day 1 of EXP-18
+  (26 Oct, 85 forecasts): Brier coin 0.250 / same time of day 0.284 / same kind of morning 0.255; 68% inside the 90%
+  range (scale needed 1.63); "down" calls right 12 of 37 on an up day; DHANBANK -12.7% after results filed 14:02
+  (no results warning existed); open-run Under-list buys 1 of 5 made money, net -Rs 683.

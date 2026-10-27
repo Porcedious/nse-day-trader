@@ -5,6 +5,8 @@ and "save all the data so that I can even run these schedulers with the master a
 
 ## The daily cycle (Monday to Friday, NSE holidays skip themselves)
 
+Times below are the GitHub schedule as written; the runs actually start from cron-job.org (next section).
+
 | IST | Job | Main runner | Command every runner uses |
 |---|---|---|---|
 | 09:20 | First forecasts of the day (EXP-18) and holdings check | GitHub Actions `live` (cron `50 3 * * 1-5` UTC) | `python3 tools/cloud.py run open` |
@@ -13,8 +15,28 @@ and "save all the data so that I can even run these schedulers with the master a
 | about 16:30 | The day's market reason with a dated source | Claude cloud routine (prompt: `schedules/claude-cloud-reason.md`) | `python3 tools/live.py note ... --commit` |
 | 20:00 | Sync NSE end-of-day files, rebuild the Under Rs 150 list | GitHub Actions `evening` (`30 14 * * 1-5`) | `python3 tools/cloud.py run evening` |
 
-GitHub can start a scheduled run 5-20 minutes late when it is busy, and rarely skips one. The tools handle it: one
-forecast file per hour, nothing is forecast after 15:15, and grading catches up on any missed day (up to 55 days).
+## The trigger: cron-job.org (since 2026-10-26)
+
+GitHub's own schedule proved unreliable for this repository: on 2026-10-26 it skipped the 09:20 and 10:00 IST runs,
+and its scheduled runs then arrived 6-7 hours late (22:19 to 02:06 IST). Utkarsh set up an account on cron-job.org
+(a free web cron service, works with every laptop off) that starts the workflows through GitHub's API
+(workflow_dispatch) at these IST times, Monday to Friday:
+
+| IST | Workflow | What it does there (`job: auto` picks by the clock) |
+|---|---|---|
+| 09:20, 10:20, 11:20, 12:20, 13:20, 14:20 | `live` | forecasts and the holdings check (one sealed file per hour) |
+| 15:20 and 15:50 | `live` | grade the day (the second is a backup; it finds nothing new) |
+| 20:00 | `evening` | NSE sync and the Under list |
+
+So the day's forecasts are at :20 past each hour, 09:20 to 14:20 (15:20 is past the 15:15 target, so it grades
+instead). GitHub's own crons stay in the workflows as a slow backup: a late run finds the hour sealed, the day
+graded or the list built, and changes nothing. The cron-job.org jobs hold a GitHub token Utkarsh made; it should be a
+fine-grained token for this repository only, with only "Actions: read and write", and an expiry date. It is never
+stored in the repo or shown to an agent. If the runs stop (cloud/runs.md has no line for a slot), check the
+cron-job.org dashboard first (failed calls, an expired token), then GitHub > Actions.
+
+The tools handle late or missing runs: one forecast file per hour, nothing is forecast after 15:15, and grading
+catches up on any missed day (up to 55 days).
 
 ## Where the results are (read them on the phone in the GitHub app)
 
