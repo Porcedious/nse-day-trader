@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-10-28 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-10-28 16:38 IST.
 
 ## How any agent continues this
 
@@ -84,6 +84,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 257.66 -> Rs 259.45 at 15:15 (said 47% up); at 10:20 Rs 257.06 -> Rs 259.45 at 15:15 (said 46% up); at 11:20 Rs 258.22 -> Rs 259.45 at 15:15 (said 46% up); at 12:20 Rs 258.64 -> Rs 259.45 at 15:15 (said 46% up); at 13:20 Rs 259.20 -> Rs 259.45 at 15:15 (said 63% up); at 14:20 Rs 259.45 -> Rs 259.45 at 15:15 (said 61% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 4 of 5 made money after charges, net Rs 219.63 (SBC -Rs 86.18; DHANBANK +Rs 65.35; CANHLIFE +Rs 43.87; IDFCFIRSTB +Rs 69.18; BLSE +Rs 127.41).
 - Outside the 90% range: SUNPHARMA from Rs 1,737.10 at 10:20 to Rs 1,762.00 (90% range Rs 1,716.60-Rs 1,748.25); NIFTYBEES from Rs 257.06 at 10:20 to Rs 259.45 (90% range Rs 255.25-Rs 258.25); BANKBEES from Rs 556.80 at 10:20 to Rs 561.71 (90% range Rs 553.05-Rs 559.30).
+- Market reason (noted 2026-10-28 16:38): Sensex fell about 353 points (0.48%) and Nifty 0.22% to 22,699 after a volatile day (Sensex down 995 intraday); IT fell over 3% on AI-disruption worries, with reports of possible new US strikes on Iran, higher crude and caution before the US Fed weighing. (source: https://www.business-standard.com/markets/news/stock-market-live-oct-28-nse-bse-sensex-today-nifty-gift-nifty-us-iran-tension-iran-strikes-brent-crude-ipos-jio-listing-jio-share-price-it-stocks-maruti-share-price-q1-result-today-share-market-today-126102800114_1.html)
 
 ### 2026-10-27 (Tuesday)
 

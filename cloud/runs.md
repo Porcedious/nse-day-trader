@@ -50,3 +50,4 @@ One line per scheduled run, from any runner (GitHub Actions, the Mac, the master
 - 2026-10-28 14:20 IST | github-actions | hourly | sealed forward/2026-10-28/1420.json: 17 forecasts (sha256 2cc4e8edd68f7728); no open holdings in cloud/holdings.json
 - 2026-10-28 15:20 IST | github-actions | close | graded 1 day(s): 2026-10-28 102 forecasts
 - 2026-10-28 15:50 IST | github-actions | close | graded 0 day(s): none due
+- 2026-10-28 16:38 IST | mac | live note | 2026-10-28: Sensex fell about 353 points (0.48%) and Nifty 0.22% to 22,699 after a volatile day (Sensex down 995 intraday); IT fell
