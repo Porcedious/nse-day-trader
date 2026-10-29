@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-10-29 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-10-29 20:15 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 259.54 -> Rs 262.04 at 15:15 (said 47% up); at 10:20 Rs 260.35 -> Rs 262.04 at 15:15 (said 46% up); at 11:20 Rs 260.90 -> Rs 262.04 at 15:15 (said 46% up); at 12:20 Rs 260.91 -> Rs 262.04 at 15:15 (said 47% up); at 13:20 Rs 260.81 -> Rs 262.04 at 15:15 (said 63% up); at 14:20 Rs 261.14 -> Rs 262.04 at 15:15 (said 59% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 3 of 5 made money after charges, net Rs 140.89 (SBC +Rs 51.72; DHANBANK +Rs 108.76; CANHLIFE +Rs 31.35; IDFCFIRSTB -Rs 10.80; GEOJITFSL -Rs 40.14).
 - Outside the 90% range: BANKBEES from Rs 564.70 at 13:20 to Rs 569.12 (90% range Rs 562.60-Rs 566.85); BANKBEES from Rs 561.47 at 09:20 to Rs 569.12 (90% range Rs 556.25-Rs 565.00); BANKBEES from Rs 564.37 at 11:20 to Rs 569.12 (90% range Rs 561.40-Rs 567.10).
+- Market reason (noted 2026-10-29 20:15): Sensex rose about 900 points (1.24%) to 74,151 and Nifty 1.05% to 22,937 after the US Fed held rates, hopes of a long-term capital gains tax cut grew, and foreign investors resumed buying. (source: https://www.kotakneo.com/news/market-news/sensex-nifty-50-close-higher-on-positive-developments/)
 
 ### 2026-10-28 (Wednesday)
 
