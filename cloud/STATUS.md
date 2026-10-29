@@ -1,19 +1,6 @@
 # Latest status
 
-Updated 2026-10-29 20:00 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
-
-## Under Rs 150 list for the next session (close of 2026-10-29; research on paper, not buys)
-
-1. **SBC** Rs 66.52: Closed at its highest price in a year today.
-2. **SOUTHBANK** Rs 56.57: Closed at its highest price in a year today.
-3. **CANHLIFE** Rs 124.54: Its price trend scores 1 out of 193 among the cheap shares checked today (steady rise, calmer swings).
-4. **BLSE** Rs 147.05: Its price trend scores 2 out of 193 among the cheap shares checked today (steady rise, calmer swings).
-5. **GEOJITFSL** Rs 67.14: Its price trend scores 3 out of 193 among the cheap shares checked today (steady rise, calmer swings).
-6. **IDFCFIRSTB** Rs 73.38: Its price trend scores 4 out of 193 among the cheap shares checked today (steady rise, calmer swings).
-7. **MUFIN** Rs 134.03: Its price trend scores 6 out of 193 among the cheap shares checked today (steady rise, calmer swings).
-8. **REDTAPE** Rs 105.21: Its price trend scores 7 out of 193 among the cheap shares checked today (steady rise, calmer swings).
-9. **PARADEEP** Rs 139.79: Its price trend scores 8 out of 193 among the cheap shares checked today (steady rise, calmer swings).
-10. **GATEWAY** Rs 43.84: Its price trend scores 9 out of 193 among the cheap shares checked today (steady rise, calmer swings).
+Updated 2026-10-29 22:26 IST by github-actions (close run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 ## What the forecasts have learned
 
