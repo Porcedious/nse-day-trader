@@ -35,6 +35,9 @@ class Runner(unittest.TestCase):
         import newsmood as NM
         self.saved_nm_out = NM.OUT
         NM.OUT = os.path.join(self.tmp, "newsmood-today.json")
+        import phonepage as PP
+        self.saved_page = PP.PAGE
+        PP.PAGE = os.path.join(self.tmp, "site-index.html")
         gitsync.RUNS = os.path.join(CL.CLOUD, "runs.md")
         L.OUT = os.path.join(self.tmp, "forward")
         L.NOTES = os.path.join(L.OUT, "notes.jsonl")
@@ -52,6 +55,8 @@ class Runner(unittest.TestCase):
         CL.MOOD, CL.TREND = self.saved_mood
         import newsmood as NM
         NM.OUT = self.saved_nm_out
+        import phonepage as PP
+        PP.PAGE = self.saved_page
         shutil.rmtree(self.tmp)
 
     def test_weekend_keeps_nothing(self):

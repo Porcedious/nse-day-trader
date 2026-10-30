@@ -347,6 +347,13 @@ def run(kind, now=None):
         raise NDTError("unknown job %r (premarket, open, hourly, close, evening, auto)" % kind)
     if pulled.startswith("pull failed"):
         notes.append(pulled)
+    try:
+        import phonepage
+        page = phonepage.build(now)                      # the Cloudflare phone page, only when its content changed
+        if page:
+            paths.append(page)
+    except Exception as e:
+        notes.append("phone page not rebuilt: %s" % str(e)[:120])
     paths.append(gitsync.log_run(kind, result, now))
     if os.path.exists(journal.HOLDINGS):
         paths.append(journal.HOLDINGS)                    # unchanged unless a step moved it (then it is shared)

@@ -4,8 +4,26 @@
     {
       "name": "dashboard",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["app/server.py", "--port", "8790"],
+      "runtimeArgs": [
+        "app/server.py",
+        "--port",
+        "8790"
+      ],
       "port": 8790
+    },
+    {
+      "name": "phonepage",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8799",
+        "--directory",
+        "site",
+        "--bind",
+        "127.0.0.1"
+      ],
+      "port": 8799
     }
   ]
 }

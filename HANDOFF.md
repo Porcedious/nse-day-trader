@@ -1320,3 +1320,13 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   check = the dated headline archive), cloud/trend.json written by the evening run after `conditions.py build`
   (25 s). STATUS.md and the daily reports open with the verdict. EXP-19 registered at bf75422 before any run;
   GDELT history download in progress (HTTP 429 pacing). tests/test_newsmood.py (7). First check: WAIT (trend OUT).
+- 2026-10-30 18:15 IST: PHONE PAGE ON CLOUDFLARE PAGES (Utkarsh: host a front end for free; he has a Cloudflare
+  account). tools/phonepage.py builds site/index.html (plain HTML, no scripts, phone-first, dark/light, noindex)
+  from committed files only: cloud/newsmood/latest.json, cloud/hourly.json + cloud/holdings.json, the latest
+  forward/ forecast + forward/learning.json, cloud/under100 and cloud/allprices today.json, cloud/events.json.
+  Every cloud run rebuilds it, writing only when content other than the time stamp changed (Cloudflare's free
+  plan allows 500 builds a month). functions/_middleware.js: HTTP Basic login against SITE_USER / SITE_PASSWORD
+  set in the Pages project; refuses everyone (503) while unset; tested with Node (none / wrong / garbage -> 401,
+  right -> 200). Cloudflare Pages settings: production branch master, no build command, output directory site,
+  root directory blank (so functions/ is found). The full dashboard stays on the Mac (uploads, run buttons, the
+  Upstox token). tests/test_phonepage.py (2).
