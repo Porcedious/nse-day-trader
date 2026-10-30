@@ -209,13 +209,14 @@ def load_series():
             continue
         if v:
             vix_by_day[d] = v[3]
+    fair = H.fair_opens(p)          # NIFTYBEES's recorded open is unreliable in recent years (EXP-14b)
     dates, o, c, vix = [], [], [], []
     for k in range(len(s)):
         d = p.dates[s.day[k]]
         if d < FIRST:
             continue
         dates.append(d.isoformat())
-        o.append(s.o[k])
+        o.append(fair.get(d, s.o[k]))
         c.append(s.c[k])
         vix.append(vix_by_day.get(d))
     return dates, o, c, vix
@@ -227,7 +228,8 @@ def cmd_run(a):
     res = evaluate(dates, o, c, sig)
     doc = {"registration": "EXP-14", "created_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
            "data": {"first": dates[0], "last": dates[-1], "sessions": len(dates)}, "dev_end": DEV_END,
-           "source": "NSE bhavcopy (NIFTYBEES adjusted), NSE index files (India VIX)", "patterns": res,
+           "source": "NSE bhavcopy (NIFTYBEES adjusted closes; opens from 2012-02-22 are fair opens from the NIFTY 50 "
+                     "index's overnight change, EXP-14b), NSE index files (India VIX)", "patterns": res,
            "latest": {p: (dates[ks[-1]] if ks else None) for p, ks in sig.items()}}
     write_json(OUT, doc)
     _print(doc)

@@ -1,0 +1,581 @@
+{
+ "registration": "EXP-11b / EXP-14b",
+ "run": "2026-10-30 21:32",
+ "trend_rule": {
+  "fair_sessions": 2715,
+  "recorded_open_vs_fair_mean": 0.006543425455632027,
+  "variants": {
+   "recorded": {
+    "index_trend": {
+     "2003": {
+      "cagr": 0.1329,
+      "max_dd": -0.2983,
+      "from": "2003-01-21",
+      "to": "2026-10-30",
+      "buys": 19,
+      "sells": 19
+     },
+     "2012": {
+      "cagr": 0.0816,
+      "max_dd": -0.1902,
+      "from": "2012-02-22",
+      "to": "2026-10-30",
+      "buys": 19,
+      "sells": 19
+     }
+    },
+    "nifty_hold": {
+     "2003": {
+      "cagr": 0.1434,
+      "max_dd": -0.597,
+      "from": "2003-01-21",
+      "to": "2026-10-30",
+      "buys": 1,
+      "sells": 0
+     },
+     "2012": {
+      "cagr": 0.1114,
+      "max_dd": -0.3633,
+      "from": "2012-02-22",
+      "to": "2026-10-30",
+      "buys": 1,
+      "sells": 0
+     }
+    }
+   },
+   "fair": {
+    "index_trend": {
+     "2003": {
+      "cagr": 0.1334,
+      "max_dd": -0.2983,
+      "from": "2003-01-21",
+      "to": "2026-10-30",
+      "buys": 19,
+      "sells": 19
+     },
+     "2012": {
+      "cagr": 0.0823,
+      "max_dd": -0.175,
+      "from": "2012-02-22",
+      "to": "2026-10-30",
+      "buys": 19,
+      "sells": 19
+     }
+    },
+    "nifty_hold": {
+     "2003": {
+      "cagr": 0.1434,
+      "max_dd": -0.597,
+      "from": "2003-01-21",
+      "to": "2026-10-30",
+      "buys": 1,
+      "sells": 0
+     },
+     "2012": {
+      "cagr": 0.1114,
+      "max_dd": -0.3633,
+      "from": "2012-02-22",
+      "to": "2026-10-30",
+      "buys": 1,
+      "sells": 0
+     }
+    }
+   },
+   "next_close": {
+    "index_trend": {
+     "2003": {
+      "cagr": 0.1253,
+      "max_dd": -0.2983,
+      "from": "2003-01-21",
+      "to": "2026-10-30",
+      "buys": 19,
+      "sells": 19
+     },
+     "2012": {
+      "cagr": 0.0786,
+      "max_dd": -0.1722,
+      "from": "2012-02-22",
+      "to": "2026-10-30",
+      "buys": 19,
+      "sells": 19
+     }
+    },
+    "nifty_hold": {
+     "2003": {
+      "cagr": 0.1429,
+      "max_dd": -0.597,
+      "from": "2003-01-21",
+      "to": "2026-10-30",
+      "buys": 1,
+      "sells": 0
+     },
+     "2012": {
+      "cagr": 0.1114,
+      "max_dd": -0.3633,
+      "from": "2012-02-22",
+      "to": "2026-10-30",
+      "buys": 1,
+      "sells": 0
+     }
+    }
+   }
+  }
+ },
+ "exp14": {
+  "tests": 42,
+  "changed": [
+   {
+    "pattern": "big_down",
+    "h": "20",
+    "recorded": "no pattern",
+    "fair": "weak (bounce)",
+    "held_excess_recorded": -0.0026770154653773482,
+    "held_excess_fair": 0.007644062401885351,
+    "held_t_fair": 0.3529717169611602
+   },
+   {
+    "pattern": "below_200",
+    "h": "1",
+    "recorded": "no pattern",
+    "fair": "bounce",
+    "held_excess_recorded": 0.007298548911562404,
+    "held_excess_fair": 0.0036936113375035597,
+    "held_t_fair": 2.272701925274095
+   },
+   {
+    "pattern": "above_200",
+    "h": "1",
+    "recorded": "weak (bounce)",
+    "fair": "no pattern",
+    "held_excess_recorded": 0.0025808480827133537,
+    "held_excess_fair": -0.0006549928191002741,
+    "held_t_fair": -0.5447715336363272
+   },
+   {
+    "pattern": "above_200",
+    "h": "5",
+    "recorded": "weak (bounce)",
+    "fair": "no pattern",
+    "held_excess_recorded": 0.004532267750804634,
+    "held_excess_fair": -0.0004966637601314064,
+    "held_t_fair": -0.1517069297308047
+   },
+   {
+    "pattern": "above_200",
+    "h": "20",
+    "recorded": "no pattern",
+    "fair": "weak (continuation)",
+    "held_excess_recorded": -0.002072823850851787,
+    "held_excess_fair": -0.0067594042786288935,
+    "held_t_fair": -0.6930388086314778
+   },
+   {
+    "pattern": "high_52w",
+    "h": "5",
+    "recorded": "weak (continuation)",
+    "fair": "no pattern",
+    "held_excess_recorded": -0.007646833113884255,
+    "held_excess_fair": 0.0010340669796244963,
+    "held_t_fair": 0.5830435464900624
+   },
+   {
+    "pattern": "drawdown_10",
+    "h": "5",
+    "recorded": "weak (bounce)",
+    "fair": "no pattern",
+    "held_excess_recorded": 0.000992451925282676,
+    "held_excess_fair": -0.004843350073487977,
+    "held_t_fair": -0.5050063384067548
+   },
+   {
+    "pattern": "drawdown_10",
+    "h": "20",
+    "recorded": "weak (bounce)",
+    "fair": "no pattern",
+    "held_excess_recorded": 0.004616738600466753,
+    "held_excess_fair": -0.0014276254270567826,
+    "held_t_fair": -0.07617984795955693
+   }
+  ],
+  "rows": [
+   {
+    "pattern": "big_down",
+    "h": "1",
+    "recorded": "weak (continuation)",
+    "fair": "weak (continuation)",
+    "held_excess_recorded": -0.005213224389197906,
+    "held_excess_fair": -0.000323064689483451,
+    "held_t_fair": -0.09576052193238219
+   },
+   {
+    "pattern": "big_down",
+    "h": "5",
+    "recorded": "weak (continuation)",
+    "fair": "weak (continuation)",
+    "held_excess_recorded": -0.011186564598153748,
+    "held_excess_fair": -0.004340649556199013,
+    "held_t_fair": -0.4902021391125805
+   },
+   {
+    "pattern": "big_down",
+    "h": "20",
+    "recorded": "no pattern",
+    "fair": "weak (bounce)",
+    "held_excess_recorded": -0.0026770154653773482,
+    "held_excess_fair": 0.007644062401885351,
+    "held_t_fair": 0.3529717169611602
+   },
+   {
+    "pattern": "big_up",
+    "h": "1",
+    "recorded": "weak (continuation)",
+    "fair": "weak (continuation)",
+    "held_excess_recorded": -0.0031621995677618233,
+    "held_excess_fair": -0.003465477318401614,
+    "held_t_fair": -1.5114890713487041
+   },
+   {
+    "pattern": "big_up",
+    "h": "5",
+    "recorded": "no pattern",
+    "fair": "no pattern",
+    "held_excess_recorded": 0.002770148484621921,
+    "held_excess_fair": 0.0036379183959304715,
+    "held_t_fair": 0.548695343682579
+   },
+   {
+    "pattern": "big_up",
+    "h": "20",
+    "recorded": "weak (continuation)",
+    "fair": "weak (continuation)",
+    "held_excess_recorded": -0.013768847301587646,
+    "held_excess_fair": -0.015498133685623812,
+    "held_t_fair": -1.3469843668086279
+   },
+   {
+    "pattern": "streak3_down",
+    "h": "1",
+    "recorded": "weak (continuation)",
+    "fair": "weak (continuation)",
+    "held_excess_recorded": -0.00040204468956061114,
+    "held_excess_fair": -0.0003099166028426651,
+    "held_t_fair": -0.42810584260769247
+   },
+   {
+    "pattern": "streak3_down",
+    "h": "5",
+    "recorded": "weak (continuation)",
+    "fair": "weak (continuation)",
+    "held_excess_recorded": -0.004286876066115797,
+    "held_excess_fair": -0.0028629845927161134,
+    "held_t_fair": -1.4207789703387261
+   },
+   {
+    "pattern": "streak3_down",
+    "h": "20",
+    "recorded": "weak (continuation)",
+    "fair": "weak (continuation)",
+    "held_excess_recorded": -0.00421428866090608,
+    "held_excess_fair": -0.0003274930029946321,
+    "held_t_fair": -0.05012682697374891
+   },
+   {
+    "pattern": "gap_down",
+    "h": "1",
+    "recorded": "weak (continuation)",
+    "fair": "weak (continuation)",
+    "held_excess_recorded": -0.00129527423713452,
+    "held_excess_fair": -0.0011194487865174624,
+    "held_t_fair": -0.5124314018708128
+   },
+   {
+    "pattern": "gap_down",
+    "h": "5",
+    "recorded": "weak (continuation)",
+    "fair": "weak (continuation)",
+    "held_excess_recorded": -0.006887493484374526,
+    "held_excess_fair": -0.002538939454178154,
+    "held_t_fair": -0.41738216139787315
+   },
+   {
+    "pattern": "gap_down",
+    "h": "20",
+    "recorded": "weak (continuation)",
+    "fair": "weak (continuation)",
+    "held_excess_recorded": -0.0031775970278199073,
+    "held_excess_fair": -0.0008223178223797999,
+    "held_t_fair": -0.06300076389946409
+   },
+   {
+    "pattern": "rsi_oversold",
+    "h": "1",
+    "recorded": "no pattern",
+    "fair": "no pattern",
+    "held_excess_recorded": -0.0033466687732013503,
+    "held_excess_fair": -0.0013933175028107963,
+    "held_t_fair": -0.5474095071352333
+   },
+   {
+    "pattern": "rsi_oversold",
+    "h": "5",
+    "recorded": "no pattern",
+    "fair": "no pattern",
+    "held_excess_recorded": -0.010140301771977264,
+    "held_excess_fair": -0.0074171713991857124,
+    "held_t_fair": -0.8784828433806372
+   },
+   {
+    "pattern": "rsi_oversold",
+    "h": "20",
+    "recorded": "weak (continuation)",
+    "fair": "weak (continuation)",
+    "held_excess_recorded": -0.020689966100079744,
+    "held_excess_fair": -0.0144521065117703,
+    "held_t_fair": -0.4754766805731426
+   },
+   {
+    "pattern": "rsi_overbought",
+    "h": "1",
+    "recorded": "weak (continuation)",
+    "fair": "weak (continuation)",
+    "held_excess_recorded": -0.006741170033655373,
+    "held_excess_fair": -0.0009546479345555463,
+    "held_t_fair": -0.959875268415154
+   },
+   {
+    "pattern": "rsi_overbought",
+    "h": "5",
+    "recorded": "no pattern",
+    "fair": "no pattern",
+    "held_excess_recorded": -0.009590584539683667,
+    "held_excess_fair": -0.0022970610879803144,
+    "held_t_fair": -0.9337574490101574
+   },
+   {
+    "pattern": "rsi_overbought",
+    "h": "20",
+    "recorded": "weak (bounce)",
+    "fair": "weak (bounce)",
+    "held_excess_recorded": 0.0037272173670983215,
+    "held_excess_fair": 0.007993654767828807,
+    "held_t_fair": 1.1988451596628007
+   },
+   {
+    "pattern": "below_200",
+    "h": "1",
+    "recorded": "no pattern",
+    "fair": "bounce",
+    "held_excess_recorded": 0.007298548911562404,
+    "held_excess_fair": 0.0036936113375035597,
+    "held_t_fair": 2.272701925274095
+   },
+   {
+    "pattern": "below_200",
+    "h": "5",
+    "recorded": "weak (bounce)",
+    "fair": "weak (bounce)",
+    "held_excess_recorded": 0.0036513495553598028,
+    "held_excess_fair": 0.001804165415311119,
+    "held_t_fair": 0.43781151118850803
+   },
+   {
+    "pattern": "below_200",
+    "h": "20",
+    "recorded": "no pattern",
+    "fair": "no pattern",
+    "held_excess_recorded": -0.01966407593161431,
+    "held_excess_fair": -0.018840771066154224,
+    "held_t_fair": -0.8925368472747146
+   },
+   {
+    "pattern": "above_200",
+    "h": "1",
+    "recorded": "weak (bounce)",
+    "fair": "no pattern",
+    "held_excess_recorded": 0.0025808480827133537,
+    "held_excess_fair": -0.0006549928191002741,
+    "held_t_fair": -0.5447715336363272
+   },
+   {
+    "pattern": "above_200",
+    "h": "5",
+    "recorded": "weak (bounce)",
+    "fair": "no pattern",
+    "held_excess_recorded": 0.004532267750804634,
+    "held_excess_fair": -0.0004966637601314064,
+    "held_t_fair": -0.1517069297308047
+   },
+   {
+    "pattern": "above_200",
+    "h": "20",
+    "recorded": "no pattern",
+    "fair": "weak (continuation)",
+    "held_excess_recorded": -0.002072823850851787,
+    "held_excess_fair": -0.0067594042786288935,
+    "held_t_fair": -0.6930388086314778
+   },
+   {
+    "pattern": "death_cross",
+    "h": "1",
+    "recorded": "weak (continuation)",
+    "fair": "weak (continuation)",
+    "held_excess_recorded": -0.01972603568146365,
+    "held_excess_fair": -0.001896780093800999,
+    "held_t_fair": -0.611251642184628
+   },
+   {
+    "pattern": "death_cross",
+    "h": "5",
+    "recorded": "weak (bounce)",
+    "fair": "weak (bounce)",
+    "held_excess_recorded": 0.0015396518799252112,
+    "held_excess_fair": 0.019481878832134116,
+    "held_t_fair": 1.2502160317603204
+   },
+   {
+    "pattern": "death_cross",
+    "h": "20",
+    "recorded": "weak (bounce)",
+    "fair": "weak (bounce)",
+    "held_excess_recorded": 0.014038156427513902,
+    "held_excess_fair": 0.031187999863200838,
+    "held_t_fair": 0.9160132086206159
+   },
+   {
+    "pattern": "golden_cross",
+    "h": "1",
+    "recorded": "weak (bounce)",
+    "fair": "weak (bounce)",
+    "held_excess_recorded": 0.0024967168541097083,
+    "held_excess_fair": 0.001642392283439682,
+    "held_t_fair": 0.7141364101753143
+   },
+   {
+    "pattern": "golden_cross",
+    "h": "5",
+    "recorded": "bounce",
+    "fair": "bounce",
+    "held_excess_recorded": 0.013854686032178718,
+    "held_excess_fair": 0.013064572183508228,
+    "held_t_fair": 2.732187527559718
+   },
+   {
+    "pattern": "golden_cross",
+    "h": "20",
+    "recorded": "no pattern",
+    "fair": "no pattern",
+    "held_excess_recorded": 0.006825813223255133,
+    "held_excess_fair": 0.005727260802503713,
+    "held_t_fair": 0.5498057998823821
+   },
+   {
+    "pattern": "low_52w",
+    "h": "1",
+    "recorded": "weak (continuation)",
+    "fair": "weak (continuation)",
+    "held_excess_recorded": -0.006160129673242443,
+    "held_excess_fair": -0.0016179556179988553,
+    "held_t_fair": -0.12724315420738821
+   },
+   {
+    "pattern": "low_52w",
+    "h": "5",
+    "recorded": "too few events",
+    "fair": "too few events",
+    "held_excess_recorded": -0.08432894660807792,
+    "held_excess_fair": -0.0804065963525316,
+    "held_t_fair": -1.5696346515079778
+   },
+   {
+    "pattern": "low_52w",
+    "h": "20",
+    "recorded": "too few events",
+    "fair": "too few events",
+    "held_excess_recorded": -0.05957717504027979,
+    "held_excess_fair": -0.0508101744257326,
+    "held_t_fair": null
+   },
+   {
+    "pattern": "high_52w",
+    "h": "1",
+    "recorded": "no pattern",
+    "fair": "no pattern",
+    "held_excess_recorded": -0.0050833312570589696,
+    "held_excess_fair": -2.937310878384013e-05,
+    "held_t_fair": -0.07807899022445391
+   },
+   {
+    "pattern": "high_52w",
+    "h": "5",
+    "recorded": "weak (continuation)",
+    "fair": "no pattern",
+    "held_excess_recorded": -0.007646833113884255,
+    "held_excess_fair": 0.0010340669796244963,
+    "held_t_fair": 0.5830435464900624
+   },
+   {
+    "pattern": "high_52w",
+    "h": "20",
+    "recorded": "no pattern",
+    "fair": "no pattern",
+    "held_excess_recorded": 0.0024810568193326062,
+    "held_excess_fair": 0.002277866763116395,
+    "held_t_fair": 0.42032155401730803
+   },
+   {
+    "pattern": "vix_spike",
+    "h": "1",
+    "recorded": "too few events",
+    "fair": "too few events",
+    "held_excess_recorded": 0.0011871456162769996,
+    "held_excess_fair": 0.003389710268522392,
+    "held_t_fair": 0.7310935568420496
+   },
+   {
+    "pattern": "vix_spike",
+    "h": "5",
+    "recorded": "too few events",
+    "fair": "too few events",
+    "held_excess_recorded": -0.01191168511129368,
+    "held_excess_fair": -0.007353321075680506,
+    "held_t_fair": -0.8941150741446567
+   },
+   {
+    "pattern": "vix_spike",
+    "h": "20",
+    "recorded": "too few events",
+    "fair": "too few events",
+    "held_excess_recorded": -0.015340701362040434,
+    "held_excess_fair": -0.010233172408621557,
+    "held_t_fair": -0.4024671750162828
+   },
+   {
+    "pattern": "drawdown_10",
+    "h": "1",
+    "recorded": "no pattern",
+    "fair": "no pattern",
+    "held_excess_recorded": 0.007370756018399663,
+    "held_excess_fair": 0.002841706709384728,
+    "held_t_fair": 0.9267231908187177
+   },
+   {
+    "pattern": "drawdown_10",
+    "h": "5",
+    "recorded": "weak (bounce)",
+    "fair": "no pattern",
+    "held_excess_recorded": 0.000992451925282676,
+    "held_excess_fair": -0.004843350073487977,
+    "held_t_fair": -0.5050063384067548
+   },
+   {
+    "pattern": "drawdown_10",
+    "h": "20",
+    "recorded": "weak (bounce)",
+    "fair": "no pattern",
+    "held_excess_recorded": 0.004616738600466753,
+    "held_excess_fair": -0.0014276254270567826,
+    "held_t_fair": -0.07617984795955693
+   }
+  ]
+ }
+}

@@ -814,6 +814,32 @@ def panel(first=None, last=None, dividends=True, keep=None, loader=None, days=No
     return Panel(days, out, notes)
 
 
+FAIR_OPEN_FROM = datetime.date(2012, 2, 22)
+
+
+def fair_opens(p, symbol="NIFTYBEES", index="Nifty 50"):
+    """{session date: fair adjusted open} for an index ETF: its previous close moved by the index's own overnight
+    change (NSE index closing files, 2012-02-22 onward). NIFTYBEES's bhavcopy open is unreliable in recent years
+    (average gap from the previous close 2020 +1.71%, 2021 +3.02%, 2022 +1.14%; about +0.1% before 2019; EXP-11b /
+    EXP-14b), while its closes are sound."""
+    s = p.series.get(symbol)
+    if s is None:
+        return {}
+    idx = {}
+    for d in stored_days("index"):
+        n = (load_day("index", d).get("rows") or {}).get(index)
+        if n and n[0] and n[3]:
+            idx[d] = (float(n[0]), float(n[3]))
+    days = sorted(idx)
+    prev_of = {days[i]: days[i - 1] for i in range(1, len(days))}
+    out = {}
+    for k in range(1, len(s)):
+        d = p.dates[s.day[k]]
+        if d >= FAIR_OPEN_FROM and d in idx and d in prev_of:
+            out[d] = s.c[k - 1] * idx[d][0] / idx[prev_of[d]][1]
+    return out
+
+
 def panel_cached(first=None, dividends=True, refresh=False):
     """panel() for every stored day from `first`, cached in data/history/panel.pickle and rebuilt when the stored
     days, corporate actions or renames change (the cache key lists them)."""

@@ -637,3 +637,18 @@ results use that open, so EXP-19 is not relied on; EXP-19b repeats it on the ind
 - Decision: the record the morning check quotes for the trend rule ("13.3%/yr, worst fall -30%") is replaced if the
   fair-open result differs by more than 1 point a year or 5 points of worst fall; EXP-14's conclusion note is
   updated if any label changes. No trading rule changes either way.
+
+## EXP-11b / EXP-14b result (run 2026-10-30 21:33 IST, code at registration commit 9caf729)
+Fair opens replaced 2,715 NIFTYBEES opens from 2012-02-22; the recorded open was +0.65% above fair on average.
+Trend rule (Rs 2,00,000 pre-tax): recorded open 13.3%/yr, worst -30% (2003+) and 8.2%/yr, -19% (2012+); FAIR OPEN
+13.3%/yr, -30% and 8.2%/yr, -18%; next-close fills 12.5%/yr, -30% and 7.9%/yr, -17%. NIFTY buy-and-hold 14.3%/yr,
+-60% and 11.1%/yr, -36% under every fill. The rule trades a few times a year, so the bad opens barely moved it:
+by the registered rule (more than 1 point a year or 5 points of worst fall) the quoted record STAYS ("13.3%/yr,
+worst fall -30%; lagged since 2015": 8.2% vs 11.1% a year since 2012).
+EXP-14 with fair opens: 8 of 42 labels changed; robust labels 2 (below_200 1 session: held-out +0.37%, t 2.3;
+golden_cross 5 sessions: +1.31%, t 2.7 on 6 events per half) against 1 before (golden_cross 5). About two false
+labels are expected by chance in 42 tests, so the conclusion stands: no reliable NIFTY pattern. Correction to the
+EXP-14 note: "most of NIFTY's gain arrives overnight" was mostly the open flaw; on the index the 2023+ average
+overnight gap is +0.07% and open-to-close -0.04% (NIFTYBEES showed +0.49% / -0.45%).
+tools/patterns.py now uses the fair opens (ndt/history.py fair_opens); data/lab/patterns.json was rebuilt.
+
