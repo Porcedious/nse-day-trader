@@ -624,3 +624,16 @@ results use that open, so EXP-19 is not relied on; EXP-19b repeats it on the ind
   swing than usual, not in a set direction"; the verdict stays with the EXP-11 trend rule; nothing becomes an order.
   Plain reading: free news mood says how rough a day may be, not which way it goes.
 
+
+## EXP-11b / EXP-14b Re-check with fair NIFTYBEES opening prices  [registered 2026-10-30 21:40 IST, before the run]
+- Why (Utkarsh: "Yes, re-check"): NIFTYBEES's bhavcopy open is unreliable in recent years (average gap from the
+  previous close 2020 +1.71%, 2021 +3.02%, 2022 +1.14%, 2023-26 +0.3-0.9%, about +0.1% before 2019; close-to-close
+  normal). EXP-11's Strategy Lab buys NIFTYBEES at the next open, and EXP-14 measures from the next open.
+- Fair open: the previous NIFTYBEES close moved by the NIFTY 50 index's overnight change (NSE index files,
+  2012-02-22 onward; earlier sessions keep the recorded open). Code: research/opens_recheck/recheck.py at this commit.
+- Trend rule (EXP-11 index_trend, Rs 2,00,000 pre-tax as EXP-11's main setting) and NIFTY buy-and-hold, three fill
+  variants: recorded open, fair open, next close; windows 2003+ (EXP-11's) and 2012-02-22+ (fair open throughout).
+- EXP-14: the same signals and evaluation with the fair open; count labels that change.
+- Decision: the record the morning check quotes for the trend rule ("13.3%/yr, worst fall -30%") is replaced if the
+  fair-open result differs by more than 1 point a year or 5 points of worst fall; EXP-14's conclusion note is
+  updated if any label changes. No trading rule changes either way.
