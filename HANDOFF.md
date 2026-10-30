@@ -1273,3 +1273,4 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   info. EXP-18 forecasts and sealed files are unchanged. Fix: cloud.py stamps the run log with the run's own time
   (a test had passed on 26 Oct only by date coincidence). Live check 30 Oct: RELIANCE and SUNPHARMA results TODAY;
   BLSE 2 Nov, REDTAPE 4 Nov (Under list); ITC 2 Nov, SBIN 3 Nov, BHARTIARTL 5 Nov. tests/test_events.py (7).
+- 2026-10-30 (market reason, Mac): EXP-18 day 5 of 20; Brier coin 0.2500 / same time of day 0.2722 / same kind of morning 0.2637 (5-day totals; today alone 0.2684 / 0.2692); inside the 90% range 81.2% (today 84.3%); open-run Under-list buys 1 of 5 made money after charges (net -Rs 377.04); market: Sensex +0.42% to 74,460, Nifty +0.51% to 23,053 on IT and pharma buying, institutional buying and a firmer rupee (Zee Business, 30 Oct).
