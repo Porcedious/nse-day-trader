@@ -61,7 +61,7 @@ def tone_year(year, refresh=False, fetch=None):
     if os.path.exists(path) and not refresh and (year < datetime.date.today().year or now - os.path.getmtime(path) < 6 * 3600):
         with open(path, encoding="utf-8") as fh:
             return json.load(fh)
-    end = min(datetime.datetime(year, 12, 31, 23, 59, 59), datetime.datetime.utcnow())
+    end = min(datetime.datetime(year, 12, 31, 23, 59, 59), datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None))
     url = G.URL + "?" + urllib.parse.urlencode({"query": QUERY, "mode": "timelinetone", "format": "json",
                                                  "startdatetime": "%d0101000000" % year,
                                                  "enddatetime": end.strftime("%Y%m%d%H%M%S")})
@@ -188,6 +188,9 @@ def trend_state():
         return {"state": "IN" if r["state"].startswith("IN") else "OUT" if r["state"].startswith("OUT") else None,
                 "detail": r["detail"], "record": r["record"], "as_of": CO.readout()["as_of"]}
     except Exception as e:
+        saved = read_json(os.path.join(ROOT, "cloud", "trend.json"), "saved trend rule", required=False)
+        if saved and saved.get("state"):
+            return dict(saved, detail=saved["detail"] + " (saved by the evening run of %s)" % saved.get("as_of"))
         return {"state": None, "detail": "trend rule not read (%s)" % str(e)[:120], "record": None, "as_of": None}
 
 
@@ -218,7 +221,7 @@ def headlines_now(hours=18, fetch_feeds=None):
 
 def gdelt_now(fetch=None):
     """Yesterday's (UTC) GDELT tone and where it sits among the 250 days before it (one call for 260 days)."""
-    now = datetime.datetime.utcnow()
+    now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
     try:
         url = G.URL + "?" + urllib.parse.urlencode({"query": QUERY, "mode": "timelinetone", "format": "json",
                                                      "startdatetime": (now - datetime.timedelta(days=260)).strftime("%Y%m%d000000"),
@@ -261,7 +264,9 @@ def verdict(trend, mood, exp19, results_today):
     return word, why
 
 
-def today(network=True):
+def today(network=None):
+    if network is None:
+        network = not os.environ.get("NDT_OFFLINE")         # offline tests: no feeds, GDELT, Yahoo or NSE calls
     from ndt import events as EV
     from ndt import market
     now = now_ist()
@@ -301,13 +306,14 @@ def plain(doc):
             g["day_utc"], g["tone"], 100 * (g.get("percentile_250d") or 0), " (a bad-news day)" if g.get("bad_news_day")
             else ""))
     r = doc["mood"].get("rss") or {}
+    if g.get("error"):
+        L.append("  News mood (GDELT): %s" % g["error"])
     if r.get("count"):
         L.append("  Headlines this morning: %d (%d good-sounding, %d bad-sounding); themes: %s." % (
             r["count"], r["good"], r["bad"], ", ".join("%s %d" % kv for kv in list(r["themes"].items())[:5]) or "none"))
-    for c in doc.get("global", [])[:6]:
-        if c.get("pct") is not None:
-            L.append("  %s %+.1f%%" % (c["name"], 100 * c["pct"]) if abs(c["pct"]) < 1 else "  %s %+.1f%%" % (
-                c["name"], 100 * c["pct"]))
+    cues = ["%s %+.1f%%" % (c["name"], c["pct"]) for c in doc.get("global", []) if c.get("pct") is not None]
+    if cues:
+        L.append("  Overnight (Yahoo, free, can lag): " + ", ".join(cues))
     L.append("  " + doc["note"])
     return "\n".join(L)
 

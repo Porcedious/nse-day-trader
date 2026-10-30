@@ -7,6 +7,7 @@ on:
   schedule:
     # GitHub drops or delays some scheduled runs (it skipped 09:20 and 10:00 IST on 2026-10-26), so every slot has
     # back-up triggers a few minutes later; a back-up finds the hour already sealed and only refreshes the status.
+    - cron: "20 3 * * 1-5"     # 08:50 IST: the invest-today check before the open (tools/newsmood.py)
     - cron: "50 3 * * 1-5"     # 09:20 IST: first forecasts of the day
     - cron: "58 3 * * 1-5"     # 09:28 IST back-up
     - cron: "7 4 * * 1-5"      # 09:37 IST back-up
@@ -18,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "auto (by the clock), open, hourly or close"
+        description: "auto (by the clock), premarket, open, hourly or close"
         required: false
         default: auto
 permissions:
@@ -48,6 +49,7 @@ jobs:
         id: job
         run: |
           case "${{ github.event.schedule }}" in
+            "20 3 * * 1-5") echo "job=premarket" >> "$GITHUB_OUTPUT" ;;
             "50 3 * * 1-5"|"58 3 * * 1-5"|"7 4 * * 1-5") echo "job=open" >> "$GITHUB_OUTPUT" ;;
             "30 4-9 * * 1-5"|"43 4-9 * * 1-5") echo "job=hourly" >> "$GITHUB_OUTPUT" ;;
             "15 10 * * 1-5"|"35 10 * * 1-5"|"5 11 * * 1-5") echo "job=close" >> "$GITHUB_OUTPUT" ;;

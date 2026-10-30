@@ -1309,3 +1309,14 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   vs the market, normal 8%; 1,973 results, Oct 2025-Aug 2026); the market's 52 biggest days were mostly about
   oil (60%), the rupee (52%), war (44%), results (40%). NSE's ranged event calendar reaches back at least a year
   (about 2,300 results a season), which makes the deferred results-day test possible on history.
+- 2026-10-30 18:00 IST: "SHOULD I INVEST TODAY?" CHECK (Utkarsh: an analysis from free sources of whether to invest
+  for the day, according to the news, at the top of the front end). tools/newsmood.py `today`: verdict led by the
+  tested EXP-11 trend rule (OUT -> WAIT, IN -> OK TO CONSIDER; CAUTION on a bad-news day only if EXP-19 finds a
+  direction link), plus yesterday's GDELT tone vs the past 250 days (one call), this morning's publisher-RSS
+  headlines by theme with the keyword tone, overnight global cues (Yahoo), FII/DII flows (NSE), results due today
+  for followed shares. Dashboard: investCard at the very top of the Today tab (button newsmood-today); cloud: every
+  open/hourly run refreshes it, new job `premarket` (GitHub cron 20 3 UTC as a slow backup; Utkarsh to add a
+  cron-job.org trigger at 08:50 IST with job=premarket), cloud/newsmood/latest.json + <date>.json (the day's first
+  check = the dated headline archive), cloud/trend.json written by the evening run after `conditions.py build`
+  (25 s). STATUS.md and the daily reports open with the verdict. EXP-19 registered at bf75422 before any run;
+  GDELT history download in progress (HTTP 429 pacing). tests/test_newsmood.py (7). First check: WAIT (trend OUT).

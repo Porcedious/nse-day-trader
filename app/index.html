@@ -66,6 +66,8 @@ input, select { font: inherit; padding: 4px 6px; border: 1px solid var(--line); 
 .pnum { display: inline-block; min-width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: var(--chip); font-size: 12px; }
 .psym { font-size: 17px; } .pprice { font-size: 17px; }
 .pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 18px; }
+.verdict { display: inline-block; padding: 2px 12px; border-radius: 8px; font-size: 18px; margin-left: 6px; background: var(--chip); }
+.verdict.bad { color: var(--bad); } .verdict.warn { color: var(--warn); } .verdict.good { color: var(--good); }
 .pnews { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line, rgba(127,127,127,.25)); }
 .pnews li { margin: 3px 0; } .pnews a { color: inherit; }
 .pgrid h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 6px 0 4px; font-weight: 600; }
@@ -177,6 +179,30 @@ function openRun(s) {
   if (!u) return "";
   return `<p class="small"><b>Did the suggested shares make money on ${esc(d.day)}?</b> Bought at the ${esc(o.made)} run (about ₹5,000 each) and sold at 15:15: ${u.wins} of ${u.n} Under-list shares made money after charges, net ${inr(u.net)}. ${o.rows.filter(r => r.group === "under").map(r => `${esc(r.symbol)} <span class="${r.net > 0 ? "pos" : "neg"}">${inr(r.net)}</span>`).join(" · ")}</p>`;
 }
+function investCard(nm) {
+  // "Should I invest today?": led by the tested trend rule (EXP-11); news mood shown with what EXP-19 found
+  const runs = runButtons([["newsmood-today", "Check again now"]]);
+  if (!nm || !nm.verdict) return `<div class="card start"><h2>Should I invest today?</h2><p class="muted">No check yet. It runs before the open (about 08:50) and every market hour in the cloud.</p>${runs}</div>`;
+  const col = {"WAIT": "bad", "CAUTION": "warn", "OK TO CONSIDER": "good"}[nm.verdict] || "";
+  const g = (nm.mood && nm.mood.gdelt) || {}, r = (nm.mood && nm.mood.rss) || {};
+  const tone = t => t > 0 ? `<span class="pill good">+${t}</span>` : t < 0 ? `<span class="pill bad">${t}</span>` : "";
+  const cues = (nm.global || []).filter(c => c.pct != null).map(c => `<span class="pill ${c.pct >= 0 ? "good" : "bad"}">${esc(c.name)} ${pct(c.pct, 1)}</span>`).join(" ");
+  const fii = (nm.flows || []).map(f => `${esc(f.category)} ${f.net >= 0 ? "bought" : "sold"} ₹${Math.abs(Math.round(f.net)).toLocaleString("en-IN")} cr (${esc(f.date)})`).join(" · ");
+  const e = nm.exp19;
+  const tested = !e ? "not tested yet" : e.direction_signal ? "EXP-19 found bad-news days were followed by weaker markets" : "EXP-19 found no reliable link between news mood and the next day" + (e.risk_signal ? " (bad-news days did swing more)" : "");
+  const heads = (r.headlines || []).slice(0, 5).map(h => `<li><span class="muted small">${esc((h.time || "").slice(11))} · ${esc(h.source || "")}</span> ${h.link ? `<a href="${esc(h.link)}" target="_blank" rel="noopener noreferrer">${esc(h.title)}</a>` : esc(h.title)} ${tone(h.tone)}</li>`).join("");
+  return `<div class="card start invest"><h2>Should I invest today? <span class="verdict ${col}">${esc(nm.verdict)}</span> <span class="muted small">checked ${esc(nm.checked_ist)} IST</span></h2>
+    <p style="font-size:15px"><b>${esc(nm.why)}</b></p>
+    <ul class="plain">
+      <li><b>Market trend (tested):</b> ${esc((nm.trend && nm.trend.detail) || "not read")}${nm.trend && nm.trend.record ? ` <span class="muted small">Record: ${esc(nm.trend.record)}</span>` : ""}</li>
+      <li><b>News mood:</b> ${g.tone != null ? `yesterday's Indian market news was ${g.bad_news_day ? "<b class='neg'>among the worst fifth</b>" : "better than " + Math.round(100 * (g.percentile_250d || 0)) + "%"} of the past year (GDELT)` : esc(g.error || "not read")}; this morning ${r.count || 0} headlines, ${r.good || 0} good-sounding and ${r.bad || 0} bad-sounding${Object.keys(r.themes || {}).length ? "; about " + Object.entries(r.themes).slice(0, 4).map(([k, v]) => esc(k.replace("_", " ")) + " (" + v + ")").join(", ") : ""}. <span class="muted small">${esc(tested)}.</span></li>
+      ${cues ? `<li><b>Overnight:</b> ${cues}</li>` : ""}
+      ${fii ? `<li><b>Big investors yesterday:</b> ${fii}</li>` : ""}
+      ${(nm.results_today || []).length ? `<li class="neg"><b>Results today:</b> ${nm.results_today.map(esc).join(", ")}: these can jump or fall sharply.</li>` : ""}
+    </ul>
+    ${heads ? `<details><summary>This morning's headlines</summary><ul class="plain">${heads}</ul></details>` : ""}
+    <p class="small muted">${esc(nm.note)}</p>${runs}</div>`;
+}
 function pastDays(s) {
   // every graded day, newest first (forward/learning.json days_log); the full report per day is cloud/daily/<day>.md
   const days = (s && s.days_log) || [];
@@ -210,11 +236,11 @@ function liveCard(lv, ev) {
     <p class="small muted">Prices: Yahoo 5-minute bars (free, can lag). Not advice; nothing here places an order.</p></div>`;
 }
 V.today = async () => {
-  const [st, rv, tr, hh, lv, ev] = await Promise.all([get("/api/status"), get("/api/reviews"), get("/api/journal/trades"), get("/api/hourly"), get("/api/live"), get("/api/events")]);
+  const [st, rv, tr, hh, lv, ev, nm] = await Promise.all([get("/api/status"), get("/api/reviews"), get("/api/journal/trades"), get("/api/hourly"), get("/api/live"), get("/api/events"), get("/api/newsmood")]);
   const j = st.journal || {}, open = (tr || []).filter(t => t.status === "open");
   const files = Object.entries(st.files || {}).map(([k, v]) => ({k, v}));
   const op = rv.open, cl = rv.close;
-  return hourlyCard(hh) + liveCard(lv, ev) + pastDays(lv && lv.learning) + `<div class="grid">
+  return investCard(nm) + hourlyCard(hh) + liveCard(lv, ev) + pastDays(lv && lv.learning) + `<div class="grid">
    <div class="card"><h2>Market</h2><p>${esc(st.market && st.market.reason)} · IST ${esc(st.now_ist)}</p>
      ${st.market && st.market.next_open ? `<p class="muted">Next open ${esc(st.market.next_open)} IST</p>` : ""}
      <p class="small muted">Data: ${st.upstox_token ? "Upstox (live)" : "Yahoo (free, delayed) + NSE"} · ${st.paper ? "PAPER trading" : "LIVE trading"}</p></div>

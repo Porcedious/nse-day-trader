@@ -24,6 +24,7 @@ and its scheduled runs then arrived 6-7 hours late (22:19 to 02:06 IST). Utkarsh
 
 | IST | Workflow | What it does there (`job: auto` picks by the clock) |
 |---|---|---|
+| 08:50 (add this trigger: job `premarket`) | `live` | the invest-today check before the open (tools/newsmood.py) |
 | 09:20, 10:20, 11:20, 12:20, 13:20, 14:20 | `live` | forecasts and the holdings check (one sealed file per hour) |
 | 15:20 and 15:50 | `live` | grade the day (the second is a backup; it finds nothing new) |
 | 20:00 | `evening` | NSE sync and the Under list |
@@ -40,7 +41,9 @@ catches up on any missed day (up to 55 days).
 
 ## Where the results are (read them on the phone in the GitHub app)
 
-- `cloud/STATUS.md`: the latest forecasts, holdings check, Under list and learning, in plain words.
+- `cloud/STATUS.md`: "Should I invest today?" at the top, then the latest forecasts, holdings check, Under list and
+  learning, in plain words. `cloud/newsmood/latest.json` is the latest check; `cloud/newsmood/<date>.json` the day's
+  first check (the forward record for EXP-19); `cloud/trend.json` the trend rule's state from the evening run.
 - `cloud/daily/README.md` and `cloud/daily/<date>.md`: one permanent report per market day (the market and its
   reason, every forecast run, the scores, the paper buys in rupees, the lists built that evening, every run's log
   line), rewritten by the close and evening runs as the record grows. STATUS.md shows only the latest run.

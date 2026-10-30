@@ -47,6 +47,8 @@ UNDER = os.path.join(CLOUD, "under100")
 LOCAL_UNDER = data_path("under100", "today.json")
 ALLP = os.path.join(CLOUD, "allprices")                # each evening's any-price list (the 500 most traded)
 DAILY = os.path.join(CLOUD, "daily")                   # one permanent report per market day + README.md index
+MOOD = os.path.join(CLOUD, "newsmood")                 # the "should I invest today?" check: latest.json + <date>.json
+TREND = os.path.join(CLOUD, "trend.json")              # the EXP-11 trend rule's state, saved by the evening run
 LOCAL_ALLP = data_path("allprices", "today.json")
 SNAP = "data-snapshot"
 HISTORY_KINDS = "renames,ca,bhav,special,index"       # NSE only: the Under list and holdings need no BSE files
@@ -129,11 +131,54 @@ def event_tag(events, sym, today):
     return ""
 
 
-def status_md(kind, now, forecast=None, plan=None, learning=None, under=None, notes=(), events=None, allp=None):
+def morning_check(now):
+    """tools/newsmood.py today: the invest-today check. Keeps cloud/newsmood/latest.json, and the day's FIRST check
+    as cloud/newsmood/<date>.json (the forward record for EXP-19). -> (doc or None, paths)."""
+    import newsmood as NM
+    doc, _, err = quiet(NM.today)
+    if not doc:
+        return None, []
+    os.makedirs(MOOD, exist_ok=True)
+    write_json(os.path.join(MOOD, "latest.json"), doc)
+    paths = [os.path.join(MOOD, "latest.json")]
+    first = os.path.join(MOOD, "%s.json" % now.date().isoformat())
+    if session(now.date()) and not os.path.exists(first):
+        write_json(first, doc)
+        paths.append(first)
+    return doc, paths
+
+
+def check_md(check):
+    """The top of the status page: the verdict, then the news and global cues behind it."""
+    if not check:
+        return []
+    L = ["## Should I invest today? %s" % check["verdict"], "", "%s (checked %s IST)" % (check["why"], check["checked_ist"]), ""]
+    g = (check.get("mood") or {}).get("gdelt") or {}
+    if g.get("tone") is not None:
+        L.append("- News mood (GDELT, %s): tone %+.2f, better than %.0f%% of the past 250 days%s." % (
+            g["day_utc"], g["tone"], 100 * (g.get("percentile_250d") or 0),
+            " **(a bad-news day)**" if g.get("bad_news_day") else ""))
+    r = (check.get("mood") or {}).get("rss") or {}
+    if r.get("count"):
+        L.append("- This morning's headlines: %d (%d good-sounding, %d bad-sounding); themes: %s." % (
+            r["count"], r["good"], r["bad"], ", ".join("%s %d" % kv for kv in list(r["themes"].items())[:5]) or "none"))
+    cues = ["%s %+.1f%%" % (c["name"], c["pct"]) for c in check.get("global", []) if c.get("pct") is not None]
+    if cues:
+        L.append("- Overnight: " + ", ".join(cues) + ".")
+    e = check.get("exp19") or {}
+    L.append("- News tested (EXP-19): %s." % ("not run yet" if not e else "bad-news days were followed by weaker "
+                                               "markets" if e.get("direction_signal") else "no reliable link to the "
+                                               "next day found" + (" (but bigger swings)" if e.get("risk_signal") else "")))
+    return L + ["", "Not advice: the trend rule is tested (EXP-11), the news part only as far as EXP-19 says.", ""]
+
+
+def status_md(kind, now, forecast=None, plan=None, learning=None, under=None, notes=(), events=None, allp=None,
+              check=None):
     import live as L
     L_ = ["# Latest status", "",
           "Updated %s IST by %s (%s run). Measurements and rule checks under test, not tips; nothing here places an "
           "order." % (now.strftime("%Y-%m-%d %H:%M"), gitsync.runner(), kind), ""]
+    L_ += check_md(check)
     if events and events.get("error"):
         L_ += ["Results calendar not read this run (%s): no results warnings below." % events["error"], ""]
     if forecast:
@@ -188,13 +233,24 @@ def run(kind, now=None):
     notes, paths = [], []
     if kind == "auto":
         t = now.time()
-        kind = ("open" if t < datetime.time(10, 0) else "hourly" if t < datetime.time(15, 20) else
-                "close" if t < datetime.time(19, 0) else "evening")
+        kind = ("premarket" if t < datetime.time(9, 15) else "open" if t < datetime.time(10, 0) else
+                "hourly" if t < datetime.time(15, 20) else "close" if t < datetime.time(19, 0) else "evening")
     pulled = gitsync.pull()
     prepare()
     st = market_status(now)
     learning = read_json(os.path.join(L.OUT, "learning.json"), "learning", required=False)
-    if kind in ("open", "hourly"):
+    if kind == "premarket":
+        if not session(now.date()):
+            result = "no session today: no invest-today check"
+            _say(result)
+            return {"kind": kind, "result": result, "git": []}
+        check, cpaths = morning_check(now)
+        paths += cpaths
+        result = "invest-today check: %s" % (check["verdict"] if check else "failed")
+        paths.append(status_md(kind, now, learning=learning, check=check))
+    elif kind in ("open", "hourly"):
+        check, cpaths = morning_check(now) if session(now.date()) else (None, [])
+        paths += cpaths
         doc, msg = L.predict(now)
         plan, said = holdings_check() if st.get("open") else (None, "market closed: no holdings check")
         if doc:
@@ -213,7 +269,8 @@ def run(kind, now=None):
                 shown = json.load(fh)
         events = events_doc(now, followed(shown))
         write_json(EVENTS, events)
-        paths += [EVENTS, status_md(kind, now, forecast=shown, plan=plan, learning=learning, events=events)]
+        paths += [EVENTS, status_md(kind, now, forecast=shown, plan=plan, learning=learning, events=events,
+                                    check=check)]
     elif kind == "close":
         done = L.grade(now)
         learning = L.learn()
@@ -261,6 +318,15 @@ def run(kind, now=None):
             for name in ("%s.json" % doc["as_of"], "today.json"):
                 write_json(os.path.join(UNDER, name), doc)
                 paths.append(os.path.join(UNDER, name))
+        import conditions as CO
+        import newsmood as NM
+        _, _, err = quiet(CO.cmd_build, None)                       # NIFTY history for the trend rule (~25 s)
+        if err:
+            notes.append("trend history not rebuilt: %s" % err)
+        trend = NM.trend_state()
+        if trend.get("state"):
+            write_json(TREND, trend)
+            paths.append(TREND)
         allp, _, err = quiet(U.daily, None, 5, 25000.0, record=record, lists=lists)
         if err:
             notes.append("All-prices list failed: %s" % err)
@@ -278,7 +344,7 @@ def run(kind, now=None):
         paths += [EVENTS, status_md(kind, now, under=doc, learning=learning, notes=notes, events=events, allp=allp)]
         paths += daily_log(learning)
     else:
-        raise NDTError("unknown job %r (open, hourly, close, evening, auto)" % kind)
+        raise NDTError("unknown job %r (premarket, open, hourly, close, evening, auto)" % kind)
     if pulled.startswith("pull failed"):
         notes.append(pulled)
     paths.append(gitsync.log_run(kind, result, now))
@@ -316,6 +382,10 @@ def day_report(day, entry, learning=None):
     wd = datetime.date.fromisoformat(day).strftime("%A %d %B %Y")
     R = ["# %s" % wd, "", "Measurements under test, not tips; nothing here placed an order. Written by "
          "`python3 tools/cloud.py` from the committed record (forward/%s, LEARNING.md, cloud/)." % day, ""]
+    chk = read_json(os.path.join(MOOD, "%s.json" % day), "invest-today check", required=False)
+    if chk:
+        R += ["## Should I invest today? %s (checked %s IST)" % (chk["verdict"], chk["checked_ist"][11:]), "",
+              chk["why"], ""]
     R += ["## The market", ""]
     for nb in entry.get("nifty", [])[:1]:
         R.append("- NIFTYBEES: %s at %s -> %s at 15:15 (%+.2f%%)." % (inr(nb["price"]), nb["made"], inr(nb["end"]),
@@ -420,6 +490,10 @@ def pull():
     if files:
         with open(files[-1], encoding="utf-8") as fh:
             L.write_latest(json.load(fh), learning)
+    mood = read_json(os.path.join(MOOD, "latest.json"), "cloud invest-today check", required=False)
+    local_mood = data_path("newsmood", "today.json")
+    if mood and mood.get("checked_ist", "") > (read_json(local_mood, "check", required=False) or {}).get("checked_ist", ""):
+        write_json(local_mood, mood)
     plan = read_json(HOURLY, "cloud hourly check", required=False)
     local = data_path("hourly", "latest.json")
     if plan and plan.get("checked_at", "") > (read_json(local, "hourly", required=False) or {}).get("checked_at", ""):
@@ -458,7 +532,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
-    r.add_argument("job", choices=("open", "hourly", "close", "evening", "auto"))
+    r.add_argument("job", choices=("premarket", "open", "hourly", "close", "evening", "auto"))
     sub.add_parser("pull")
     sub.add_parser("backup")
     sub.add_parser("needs-data")

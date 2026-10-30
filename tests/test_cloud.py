@@ -29,6 +29,12 @@ class Runner(unittest.TestCase):
         CL.ALLP = os.path.join(CL.CLOUD, "allprices")
         CL.LOCAL_ALLP = os.path.join(self.tmp, "data-allprices-today.json")
         CL.DAILY = os.path.join(CL.CLOUD, "daily")
+        self.saved_mood = (CL.MOOD, CL.TREND)
+        CL.MOOD = os.path.join(CL.CLOUD, "newsmood")
+        CL.TREND = os.path.join(CL.CLOUD, "trend.json")
+        import newsmood as NM
+        self.saved_nm_out = NM.OUT
+        NM.OUT = os.path.join(self.tmp, "newsmood-today.json")
         gitsync.RUNS = os.path.join(CL.CLOUD, "runs.md")
         L.OUT = os.path.join(self.tmp, "forward")
         L.NOTES = os.path.join(L.OUT, "notes.jsonl")
@@ -43,6 +49,9 @@ class Runner(unittest.TestCase):
     def tearDown(self):
         (CL.CLOUD, CL.STATUS, CL.UNDER, CL.LOCAL_UNDER, CL.EVENTS, CL.ALLP, CL.LOCAL_ALLP, CL.DAILY, gitsync.RUNS, L.OUT,
          L.NOTES, L.LEARNING, L.LATEST, L.predict, L.grade) = self.saved
+        CL.MOOD, CL.TREND = self.saved_mood
+        import newsmood as NM
+        NM.OUT = self.saved_nm_out
         shutil.rmtree(self.tmp)
 
     def test_weekend_keeps_nothing(self):
