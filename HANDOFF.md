@@ -1303,3 +1303,9 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   question: each forecast used the last 59 trading days of 5-minute prices (55 for one share on 26 Oct; Yahoo
   keeps about 60, the window rolls forward daily). The GitHub evening run at 17:02 built both lists with news
   from GitHub (no source errors).
+- 2026-10-30 17:30 IST: PRICE-DRIVER ANALYSIS (Utkarsh: "a deep analysis of what reasons stock prices depend on,
+  hugely"). research/price_drivers/ (README + scripts). Last year, 500 most traded: a share's daily move is ~20%
+  the market, ~12% its sector, ~68% its own (incl. noise); results windows move 2.1x a normal 2 days (33% over 5%
+  vs the market, normal 8%; 1,973 results, Oct 2025-Aug 2026); the market's 52 biggest days were mostly about
+  oil (60%), the rupee (52%), war (44%), results (40%). NSE's ranged event calendar reaches back at least a year
+  (about 2,300 results a season), which makes the deferred results-day test possible on history.
