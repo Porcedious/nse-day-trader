@@ -165,6 +165,18 @@ def ipo_all():
     return dict(doc, gmp=gmp, notes=notes)
 
 
+def day_forecasts(day):
+    """One graded day's first-run forecasts against the 15:15 prices (tools/cloud.py forecast_vs_actual)."""
+    try:
+        datetime.date.fromisoformat(day)
+    except ValueError:
+        raise NDTError("day must be YYYY-MM-DD")
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import cloud as CL
+    grade = read_json(os.path.join(ROOT, "forward", day, "grade.json"), "grade", required=False)
+    return {"day": day, "rows": CL.forecast_vs_actual(grade)}
+
+
 def get_route(path, query):
     if path == "/api/status":
         return status()
@@ -172,6 +184,8 @@ def get_route(path, query):
         return ipo_all()
     if path.startswith("/api/") and path[5:] in FILES:
         return read_json(FILES[path[5:]], path[5:], required=False) or {}
+    if path == "/api/dayforecasts":
+        return day_forecasts(query.get("day") or "")
     if path == "/api/results":
         return results_all()
     if path == "/api/grades":

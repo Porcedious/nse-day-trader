@@ -203,7 +203,7 @@ function investCard(nm) {
     ${heads ? `<details><summary>This morning's headlines</summary><ul class="plain">${heads}</ul></details>` : ""}
     <p class="small muted">${esc(nm.note)}</p>${runs}</div>`;
 }
-function pastDays(s) {
+function pastDays(s, fva) {
   // every graded day, newest first (forward/learning.json days_log); the full report per day is cloud/daily/<day>.md
   const days = (s && s.days_log) || [];
   if (!days.length) return "";
@@ -214,7 +214,13 @@ function pastDays(s) {
     return `<details><summary><b>${esc(d.day)}</b> · ended higher ${p(d.share_up)} · scores ${num(d.brier.history, 3)} / ${num(d.brier.same_morning, 3)} (coin 0.250) · inside 90% range ${p(d.in90)}${u ? ` · first-run Under buys ${u.wins} of ${u.n}, <span class="${u.net > 0 ? "pos" : "neg"}">${inr(u.net)}</span>` : ""}</summary>
       <p class="small">${note ? `<b>Market:</b> ${esc(note.text)}` : "No market-reason note for this day."}</p>
       ${buys ? `<p class="small"><b>Bought at the ${esc(o.made)} run, sold at 15:15 (after charges):</b> ${buys}</p>` : ""}
-      ${(d.misses || []).length ? `<p class="small"><b>Outside the 90% range:</b> ${d.misses.map(m => `${esc(m.symbol)} ${inr(m.price)} at ${esc(m.made)} → ${inr(m.end)}`).join(" · ")}</p>` : ""}</details>`;
+      ${(d.misses || []).length ? `<p class="small"><b>Outside the 90% range:</b> ${d.misses.map(m => `${esc(m.symbol)} ${inr(m.price)} at ${esc(m.made)} → ${inr(m.end)}`).join(" · ")}</p>` : ""}
+      ${((fva || {})[d.day] || []).length ? `<p class="small"><b>Predicted at the ${esc(fva[d.day][0].made)} run vs the 15:15 price:</b></p>` + table([
+        ["Share", x => `<b>${esc(x.symbol)}</b>`], ["Then", x => inr(x.price), "n"],
+        ["Predicted 15:15", x => `${inr(x.median)} <span class="muted small">${inr(x.band50[0])}–${inr(x.band50[1])}</span>`, "n"],
+        ["Chance up", x => Math.round(100 * x.chance) + "%", "n"],
+        ["15:15", x => `<span class="${x.move > 0 ? "pos" : x.move < 0 ? "neg" : ""}">${inr(x.end)} (${pct(100 * x.move, 1)})</span>`, "n"],
+        ["Call", x => x.call ? `${esc(x.call)}: <span class="${x.right ? "pos" : "neg"}">${x.right ? "right" : "wrong"}</span>` : `<span class="muted">no call</span>`]], fva[d.day]) : ""}</details>`;
   }).join("");
   return `<div class="card"><h2>Day by day (${days.length} graded day${days.length === 1 ? "" : "s"})</h2>
     <p class="small muted">Scores: same time of day / same kind of morning; 0.25 is a coin flip, lower is better. Open a day for its details. Full reports stay in the repo: cloud/daily/ (one file per day, readable in the GitHub app).</p>${rows}</div>`;
@@ -240,7 +246,10 @@ V.today = async () => {
   const j = st.journal || {}, open = (tr || []).filter(t => t.status === "open");
   const files = Object.entries(st.files || {}).map(([k, v]) => ({k, v}));
   const op = rv.open, cl = rv.close;
-  return investCard(nm) + hourlyCard(hh) + liveCard(lv, ev) + pastDays(lv && lv.learning) + `<div class="grid">
+  const dlog = ((lv && lv.learning && lv.learning.days_log) || []).slice(0, 10);
+  const fvaList = await Promise.all(dlog.map(d => get("/api/dayforecasts?day=" + d.day)));
+  const fva = Object.fromEntries(fvaList.map(x => [x.day, x.rows || []]));
+  return investCard(nm) + hourlyCard(hh) + liveCard(lv, ev) + pastDays(lv && lv.learning, fva) + `<div class="grid">
    <div class="card"><h2>Market</h2><p>${esc(st.market && st.market.reason)} · IST ${esc(st.now_ist)}</p>
      ${st.market && st.market.next_open ? `<p class="muted">Next open ${esc(st.market.next_open)} IST</p>` : ""}
      <p class="small muted">Data: ${st.upstox_token ? "Upstox (live)" : "Yahoo (free, delayed) + NSE"} · ${st.paper ? "PAPER trading" : "LIVE trading"}</p></div>

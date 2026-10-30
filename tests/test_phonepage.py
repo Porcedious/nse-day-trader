@@ -41,5 +41,20 @@ class Page(unittest.TestCase):
         self.assertIn("30 Oct 09:00", page)
 
 
+class ForecastVsActual(unittest.TestCase):
+    def test_calls(self):
+        import cloud as CL
+        row = lambda sym, p, up, first=True: {"symbol": sym, "group": "panel", "made": "09:20", "price": 100.0,
+                                             "end": 101.0 if up else 99.0, "up": up, "median": 100.0,
+                                             "band50": [99.5, 100.5], "band90": [98.0, 102.0], "in50": False,
+                                             "in90": True, "p": {"history": p}, "first_run": first}
+        g = {"rows": [row("A", 0.60, 1), row("B", 0.40, 1), row("C", 0.50, 0), row("D", 0.70, 1, first=False)]}
+        out = CL.forecast_vs_actual(g)
+        self.assertEqual([(x["symbol"], x["call"], x["right"]) for x in out],
+                         [("A", "up", True), ("B", "down", False), ("C", None, None)])     # first run only
+        self.assertAlmostEqual(out[0]["move"], 0.01)
+        self.assertEqual(len(CL.forecast_vs_actual(g, first_only=False)), 4)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -49,6 +49,7 @@ h2 { font-size:17px; margin:0 0 8px; } h3 { font-size:14px; margin:12px 0 4px; c
 ul { padding-left:18px; margin:6px 0; } li { margin:4px 0; }
 .row { padding:8px 0; border-top:1px solid var(--line); } .row:first-of-type { border-top:0; }
 .row b { font-size:15px; } a { color:inherit; }
+details { border-top:1px solid var(--line); padding:8px 0; } summary { cursor:pointer; }
 table { width:100%; border-collapse:collapse; font-size:13px; } td, th { padding:5px 4px; border-top:1px solid var(--line); text-align:left; }
 th { color:var(--muted); font-weight:600; }
 """
@@ -56,6 +57,11 @@ th { color:var(--muted); font-weight:600; }
 
 def e(x):
     return html.escape("" if x is None else str(x))
+
+
+def rs(x):
+    """Rupees for the phone page: the rupee sign and Indian grouping."""
+    return inr(x).replace("Rs ", "₹")
 
 
 def pct(x, d=0):
@@ -159,6 +165,36 @@ def pick_list(doc, title, anchor):
             "watch on paper, not buys.</p>%s</section>" % (anchor, e(title), e(doc["as_of"]), "".join(rows)))
 
 
+def week(learning, max_days=10):
+    """Each graded day: what it predicted at the first run against where prices were at 15:15 (newest first)."""
+    import cloud as CL
+    out = []
+    for d in (learning or {}).get("days_log", [])[:max_days]:
+        fva = CL.forecast_vs_actual(_load("forward", d["day"], "grade.json"))
+        if not fva:
+            continue
+        calls = [x for x in fva if x["call"]]
+        rows = "".join(
+            "<div class='row'><b>%s</b> %s → <b class='%s'>%s</b> (%+.1f%%)<br><span class='small'>Predicted %s "
+            "(likely %s–%s) · %s chance higher · %s</span></div>" % (
+                e(x["symbol"]), rs(x["price"]), "good" if x["move"] > 0 else "bad" if x["move"] < 0 else "",
+                rs(x["end"]), 100 * x["move"], rs(x["median"]), rs(x["band50"][0]), rs(x["band50"][1]),
+                pct(x["chance"]), "no call" if not x["call"] else "said %s: %s" % (
+                    x["call"], "<span class='good'>right</span>" if x["right"] else "<span class='bad'>wrong</span>"))
+            for x in fva)
+        when = datetime.date.fromisoformat(d["day"]).strftime("%a %d %b")
+        out.append("<details><summary><b>%s</b> · calls right %d of %d · %d of %d inside the 90%% range</summary>"
+                   "<p class='small muted'>Price at %s → price at 15:15.</p>%s</details>" % (
+                       e(when), sum(1 for x in calls if x["right"]), len(calls), sum(1 for x in fva if x["in90"]),
+                       len(fva), e(fva[0]["made"]), rows))
+    if not out:
+        return ""
+    return ("<section id='week'><h2>Each day: predicted vs actual</h2><p class='small muted'>The first run of each day "
+            "(about 09:20): the price then, the predicted 15:15 price with its likely range, the chance of ending "
+            "higher, and where it really was at 15:15. A call is made at 55%% or more (up) or 45%% or less (down). "
+            "Tap a day to open it.</p>%s</section>" % "".join(out))
+
+
 def days(learning):
     rows = []
     for d in (learning or {}).get("days_log", []):
@@ -186,13 +222,14 @@ def render(now=None):
     body = "".join([invest(nm), holdings(_load("cloud", "hourly.json"), _load("cloud", "holdings.json")),
                     forecasts(doc, learning, _load("cloud", "events.json")),
                     pick_list(_load("cloud", "under100", "today.json"), "Under ₹150", "under"),
-                    pick_list(_load("cloud", "allprices", "today.json"), "All prices", "all"), days(learning)])
+                    pick_list(_load("cloud", "allprices", "today.json"), "All prices", "all"), days(learning),
+                    week(learning)])
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' "
             "content='width=device-width, initial-scale=1'><meta name='robots' content='noindex, nofollow'>"
             "<title>NSE research</title><style>%s</style></head><body><header><b>NSE research</b> "
             "<span class='muted small'>%supdated %s IST%s</span><nav><a href='#today'>Today</a>"
             "<a href='#holdings'>Holdings</a><a href='#forecasts'>Forecasts</a><a href='#under'>Under ₹150</a>"
-            "<a href='#all'>All prices</a><a href='#days'>Days</a></nav></header><main>%s<p class='small muted'>"
+            "<a href='#all'>All prices</a><a href='#days'>Days</a><a href='#week'>Each day</a></nav></header><main>%s<p class='small muted'>"
             "Built from the cloud runs (GitHub). %s Nothing here places an order.</p></main></body></html>\n" % (
                 CSS, STAMP, now.strftime("%d %b %H:%M"), STAMP, body, e(DISCLAIMER)))
 

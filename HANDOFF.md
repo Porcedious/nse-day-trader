@@ -1334,3 +1334,12 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   the legacy Pages flow "Continue to Pages", GitHub access limited to nse-day-trader, output directory site,
   SITE_USER / SITE_PASSWORD set). Checked from the Mac without credentials: /, /index.html, /site/index.html and a
   wrong password all return 401 "Login required" (the middleware runs; the variables are set).
+- 2026-10-30 18:35 IST: PREDICTED VS ACTUAL, EVERY DAY (Utkarsh: "is the model learning from last week ... where can I
+  see the whole week, each day: what it proposed at the start of the market, where it reached at the close, and the
+  predicted price"). cloud.py forecast_vs_actual(grade): the day's first-run forecasts with the price then, the
+  predicted 15:15 price (median) and likely range, the chance of ending higher, the 15:15 price and move, inside the
+  ranges, and the call (up >= 55%, down <= 45%) right or wrong. Shown in cloud/daily/<date>.md (new table +
+  "Direction calls: x right of y"), the phone page ("Each day: predicted vs actual", one tap per day, phone rows) and
+  the dashboard's Day by day card (server route /api/dayforecasts?day=). Week so far (first runs): calls right
+  6/11, 5/10, 1/9, 2/7, 2/9 (Mon-Fri); inside the 90% range 13-16 of 17 a day. Answer on "learning": the EXP-18 rules
+  are frozen by design until day 20; the record is what informs the next, pre-registered model (EXP-20 proposed).

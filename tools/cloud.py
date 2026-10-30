@@ -371,6 +371,22 @@ def _calls(rows, model):
     return len(dn), sum(1 - r["up"] for r in dn), len(up), sum(r["up"] for r in up)
 
 
+def forecast_vs_actual(grade, first_only=True):
+    """The day's forecasts against the 15:15 prices: one dict per forecast (the first run only by default), with
+    the direction call ("up" at >= 55%, "down" at <= 45%, else none) and whether it came true."""
+    out = []
+    for r in (grade or {}).get("rows", []):
+        if first_only and not r.get("first_run"):
+            continue
+        ch = r["p"]["history"]
+        call = "up" if ch >= 0.55 else "down" if ch <= 0.45 else None
+        out.append({"symbol": r["symbol"], "group": r["group"], "made": r["made"], "price": r["price"],
+                    "median": r["median"], "band50": r["band50"], "band90": r["band90"], "chance": ch, "call": call,
+                    "end": r["end"], "move": r["end"] / r["price"] - 1, "in50": r["in50"], "in90": r["in90"],
+                    "right": None if call is None else (r["up"] == 1) == (call == "up")})
+    return out
+
+
 def _pct(x):
     return "-" if x is None else "%.0f%%" % (100 * x)
 
@@ -420,6 +436,22 @@ def day_report(day, entry, learning=None):
     for m in entry.get("misses", []):
         R.append("- Outside the 90%% range: %s from %s at %s to %s (range %s-%s)." % (
             m["symbol"], inr(m["price"]), m["made"], inr(m["end"]), inr(m["band90"][0]), inr(m["band90"][1])))
+    fva = forecast_vs_actual(grade)
+    if fva:
+        calls = [x for x in fva if x["call"]]
+        R += ["", "## What it predicted at the first run (%s) and where prices were at 15:15" % fva[0]["made"], "",
+              "| Share | Price then | Predicted for 15:15 (likely range) | Chance higher | Actual 15:15 | In likely "
+              "range | The call |", "|---|---|---|---|---|---|---|"]
+        for x in fva:
+            R.append("| %s | %s | %s (%s to %s) | %s | %s (%+.1f%%) | %s | %s |" % (
+                x["symbol"], inr(x["price"]), inr(x["median"]), inr(x["band50"][0]), inr(x["band50"][1]),
+                _pct(x["chance"]), inr(x["end"]), 100 * x["move"], "yes" if x["in50"] else
+                "no (inside 90%)" if x["in90"] else "no, outside 90%",
+                "no call" if not x["call"] else "said %s: %s" % (x["call"], "right" if x["right"] else "wrong")))
+        R += ["", "- Direction calls: %d right of %d; inside the likely range: %d of %d (about half should be); inside "
+              "the 90%% range: %d of %d." % (sum(1 for x in calls if x["right"]), len(calls),
+                                              sum(1 for x in fva if x["in50"]), len(fva),
+                                              sum(1 for x in fva if x["in90"]), len(fva))]
     ov = entry.get("open_run") or {}
     if ov.get("rows"):
         R += ["", "## Bought at the first run (%s), sold at 15:15, after charges (paper)" % ov.get("made"), "",
