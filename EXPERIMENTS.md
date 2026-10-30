@@ -625,7 +625,7 @@ results use that open, so EXP-19 is not relied on; EXP-19b repeats it on the ind
   Plain reading: free news mood says how rough a day may be, not which way it goes.
 
 
-## EXP-11b / EXP-14b Re-check with fair NIFTYBEES opening prices  [registered 2026-10-30 21:40 IST, before the run]
+## EXP-11b / EXP-14b Re-check with fair NIFTYBEES opening prices  [registered 2026-10-30 21:32 IST, before the run]
 - Why (Utkarsh: "Yes, re-check"): NIFTYBEES's bhavcopy open is unreliable in recent years (average gap from the
   previous close 2020 +1.71%, 2021 +3.02%, 2022 +1.14%, 2023-26 +0.3-0.9%, about +0.1% before 2019; close-to-close
   normal). EXP-11's Strategy Lab buys NIFTYBEES at the next open, and EXP-14 measures from the next open.
