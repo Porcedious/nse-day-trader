@@ -1274,3 +1274,22 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   (a test had passed on 26 Oct only by date coincidence). Live check 30 Oct: RELIANCE and SUNPHARMA results TODAY;
   BLSE 2 Nov, REDTAPE 4 Nov (Under list); ITC 2 Nov, SBIN 3 Nov, BHARTIARTL 5 Nov. tests/test_events.py (7).
 - 2026-10-30 (market reason, Mac): EXP-18 day 5 of 20; Brier coin 0.2500 / same time of day 0.2722 / same kind of morning 0.2637 (5-day totals; today alone 0.2684 / 0.2692); inside the 90% range 81.2% (today 84.3%); open-run Under-list buys 1 of 5 made money after charges (net -Rs 377.04); market: Sensex +0.42% to 74,460, Nifty +0.51% to 23,053 on IT and pharma buying, institutional buying and a firmer rupee (Zee Business, 30 Oct).
+- 2026-10-30 17:10 IST: ALL-PRICES LIST (Utkarsh: "another option in the front end with the backend ... where we do
+  not cap the stocks by [Rs 150] ... analysed with the only motive of making profit ... according to the pattern and
+  the news feeds"). tools/under100.py `daily --cap all` (cap None): the 500 most traded shares of any price from
+  Rs 20 (the tested all500 group), same safety checks, double_top removed; order = EXP-15 path B kept pattern
+  (high52_breakout: +2.45% / +1.54% excess over 60 sessions, 2005-18 / 2019+) first, then the composite trend score
+  (EXP-16 fallback_all500 R1: +23.6% a year 2019-26, worst -38%, NIFTY +11.0% / -36.3%); records from dist
+  "all500"; a share above the Rs 5,000 slot says so. NEWS: attach_news() gives each pick its last-3-day news
+  (tools/news.py recent_for: NSE filings, Google News kept only when it names the company, Upstox news with a token)
+  with the keyword tone, archived to data/news/archive; SHOWN, NOT RANKED (no pre-registered test of news yet; the
+  rule stands). Output data/allprices/; journal kind "allprices" graded at 5d/20d like under100 (tools/grade.py).
+  Dashboard: new "All prices" tab (shared card renderer pickCards with the Under tab, news box, refresh button
+  allprices-daily). Cloud: the evening job builds it too -> cloud/allprices/<date>.json, STATUS.md section,
+  events for its picks; cloud.py pull journals it. Headline filter fix: a ticker equal to the name ("ETERNAL") counts
+  only when the neighbouring words are not capitals too ("FILTH IS ETERNAL's van was stolen" is a band). First list
+  (close 30 Oct): ANANDRATHI, DIVISLAB (1 share Rs 9,780 > slot), ZYDUSLIFE, SBC, LAURUSLABS, NYKAA, KOTAKBANK,
+  ETERNAL, ATHERENERG, COFORGE. tests/test_allprices.py (5).
+  Utkarsh also proposed (to discuss before building): ~6 keywords per stock for its segment and news exposure, an
+  AI step that labels news good/bad with keywords, matched to stocks, then combined with patterns. Not started;
+  the deferred headline archive + results-day test (memory: next-headline-archive) is its first step.

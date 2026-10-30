@@ -45,6 +45,8 @@ SOON_DAYS = 3                                        # the status page flags eve
 SETTINGS = os.path.join(CLOUD, "settings.json")
 UNDER = os.path.join(CLOUD, "under100")
 LOCAL_UNDER = data_path("under100", "today.json")
+ALLP = os.path.join(CLOUD, "allprices")                # each evening's any-price list (the 500 most traded)
+LOCAL_ALLP = data_path("allprices", "today.json")
 SNAP = "data-snapshot"
 HISTORY_KINDS = "renames,ca,bhav,special,index"       # NSE only: the Under list and holdings need no BSE files
 
@@ -59,13 +61,13 @@ def prepare():
         base = read_json(os.path.join(ROOT, "config.example.json"), "example config")
         base.update(read_json(SETTINGS, "cloud settings"))
         write_json(CONFIG, base)
-    src, dst = os.path.join(UNDER, "today.json"), LOCAL_UNDER
-    if os.path.exists(src):
-        a = (read_json(src, "cloud under list") or {}).get("as_of") or ""
-        b = (read_json(dst, "under list", required=False) or {}).get("as_of") or ""
-        if a > b:
-            os.makedirs(os.path.dirname(dst), exist_ok=True)
-            shutil.copyfile(src, dst)
+    for src, dst in ((os.path.join(UNDER, "today.json"), LOCAL_UNDER), (os.path.join(ALLP, "today.json"), LOCAL_ALLP)):
+        if os.path.exists(src):
+            a = (read_json(src, "cloud list") or {}).get("as_of") or ""
+            b = (read_json(dst, "list", required=False) or {}).get("as_of") or ""
+            if a > b:
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copyfile(src, dst)
 
 
 def open_holdings():
@@ -105,12 +107,13 @@ def events_doc(now, symbols):
             "source": "NSE corporate event calendar", "by_symbol": {s: e for s, e in by.items() if e}}
 
 
-def followed(forecast=None, under=None):
-    """Every share a run looks at: the forecast shares, open holdings and the latest Under list."""
+def followed(forecast=None, under=None, allp=None):
+    """Every share a run looks at: the forecast shares, open holdings, the latest Under list and All-prices list."""
     syms = [p["symbol"] for p in (forecast or {}).get("predictions", [])]
     syms += [h["symbol"] for h in open_holdings()]
     u = under or read_json(os.path.join(UNDER, "today.json"), "cloud under list", required=False) or {}
-    return syms + [r["symbol"] for r in u.get("picks", [])]
+    a = allp or read_json(os.path.join(ALLP, "today.json"), "cloud all-prices list", required=False) or {}
+    return syms + [r["symbol"] for r in u.get("picks", []) + a.get("picks", [])]
 
 
 def event_tag(events, sym, today):
@@ -125,7 +128,7 @@ def event_tag(events, sym, today):
     return ""
 
 
-def status_md(kind, now, forecast=None, plan=None, learning=None, under=None, notes=(), events=None):
+def status_md(kind, now, forecast=None, plan=None, learning=None, under=None, notes=(), events=None, allp=None):
     import live as L
     L_ = ["# Latest status", "",
           "Updated %s IST by %s (%s run). Measurements and rule checks under test, not tips; nothing here places an "
@@ -155,6 +158,16 @@ def status_md(kind, now, forecast=None, plan=None, learning=None, under=None, no
             warn = [w for w in r.get("plain_risks", []) if "NSE event calendar" in w]
             L_.append("%d. **%s** %s: %s%s" % (n, r["symbol"], inr(r["close"]), (r.get("plain_why") or [""])[0],
                                                " **[!] %s**" % warn[0] if warn else ""))
+        L_.append("")
+    if allp:
+        L_ += ["## All prices: the 500 most traded shares, any price (close of %s; research on paper, not buys)" %
+               allp["as_of"], ""]
+        for n, r in enumerate(allp["picks"][:10], 1):
+            warn = [w for w in r.get("plain_risks", []) if "NSE event calendar" in w]
+            head = (r.get("news") or [{}])[0].get("title")
+            L_.append("%d. **%s** %s: %s%s%s" % (n, r["symbol"], inr(r["close"]), (r.get("plain_why") or [""])[0],
+                                                 " **[!] %s**" % warn[0] if warn else "",
+                                                 " Latest news: %s" % head if head else ""))
         L_.append("")
     if learning is not None:
         L_ += ["## What the forecasts have learned", "", L.plain_learning(learning), "",
@@ -246,11 +259,21 @@ def run(kind, now=None):
             for name in ("%s.json" % doc["as_of"], "today.json"):
                 write_json(os.path.join(UNDER, name), doc)
                 paths.append(os.path.join(UNDER, name))
-        result = "sync: %s; Under list %s%s" % (last[:120], "as of %s (%d picks)" % (doc["as_of"], len(doc["picks"]))
-                                                if doc else "not built", "; " + "; ".join(notes) if notes else "")
-        events = events_doc(now, followed(under=doc))
+        allp, _, err = quiet(U.daily, None, 5, 25000.0, record=record, lists=lists)
+        if err:
+            notes.append("All-prices list failed: %s" % err)
+        if allp:
+            os.makedirs(ALLP, exist_ok=True)
+            for name in ("%s.json" % allp["as_of"], "today.json"):
+                write_json(os.path.join(ALLP, name), allp)
+                paths.append(os.path.join(ALLP, name))
+        result = "sync: %s; Under list %s; All prices %s%s" % (
+            last[:120], "as of %s (%d picks)" % (doc["as_of"], len(doc["picks"])) if doc else "not built",
+            "as of %s (%d picks)" % (allp["as_of"], len(allp["picks"])) if allp else "not built",
+            "; " + "; ".join(notes) if notes else "")
+        events = events_doc(now, followed(under=doc, allp=allp))
         write_json(EVENTS, events)
-        paths += [EVENTS, status_md(kind, now, under=doc, learning=learning, notes=notes, events=events)]
+        paths += [EVENTS, status_md(kind, now, under=doc, learning=learning, notes=notes, events=events, allp=allp)]
     else:
         raise NDTError("unknown job %r (open, hourly, close, evening, auto)" % kind)
     if pulled.startswith("pull failed"):
@@ -271,13 +294,14 @@ def pull():
     prepare()
     import under100 as U
     n = 0
-    for p in sorted(glob.glob(os.path.join(UNDER, "2*.json"))):
-        doc = read_json(p, "cloud under list")
-        local = data_path("under100", os.path.basename(p))
-        if not os.path.exists(local):
-            write_json(local, doc)
-        U.record_picks(doc)
-        n += 1
+    for folder, local_dir in ((UNDER, "under100"), (ALLP, "allprices")):
+        for p in sorted(glob.glob(os.path.join(folder, "2*.json"))):
+            doc = read_json(p, "cloud list")
+            local = data_path(local_dir, os.path.basename(p))
+            if not os.path.exists(local):
+                write_json(local, doc)
+            U.record_picks(doc)
+            n += 1
     import live as L
     files = sorted(glob.glob(os.path.join(L.OUT, "2*", "[0-9][0-9][0-9][0-9].json")))
     learning = read_json(os.path.join(L.OUT, "learning.json"), "learning", required=False)

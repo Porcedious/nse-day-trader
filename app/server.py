@@ -64,6 +64,7 @@ FILES = {"watchlist": data_path("watchlist.json"), "entry": data_path("entry.jso
          "ipo_stats": data_path("ipo", "stats.json"), "hourly": data_path("hourly", "latest.json"),
          "live": data_path("live", "latest.json"),
          "events": os.path.join(ROOT, "cloud", "events.json"),
+         "allprices": data_path("allprices", "today.json"),
          "drops": data_path("lab", "drops.json")}
 RUN = {"scan-daily": ["scan.py", "daily"], "scan-orb": ["scan.py", "orb"], "news": ["news.py"],
        "deals": ["insider.py", "deals"], "ipo-list": ["ipo.py", "list"], "alerts-check": ["alerts.py", "check"],
@@ -75,12 +76,13 @@ RUN = {"scan-daily": ["scan.py", "daily"], "scan-orb": ["scan.py", "orb"], "news
        "conditions-build": ["conditions.py", "build"], "falls-find": ["falls.py", "find"],
        "under100-daily": ["under100.py", "daily"], "funnel-today": ["funnel.py", "today"], "note": ["note.py"],
        "sameday-build": ["sameday.py", "build"], "ipo-upcoming": ["ipostats.py", "upcoming"],
-       "hourly": ["hourly.py"], "drops-sheet": ["drops.py", "sheet"], "cloud-pull": ["cloud.py", "pull"]}
+       "hourly": ["hourly.py"], "drops-sheet": ["drops.py", "sheet"], "cloud-pull": ["cloud.py", "pull"],
+       "allprices-daily": ["under100.py", "daily", "--cap", "all"]}
 NEEDS_SYMBOL = {"results", "note"}
 NEEDS_STYLE = {"lab-picks"}
 RUN_TIMEOUT = 900
 UPLOAD_MAX = 7 * 1024 * 1024      # a 5 MB report as base64 JSON (POST /api/holdings/import only)
-LONG_TIMEOUT = {"history-sync": 7200, "lab-run": 3600, "note": 900, "under100-daily": 900, "hourly": 900}
+LONG_TIMEOUT = {"history-sync": 7200, "lab-run": 3600, "note": 900, "under100-daily": 900, "allprices-daily": 900, "hourly": 900}
 STYLE_FILE = state_path("style.json")
 _running = threading.Lock()
 

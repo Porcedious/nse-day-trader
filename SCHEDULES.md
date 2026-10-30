@@ -45,6 +45,8 @@ catches up on any missed day (up to 55 days).
   account, a Claude cloud routine): time, runner, job, result.
 - `LEARNING.md`: the EXP-18 scoreboard and day log. `forward/`: the sealed forecasts and grades.
 - `cloud/under100/<date>.json`: each evening's Under list. `cloud/holdings.json`: holdings, the one shared copy.
+- `cloud/allprices/<date>.json`: each evening's All-prices list (the 500 most traded shares, no price cap), with
+  each pick's latest news (NSE filings, Google News) as context.
 - `cloud/events.json`: results and board meetings due within 7 days for every share the runs follow (NSE event
   calendar); the status page and the Today card flag those within 3 days, the Under list cards within a week.
 

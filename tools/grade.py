@@ -51,7 +51,7 @@ from ndt.util import DISCLAIMER, NDTError, inr, load_config
 
 import exit as EX     # the plan rule nse-exit uses
 
-KINDS = ("scan_orb", "entry", "scan_daily", "under100")
+KINDS = ("scan_orb", "entry", "scan_daily", "under100", "allprices")
 INTRADAY = "intraday"
 DAILY_HORIZONS = (("1d", 1), ("5d", 5))
 UNDER100_HORIZONS = (("5d", 5), ("20d", 20))    # tools/under100.py picks: one week and one month
@@ -226,7 +226,7 @@ class Data(object):
 def horizons(sug):
     if sug["kind"] in ("scan_orb", "entry"):
         return [INTRADAY]
-    if sug["kind"] == "under100":
+    if sug["kind"] in ("under100", "allprices"):
         return [h for h, _ in UNDER100_HORIZONS]
     return [h for h, _ in DAILY_HORIZONS]
 

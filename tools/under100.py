@@ -6,6 +6,8 @@ month (tools/grade.py, kind under100). Paper only: Utkarsh decided to watch it f
     python3 tools/under100.py daily                # latest close -> data/under100/<date>.json and today.json
     python3 tools/under100.py daily --cap 150 --positions 5 --no-record
     python3 tools/under100.py show
+    python3 tools/under100.py daily --cap all      # shares of ANY price: the 500 most traded -> data/allprices/
+    python3 tools/under100.py show --cap all
 
 How the ten are chosen (each step names the test behind it):
   1 the funnel (ndt/funnel.py): Rs 20 to the cap, liquid, not locked, no pump, not on GSM/ASM today
@@ -36,11 +38,19 @@ from ndt import rank as R
 from ndt.util import DISCLAIMER, NDTError, data_path, inr, load_config, write_json
 
 OUT_DIR = data_path("under100")
+ALL_DIR = data_path("allprices")      # the no-cap list: the 500 most traded shares of any price (EXP-15/16 "all500")
+ALL_TOP = 500
+NEWS_HOURS = 72
+NEWS_PER_PICK = 4
 EXP15 = data_path("lab", "stockpatterns.json")
 EXP16 = data_path("lab", "rank2.json")
 DIST = data_path("lab", "stockpatterns-dist.json")
 SOURCE = "NSE bhavcopy (end of day), rules from EXP-15/EXP-16"
 TOP = 10
+ALL_PATTERN = {
+    "high52_breakout": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held "
+                       "about 3 months",
+}
 EVENT_DAYS = 7             # results / board meetings within a week of the session the list is for get a warning
 
 
@@ -48,12 +58,17 @@ def _say(*a):
     print(" ".join(str(x) for x in a), flush=True)
 
 
+def out_dir(cap):
+    return OUT_DIR if cap else ALL_DIR
+
+
 def kept_patterns(cap):
-    """Bullish patterns EXP-15 kept on cheap shares for this cap (any horizon)."""
+    """Bullish patterns EXP-15 kept on cheap shares for this cap (any horizon); cap None = shares of any price
+    (EXP-15 path B, the 500 most traded: only the 52-week-high breakout held)."""
     if not os.path.exists(EXP15):
         return set()
     with open(EXP15, encoding="utf-8") as fh:
-        dec = json.load(fh)["decision"].get("A%d" % cap, [])
+        dec = json.load(fh)["decision"].get("A%d" % cap if cap else "B", [])
     return set(r["pattern"] for r in dec if r["kept"] and r["pattern"] in PS.BULLISH)
 
 
@@ -119,18 +134,25 @@ def plain(r, dist, exp16, names, day, cap=FN.CAP, cal=None):
     r["name"] = meta.get("company") or _universe_name(r["symbol"]) or r["symbol"]
     r["industry"] = meta.get("industry")
     why = [PLAIN_PATTERN[n][0] % _ago(ago) for n, ago in r["patterns"] if n in PLAIN_PATTERN]
-    why.append("Its price trend scores %s out of %s among the cheap shares checked today (steady rise, calmer swings)."
-               % (r["composite_rank"], r["composite_of"]))
+    why.append("Its price trend scores %s out of %s among the %sshares checked today (steady rise, calmer swings)."
+               % (r["composite_rank"], r["composite_of"], "cheap " if cap else ""))
     r["plain_why"] = why
     rec = None
     for n, _ in r["patterns"]:
         x = ((dist.get(n) or {}).get("60") or {}).get("held")
         if x:
-            rec = {"kind": "pattern", "what": PLAIN_PATTERN[n][1] % cap, "count": x["events"],
+            rec = {"kind": "pattern", "what": PLAIN_PATTERN[n][1] % cap if cap else ALL_PATTERN.get(n, n),
+                   "count": x["events"],
                    "made_money": x["positive_share"], "typical": x["return_median"], "bad_case": x["return_p10"],
                    "worst": x["return_worst"], "best": x["return_best"]}
             break
-    if rec is None and exp16 and (exp16.get("held") or {}).get("R1"):
+    if rec is None and not cap and exp16 and (exp16.get("fallback_all500") or {}).get("R1"):
+        pf = exp16["fallback_all500"]["R1"]["portfolio_held"]
+        rec = {"kind": "score", "what": "A 5-share list rebuilt every month from this trend score alone, the 500 most "
+                                        "traded shares of any price, 2019 to 2026 (EXP-16 all-shares check)",
+               "per_year": pf.get("cagr"), "worst_fall": pf.get("max_dd"), "nifty_per_year": pf.get("bench_cagr"),
+               "nifty_worst_fall": pf.get("bench_max_dd")}
+    if rec is None and cap and exp16 and (exp16.get("held") or {}).get("R1"):
         pf = exp16["held"]["R1"]["portfolio"]
         rec = {"kind": "score", "what": "A 5-share list rebuilt every month from this trend score alone, 2019 to 2026, "
                                         "after Upstox charges (tested on Rs 20-100 shares)",
@@ -147,6 +169,9 @@ def plain(r, dist, exp16, names, day, cap=FN.CAP, cal=None):
         risks.append("Already up %.0f%% in 6 months: shares that ran this far often fall back hard." % (
             100 * r["change_6m"]))
     risks.append("A stop-loss is not guaranteed: the price can open far below it.")
+    if not r.get("shares"):
+        risks.insert(0, "One share costs %s, more than the %s set aside per position: it needs a bigger budget "
+                        "slot." % (inr(r["close"]), inr(r.get("per_position") or 0, 0)))
     if cal is not None:
         r["events"], warn = event_risks(r["symbol"], cal, day)
         risks = warn + risks                              # the dated warning first: DHANBANK fell 13% on results day
@@ -170,17 +195,37 @@ def stop_for(s, k):
     return math.floor(stop / 0.05 + 1e-9) * 0.05
 
 
-def daily(cap, positions, budget, record=True, lists=None):
+def attach_news(picks, fetch=None):
+    """The latest news for each pick (NSE filings, Google News naming the company, Upstox news with a token), with
+    each headline's keyword tone (+1 per good-sounding word, -1 per bad one). Context only: the ranking does not use
+    news until a pre-registered test shows it helps. -> errors."""
+    import news as N
+    got, errors = (fetch or N.recent_for)([r["symbol"] for r in picks], NEWS_HOURS)
+    for r in picks:
+        items = got.get(r["symbol"], [])
+        r["news"] = [{"time": it["time"].strftime("%Y-%m-%d %H:%M") if it.get("time") else None,
+                      "source": it.get("source"), "kind": it.get("kind"), "title": (it.get("title") or "")[:220],
+                      "link": it.get("link"), "tags": it.get("tags") or [], "tone": N.tone(it.get("title")),
+                      "important": bool(it.get("important"))} for it in items[:NEWS_PER_PICK]]
+        r["news_count"] = len(items)
+    return errors
+
+
+def daily(cap, positions, budget, record=True, lists=None, news=None):
+    """The day's list. cap: the Rs cap of the cheap-share funnel, or None for shares of any price (the 500 most
+    traded). news: attach each pick's latest news (default: only for the any-price list)."""
     p = H.panel_cached(first=datetime.date(2002, 1, 1))
     i = len(p.dates) - 1
     day = p.dates[i].isoformat()
-    members = FN.members(p, i, FN.FLOOR, cap)
+    members = FN.members(p, i, FN.FLOOR, cap or 1e12)
+    if not cap:
+        members = members[:ALL_TOP]                       # sorted by median traded value: the tested all500 group
     guards = FN.live_guards([s for s, _ in members], lists) if lists else {}
     keep = kept_patterns(cap)
     dist = {}
     if os.path.exists(DIST):
         with open(DIST, encoding="utf-8") as fh:
-            dist = json.load(fh)["dist"].get("cheap%d" % cap, {})
+            dist = json.load(fh)["dist"].get("cheap%d" % cap if cap else "all500", {})
     exp16 = None
     if os.path.exists(EXP16):
         with open(EXP16, encoding="utf-8") as fh:
@@ -230,6 +275,7 @@ def daily(cap, positions, budget, record=True, lists=None):
     per = budget / float(positions)
     for r in picks:
         r["shares"] = int(per // r["close"]) if r["close"] else 0
+        r["per_position"] = per
         r["risk_to_stop_rs"] = round(r["shares"] * (r["close"] - r["stop"]), 2)
         why = []
         for name, ago in r["patterns"]:
@@ -254,14 +300,18 @@ def daily(cap, positions, budget, record=True, lists=None):
         for e in r.get("events", []):
             r["risks"].insert(0, "%s due %s (NSE event calendar)" % ("results" if e["results"] else "board meeting",
                                                                   e["date"]))
+    news_errors = attach_news(picks) if (news if news is not None else not cap) else None
     doc = {"as_of": day, "cap": cap, "positions": positions, "budget": budget, "per_position": per,
+           "universe": "Rs %g-%g funnel" % (FN.FLOOR, cap) if cap else "the %d most traded shares, any price from Rs %g"
+           % (ALL_TOP, FN.FLOOR), "news_errors": news_errors,
            "funnel_size": len(members), "dropped_by_surveillance": [s for s, g in guards.items() if g],
            "kept_patterns": sorted(keep), "picks": picks, "source": SOURCE,
            "events_checked": cal.get("fetched_ist"), "events_error": cal.get("error"),
            "paper_only": "watch for at least 3 months before using money (HANDOFF 10.6)"}
-    os.makedirs(OUT_DIR, exist_ok=True)
-    write_json(os.path.join(OUT_DIR, "%s.json" % day), doc)
-    write_json(os.path.join(OUT_DIR, "today.json"), doc)
+    d = out_dir(cap)
+    os.makedirs(d, exist_ok=True)
+    write_json(os.path.join(d, "%s.json" % day), doc)
+    write_json(os.path.join(d, "today.json"), doc)
     if record:
         record_picks(doc)
     return doc
@@ -272,15 +322,16 @@ def record_picks(doc):
     Also used by tools/cloud.py pull for lists the GitHub cloud built while the Mac was off."""
     cap, day = doc["cap"], doc["as_of"]
     for r in doc["picks"]:
-        journal.record_suggestion("under100", r["symbol"], "Under Rs %g: %s" % (
-            cap, ", ".join(n for n, _ in r["patterns"]) or "composite score"),
+        journal.record_suggestion("under100" if cap else "allprices", r["symbol"], "%s: %s" % (
+            "Under Rs %g" % cap if cap else "All prices", ", ".join(n for n, _ in r["patterns"]) or "composite score"),
             {"close_date": day, "price": r["close"], "cap": cap, "setups": [n for n, _ in r["patterns"]] or ["composite"],
              "stop": r["stop"], "shares": r["shares"], "composite_pct": r["composite_pct"]}, SOURCE, day)
 
 
 def _print(doc):
-    _say("Under Rs %g at the close of %s: funnel %d shares; budget %s in %d positions of %s; kept patterns: %s" % (
-        doc["cap"], doc["as_of"], doc["funnel_size"], inr(doc["budget"]), doc["positions"], inr(doc["per_position"]),
+    _say("%s at the close of %s: funnel %d shares; budget %s in %d positions of %s; kept patterns: %s" % (
+        "Under Rs %g" % doc["cap"] if doc["cap"] else "All prices (%s)" % doc.get("universe"), doc["as_of"],
+        doc["funnel_size"], inr(doc["budget"]), doc["positions"], inr(doc["per_position"]),
         ", ".join(doc["kept_patterns"]) or "none (run tools/stockpatterns.py run)"))
     for n, r in enumerate(doc["picks"], 1):
         _say("%2d. %-12s close %s  %d shares  stop %s (risk %s)" % (n, r["symbol"], inr(r["close"]), r["shares"],
@@ -289,12 +340,14 @@ def _print(doc):
             _say("      why: %s" % w)
         for x in r["risks"]:
             _say("      risk: %s" % x)
+        for x in r.get("news") or []:
+            _say("      news %s (%s, tone %+d): %s" % (x["time"], x["source"], x["tone"], x["title"][:120]))
     _say("Research list, paper only (%s). Not advice. %s" % (doc["paper_only"], DISCLAIMER))
 
 
 def cmd_daily(a):
     cfg = load_config()
-    cap = float(a.cap or cfg.get("funnel_max_price") or FN.CAP)
+    cap = None if str(a.cap).lower() == "all" else float(a.cap or cfg.get("funnel_max_price") or FN.CAP)
     budget = float(a.budget or cfg.get("budget") or 25000)
     lists = None
     try:
@@ -308,7 +361,7 @@ def cmd_daily(a):
 
 
 def cmd_show(a):
-    path = os.path.join(OUT_DIR, "today.json")
+    path = os.path.join(out_dir(None if str(a.cap).lower() == "all" else 1), "today.json")
     if not os.path.exists(path):
         raise NDTError("run tools/under100.py daily first")
     with open(path, encoding="utf-8") as fh:
@@ -320,11 +373,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     q = sub.add_parser("daily")
-    q.add_argument("--cap", type=float)
+    q.add_argument("--cap", help="the price cap in rupees, or 'all' for shares of any price (the 500 most traded)")
     q.add_argument("--positions", type=int, default=5)
     q.add_argument("--budget", type=float)
     q.add_argument("--no-record", action="store_true")
-    sub.add_parser("show")
+    sh = sub.add_parser("show")
+    sh.add_argument("--cap", help="'all' shows the any-price list")
     a = ap.parse_args()
     return {"daily": cmd_daily, "show": cmd_show}[a.cmd](a)
 

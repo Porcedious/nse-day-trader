@@ -178,11 +178,22 @@ def headline_filter(sym, name, universe_names):
     full = re.sub(r"\s+", " ", re.sub(r"\b(Limited|Ltd\.?)\b", "", name or "", flags=re.I)).strip()
 
     single = " " not in short           # one-word names ("Gillette", "Bata", "Reliance") are also places, people, things
+    # the ticker in capitals counts as naming the company; when the ticker is just the name in capitals, only when the
+    # words next to it are not capitals too ("FILTH IS ETERNAL's van was stolen" is a band, not ETERNAL)
+    sym_rx = re.compile(r"\b%s\b" % re.escape(sym))
+    name_is_ticker = sym.lower() == short.lower()
+
+    def ticker_named(title):
+        for m in sym_rx.finditer(title):
+            near = re.findall(r"[A-Za-z]{2,}", title[:m.start()])[-1:] + re.findall(r"[A-Za-z]{2,}", title[m.end():])[:1]
+            if not name_is_ticker or not any(w.isupper() for w in near):
+                return True
+        return False
 
     def keep(title):
         if not any(w.search(title) for w in words):
             return False, "does not name %s" % sym
-        if single and not near_market_word(title, short, full) and not re.search(r"\b%s\b" % re.escape(sym), title):
+        if single and not near_market_word(title, short, full) and not ticker_named(title):
             # one-word names are also towns, colleges, museums and people ("Gillette", "Bata")
             return False, "names %s but not as a listed company" % short
         o = other_listing(title, sym, aliases)
@@ -196,6 +207,46 @@ def headline_filter(sym, name, universe_names):
             return False, "about %s" % hit
         return True, ""
     return keep
+
+
+def recent_for(symbols, hours=72, now=None):
+    """({SYMBOL: [items, newest first]}, [errors]) from NSE filings, Google News (kept only when the headline names
+    the company: headline_filter) and, with an Upstox token, Upstox news; tagged, deduplicated and archived in
+    data/news/archive/ (the dated record a later headline test needs)."""
+    now = now or now_ist()
+    rows, errors = {}, []
+    for s in symbols:
+        try:
+            rows[s] = lookup(s, need_intraday=False)
+        except NDTError as e:
+            errors.append(str(e))
+    try:
+        names = {short_name(e.get("name"), e.get("symbol")) for e in (equity_list() or {}).values()}
+        names |= {short_name(r.get("name"), k) for k, r in universe().items()}
+    except NDTError:
+        names = set()
+    items, days = [], max(1, (hours + 23) // 24)
+    for s, r in rows.items():
+        try:
+            items += nse_announcements(s, days)
+        except NDTError as e:
+            errors.append("NSE filings for %s: %s" % (s, e))
+        try:
+            items += google_news(s, r.get("name"), hours, headline_filter(s, r.get("name"), names))
+        except NDTError as e:
+            errors.append("Google News for %s: %s" % (s, e))
+    if upstox.has_token() and rows:
+        try:
+            items += upstox_news({r["key"]: s for s, r in rows.items()})
+        except NDTError as e:
+            errors.append("Upstox news: %s" % e)
+    cutoff = now - datetime.timedelta(hours=hours)
+    items = [it for it in dedupe(tag(items)) if it.get("time") and it["time"] >= cutoff]
+    archive(items, now)
+    out = {}
+    for it in sorted(items, key=lambda x: x["time"], reverse=True):
+        out.setdefault(it["symbol"], []).append(it)
+    return out, errors
 
 
 FEEDS = (("ET Markets", "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"),
@@ -354,7 +405,9 @@ def archive(items, now):
             fh.write(json.dumps({"id": it.get("id"), "symbol": it.get("symbol"), "source": it.get("source"),
                                  "kind": it.get("kind"), "time": it.get("time"), "title": it.get("title"),
                                  "tags": it.get("tags"), "important": it.get("important"), "tone": tone(it.get("title")),
-                                 "fetched_ist": now.strftime("%Y-%m-%d %H:%M:%S")}, ensure_ascii=False) + "\n")
+                                 "fetched_ist": now.strftime("%Y-%m-%d %H:%M:%S")}, ensure_ascii=False,
+                                default=lambda t: t.strftime("%Y-%m-%d %H:%M:%S") if hasattr(t, "strftime") else str(t))
+                     + "\n")
             have.add(it.get("id"))
 
 

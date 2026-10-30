@@ -66,6 +66,8 @@ input, select { font: inherit; padding: 4px 6px; border: 1px solid var(--line); 
 .pnum { display: inline-block; min-width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: var(--chip); font-size: 12px; }
 .psym { font-size: 17px; } .pprice { font-size: 17px; }
 .pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 18px; }
+.pnews { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line, rgba(127,127,127,.25)); }
+.pnews li { margin: 3px 0; } .pnews a { color: inherit; }
 .pgrid h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 6px 0 4px; font-weight: 600; }
 .pgrid p { margin: 4px 0; }
 ul.plain { margin: 0; padding-left: 18px; } ul.plain li { margin: 3px 0; }
@@ -92,7 +94,7 @@ details summary { cursor: pointer; color: var(--accent); font-size: 13px; margin
 <script>
 "use strict";
 const TOKEN = "__NDT_TOKEN__";
-const TABS = [["today", "Today"], ["under100", "Under ₹100"], ["sameday", "Same-day odds"], ["portfolio", "My portfolio"], ["market", "Market"], ["lab", "Strategy Lab"], ["scanner", "Scanner"], ["trade", "Trade"], ["ipo", "IPOs"], ["insider", "Insider & deals"],
+const TABS = [["today", "Today"], ["under100", "Under ₹100"], ["allprices", "All prices"], ["sameday", "Same-day odds"], ["portfolio", "My portfolio"], ["market", "Market"], ["lab", "Strategy Lab"], ["scanner", "Scanner"], ["trade", "Trade"], ["ipo", "IPOs"], ["insider", "Insider & deals"],
               ["news", "News"], ["results", "Results"], ["evidence", "Evidence"], ["journal", "Journal"]];
 const $ = (s, el) => (el || document).querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -671,43 +673,57 @@ function rankCard(r) {
     <p class="warnbox small">Backtests overstate live results: live factor funds kept roughly 10–25% of their backtested edge (research/9.1c). Plan as if you will earn about the index’s return, and expect a worse fall than any shown here.</p></div>`;
 }
 
+const pkDate = x => { if (!x) return "–"; const t = new Date(x + "T00:00:00"); return t.toLocaleDateString("en-IN", {day: "numeric", month: "short"}); };
+const pkPct = x => (x == null || isNaN(x)) ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(100 * x).toFixed(0) + "%";
+const pkDots = f => { const g = Math.round(10 * f); return `<span class="dots" title="${g} of 10">${"<i class='dg'></i>".repeat(g)}${"<i class='db'></i>".repeat(10 - g)}</span>`; };
+function pkRecord(r) {
+  const x = r.record;
+  if (!x) return `<p class="small muted">No past record for this kind of pick.</p>`;
+  if (x.kind === "pattern") {
+    const g = Math.round(10 * x.made_money);
+    return `<div class="row">${pkDots(x.made_money)}<b>About ${g} in 10 made money</b> after about 3 months.</div>
+      <p class="small">Typical result <b>${pkPct(x.typical)}</b> · 1 in 10 lost <b>${Math.abs(100 * x.bad_case).toFixed(0)}%</b> or more · worst case <b class="neg">${pkPct(x.worst)}</b> · best case ${pkPct(x.best)}</p>
+      <p class="small muted">${esc(x.what)} (${x.count.toLocaleString("en-IN")} past cases, before charges).</p>`;
+  }
+  return `<p class="small">A 5-share list built from this score alone made <b>${pkPct(x.per_year)} a year</b>, but at its worst it was down <b class="neg">${pkPct(x.worst_fall)}</b>.
+    Simply holding NIFTY made ${pkPct(x.nifty_per_year)} a year, worst ${pkPct(x.nifty_worst_fall)}.</p><p class="small muted">${esc(x.what)}.</p>`;
+}
+function pkNews(r) {
+  // the latest news for the share: context only, the ranking does not use it until a test shows it helps
+  if (!r.news) return "";
+  const tone = t => t > 0 ? `<span class="pill good" title="good-sounding words in the headline">+${t}</span>` : t < 0 ? `<span class="pill bad" title="bad-sounding words in the headline">${t}</span>` : "";
+  const items = r.news.map(n => `<li><span class="muted small">${esc((n.time || "").slice(5).replace("-", "/"))} · ${esc(n.source || "")}</span> ${n.link ? `<a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a>` : esc(n.title)} ${tone(n.tone)}</li>`).join("");
+  return `<div class="pnews"><h3>Latest news (last 3 days${r.news_count > r.news.length ? `, ${r.news.length} of ${r.news_count}` : ""})</h3>
+    ${items ? `<ul class="plain">${items}</ul>` : `<p class="small muted">No news found in the last 3 days.</p>`}
+    <p class="small muted">Shown as context. The list's order does not use news yet: no test has shown that headlines help pick winners (good results can still send a share down, as DHANBANK showed on 26 Oct).</p></div>`;
+}
+function pickCards(d, prefix) {
+  return d.picks.map((r, i) => `<div class="card pick">
+      <div class="pickhead"><div><span class="pnum">${i + 1}</span> <b class="psym">${esc(r.symbol)}</b>
+        <span class="muted">${esc(r.name && r.name !== r.symbol ? r.name : "")}${r.industry ? " · " + esc(r.industry) : ""}</span></div>
+        <div><b class="pprice">${inr(r.close)}</b> ${eventPill(r.events)}<span class="pill warn">watch on paper</span></div></div>
+      <input type="hidden" id="${prefix}-${i + 1}" value="${esc(r.symbol)}">
+      <div class="pgrid">
+        <div><h3>Why it is on the list</h3><ul class="plain">${(r.plain_why || []).map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>
+        <div><h3>If you track it on paper</h3>
+          ${r.shares ? `<p>Buy <b>${r.shares} shares</b> ≈ ${inr(r.shares * r.close, 0)}.</p>
+          <p>Exit idea: if it <b>closes below ${inr(r.stop)}</b>, you would lose about <b>${inr(r.risk_to_stop_rs, 0)}</b> (${pkPct((r.stop - r.close) / r.close)}).</p>`
+          : `<p>One share costs <b>${inr(r.close, 0)}</b>, more than the ${inr(d.per_position, 0)} set aside per position: it needs a bigger budget slot.</p>
+          <p>Exit idea: a close below ${inr(r.stop)} (${pkPct((r.stop - r.close) / r.close)}).</p>`}
+          <p class="small muted">Checked automatically on ${pkDate(r.check_dates && r.check_dates[0])} (1 week) and ${pkDate(r.check_dates && r.check_dates[1])} (1 month).</p></div>
+        <div><h3>How similar picks did before</h3>${pkRecord(r)}</div>
+        <div><h3>What could go wrong</h3><ul class="plain warnlist">${(r.plain_risks || []).map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>
+      </div>
+      ${pkNews(r)}
+      <div class="row"><button class="act" data-run="note" data-symbol="${prefix}-${i + 1}">Read the full research note (news, filings, sector)</button></div>
+      <pre class="out" hidden></pre></div>`).join("");
+}
 V.under100 = async () => {
   const [d, sp, r2] = await Promise.all([get("/api/under100"), get("/api/stockpatterns"), get("/api/rank2")]);
   const runs = runButtons([["under100-daily", "Refresh today's list"], ["funnel-today", "Show every share that passed the safety checks"]]);
   if (!d.picks) return `<div class="card"><h2>Shares under ₹100</h2><p class="muted">No list yet. Press the button below.</p>${runs}</div>`;
-  const fmtDate = x => { if (!x) return "–"; const t = new Date(x + "T00:00:00"); return t.toLocaleDateString("en-IN", {day: "numeric", month: "short"}); };
-  const pctPlain = x => (x == null || isNaN(x)) ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(100 * x).toFixed(0) + "%";
-  const dots = f => { const g = Math.round(10 * f); return `<span class="dots" title="${g} of 10">${"<i class='dg'></i>".repeat(g)}${"<i class='db'></i>".repeat(10 - g)}</span>`; };
-  const record = r => {
-    const x = r.record;
-    if (!x) return `<p class="small muted">No past record for this kind of pick.</p>`;
-    if (x.kind === "pattern") {
-      const g = Math.round(10 * x.made_money);
-      return `<div class="row">${dots(x.made_money)}<b>About ${g} in 10 made money</b> after about 3 months.</div>
-        <p class="small">Typical result <b>${pctPlain(x.typical)}</b> · 1 in 10 lost <b>${Math.abs(100 * x.bad_case).toFixed(0)}%</b> or more · worst case <b class="neg">${pctPlain(x.worst)}</b> · best case ${pctPlain(x.best)}</p>
-        <p class="small muted">${esc(x.what)} (${x.count.toLocaleString("en-IN")} past cases, before charges).</p>`;
-    }
-    return `<p class="small">A 5-share list built from this score alone made <b>${pctPlain(x.per_year)} a year</b>, but at its worst it was down <b class="neg">${pctPlain(x.worst_fall)}</b>.
-      Simply holding NIFTY made ${pctPlain(x.nifty_per_year)} a year, worst ${pctPlain(x.nifty_worst_fall)}.</p><p class="small muted">${esc(x.what)}.</p>`;
-  };
-  const cards = d.picks.map((r, i) => `<div class="card pick">
-      <div class="pickhead"><div><span class="pnum">${i + 1}</span> <b class="psym">${esc(r.symbol)}</b>
-        <span class="muted">${esc(r.name && r.name !== r.symbol ? r.name : "")}${r.industry ? " · " + esc(r.industry) : ""}</span></div>
-        <div><b class="pprice">${inr(r.close)}</b> ${eventPill(r.events)}<span class="pill warn">watch on paper</span></div></div>
-      <input type="hidden" id="u100-${i + 1}" value="${esc(r.symbol)}">
-      <div class="pgrid">
-        <div><h3>Why it is on the list</h3><ul class="plain">${(r.plain_why || []).map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>
-        <div><h3>If you track it on paper</h3>
-          <p>Buy <b>${r.shares} shares</b> ≈ ${inr(r.shares * r.close, 0)}.</p>
-          <p>Exit idea: if it <b>closes below ${inr(r.stop)}</b>, you would lose about <b>${inr(r.risk_to_stop_rs, 0)}</b> (${pctPlain((r.stop - r.close) / r.close)}).</p>
-          <p class="small muted">Checked automatically on ${fmtDate(r.check_dates && r.check_dates[0])} (1 week) and ${fmtDate(r.check_dates && r.check_dates[1])} (1 month).</p></div>
-        <div><h3>How similar picks did before</h3>${record(r)}</div>
-        <div><h3>What could go wrong</h3><ul class="plain warnlist">${(r.plain_risks || []).map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>
-      </div>
-      <div class="row"><button class="act" data-run="note" data-symbol="u100-${i + 1}">Read the full research note (news, filings, sector)</button></div>
-      <pre class="out" hidden></pre></div>`).join("");
   const kept = (sp.decision && sp.decision["A" + Math.round(d.cap)] || []).filter(x => x.kept);
-  return `<div class="card start"><h2>Shares under ₹${num(d.cap, 0)}: ideas to watch (prices at the close of ${fmtDate(d.as_of)})</h2>
+  return `<div class="card start"><h2>Shares under ₹${num(d.cap, 0)}: ideas to watch (prices at the close of ${pkDate(d.as_of)})</h2>
       <ol class="steps">
         <li><b>These are ideas to watch, not to buy.</b> Nothing here is advice, and no list or model is safe to follow blindly.</li>
         <li><b>The app tracks them for you on paper.</b> Each idea is checked after 1 week and 1 month against NIFTY 50.</li>
@@ -715,14 +731,31 @@ V.under100 = async () => {
       </ol>
       <p class="small">Even the best rule here lost money on about 4 in 10 picks. Your ${inr(d.budget, 0)} is split into ${d.positions} parts of ${inr(d.per_position, 0)}: smaller parts lose too much to Upstox's fixed charges.</p>
       ${runs}</div>
-    ${cards}
+    ${pickCards(d, "u100")}
     <details class="card"><summary>Details for experts (how the list is made)</summary>
       <p class="small">${d.funnel_size} shares passed the safety checks (₹20–${num(d.cap, 0)}, traded at least ₹2 crore a day, not stuck at a price limit, no sudden pump${d.dropped_by_surveillance.length ? ", " + d.dropped_by_surveillance.length + " more removed because NSE is watching them" : ""}).
       Shares with a "double top" in the last 20 days are removed (a warning shape). First come shares where a tested shape completed in the last 5 days (${kept.map(x => esc(x.pattern) + "/" + x.h + " days").join(", ") || "none"}), then the best trend scores.</p>
       <p class="small">Tests: EXP-15 kept the 52-week-high breakout and cup-and-handle on cheap shares (learned 2005–2018, checked on 2019–2026). EXP-16: ${r2.passes_on_cheap ? "passed" : "did not pass; the trend score alone did best, and this list's shape-first order is not that tested winner"}.
       The exit idea is 2 average daily price ranges below the close (at most 10%); the tests themselves held for 20 or 60 days without a stop. Source: ${esc(d.source)}.</p></details>`;
 };
-
+V.allprices = async () => {
+  const d = await get("/api/allprices");
+  const runs = runButtons([["allprices-daily", "Refresh today's list"]]);
+  if (!d.picks) return `<div class="card"><h2>All prices</h2><p class="muted">No list yet. Press the button below (about a minute), or wait for tonight's 20:00 cloud run.</p>${runs}</div>`;
+  return `<div class="card start"><h2>All prices: ideas to watch, no price limit (prices at the close of ${pkDate(d.as_of)})</h2>
+      <ol class="steps">
+        <li><b>These are ideas to watch, not to buy.</b> Built from the tests that made money in the past on shares of every price; no rule here is certain.</li>
+        <li><b>Each card shows the share's latest news</b> (NSE filings, Google News${d.news_errors && d.news_errors.length ? "; some sources did not answer" : ", Upstox news with your token"}), and a red tag when results are due.</li>
+        <li><b>The app tracks these on paper too</b>, after 1 week and 1 month against NIFTY 50.</li>
+      </ol>
+      <p class="small">Your ${inr(d.budget, 0)} is split into ${d.positions} parts of ${inr(d.per_position, 0)}. Some shares cost more than one part: those cards say so.</p>
+      ${runs}</div>
+    ${pickCards(d, "allp")}
+    <details class="card"><summary>Details for experts (how the list is made)</summary>
+      <p class="small">From ${esc(d.universe || "the 500 most traded shares")}: the same safety checks as the Under list (₹20 and up, traded at least ₹2 crore a day, not stuck at a price limit, no sudden pump${d.dropped_by_surveillance.length ? ", " + d.dropped_by_surveillance.length + " removed because NSE is watching them" : ""}).
+      Shares with a "double top" in the last 20 days are removed. First come shares that hit a new 1-year high in the last 5 days, then the best trend scores.</p>
+      <p class="small">Tests on the 500 most traded shares: EXP-15 kept only the 52-week-high breakout (+2.45% over the market average 3 months later in 2005–2018, +1.54% in 2019–2026; it beat the average on under half the events, so most single picks disappoint and a few big winners carry it). EXP-16: a 5-share list from the trend score alone made +23.6% a year in 2019–2026, against NIFTY's +11.0%, but fell 38% at its worst. News is shown, not used: a headline test comes first. Source: ${esc(d.source)}.</p></details>`;
+};
 V.sameday = async () => {
   const d = await get("/api/sameday");
   if (!d.summary) return `<div class="card"><h2>Same-day odds</h2><p class="muted">Not measured yet.</p>${runButtons([["sameday-build", "Measure the last 12 months"]])}</div>`;

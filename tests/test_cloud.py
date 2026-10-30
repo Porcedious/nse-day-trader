@@ -19,13 +19,15 @@ class Runner(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
         helpers.temp_journal(self)
-        self.saved = (CL.CLOUD, CL.STATUS, CL.UNDER, CL.LOCAL_UNDER, CL.EVENTS, gitsync.RUNS, L.OUT, L.NOTES,
-                      L.LEARNING, L.LATEST, L.predict, L.grade)
+        self.saved = (CL.CLOUD, CL.STATUS, CL.UNDER, CL.LOCAL_UNDER, CL.EVENTS, CL.ALLP, CL.LOCAL_ALLP, gitsync.RUNS,
+                      L.OUT, L.NOTES, L.LEARNING, L.LATEST, L.predict, L.grade)
         CL.CLOUD = os.path.join(self.tmp, "cloud")
         CL.STATUS = os.path.join(CL.CLOUD, "STATUS.md")
         CL.UNDER = os.path.join(CL.CLOUD, "under100")
         CL.LOCAL_UNDER = os.path.join(self.tmp, "data-under100-today.json")
         CL.EVENTS = os.path.join(CL.CLOUD, "events.json")
+        CL.ALLP = os.path.join(CL.CLOUD, "allprices")
+        CL.LOCAL_ALLP = os.path.join(self.tmp, "data-allprices-today.json")
         gitsync.RUNS = os.path.join(CL.CLOUD, "runs.md")
         L.OUT = os.path.join(self.tmp, "forward")
         L.NOTES = os.path.join(L.OUT, "notes.jsonl")
@@ -38,8 +40,8 @@ class Runner(unittest.TestCase):
         L.grade = lambda now=None, **k: real_grade(now, lambda s: (bars, now))
 
     def tearDown(self):
-        (CL.CLOUD, CL.STATUS, CL.UNDER, CL.LOCAL_UNDER, CL.EVENTS, gitsync.RUNS, L.OUT, L.NOTES, L.LEARNING, L.LATEST,
-         L.predict, L.grade) = self.saved
+        (CL.CLOUD, CL.STATUS, CL.UNDER, CL.LOCAL_UNDER, CL.EVENTS, CL.ALLP, CL.LOCAL_ALLP, gitsync.RUNS, L.OUT, L.NOTES,
+         L.LEARNING, L.LATEST, L.predict, L.grade) = self.saved
         shutil.rmtree(self.tmp)
 
     def test_weekend_keeps_nothing(self):
