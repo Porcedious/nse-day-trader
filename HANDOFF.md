@@ -1364,11 +1364,12 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   flaw. ndt/history.py fair_opens() added; tools/patterns.py uses it; research/opens_recheck/ (script + result.json).
   Not changed: the Strategy Lab still fills NIFTYBEES at the recorded open (the re-check shows no material effect on
   index_trend; allocation_60_20_20 and the SIP study, which also buy NIFTYBEES, were not re-run).
-- 2026-10-30 23:30 IST: FIX, the cloud invest-today check (Utkarsh: "Yes, fix it"). Since it went to the cloud, no run ever
-  saved cloud/newsmood/latest.json: tools/newsmood.today() raised on GitHub's runners and cloud.morning_check()
-  dropped the error, so the phone page said "No check yet today" and STATUS.md had no verdict. The same check works
-  on the Mac. Now every input (trend rule, headlines, GDELT, global cues, FII/DII flows, NSE calendar, results today)
-  fails on its own and is listed in doc["errors"]; the verdict (led by the trend rule, which needs no network) always
-  shows; the run log (cloud/runs.md) names every input not read, or the full error if the check still fails; the
-  phone page lists them in one muted line. The day's "first check" (cloud/newsmood/<date>.json) is now only kept
-  when made before 15:30. Cause on the runners still to read from the run log of the next cloud run.
+- 2026-10-30 23:30 IST: the cloud invest-today check made sturdier (Utkarsh: "Yes, fix it"). The phone page said
+  "No check yet today" because no cloud run had saved cloud/newsmood/latest.json. Now every input (trend rule,
+  headlines, GDELT, global cues, FII/DII flows, NSE calendar, results today) fails on its own and is listed in
+  doc["errors"]; the verdict (led by the trend rule, which needs no network) always shows; the run log
+  (cloud/runs.md) names every input not read, or the full error if the check still fails; the phone page lists
+  them in one muted line. The day's "first check" (cloud/newsmood/<date>.json) is now only kept when made before
+  15:30. Correction: the first draft of this entry said the check raised on GitHub's runners. It did not: the check
+  reached the cloud at 17:59 (4acf978), and the only runs since were evening and close runs, which do not run it.
+  The first cloud check (manual premarket run, 23:30) worked: WAIT; GDELT has no tone for 2026-10-29 yet.
