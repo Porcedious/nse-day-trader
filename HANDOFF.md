@@ -1293,3 +1293,13 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   Utkarsh also proposed (to discuss before building): ~6 keywords per stock for its segment and news exposure, an
   AI step that labels news good/bad with keywords, matched to stocks, then combined with patterns. Not started;
   the deferred headline archive + results-day test (memory: next-headline-archive) is its first step.
+- 2026-10-30 17:25 IST: DAY-BY-DAY LOG (Utkarsh: "keep a log of every day ... the present day data is there but the
+  past days data is not"). cloud.py day_report()/daily_log(): cloud/daily/<date>.md per graded day (the market move
+  and the noted reason with its source, every sealed run and how many past days each forecast used, the scores and
+  right/wrong calls per model, ranges, misses, the first-run paper buys in rupees per share, the Under and
+  All-prices lists built that evening, every run's log line) and cloud/daily/README.md (one row per day). Rewritten
+  for every day by each close and evening run (so a later note shows up) and by `python3 tools/cloud.py
+  daily-log`; backfilled for 26-30 Oct. Dashboard Today tab: "Day by day" card (each day expands). Answer to his
+  question: each forecast used the last 59 trading days of 5-minute prices (55 for one share on 26 Oct; Yahoo
+  keeps about 60, the window rolls forward daily). The GitHub evening run at 17:02 built both lists with news
+  from GitHub (no source errors).

@@ -177,6 +177,22 @@ function openRun(s) {
   if (!u) return "";
   return `<p class="small"><b>Did the suggested shares make money on ${esc(d.day)}?</b> Bought at the ${esc(o.made)} run (about ₹5,000 each) and sold at 15:15: ${u.wins} of ${u.n} Under-list shares made money after charges, net ${inr(u.net)}. ${o.rows.filter(r => r.group === "under").map(r => `${esc(r.symbol)} <span class="${r.net > 0 ? "pos" : "neg"}">${inr(r.net)}</span>`).join(" · ")}</p>`;
 }
+function pastDays(s) {
+  // every graded day, newest first (forward/learning.json days_log); the full report per day is cloud/daily/<day>.md
+  const days = (s && s.days_log) || [];
+  if (!days.length) return "";
+  const p = x => x == null ? "–" : Math.round(100 * x) + "%";
+  const rows = days.map(d => {
+    const o = d.open_run || {}, u = (o.by_group || {}).under, note = (d.notes || [])[0];
+    const buys = (o.rows || []).map(r => `${esc(r.symbol)} <span class="${r.net > 0 ? "pos" : "neg"}">${inr(r.net)}</span>`).join(" · ");
+    return `<details><summary><b>${esc(d.day)}</b> · ended higher ${p(d.share_up)} · scores ${num(d.brier.history, 3)} / ${num(d.brier.same_morning, 3)} (coin 0.250) · inside 90% range ${p(d.in90)}${u ? ` · first-run Under buys ${u.wins} of ${u.n}, <span class="${u.net > 0 ? "pos" : "neg"}">${inr(u.net)}</span>` : ""}</summary>
+      <p class="small">${note ? `<b>Market:</b> ${esc(note.text)}` : "No market-reason note for this day."}</p>
+      ${buys ? `<p class="small"><b>Bought at the ${esc(o.made)} run, sold at 15:15 (after charges):</b> ${buys}</p>` : ""}
+      ${(d.misses || []).length ? `<p class="small"><b>Outside the 90% range:</b> ${d.misses.map(m => `${esc(m.symbol)} ${inr(m.price)} at ${esc(m.made)} → ${inr(m.end)}`).join(" · ")}</p>` : ""}</details>`;
+  }).join("");
+  return `<div class="card"><h2>Day by day (${days.length} graded day${days.length === 1 ? "" : "s"})</h2>
+    <p class="small muted">Scores: same time of day / same kind of morning; 0.25 is a coin flip, lower is better. Open a day for its details. Full reports stay in the repo: cloud/daily/ (one file per day, readable in the GitHub app).</p>${rows}</div>`;
+}
 function liveCard(lv, ev) {
   const f = lv && lv.forecast, s = lv && lv.learning;
   const intro = `<p class="small">Just after the open and every market hour the system writes down, and locks, where it expects each share to be at 15:15 and its chance of a profit after charges; after the close it checks itself and keeps score in LEARNING.md, so any agent can carry on. These are <b>not tips</b>: earlier tests found no reliable short-term direction skill, and this live test (EXP-18) checks that again on new days.</p>`;
@@ -198,7 +214,7 @@ V.today = async () => {
   const j = st.journal || {}, open = (tr || []).filter(t => t.status === "open");
   const files = Object.entries(st.files || {}).map(([k, v]) => ({k, v}));
   const op = rv.open, cl = rv.close;
-  return hourlyCard(hh) + liveCard(lv, ev) + `<div class="grid">
+  return hourlyCard(hh) + liveCard(lv, ev) + pastDays(lv && lv.learning) + `<div class="grid">
    <div class="card"><h2>Market</h2><p>${esc(st.market && st.market.reason)} · IST ${esc(st.now_ist)}</p>
      ${st.market && st.market.next_open ? `<p class="muted">Next open ${esc(st.market.next_open)} IST</p>` : ""}
      <p class="small muted">Data: ${st.upstox_token ? "Upstox (live)" : "Yahoo (free, delayed) + NSE"} · ${st.paper ? "PAPER trading" : "LIVE trading"}</p></div>

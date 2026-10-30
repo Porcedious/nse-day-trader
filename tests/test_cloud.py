@@ -19,8 +19,8 @@ class Runner(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
         helpers.temp_journal(self)
-        self.saved = (CL.CLOUD, CL.STATUS, CL.UNDER, CL.LOCAL_UNDER, CL.EVENTS, CL.ALLP, CL.LOCAL_ALLP, gitsync.RUNS,
-                      L.OUT, L.NOTES, L.LEARNING, L.LATEST, L.predict, L.grade)
+        self.saved = (CL.CLOUD, CL.STATUS, CL.UNDER, CL.LOCAL_UNDER, CL.EVENTS, CL.ALLP, CL.LOCAL_ALLP, CL.DAILY,
+                      gitsync.RUNS, L.OUT, L.NOTES, L.LEARNING, L.LATEST, L.predict, L.grade)
         CL.CLOUD = os.path.join(self.tmp, "cloud")
         CL.STATUS = os.path.join(CL.CLOUD, "STATUS.md")
         CL.UNDER = os.path.join(CL.CLOUD, "under100")
@@ -28,6 +28,7 @@ class Runner(unittest.TestCase):
         CL.EVENTS = os.path.join(CL.CLOUD, "events.json")
         CL.ALLP = os.path.join(CL.CLOUD, "allprices")
         CL.LOCAL_ALLP = os.path.join(self.tmp, "data-allprices-today.json")
+        CL.DAILY = os.path.join(CL.CLOUD, "daily")
         gitsync.RUNS = os.path.join(CL.CLOUD, "runs.md")
         L.OUT = os.path.join(self.tmp, "forward")
         L.NOTES = os.path.join(L.OUT, "notes.jsonl")
@@ -40,8 +41,8 @@ class Runner(unittest.TestCase):
         L.grade = lambda now=None, **k: real_grade(now, lambda s: (bars, now))
 
     def tearDown(self):
-        (CL.CLOUD, CL.STATUS, CL.UNDER, CL.LOCAL_UNDER, CL.EVENTS, CL.ALLP, CL.LOCAL_ALLP, gitsync.RUNS, L.OUT, L.NOTES,
-         L.LEARNING, L.LATEST, L.predict, L.grade) = self.saved
+        (CL.CLOUD, CL.STATUS, CL.UNDER, CL.LOCAL_UNDER, CL.EVENTS, CL.ALLP, CL.LOCAL_ALLP, CL.DAILY, gitsync.RUNS, L.OUT,
+         L.NOTES, L.LEARNING, L.LATEST, L.predict, L.grade) = self.saved
         shutil.rmtree(self.tmp)
 
     def test_weekend_keeps_nothing(self):
@@ -62,6 +63,15 @@ class Runner(unittest.TestCase):
         self.assertRegex(line, r"^- 2026-10-26 \d\d:\d\d IST \| mac \| open \| sealed ")
         after = CL.run("close", datetime.datetime.combine(TODAY, datetime.time(15, 50)))
         self.assertIn("graded 1 day(s): 2026-10-26 1 forecasts", after["result"])
+        # the close run keeps a permanent report for the day and an index of all days
+        with open(os.path.join(CL.DAILY, "2026-10-26.md"), encoding="utf-8") as fh:
+            day = fh.read()
+        self.assertTrue(day.startswith("# Monday 26 October 2026"))
+        self.assertIn("1 sealed runs (09:22 IST), 1 forecasts; each used the last 30 trading days", day)
+        self.assertIn("| AAA | under | ", day)                                  # the first-run paper buy, in rupees
+        self.assertIn("## Every run that day", day)
+        with open(os.path.join(CL.DAILY, "README.md"), encoding="utf-8") as fh:
+            self.assertIn("| [2026-10-26](2026-10-26.md) |", fh.read())
 
     def test_prepare_takes_the_newer_cloud_list(self):
         os.makedirs(CL.UNDER, exist_ok=True)

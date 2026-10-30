@@ -41,6 +41,9 @@ catches up on any missed day (up to 55 days).
 ## Where the results are (read them on the phone in the GitHub app)
 
 - `cloud/STATUS.md`: the latest forecasts, holdings check, Under list and learning, in plain words.
+- `cloud/daily/README.md` and `cloud/daily/<date>.md`: one permanent report per market day (the market and its
+  reason, every forecast run, the scores, the paper buys in rupees, the lists built that evening, every run's log
+  line), rewritten by the close and evening runs as the record grows. STATUS.md shows only the latest run.
 - `cloud/runs.md`: the run log, one line per run from ANY runner (GitHub Actions, the Mac, the master agent's
   account, a Claude cloud routine): time, runner, job, result.
 - `LEARNING.md`: the EXP-18 scoreboard and day log. `forward/`: the sealed forecasts and grades.

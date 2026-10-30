@@ -46,6 +46,7 @@ SETTINGS = os.path.join(CLOUD, "settings.json")
 UNDER = os.path.join(CLOUD, "under100")
 LOCAL_UNDER = data_path("under100", "today.json")
 ALLP = os.path.join(CLOUD, "allprices")                # each evening's any-price list (the 500 most traded)
+DAILY = os.path.join(CLOUD, "daily")                   # one permanent report per market day + README.md index
 LOCAL_ALLP = data_path("allprices", "today.json")
 SNAP = "data-snapshot"
 HISTORY_KINDS = "renames,ca,bhav,special,index"       # NSE only: the Under list and holdings need no BSE files
@@ -225,6 +226,7 @@ def run(kind, now=None):
             _say(result)
             return {"kind": kind, "result": result, "git": []}
         paths.append(status_md(kind, now, learning=learning))
+        paths += daily_log(learning)
     elif kind == "evening":
         if not session(now.date()):
             result = "no session today: nothing to refresh"
@@ -274,6 +276,7 @@ def run(kind, now=None):
         events = events_doc(now, followed(under=doc, allp=allp))
         write_json(EVENTS, events)
         paths += [EVENTS, status_md(kind, now, under=doc, learning=learning, notes=notes, events=events, allp=allp)]
+        paths += daily_log(learning)
     else:
         raise NDTError("unknown job %r (open, hourly, close, evening, auto)" % kind)
     if pulled.startswith("pull failed"):
@@ -286,6 +289,115 @@ def run(kind, now=None):
     for x in said:
         _say("git:", x)
     return {"kind": kind, "result": result, "git": said}
+
+
+def _calls(rows, model):
+    """(down calls, right, up calls, right) for one model's rows: a call is >= 55% or <= 45%."""
+    dn = [r for r in rows if r["p"][model] <= 0.45]
+    up = [r for r in rows if r["p"][model] >= 0.55]
+    return len(dn), sum(1 - r["up"] for r in dn), len(up), sum(r["up"] for r in up)
+
+
+def _pct(x):
+    return "-" if x is None else "%.0f%%" % (100 * x)
+
+
+def day_report(day, entry, learning=None):
+    """cloud/daily/<day>.md: everything about one market day in plain words, kept for good (rebuilt from the
+    committed record whenever a later run adds to it, e.g. the market-reason note). -> path."""
+    import live as L
+    grade = read_json(os.path.join(L.day_dir(day), "grade.json"), "grade", required=False) or {}
+    sealed = []
+    for p in L.sealed_files(day):
+        with open(p, encoding="utf-8") as fh:
+            sealed.append(json.load(fh))
+    ns = sorted(set(x["n"] for d in sealed for x in d["predictions"]))
+    rows = grade.get("rows", [])
+    wd = datetime.date.fromisoformat(day).strftime("%A %d %B %Y")
+    R = ["# %s" % wd, "", "Measurements under test, not tips; nothing here placed an order. Written by "
+         "`python3 tools/cloud.py` from the committed record (forward/%s, LEARNING.md, cloud/)." % day, ""]
+    R += ["## The market", ""]
+    for nb in entry.get("nifty", [])[:1]:
+        R.append("- NIFTYBEES: %s at %s -> %s at 15:15 (%+.2f%%)." % (inr(nb["price"]), nb["made"], inr(nb["end"]),
+                                                                      100 * (nb["end"] / nb["price"] - 1)))
+    for n in entry.get("notes", []):
+        R.append("- Why (dated report): %s%s" % (n["text"], " ([source](%s))" % n["source"] if n.get("source") else ""))
+    if not entry.get("notes"):
+        R.append("- Why: no market-reason note was written for this day.")
+    R += ["- %s of the forecast prices ended higher by 15:15." % _pct(entry.get("share_up")), ""]
+    R += ["## The forecasts", ""]
+    if sealed:
+        R.append("- %d sealed runs (%s IST), %d forecasts; each used the last %s trading days of 5-minute prices "
+                 "(Yahoo keeps about 60)." % (len(sealed), ", ".join(d["made_ist"][11:16] for d in sealed),
+                                              entry.get("forecasts", 0), "-".join(str(x) for x in (ns[0], ns[-1]))
+                                              if ns and ns[0] != ns[-1] else (ns[0] if ns else "?")))
+    b = entry.get("brier") or {}
+    R.append("- Score (0.25 = a coin flip, lower is better): same time of day %.4f, same kind of morning %.4f." % (
+        b.get("history", 0), b.get("same_morning", 0)))
+    if rows:
+        for m, name in (("history", "Same time of day"), ("same_morning", "Same kind of morning")):
+            dn, dr, up, ur = _calls(rows, m)
+            R.append("- %s: said DOWN %d times (right %d), said UP %d times (right %d)." % (name, dn, dr, up, ur))
+    R.append("- Inside the ranges: middle half %s (should be about 50%%), 90%% range %s (should be about 90%%)." % (
+        _pct(entry.get("in50")), _pct(entry.get("in90"))))
+    for m in entry.get("misses", []):
+        R.append("- Outside the 90%% range: %s from %s at %s to %s (range %s-%s)." % (
+            m["symbol"], inr(m["price"]), m["made"], inr(m["end"]), inr(m["band90"][0]), inr(m["band90"][1])))
+    ov = entry.get("open_run") or {}
+    if ov.get("rows"):
+        R += ["", "## Bought at the first run (%s), sold at 15:15, after charges (paper)" % ov.get("made"), "",
+              "| Share | Group | Bought | 15:15 | Net |", "|---|---|---|---|---|"]
+        for r in ov["rows"]:
+            R.append("| %s | %s | %s x %s | %s | %s |" % (r["symbol"], r["group"], int(r["qty"]), inr(r["price"]),
+                                                       inr(r["end"]), inr(r["net"], sign=True)))
+        R.append("")
+        for g, v in ov.get("by_group", {}).items():
+            R.append("- %s: %d of %d made money, net %s." % (g, v["wins"], v["n"], inr(v["net"], sign=True)))
+    for folder, title in ((UNDER, "Under Rs 150 list"), (ALLP, "All-prices list")):
+        lst = read_json(os.path.join(folder, "%s.json" % day), "list", required=False)
+        if lst:
+            R += ["", "## %s built that evening (for the next session; research on paper, not buys)" % title, ""]
+            for n, r in enumerate(lst["picks"][:10], 1):
+                warn = [w for w in r.get("plain_risks", []) if "NSE event calendar" in w]
+                R.append("%d. %s %s: %s%s" % (n, r["symbol"], inr(r["close"]), (r.get("plain_why") or [""])[0],
+                                              " [!] %s" % warn[0] if warn else ""))
+    if os.path.exists(gitsync.RUNS):
+        with open(gitsync.RUNS, encoding="utf-8") as fh:
+            runs = [x.strip() for x in fh if x.startswith("- %s " % day)]
+        if runs:
+            R += ["", "## Every run that day", ""] + runs
+    R += ["", "Back to [all days](README.md).", ""]
+    os.makedirs(DAILY, exist_ok=True)
+    path = os.path.join(DAILY, "%s.md" % day)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(R))
+    return path
+
+
+def daily_log(learning=None):
+    """Rewrite every day's report and the index (cloud/daily/README.md) from the record. -> paths written."""
+    import live as L
+    learning = learning or read_json(os.path.join(L.OUT, "learning.json"), "learning", required=False) or {}
+    days = sorted(learning.get("days_log", []), key=lambda d: d["day"], reverse=True)
+    paths = [day_report(d["day"], d, learning) for d in days]
+    I = ["# Day by day", "", "One report per market day, newest first, kept for good. Scores: 0.25 is what a coin flip "
+         "earns; lower is better. \"First-run buys\" = Under-list shares bought at the day's first forecast run and "
+         "sold at 15:15, after charges (paper).", "",
+         "| Day | Ended higher | Same time of day | Same kind of morning | Inside 90% range | First-run Under buys | "
+         "Market |", "|---|---|---|---|---|---|---|"]
+    for d in days:
+        u = ((d.get("open_run") or {}).get("by_group") or {}).get("under")
+        note = (d.get("notes") or [{}])[0].get("text", "")
+        I.append("| [%s](%s.md) | %s | %.4f | %.4f | %s | %s | %s |" % (
+            d["day"], d["day"], _pct(d.get("share_up")), d["brier"]["history"], d["brier"]["same_morning"],
+            _pct(d.get("in90")), "%d of %d, %s" % (u["wins"], u["n"], inr(u["net"], sign=True)) if u else "-",
+            (note[:90] + "...") if len(note) > 90 else note or "-"))
+    I += ["", "Running totals: [LEARNING.md](../../LEARNING.md). Every run: [runs.md](../runs.md).", ""]
+    os.makedirs(DAILY, exist_ok=True)
+    index = os.path.join(DAILY, "README.md")
+    with open(index, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(I))
+    return paths + [index]
 
 
 def pull():
@@ -350,7 +462,12 @@ def main():
     sub.add_parser("pull")
     sub.add_parser("backup")
     sub.add_parser("needs-data")
+    sub.add_parser("daily-log", help="rewrite cloud/daily/<day>.md for every graded day and the index")
     a = ap.parse_args()
+    if a.cmd == "daily-log":
+        for p in daily_log():
+            _say("wrote", os.path.relpath(p, ROOT))
+        return 0
     if a.cmd == "needs-data":
         return 0 if open_holdings() else 3
     if a.cmd == "pull":
