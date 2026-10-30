@@ -1350,5 +1350,9 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   5 days), but DOES predict size: worst-news fifth of days moved ~30% more (0.571% vs 0.441% held-out; t -5.0).
   newsmood.today now reads exp19b.json first; on a bad-news day the verdict adds "expect a bigger swing, not in a
   set direction" and stays with the trend rule. research/newsmood/exp19.json and exp19b.json committed (the cloud
-  reads them). The NIFTYBEES open flaw may also touch earlier studies that used NIFTYBEES open prices (EXP-14 used
-  closes; check before reuse).
+  reads them). The open flaw is ETF-specific (2023+ average gap from the previous close: NIFTYBEES +0.49%, BANKBEES
+  +0.28%; RELIANCE +0.07%, HDFCBANK -0.02%, INFY +0.03%, SBIN +0.15%, ITC +0.12%). Studies that buy NIFTYBEES at the
+  next open (the Strategy Lab, incl. EXP-11 index_trend, whose record the morning verdict quotes) or measure from
+  the next open (EXP-14, demeaned per half) are touched: entries priced ~0.5% too high make buy-at-open results,
+  if anything, slightly too pessimistic. Correction: an earlier draft of this line said EXP-14 used closes; it used
+  next-day opens. A re-check of EXP-11 and EXP-14 with index opens is open.
