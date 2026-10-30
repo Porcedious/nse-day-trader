@@ -39,6 +39,9 @@ from ndt.util import CONFIG, DISCLAIMER, NDTError, ROOT, data_path, inr, load_co
 CLOUD = os.path.join(ROOT, "cloud")
 STATUS = os.path.join(CLOUD, "STATUS.md")
 HOURLY = os.path.join(CLOUD, "hourly.json")         # the latest holdings check, for the Mac dashboard after a pull
+EVENTS = os.path.join(CLOUD, "events.json")         # results / board meetings due for the shares followed
+EVENT_DAYS = 7
+SOON_DAYS = 3                                        # the status page flags events within 3 days
 SETTINGS = os.path.join(CLOUD, "settings.json")
 UNDER = os.path.join(CLOUD, "under100")
 LOCAL_UNDER = data_path("under100", "today.json")
@@ -90,19 +93,54 @@ def holdings_check():
     return plan, plan["headline"]
 
 
-def status_md(kind, now, forecast=None, plan=None, learning=None, under=None, notes=()):
+def events_doc(now, symbols):
+    """Results and board meetings (NSE event calendar, ndt/events.py) due today .. 7 days for `symbols`."""
+    from ndt import events as EV
+    try:
+        cal = EV.calendar(now.date())
+    except Exception as e:                                         # warnings missing, and the page says so
+        cal = {"by_symbol": {}, "error": "NSE event calendar not read: %s" % str(e)[:160]}
+    by = {s: EV.due(cal, s, now.date(), EVENT_DAYS) for s in sorted(set(symbols))}
+    return {"today": now.date().isoformat(), "fetched_ist": cal.get("fetched_ist"), "error": cal.get("error"),
+            "source": "NSE corporate event calendar", "by_symbol": {s: e for s, e in by.items() if e}}
+
+
+def followed(forecast=None, under=None):
+    """Every share a run looks at: the forecast shares, open holdings and the latest Under list."""
+    syms = [p["symbol"] for p in (forecast or {}).get("predictions", [])]
+    syms += [h["symbol"] for h in open_holdings()]
+    u = under or read_json(os.path.join(UNDER, "today.json"), "cloud under list", required=False) or {}
+    return syms + [r["symbol"] for r in u.get("picks", [])]
+
+
+def event_tag(events, sym, today):
+    """' [!] Results due TODAY' style tag for the status page, or ''."""
+    for e in ((events or {}).get("by_symbol") or {}).get(sym) or []:
+        n = (datetime.date.fromisoformat(e["date"]) - today).days
+        if 0 <= n <= SOON_DAYS:
+            what = "Results" if e["results"] else "Board meeting"
+            when = "TODAY" if n == 0 else "tomorrow" if n == 1 else datetime.date.fromisoformat(e["date"]).strftime(
+                "%a %d %b")
+            return " **[!] %s due %s** (NSE calendar: prices can jump or fall sharply)" % (what, when)
+    return ""
+
+
+def status_md(kind, now, forecast=None, plan=None, learning=None, under=None, notes=(), events=None):
     import live as L
     L_ = ["# Latest status", "",
           "Updated %s IST by %s (%s run). Measurements and rule checks under test, not tips; nothing here places an "
           "order." % (now.strftime("%Y-%m-%d %H:%M"), gitsync.runner(), kind), ""]
+    if events and events.get("error"):
+        L_ += ["Results calendar not read this run (%s): no results warnings below." % events["error"], ""]
     if forecast:
         L_ += ["## Forecasts sealed at %s IST (for the price at 15:15)" % forecast["made_ist"][11:16], ""]
         for p in forecast["predictions"]:
-            L_.append("- **%s** %s (%+.1f%% since 09:15): %s chance above now at 15:15, likely %s to %s%s." % (
+            L_.append("- **%s** %s (%+.1f%% since 09:15): %s chance above now at 15:15, likely %s to %s%s.%s" % (
                 p["symbol"], inr(p["price"]), 100 * p["move_so_far"], L.pct(p["p"]["history"], 0),
                 inr(p["band50"][0]), inr(p["band50"][1]),
                 "; Rs 5,000 bought now makes money after charges in %s of past days (needs %s)" % (
-                    L.pct(p["p_profit"], 0), inr(p["breakeven"])) if p.get("p_profit") is not None else ""))
+                    L.pct(p["p_profit"], 0), inr(p["breakeven"])) if p.get("p_profit") is not None else "",
+                event_tag(events, p["symbol"], now.date())))
         L_.append("")
     if plan:
         L_ += ["## Your holdings this hour", "", plan["headline"], ""]
@@ -114,7 +152,9 @@ def status_md(kind, now, forecast=None, plan=None, learning=None, under=None, no
         L_ += ["## Under Rs %g list for the next session (close of %s; research on paper, not buys)" % (
             under["cap"], under["as_of"]), ""]
         for n, r in enumerate(under["picks"][:10], 1):
-            L_.append("%d. **%s** %s: %s" % (n, r["symbol"], inr(r["close"]), (r.get("plain_why") or [""])[0]))
+            warn = [w for w in r.get("plain_risks", []) if "NSE event calendar" in w]
+            L_.append("%d. **%s** %s: %s%s" % (n, r["symbol"], inr(r["close"]), (r.get("plain_why") or [""])[0],
+                                               " **[!] %s**" % warn[0] if warn else ""))
         L_.append("")
     if learning is not None:
         L_ += ["## What the forecasts have learned", "", L.plain_learning(learning), "",
@@ -157,7 +197,9 @@ def run(kind, now=None):
         if not shown and L.sealed_files(now.date()):                   # sealed earlier this hour by another runner
             with open(L.sealed_files(now.date())[-1], encoding="utf-8") as fh:
                 shown = json.load(fh)
-        paths.append(status_md(kind, now, forecast=shown, plan=plan, learning=learning))
+        events = events_doc(now, followed(shown))
+        write_json(EVENTS, events)
+        paths += [EVENTS, status_md(kind, now, forecast=shown, plan=plan, learning=learning, events=events)]
     elif kind == "close":
         done = L.grade(now)
         learning = L.learn()
@@ -206,12 +248,14 @@ def run(kind, now=None):
                 paths.append(os.path.join(UNDER, name))
         result = "sync: %s; Under list %s%s" % (last[:120], "as of %s (%d picks)" % (doc["as_of"], len(doc["picks"]))
                                                 if doc else "not built", "; " + "; ".join(notes) if notes else "")
-        paths.append(status_md(kind, now, under=doc, learning=learning, notes=notes))
+        events = events_doc(now, followed(under=doc))
+        write_json(EVENTS, events)
+        paths += [EVENTS, status_md(kind, now, under=doc, learning=learning, notes=notes, events=events)]
     else:
         raise NDTError("unknown job %r (open, hourly, close, evening, auto)" % kind)
     if pulled.startswith("pull failed"):
         notes.append(pulled)
-    paths.append(gitsync.log_run(kind, result))
+    paths.append(gitsync.log_run(kind, result, now))
     if os.path.exists(journal.HOLDINGS):
         paths.append(journal.HOLDINGS)                    # unchanged unless a step moved it (then it is shared)
     said = gitsync.commit(paths, "Cloud %s run %s IST (%s)" % (kind, now.strftime("%Y-%m-%d %H:%M"), gitsync.runner()))

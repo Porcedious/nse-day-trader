@@ -55,6 +55,18 @@ def live_prices(symbols, network):
         return {}, [str(e)]
 
 
+def event_items(held, cal, now, within=3):
+    """A holding with results or a board meeting today .. `within` days (NSE event calendar): today is urgent."""
+    from ndt import events as EV
+    out = []
+    for sym in sorted(held):
+        for e in EV.due(cal, sym, now.date(), within):
+            out.append(_item(1 if e["date"] == now.date().isoformat() else 2, sym,
+                             "Results due" if e["results"] else "Board meeting", EV.warning(e, now.date()),
+                             "NSE event calendar"))
+    return out
+
+
 def holdings_items(doc, prices, panel, network, now):
     items = []
     import under100 as U
@@ -186,6 +198,12 @@ def run(network=True):
     prices, errors = live_prices(sorted(held), network and (st.get("open") or st.get("phase") != "closed"))
     panel = H.panel_cached(first=datetime.date(2002, 1, 1)) if held else None
     items, value, pnl = holdings_items(doc, prices, panel, network, now)
+    if held and network:
+        from ndt import events as EV
+        cal = EV.calendar(now.date())
+        if cal.get("error"):
+            errors.append(cal["error"])
+        items += event_items(held, cal, now)
     if network and ipo_refresh_due(now):
         try:
             import contextlib

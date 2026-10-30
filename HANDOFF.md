@@ -1260,3 +1260,16 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   (no results warning existed); open-run Under-list buys 1 of 5 made money, net -Rs 683.
 - 2026-10-28 (market reason, Mac): EXP-18 day 3 of 20; Brier coin 0.2500 / same time of day 0.2764 / same kind of morning 0.2615 (3-day totals; today alone 0.2899 / 0.2812); inside the 90% range 78.8% (today 75.5%); open-run Under-list buys 4 of 5 made money after charges (net Rs 219.63); market: Sensex -0.48%, Nifty -0.22% to 22,699, IT -3% on AI worries, US-Iran strike reports, crude, Fed caution (Business Standard). Check: NIFTYBEES (Yahoo) rose 0.7% 09:20->15:15 while the report has Nifty down and near 22,700, a level that does not fit NIFTYBEES ~259; worth checking which source is wrong. No note was written for 2026-10-27.
 - 2026-10-29 (market reason, Mac): EXP-18 day 4 of 20; Brier coin 0.2500 / same time of day 0.2731 / same kind of morning 0.2623 (4-day totals; today alone 0.2632 / 0.2650); inside the 90% range 80.4% (today 85.3%); open-run Under-list buys 3 of 5 made money after charges (net Rs 140.89); market: Sensex +1.24% to 74,151, Nifty +1.05% to 22,937 on Fed hold, LTCG tax-cut hopes, FII buying (Kotak Neo). NIFTYBEES also rose ~1.0% close-to-close, so direction agrees today; the index level vs NIFTYBEES ~262 mismatch flagged on 2026-10-28 is still unexplained.
+- 2026-10-30 16:40 IST: RESULTS / BOARD-MEETING WARNINGS (Utkarsh: "add a results/board-meeting-due warning to the
+  Under list cards and the live forecast status, from NSE's event calendar"; the gap was DHANBANK -12.7% after its
+  results on 26 Oct with no warning). ndt/events.py: one NSE call event-calendar?index=equities&from_date&to_date
+  (today-3 .. today+14; the plain call leaves out TODAY's events, which is why tools/news.py upcoming_events missed
+  them; it now uses this module), cached 6 h in data/cache/nse-events.json, offline-safe, fails to an "error" the
+  pages show. Under list: event_risks() puts "Results due on <date> (NSE event calendar) ..." first in plain_risks
+  for events within 7 days of the session the list is for, a red tag on the card, events_checked/events_error in
+  the doc; no pick is dropped for it (a label, not a rule). Live status: every cloud run writes cloud/events.json
+  (forecast shares, holdings, Under list; today..+7) and cloud/STATUS.md tags shares due within 3 days; the Today
+  card shows the same tag (server FILES "events"). Holdings check: results today = urgent item, within 3 days =
+  info. EXP-18 forecasts and sealed files are unchanged. Fix: cloud.py stamps the run log with the run's own time
+  (a test had passed on 26 Oct only by date coincidence). Live check 30 Oct: RELIANCE and SUNPHARMA results TODAY;
+  BLSE 2 Nov, REDTAPE 4 Nov (Under list); ITC 2 Nov, SBIN 3 Nov, BHARTIARTL 5 Nov. tests/test_events.py (7).

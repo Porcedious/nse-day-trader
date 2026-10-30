@@ -41,6 +41,7 @@ EXP16 = data_path("lab", "rank2.json")
 DIST = data_path("lab", "stockpatterns-dist.json")
 SOURCE = "NSE bhavcopy (end of day), rules from EXP-15/EXP-16"
 TOP = 10
+EVENT_DAYS = 7             # results / board meetings within a week of the session the list is for get a warning
 
 
 def _say(*a):
@@ -102,7 +103,17 @@ def _ago(n):
     return "today" if n == 0 else "yesterday" if n == 1 else "%d trading days ago" % n
 
 
-def plain(r, dist, exp16, names, day, cap=FN.CAP):
+def event_risks(symbol, cal, day):
+    """(events, plain warnings) for results or board meetings within EVENT_DAYS of the session after `day` (the
+    session the list is for), from NSE's event calendar (ndt/events.py). A warning only: no pick is dropped for it."""
+    from ndt import events as EV
+    import grade as G
+    start = G.next_sessions(datetime.date.fromisoformat(day), 1)[-1]
+    evs = EV.due(cal, symbol, start, EVENT_DAYS)
+    return evs, [EV.warning(e, start, absolute=True) for e in evs]
+
+
+def plain(r, dist, exp16, names, day, cap=FN.CAP, cal=None):
     """Fields in plain words for the dashboard (the technical fields stay alongside)."""
     meta = names.get(r["symbol"], {})
     r["name"] = meta.get("company") or _universe_name(r["symbol"]) or r["symbol"]
@@ -136,6 +147,9 @@ def plain(r, dist, exp16, names, day, cap=FN.CAP):
         risks.append("Already up %.0f%% in 6 months: shares that ran this far often fall back hard." % (
             100 * r["change_6m"]))
     risks.append("A stop-loss is not guaranteed: the price can open far below it.")
+    if cal is not None:
+        r["events"], warn = event_risks(r["symbol"], cal, day)
+        risks = warn + risks                              # the dated warning first: DHANBANK fell 13% on results day
     r["plain_risks"] = risks
     try:
         import grade as G
@@ -177,6 +191,11 @@ def daily(cap, positions, budget, record=True, lists=None):
         names = drivers.industries()
     except NDTError:
         names = {}
+    try:
+        from ndt import events as EV
+        cal = EV.calendar()
+    except Exception as e:                                # the list is still built; it says the dates were not checked
+        cal = {"by_symbol": {}, "error": "NSE event calendar not read: %s" % str(e)[:160]}
     comp = composite_today(p, syms, i)
     rows = []
     for sym, facts in members:
@@ -231,10 +250,14 @@ def daily(cap, positions, budget, record=True, lists=None):
             risks.append("up %.0f%% in 6 months: late-stage runs reverse hard" % (100 * r["change_6m"]))
         risks.append("a stop is not guaranteed: gaps and circuit locks can skip it")
         r["risks"] = risks
-        plain(r, dist, exp16, names, day, cap)
+        plain(r, dist, exp16, names, day, cap, cal)
+        for e in r.get("events", []):
+            r["risks"].insert(0, "%s due %s (NSE event calendar)" % ("results" if e["results"] else "board meeting",
+                                                                  e["date"]))
     doc = {"as_of": day, "cap": cap, "positions": positions, "budget": budget, "per_position": per,
            "funnel_size": len(members), "dropped_by_surveillance": [s for s, g in guards.items() if g],
            "kept_patterns": sorted(keep), "picks": picks, "source": SOURCE,
+           "events_checked": cal.get("fetched_ist"), "events_error": cal.get("error"),
            "paper_only": "watch for at least 3 months before using money (HANDOFF 10.6)"}
     os.makedirs(OUT_DIR, exist_ok=True)
     write_json(os.path.join(OUT_DIR, "%s.json" % day), doc)

@@ -63,6 +63,7 @@ FILES = {"watchlist": data_path("watchlist.json"), "entry": data_path("entry.jso
          "sameday": data_path("lab", "sameday.json"), "ipo_upcoming": data_path("ipo", "upcoming.json"),
          "ipo_stats": data_path("ipo", "stats.json"), "hourly": data_path("hourly", "latest.json"),
          "live": data_path("live", "latest.json"),
+         "events": os.path.join(ROOT, "cloud", "events.json"),
          "drops": data_path("lab", "drops.json")}
 RUN = {"scan-daily": ["scan.py", "daily"], "scan-orb": ["scan.py", "orb"], "news": ["news.py"],
        "deals": ["insider.py", "deals"], "ipo-list": ["ipo.py", "list"], "alerts-check": ["alerts.py", "check"],

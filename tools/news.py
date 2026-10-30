@@ -282,20 +282,16 @@ def upstox_news(keys_to_sym):
 
 
 def upcoming_events(syms, days=10):
-    data = net.nse().api("event-calendar?index=equities",
-                         "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar")
+    """Results and board meetings today .. `days` ahead (ndt/events.py: the ranged NSE call, which includes today)."""
+    from ndt import events as EV
+    cal = EV.calendar(days=max(days, 14))
+    if cal.get("error"):
+        raise NDTError(cal["error"])
     today = now_ist().date()
     out = []
-    for x in data if isinstance(data, list) else []:
-        if str(x.get("symbol", "")).upper() not in syms:
-            continue
-        try:
-            d = datetime.datetime.strptime(x.get("date") or "", "%d-%b-%Y").date()
-        except ValueError:
-            continue
-        if today <= d <= today + datetime.timedelta(days=days):
-            out.append({"symbol": x["symbol"].upper(), "date": d.isoformat(), "purpose": x.get("purpose"),
-                        "detail": re.sub(r"\s+", " ", x.get("bm_desc") or "")[:300]})
+    for sym in syms:
+        for e in EV.due(cal, sym, today, days):
+            out.append({"symbol": str(sym).upper(), "date": e["date"], "purpose": e["purpose"], "detail": e["detail"]})
     return sorted(out, key=lambda e: e["date"])
 
 
