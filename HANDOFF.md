@@ -1343,3 +1343,12 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   the dashboard's Day by day card (server route /api/dayforecasts?day=). Week so far (first runs): calls right
   6/11, 5/10, 1/9, 2/7, 2/9 (Mon-Fri); inside the 90% range 13-16 of 17 a day. Answer on "learning": the EXP-18 rules
   are frozen by design until day 20; the record is what informs the next, pre-registered model (EXP-20 proposed).
+- 2026-10-30 21:30 IST: EXP-19 / EXP-19b RESULTS. GDELT tone 2017-2026 downloaded (cached in data/cache/gdelt/
+  tone-<year>.json; 429s needed 75 s retries). EXP-19 (NIFTYBEES open-to-close) found two "linked" results, but
+  NIFTYBEES's bhavcopy open is unreliable (2023+: gap +0.49%, open-to-close -0.45%), so EXP-19b (registered at
+  4999582 before running) repeated it on the NIFTY 50 index open/close: news mood does NOT predict direction (day or
+  5 days), but DOES predict size: worst-news fifth of days moved ~30% more (0.571% vs 0.441% held-out; t -5.0).
+  newsmood.today now reads exp19b.json first; on a bad-news day the verdict adds "expect a bigger swing, not in a
+  set direction" and stays with the trend rule. research/newsmood/exp19.json and exp19b.json committed (the cloud
+  reads them). The NIFTYBEES open flaw may also touch earlier studies that used NIFTYBEES open prices (EXP-14 used
+  closes; check before reuse).

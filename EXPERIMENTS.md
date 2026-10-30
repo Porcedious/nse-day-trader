@@ -612,3 +612,15 @@ results use that open, so EXP-19 is not relied on; EXP-19b repeats it on the ind
   open-to-close -0.04%, close-to-close +0.03%). Code: tools/newsmood.py at this registration commit.
 - Honesty note: registered after seeing EXP-19's result, so it is not blind to which signal looked best; its rules
   are fixed in advance all the same, and its result supersedes EXP-19 for the morning check.
+
+## EXP-19b result (run 2026-10-30 21:27 IST, code at registration commit 4999582)
+2,406 sessions 2017-01-02 .. 2026-10-28, NIFTY 50 index open-to-close (development 2017-2022, held-out 2023+, n 920):
+- Direction: NO link. tone -> r1 no link (dev rho +0.043, held -0.020); surprise -> r1 no link (+0.046 / -0.003);
+  tone -> r5 "weak" at rho -0.007 (nothing); surprise -> r5 no link.
+- Size of the day: LINKED. tone -> abs1 dev rho -0.213 (t -8.4), held -0.163 (t -5.0): on the worst-news fifth of
+  days NIFTY moved 0.571% open-to-close on average against 0.441% (held-out), about 30% more; surprise -> abs1
+  dev -0.131 (t -5.1), held -0.078 (t -2.4).
+- Decision as registered (abs1 linked, direction not): the morning check shows a bad-news day as "expect a bigger
+  swing than usual, not in a set direction"; the verdict stays with the EXP-11 trend rule; nothing becomes an order.
+  Plain reading: free news mood says how rough a day may be, not which way it goes.
+

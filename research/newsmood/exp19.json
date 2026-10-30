@@ -1,0 +1,162 @@
+{
+  "experiment": "EXP-19",
+  "run_ist": "2026-10-30 18:44",
+  "query": "(Sensex OR Nifty OR \"stock market\" OR \"Dalal Street\") sourcecountry:IN sourcelang:english",
+  "days": 2406,
+  "first": "2017-01-02",
+  "last": "2026-10-28",
+  "tests": [
+    {
+      "signal": "tone",
+      "outcome": "r1",
+      "dev": {
+        "n": 1486,
+        "rho": -0.13651416478338838,
+        "t": -5.308595462599207,
+        "bad_days": 298,
+        "bad_mean": -0.006310444685083979,
+        "rest_mean": -0.010023341518187326,
+        "bad_down_share": 0.6241610738255033,
+        "rest_down_share": 0.6666666666666666
+      },
+      "held": {
+        "n": 920,
+        "rho": 0.05062401540513158,
+        "t": 1.5358017125973773,
+        "bad_days": 185,
+        "bad_mean": -0.005645043802146769,
+        "rest_mean": -0.004274874768111312,
+        "bad_down_share": 0.7027027027027027,
+        "rest_down_share": 0.7074829931972789
+      },
+      "label": "no link (the sign flipped)"
+    },
+    {
+      "signal": "tone",
+      "outcome": "abs1",
+      "dev": {
+        "n": 1486,
+        "rho": 0.04723019382577675,
+        "t": 1.8214682599794523,
+        "bad_days": 298,
+        "bad_mean": 0.015111372609927077,
+        "rest_mean": 0.017083280608870568,
+        "bad_down_share": null,
+        "rest_down_share": null
+      },
+      "held": {
+        "n": 920,
+        "rho": -0.07396920466991336,
+        "t": -2.2473135004076155,
+        "bad_days": 185,
+        "bad_mean": 0.008695912753598838,
+        "rest_mean": 0.00758151896917465,
+        "bad_down_share": null,
+        "rest_down_share": null
+      },
+      "label": "no link (the sign flipped)"
+    },
+    {
+      "signal": "tone",
+      "outcome": "r5",
+      "dev": {
+        "n": 298,
+        "rho": -0.16450289572827612,
+        "t": -2.8693045155959167,
+        "bad_days": 60,
+        "bad_mean": -0.007698671924434875,
+        "rest_mean": -0.010269719869547299,
+        "bad_down_share": 0.5,
+        "rest_down_share": 0.5588235294117647
+      },
+      "held": {
+        "n": 183,
+        "rho": 0.0434743871789733,
+        "t": 0.5854415712677206,
+        "bad_days": 37,
+        "bad_mean": -0.009121804855845864,
+        "rest_mean": -0.003461992307812882,
+        "bad_down_share": 0.7027027027027027,
+        "rest_down_share": 0.589041095890411
+      },
+      "label": "no link (the sign flipped)"
+    },
+    {
+      "signal": "surprise",
+      "outcome": "r1",
+      "dev": {
+        "n": 1478,
+        "rho": 0.06475000260378447,
+        "t": 2.492845059841171,
+        "bad_days": 296,
+        "bad_mean": -0.01100553968878799,
+        "rest_mean": -0.008895914043932767,
+        "bad_down_share": 0.6554054054054054,
+        "rest_down_share": 0.6598984771573604
+      },
+      "held": {
+        "n": 920,
+        "rho": 0.08472197586737924,
+        "t": 2.5762124778830446,
+        "bad_days": 185,
+        "bad_mean": -0.005431846271224464,
+        "rest_mean": -0.00432853673167679,
+        "bad_down_share": 0.7027027027027027,
+        "rest_down_share": 0.7074829931972789
+      },
+      "label": "linked (same sign in both periods, held-out |t| >= 2)"
+    },
+    {
+      "signal": "surprise",
+      "outcome": "abs1",
+      "dev": {
+        "n": 1478,
+        "rho": -0.12118885525535775,
+        "t": -4.690495222018981,
+        "bad_days": 296,
+        "bad_mean": 0.021114069220211022,
+        "rest_mean": 0.015653245388750087,
+        "bad_down_share": null,
+        "rest_down_share": null
+      },
+      "held": {
+        "n": 920,
+        "rho": -0.12986497734109062,
+        "t": -3.968320920900767,
+        "bad_days": 185,
+        "bad_mean": 0.00919368160853437,
+        "rest_mean": 0.007456230209769109,
+        "bad_down_share": null,
+        "rest_down_share": null
+      },
+      "label": "linked (same sign in both periods, held-out |t| >= 2)"
+    },
+    {
+      "signal": "surprise",
+      "outcome": "r5",
+      "dev": {
+        "n": 296,
+        "rho": 0.06541040269853829,
+        "t": 1.123961797709806,
+        "bad_days": 60,
+        "bad_mean": -0.012284611217603072,
+        "rest_mean": -0.005368937484743464,
+        "bad_down_share": 0.5166666666666667,
+        "rest_down_share": 0.5423728813559322
+      },
+      "held": {
+        "n": 184,
+        "rho": -0.031921943326077326,
+        "t": -0.4308701464692896,
+        "bad_days": 37,
+        "bad_mean": -0.0005105910160798494,
+        "rest_mean": -0.003578509998369365,
+        "bad_down_share": 0.5675675675675675,
+        "rest_down_share": 0.5918367346938775
+      },
+      "label": "no link (the sign flipped)"
+    }
+  ],
+  "direction_signal": true,
+  "risk_signal": true
+}

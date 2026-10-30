@@ -29,6 +29,11 @@ class Verdict(unittest.TestCase):
         self.assertIn("no reliable link", why)
         self.assertIn("not tested yet", NM.verdict(self.inn, self.bad, None, [])[1])
 
+    def test_bigger_swing_warning(self):
+        word, why = NM.verdict(self.inn, self.bad, {"direction_signal": False, "risk_signal": True}, [])
+        self.assertEqual(word, "OK TO CONSIDER")                     # size, not direction: the verdict stays
+        self.assertIn("bigger swing than usual", why)
+
     def test_results_today_named(self):
         self.assertIn("RELIANCE, SUNPHARMA", NM.verdict(self.inn, self.calm, None, ["RELIANCE", "SUNPHARMA"])[1])
 

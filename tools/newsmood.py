@@ -293,8 +293,12 @@ def verdict(trend, mood, exp19, results_today):
     if results_today:
         why += " Results are due today for %s: those shares can jump or fall sharply." % ", ".join(results_today[:6])
     if bad and not news_tested:
-        why += " Yesterday's news was among the worst fifth of the past year (shown as context: %s)." % (
-            "EXP-19 found no reliable link to the next day" if exp19 else "not tested yet")
+        if exp19 and exp19.get("risk_signal"):
+            why += (" Yesterday's news was among the worst fifth of the past year: expect a bigger swing than usual "
+                    "(on such days NIFTY moved about 30% more, EXP-19b), but not in a set direction.")
+        else:
+            why += " Yesterday's news was among the worst fifth of the past year (shown as context: %s)." % (
+                "EXP-19 found no reliable link to the next day" if exp19 else "not tested yet")
     return word, why
 
 
