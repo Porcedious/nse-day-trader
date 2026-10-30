@@ -572,3 +572,26 @@ evidence on the IPO cards; never "apply" or "skip".
 - Decision: measurement only. Forecasts are shown on the Today tab and in LEARNING.md as tested numbers, never as
   tips; no trading rule, size or order follows from them. A model that passes is proposed for display (with its
   record), never adopted automatically.
+
+## EXP-19 Does the news mood say anything about the next market day?  [registered 2026-10-30 18:05 IST]
+- Question (Utkarsh, 2026-10-30: "make an analysis ... if I should invest ... according to the news ... on the top of
+  the front end, so that I can see if I should invest for the day or no"): does the tone of Indian market news on
+  one day go with how the market does the next session?
+- Code: tools/newsmood.py at the commit of this registration (build_rows, one_test, run_test).
+- News: GDELT DOC 2.0 `timelinetone` (free; average tone of matching articles per UTC day), frozen query
+  '(Sensex OR Nifty OR "stock market" OR "Dalal Street") sourcecountry:IN sourcelang:english', 2017-01-01 onward.
+  No look-ahead: the tone of UTC day D-1 ends 05:30 IST on day D, before the 09:15 open.
+- Market: NIFTYBEES adjusted open and close (NSE bhavcopy panel).
+- Signals: tone (the D-1 value) and surprise (tone minus the average of the 20 UTC days before D-1).
+- Outcomes: r1 = open-to-close on D; abs1 = |r1| (does news mood say how big the day will be); r5 = open of D to
+  close of D+4, taken every 5th row so windows do not overlap.
+- Split: development 2017-2022, held-out 2023 onward. Spearman rank correlation, t = rho sqrt((n-2)/(1-rho^2)).
+  Label per signal x outcome: "linked" when the sign agrees in both periods and held-out |t| >= 2; "weak" when it
+  agrees with |t| < 2; "no link" when it flips. 6 tests: about one false "linked" in 3 such studies by chance.
+- Also reported: the worst fifth of days by the signal against the rest (mean outcome, share of down days).
+- Decision: direction "linked" on r1 or r5 (tone or surprise) -> the morning check may say CAUTION on bad-news days
+  when the trend rule is IN; abs1 "linked" only -> news mood is shown as a sign of a bigger-swing day, not
+  direction; nothing linked -> news mood is shown as context labelled "no reliable link found". The trend rule
+  (EXP-11) stays the base of the morning verdict either way; nothing becomes an order.
+- Forward record: each morning check is kept in cloud/newsmood/<date>.json (headlines, themes, GDELT tone, verdict)
+  for a later forward check of the same rule.
