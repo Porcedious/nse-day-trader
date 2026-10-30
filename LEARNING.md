@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-10-30 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-10-30 16:38 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 261.73 -> Rs 262.74 at 15:15 (said 49% up); at 10:20 Rs 261.31 -> Rs 262.74 at 15:15 (said 47% up); at 11:20 Rs 262.25 -> Rs 262.74 at 15:15 (said 47% up); at 12:20 Rs 263.19 -> Rs 262.74 at 15:15 (said 49% up); at 13:20 Rs 263.00 -> Rs 262.74 at 15:15 (said 63% up); at 14:20 Rs 262.90 -> Rs 262.74 at 15:15 (said 59% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 1 of 5 made money after charges, net -Rs 377.04 (SBC -Rs 49.50; SOUTHBANK -Rs 86.39; CANHLIFE -Rs 96.89; BLSE +Rs 1.79; GEOJITFSL -Rs 146.05).
 - Outside the 90% range: BLSE from Rs 150.25 at 13:20 to Rs 146.55 (90% range Rs 148.15-Rs 151.65); HDFCBANK from Rs 694.65 at 13:20 to Rs 690.20 (90% range Rs 692.00-Rs 699.45); BLSE from Rs 150.30 at 11:20 to Rs 146.55 (90% range Rs 147.60-Rs 152.95).
+- Market reason (noted 2026-10-30 16:38): Sensex rose about 308 points (0.42%) to 74,460 and Nifty 0.51% to 23,053, back above 23,000; IT and pharma shares led, helped by foreign and domestic institutional buying and a firmer rupee. (source: https://www.zeebiz.com/market-news/news-closing-bell-sensex-rises-308-points-nifty-reclaims-23000-it-pharma-stocks-lead-recovery-anil-singhvi-advises-caution-404856)
 
 ### 2026-10-29 (Thursday)
 
