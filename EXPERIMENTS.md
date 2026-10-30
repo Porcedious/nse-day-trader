@@ -595,3 +595,20 @@ evidence on the IPO cards; never "apply" or "skip".
   (EXP-11) stays the base of the morning verdict either way; nothing becomes an order.
 - Forward record: each morning check is kept in cloud/newsmood/<date>.json (headlines, themes, GDELT tone, verdict)
   for a later forward check of the same rule.
+
+## EXP-19 result (run 2026-10-30, code: registration bf75422; the test functions unchanged since, only fetch/display edits)
+2,406 sessions 2017-01-02 .. 2026-10-28 (NIFTYBEES open-to-close; development 2017-2022, held-out 2023+, n 920):
+tone -> r1 / abs1 / r5: "no link" (the sign flipped each time). surprise -> r1: "linked" (dev rho +0.065 t 2.5,
+held +0.085 t 2.6); surprise -> abs1: "linked" (dev -0.121 t -4.7, held -0.130 t -4.0: worse-than-usual news went
+with bigger moves); surprise -> r5: no link.
+DATA FLAW FOUND AFTER THE RUN: NIFTYBEES's bhavcopy open is unreliable (2023+: average gap from the previous close
++0.49%, open-to-close -0.45%, close-to-close +0.03%; the open often equals the previous close). Both "linked"
+results use that open, so EXP-19 is not relied on; EXP-19b repeats it on the index.
+
+## EXP-19b The same test on the NIFTY 50 index's own open and close  [registered 2026-10-30 18:52 IST, after EXP-19]
+- Why: the data flaw above. Everything is EXP-19's (frozen query, tone and surprise signals, r1 / abs1 / r5, the
+  2017-2022 / 2023+ split, Spearman labels, the decision rule) except the market prices: the NIFTY 50 index open
+  and close from NSE's index closing files (tools/newsmood.py build_index_rows; 2023+ sanity: gap +0.07%,
+  open-to-close -0.04%, close-to-close +0.03%). Code: tools/newsmood.py at this registration commit.
+- Honesty note: registered after seeing EXP-19's result, so it is not blind to which signal looked best; its rules
+  are fixed in advance all the same, and its result supersedes EXP-19 for the morning check.

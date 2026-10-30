@@ -45,6 +45,7 @@ SURPRISE_DAYS = 20
 BAD_SHARE = 0.20                       # the bottom fifth of days by tone = "a bad-news day"
 PASS_T = 2.0
 EXP19 = os.path.join(ROOT, "research", "newsmood", "exp19.json")     # committed: the cloud runs read it
+EXP19B = os.path.join(ROOT, "research", "newsmood", "exp19b.json")   # the same test on the NIFTY 50 index (supersedes)
 
 
 def _say(*a):
@@ -118,6 +119,38 @@ def spearman(xs, ys):
     return rho, t, n
 
 
+def index_sessions():
+    """[(date, open, close)] of the NIFTY 50 index from NSE's index closing files (2012 onward). NIFTYBEES's bhavcopy
+    open is often the previous close or a premium print (2023+: +0.49% average gap, -0.45% open-to-close), so the
+    index's own open, computed from its shares' opening trades, is the cleaner tradeable start (EXP-19b)."""
+    from ndt import history as H
+    out = []
+    for d in H.stored_days("index"):
+        n = (H.load_day("index", d).get("rows") or {}).get("Nifty 50")
+        if n and n[0] and n[3]:
+            out.append((d, float(n[0]), float(n[3])))
+    return out
+
+
+def build_index_rows(tone):
+    """build_rows with the NIFTY 50 index's open and close in place of NIFTYBEES (EXP-19b); same signals."""
+    days = sorted(tone)
+    idx = {d: i for i, d in enumerate(days)}
+    sess = index_sessions()
+    rows = []
+    for i, (d, o, c) in enumerate(sess):
+        prev = (d - datetime.timedelta(days=1)).isoformat()
+        if prev not in idx or o <= 0:
+            continue
+        j = idx[prev]
+        window = [tone[days[x]] for x in range(max(0, j - SURPRISE_DAYS), j)]
+        c5 = sess[i + 4][2] if i + 4 < len(sess) else None
+        rows.append({"date": d.isoformat(), "tone": tone[prev],
+                     "surprise": tone[prev] - statistics.mean(window) if len(window) >= 10 else None,
+                     "r1": c / o - 1, "abs1": abs(c / o - 1), "r5": c5 / o - 1 if c5 else None, "i": i})
+    return rows
+
+
 def build_rows(tone, p):
     """One row per NSE session D: the tone of UTC day D-1 (complete by 05:30 IST on D, before the 09:15 open), its
     surprise (minus the trailing 20-UTC-day average), and NIFTYBEES' open-to-close return on D, |that|, and the
@@ -168,12 +201,13 @@ def one_test(rows, signal, outcome):
     return {"signal": signal, "outcome": outcome, "dev": d, "held": h, "label": label}
 
 
-def run_test(tone, p):
-    rows = build_rows(tone, p)
+def run_test(tone, p, market="niftybees"):
+    rows = build_index_rows(tone) if market == "nifty50" else build_rows(tone, p)
     tests = [one_test(rows, sig, outc) for sig in ("tone", "surprise") for outc in ("r1", "abs1", "r5")]
     direction = [t for t in tests if t["outcome"] in ("r1", "r5") and t["label"].startswith("linked")]
     risk = [t for t in tests if t["outcome"] == "abs1" and t["label"].startswith("linked")]
-    return {"experiment": "EXP-19", "run_ist": now_ist().strftime("%Y-%m-%d %H:%M"), "query": QUERY,
+    return {"experiment": "EXP-19b" if market == "nifty50" else "EXP-19", "market": market,
+            "run_ist": now_ist().strftime("%Y-%m-%d %H:%M"), "query": QUERY,
             "days": len(rows), "first": rows[0]["date"] if rows else None, "last": rows[-1]["date"] if rows else None,
             "tests": tests, "direction_signal": bool(direction), "risk_signal": bool(risk)}
 
@@ -270,7 +304,7 @@ def today(network=None):
     from ndt import events as EV
     from ndt import market
     now = now_ist()
-    exp19 = read_json(EXP19, "EXP-19 result", required=False)
+    exp19 = read_json(EXP19B, "EXP-19b result", required=False) or read_json(EXP19, "EXP-19 result", required=False)
     trend = trend_state()
     mood = {"rss": headlines_now() if network else {"count": 0, "themes": {}, "headlines": [], "errors": ["offline"]}}
     mood["gdelt"] = gdelt_now() if network else {"error": "offline"}
@@ -323,17 +357,21 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("today")
     sub.add_parser("history")
-    sub.add_parser("test")
+    t = sub.add_parser("test")
+    t.add_argument("--market", choices=("niftybees", "nifty50"), default="niftybees",
+                   help="nifty50 = EXP-19b: the NIFTY 50 index's own open and close")
     a = ap.parse_args()
     if a.cmd == "history":
         h = tone_history()
         _say("GDELT tone: %d days, %s .. %s" % (len(h), min(h), max(h)))
     elif a.cmd == "test":
         from ndt import history as H
-        res = run_test(tone_history(), H.panel_cached(first=datetime.date(2002, 1, 1)))
-        os.makedirs(os.path.dirname(EXP19), exist_ok=True)
-        write_json(EXP19, res)
-        _say("EXP-19: %d sessions %s .. %s" % (res["days"], res["first"], res["last"]))
+        res = run_test(tone_history(), H.panel_cached(first=datetime.date(2002, 1, 1)) if a.market == "niftybees"
+                       else None, a.market)
+        out = EXP19B if a.market == "nifty50" else EXP19
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        write_json(out, res)
+        _say("%s: %d sessions %s .. %s" % (res["experiment"], res["days"], res["first"], res["last"]))
         for t in res["tests"]:
             h = t["held"]
             _say("  %-8s -> %-4s %s | dev rho %+.3f t %+.1f | held rho %+.3f t %+.1f (n %d) | bad fifth %+.3f%% vs "
