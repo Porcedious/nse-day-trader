@@ -302,29 +302,56 @@ def verdict(trend, mood, exp19, results_today):
     return word, why
 
 
+def _part(errors, name, fn, fallback):
+    """One input of the morning check. A source that fails is noted in errors and the check goes on without it."""
+    try:
+        return fn()
+    except Exception as e:
+        errors.append("%s: %s: %s" % (name, type(e).__name__, str(e)[:160]))
+        return fallback
+
+
+def problems(doc):
+    """Every input the check went without: whole sources that failed, then single feeds, GDELT and NSE's calendar."""
+    mood = doc.get("mood") or {}
+    out = list(doc.get("errors") or [])
+    out += [x for x in (mood.get("rss") or {}).get("errors") or [] if x != "offline"]
+    g = (mood.get("gdelt") or {}).get("error")
+    if g and g != "offline":
+        out.append(g if g.startswith("GDELT") else "GDELT: %s" % g)
+    return out
+
+
 def today(network=None):
     if network is None:
         network = not os.environ.get("NDT_OFFLINE")         # offline tests: no feeds, GDELT, Yahoo or NSE calls
     from ndt import events as EV
     from ndt import market
     now = now_ist()
+    errors = []
     exp19 = read_json(EXP19B, "EXP-19b result", required=False) or read_json(EXP19, "EXP-19 result", required=False)
-    trend = trend_state()
-    mood = {"rss": headlines_now() if network else {"count": 0, "themes": {}, "headlines": [], "errors": ["offline"]}}
-    mood["gdelt"] = gdelt_now() if network else {"error": "offline"}
-    cues = market.global_cues() if network else []
-    flows = market.flows() if network else []
+    trend = _part(errors, "trend rule", trend_state, {"state": None, "detail": "trend rule not read", "record": None,
+                                                       "as_of": None})
+    offline = {"count": 0, "themes": {}, "headlines": [], "errors": ["offline"]}
+    mood = {"rss": _part(errors, "headlines", headlines_now, dict(offline, errors=[])) if network else offline}
+    mood["gdelt"] = _part(errors, "GDELT", gdelt_now, {}) if network else {"error": "offline"}
+    cues = _part(errors, "global cues", market.global_cues, []) if network else []
+    flows = _part(errors, "FII/DII flows", market.flows, []) if network else []
     followed = []
     try:
         import cloud as CL
         followed = CL.followed()
     except Exception:
         pass
-    cal = EV.calendar(now.date()) if network else {"by_symbol": {}}
-    results_today = sorted(s for s in set(followed) if any(e["results"] for e in EV.due(cal, s, now.date(), 0)))
+    cal = _part(errors, "NSE event calendar", lambda: EV.calendar(now.date()), {"by_symbol": {}}) if network else {
+        "by_symbol": {}}
+    if network and cal.get("error"):
+        errors.append(cal["error"])
+    results_today = _part(errors, "results today", lambda: sorted(
+        s for s in set(followed) if any(e["results"] for e in EV.due(cal, s, now.date(), 0))), [])
     word, why = verdict(trend, mood, exp19, results_today)
     doc = {"checked_ist": now.strftime("%Y-%m-%d %H:%M"), "verdict": word, "why": why, "trend": trend, "mood": mood,
-           "global": cues, "flows": flows, "results_today": results_today,
+           "global": cues, "flows": flows, "results_today": results_today, "errors": errors,
            "exp19": {"run": exp19.get("run_ist"), "direction_signal": exp19.get("direction_signal"),
                      "risk_signal": exp19.get("risk_signal"),
                      "labels": [(t["signal"], t["outcome"], t["label"]) for t in exp19.get("tests", [])]}
@@ -352,6 +379,8 @@ def plain(doc):
     cues = ["%s %+.1f%%" % (c["name"], c["pct"]) for c in doc.get("global", []) if c.get("pct") is not None]
     if cues:
         L.append("  Overnight (Yahoo, free, can lag): " + ", ".join(cues))
+    if [x for x in doc.get("errors") or [] if not x.startswith("GDELT")]:
+        L.append("  Not read this time: " + "; ".join(doc["errors"]))
     L.append("  " + doc["note"])
     return "\n".join(L)
 

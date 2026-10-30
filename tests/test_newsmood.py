@@ -59,6 +59,36 @@ class Inputs(unittest.TestCase):
         self.assertEqual((g["tone"], g["percentile_250d"], g["bad_news_day"]), (-3.0, 0.0, True))
         self.assertIn("error", NM.gdelt_now(fetch=lambda url: b"not json"))
 
+    def test_a_failed_source_does_not_blank_the_check(self):
+        import os
+        import tempfile
+        from ndt import events as EV
+        from ndt import market
+        saved = (NM.OUT, NM.trend_state, NM.headlines_now, NM.gdelt_now, market.global_cues, market.flows, EV.calendar)
+        tmp = tempfile.mkdtemp()
+        try:
+            def boom():
+                raise TimeoutError("timed out")
+            NM.OUT = os.path.join(tmp, "today.json")
+            NM.trend_state = lambda: Verdict.out
+            NM.headlines_now = boom
+            NM.gdelt_now = lambda: {"error": "HTTP 429"}
+            market.global_cues = boom
+            market.flows = lambda: []
+            EV.calendar = lambda d: {"by_symbol": {}, "error": "NSE event calendar not read: HTTP 403"}
+            doc = NM.today(network=True)
+            self.assertEqual(doc["verdict"], "WAIT")                       # the trend rule still decides
+            self.assertEqual(doc["errors"], ["headlines: TimeoutError: timed out",
+                                             "global cues: TimeoutError: timed out",
+                                             "NSE event calendar not read: HTTP 403"])
+            self.assertEqual(NM.problems(doc)[-1], "GDELT: HTTP 429")
+            self.assertIn("Not read this time: headlines", NM.plain(doc))
+        finally:
+            (NM.OUT, NM.trend_state, NM.headlines_now, NM.gdelt_now, market.global_cues, market.flows,
+             EV.calendar) = saved
+            import shutil
+            shutil.rmtree(tmp)
+
 
 class Statistics(unittest.TestCase):
     def test_spearman(self):

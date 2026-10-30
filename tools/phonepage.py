@@ -93,6 +93,9 @@ def invest(nm):
         items.append("<li><b>Overnight:</b> %s</li>" % cues)
     if nm.get("results_today"):
         items.append("<li class='bad'><b>Results today:</b> %s</li>" % e(", ".join(nm["results_today"])))
+    if nm.get("errors"):
+        items.append("<li class='small muted'>Not read this time: %s</li>" % e("; ".join(
+            x.split(":")[0] for x in nm["errors"])))
     heads = "".join("<li><span class='muted small'>%s %s</span> %s</li>" % (
         e((h.get("time") or "")[11:]), e(h.get("source")), "<a href='%s' rel='noopener noreferrer'>%s</a>" % (
             e(h["link"]), e(h["title"])) if h.get("link") else e(h["title"])) for h in (r.get("headlines") or [])[:5])

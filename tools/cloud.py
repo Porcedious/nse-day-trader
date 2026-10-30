@@ -133,19 +133,24 @@ def event_tag(events, sym, today):
 
 def morning_check(now):
     """tools/newsmood.py today: the invest-today check. Keeps cloud/newsmood/latest.json, and the day's FIRST check
-    as cloud/newsmood/<date>.json (the forward record for EXP-19). -> (doc or None, paths)."""
+    as cloud/newsmood/<date>.json (the forward record for EXP-19), made before the close only.
+    -> (doc or None, paths, a note for the run log naming any input it went without)."""
     import newsmood as NM
     doc, _, err = quiet(NM.today)
     if not doc:
-        return None, []
+        return None, [], "invest-today check failed: %s" % (err or "no result")
     os.makedirs(MOOD, exist_ok=True)
     write_json(os.path.join(MOOD, "latest.json"), doc)
     paths = [os.path.join(MOOD, "latest.json")]
     first = os.path.join(MOOD, "%s.json" % now.date().isoformat())
-    if session(now.date()) and not os.path.exists(first):
+    if session(now.date()) and now.time() < datetime.time(15, 30) and not os.path.exists(first):
         write_json(first, doc)
         paths.append(first)
-    return doc, paths
+    missed = NM.problems(doc)
+    note = "invest-today check: %s" % doc["verdict"]
+    if missed:
+        note += "; not read: " + "; ".join(missed)
+    return doc, paths, note[:600]
 
 
 def check_md(check):
@@ -244,12 +249,11 @@ def run(kind, now=None):
             result = "no session today: no invest-today check"
             _say(result)
             return {"kind": kind, "result": result, "git": []}
-        check, cpaths = morning_check(now)
+        check, cpaths, result = morning_check(now)
         paths += cpaths
-        result = "invest-today check: %s" % (check["verdict"] if check else "failed")
         paths.append(status_md(kind, now, learning=learning, check=check))
     elif kind in ("open", "hourly"):
-        check, cpaths = morning_check(now) if session(now.date()) else (None, [])
+        check, cpaths, cnote = morning_check(now) if session(now.date()) else (None, [], None)
         paths += cpaths
         doc, msg = L.predict(now)
         plan, said = holdings_check() if st.get("open") else (None, "market closed: no holdings check")
@@ -259,7 +263,7 @@ def run(kind, now=None):
         if plan:
             write_json(HOURLY, plan)
             paths.append(HOURLY)
-        result = "%s; %s" % (msg, said)
+        result = "; ".join(x for x in (msg, said, cnote) if x)
         if not doc and not plan and "market not open" in msg:
             _say(result)
             return {"kind": kind, "result": result, "git": []}     # weekend or holiday: nothing to keep

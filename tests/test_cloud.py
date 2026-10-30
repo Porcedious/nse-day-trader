@@ -98,6 +98,27 @@ class Runner(unittest.TestCase):
             with open(CL.LOCAL_UNDER, encoding="utf-8") as fh:
                 self.assertEqual(json.load(fh)["as_of"], want)       # only a newer cloud list replaces the local one
 
+    def test_check_errors_reach_the_run_log(self):
+        import newsmood as NM
+        real = NM.today
+        try:
+            def boom():
+                raise RuntimeError("feed parser broke")
+            NM.today = boom
+            out = CL.run("premarket", datetime.datetime.combine(TODAY, datetime.time(8, 50)))
+            self.assertIn("invest-today check failed: RuntimeError: feed parser broke", out["result"])
+            with open(gitsync.RUNS, encoding="utf-8") as fh:
+                self.assertIn("feed parser broke", fh.read())                 # the cause is kept, not swallowed
+            NM.today = lambda: {"verdict": "WAIT", "why": "w", "checked_ist": "2026-10-26 16:00", "mood": {
+                "rss": {"errors": ["Moneycontrol RSS: HTTP 403"]}, "gdelt": {"error": "HTTP 429"}},
+                "errors": ["global cues: TimeoutError: timed out"]}
+            doc, paths, note = CL.morning_check(datetime.datetime.combine(TODAY, datetime.time(16, 0)))
+            self.assertEqual(note, "invest-today check: WAIT; not read: global cues: TimeoutError: timed out; "
+                                   "Moneycontrol RSS: HTTP 403; GDELT: HTTP 429")
+            self.assertEqual([os.path.basename(x) for x in paths], ["latest.json"])   # no "first check" after the close
+        finally:
+            NM.today = real
+
 
 class Git(unittest.TestCase):
     def test_runner_and_offline(self):
