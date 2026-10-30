@@ -605,7 +605,7 @@ DATA FLAW FOUND AFTER THE RUN: NIFTYBEES's bhavcopy open is unreliable (2023+: a
 +0.49%, open-to-close -0.45%, close-to-close +0.03%; the open often equals the previous close). Both "linked"
 results use that open, so EXP-19 is not relied on; EXP-19b repeats it on the index.
 
-## EXP-19b The same test on the NIFTY 50 index's own open and close  [registered 2026-10-30 18:52 IST, after EXP-19]
+## EXP-19b The same test on the NIFTY 50 index's own open and close  [registered 2026-10-30 21:25 IST, after EXP-19]
 - Why: the data flaw above. Everything is EXP-19's (frozen query, tone and surprise signals, r1 / abs1 / r5, the
   2017-2022 / 2023+ split, Spearman labels, the decision rule) except the market prices: the NIFTY 50 index open
   and close from NSE's index closing files (tools/newsmood.py build_index_rows; 2023+ sanity: gap +0.07%,

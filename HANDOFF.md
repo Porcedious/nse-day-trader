@@ -1309,7 +1309,7 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   vs the market, normal 8%; 1,973 results, Oct 2025-Aug 2026); the market's 52 biggest days were mostly about
   oil (60%), the rupee (52%), war (44%), results (40%). NSE's ranged event calendar reaches back at least a year
   (about 2,300 results a season), which makes the deferred results-day test possible on history.
-- 2026-10-30 18:00 IST: "SHOULD I INVEST TODAY?" CHECK (Utkarsh: an analysis from free sources of whether to invest
+- 2026-10-30 17:59 IST: "SHOULD I INVEST TODAY?" CHECK (Utkarsh: an analysis from free sources of whether to invest
   for the day, according to the news, at the top of the front end). tools/newsmood.py `today`: verdict led by the
   tested EXP-11 trend rule (OUT -> WAIT, IN -> OK TO CONSIDER; CAUTION on a bad-news day only if EXP-19 finds a
   direction link), plus yesterday's GDELT tone vs the past 250 days (one call), this morning's publisher-RSS
@@ -1320,7 +1320,7 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   check = the dated headline archive), cloud/trend.json written by the evening run after `conditions.py build`
   (25 s). STATUS.md and the daily reports open with the verdict. EXP-19 registered at bf75422 before any run;
   GDELT history download in progress (HTTP 429 pacing). tests/test_newsmood.py (7). First check: WAIT (trend OUT).
-- 2026-10-30 18:15 IST: PHONE PAGE ON CLOUDFLARE PAGES (Utkarsh: host a front end for free; he has a Cloudflare
+- 2026-10-30 18:10 IST: PHONE PAGE ON CLOUDFLARE PAGES (Utkarsh: host a front end for free; he has a Cloudflare
   account). tools/phonepage.py builds site/index.html (plain HTML, no scripts, phone-first, dark/light, noindex)
   from committed files only: cloud/newsmood/latest.json, cloud/hourly.json + cloud/holdings.json, the latest
   forward/ forecast + forward/learning.json, cloud/under100 and cloud/allprices today.json, cloud/events.json.
@@ -1330,11 +1330,11 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   right -> 200). Cloudflare Pages settings: production branch master, no build command, output directory site,
   root directory blank (so functions/ is found). The full dashboard stays on the Mac (uploads, run buttons, the
   Upstox token). tests/test_phonepage.py (2).
-- 2026-10-30 18:20 IST: PHONE PAGE LIVE at https://nse-day-trader.pages.dev (Utkarsh created the Pages project via
+- 2026-10-30 18:18 IST: PHONE PAGE LIVE at https://nse-day-trader.pages.dev (Utkarsh created the Pages project via
   the legacy Pages flow "Continue to Pages", GitHub access limited to nse-day-trader, output directory site,
   SITE_USER / SITE_PASSWORD set). Checked from the Mac without credentials: /, /index.html, /site/index.html and a
   wrong password all return 401 "Login required" (the middleware runs; the variables are set).
-- 2026-10-30 18:35 IST: PREDICTED VS ACTUAL, EVERY DAY (Utkarsh: "is the model learning from last week ... where can I
+- 2026-10-30 18:33 IST: PREDICTED VS ACTUAL, EVERY DAY (Utkarsh: "is the model learning from last week ... where can I
   see the whole week, each day: what it proposed at the start of the market, where it reached at the close, and the
   predicted price"). cloud.py forecast_vs_actual(grade): the day's first-run forecasts with the price then, the
   predicted 15:15 price (median) and likely range, the chance of ending higher, the 15:15 price and move, inside the
