@@ -1364,7 +1364,7 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   flaw. ndt/history.py fair_opens() added; tools/patterns.py uses it; research/opens_recheck/ (script + result.json).
   Not changed: the Strategy Lab still fills NIFTYBEES at the recorded open (the re-check shows no material effect on
   index_trend; allocation_60_20_20 and the SIP study, which also buy NIFTYBEES, were not re-run).
-- 2026-10-30 23:29 IST: FIX, the cloud invest-today check (Utkarsh: "Yes, fix it"). Since it went to the cloud, no run ever
+- 2026-10-30 23:30 IST: FIX, the cloud invest-today check (Utkarsh: "Yes, fix it"). Since it went to the cloud, no run ever
   saved cloud/newsmood/latest.json: tools/newsmood.today() raised on GitHub's runners and cloud.morning_check()
   dropped the error, so the phone page said "No check yet today" and STATUS.md had no verdict. The same check works
   on the Mac. Now every input (trend rule, headlines, GDELT, global cues, FII/DII flows, NSE calendar, results today)
