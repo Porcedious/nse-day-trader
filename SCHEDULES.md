@@ -59,6 +59,13 @@ catches up on any missed day (up to 55 days).
 To run a job by hand from the phone: GitHub app > the repository > Actions > `live` or `evening` > Run workflow
 (the `job` box takes auto, open, hourly or close).
 
+## The phone page
+
+https://nse-day-trader.pages.dev (Cloudflare Pages, free; project nse-day-trader, production branch master, output
+directory site, no build command). It asks for the username and password Utkarsh set as SITE_USER / SITE_PASSWORD
+(encrypted) in the Pages project; without them everyone gets 401 (checked 2026-10-30: /, /index.html and a wrong
+password all 401). Every cloud run rebuilds site/index.html when its content changes, and each push redeploys.
+
 ## Running the same schedules from another account (the master agent) or the Mac
 
 GitHub Actions does not depend on any Claude account: it runs while every laptop is off. A Claude account (the

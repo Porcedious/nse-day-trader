@@ -1330,3 +1330,7 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   right -> 200). Cloudflare Pages settings: production branch master, no build command, output directory site,
   root directory blank (so functions/ is found). The full dashboard stays on the Mac (uploads, run buttons, the
   Upstox token). tests/test_phonepage.py (2).
+- 2026-10-30 18:20 IST: PHONE PAGE LIVE at https://nse-day-trader.pages.dev (Utkarsh created the Pages project via
+  the legacy Pages flow "Continue to Pages", GitHub access limited to nse-day-trader, output directory site,
+  SITE_USER / SITE_PASSWORD set). Checked from the Mac without credentials: /, /index.html, /site/index.html and a
+  wrong password all return 401 "Login required" (the middleware runs; the variables are set).
