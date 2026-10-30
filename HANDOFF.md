@@ -1356,7 +1356,7 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   the next open (EXP-14, demeaned per half) are touched: entries priced ~0.5% too high make buy-at-open results,
   if anything, slightly too pessimistic. Correction: an earlier draft of this line said EXP-14 used closes; it used
   next-day opens. A re-check of EXP-11 and EXP-14 with index opens is open.
-- 2026-10-30 21:36 IST: EXP-11b / EXP-14b DONE (Utkarsh: "Yes, re-check"). With fair NIFTYBEES opens (previous close
+- 2026-10-30 21:34 IST: EXP-11b / EXP-14b DONE (Utkarsh: "Yes, re-check"). With fair NIFTYBEES opens (previous close
   x the NIFTY 50 index's overnight change, 2012-02-22+; recorded opens were +0.65% too high on average) the trend
   rule is unchanged: 13.3%/yr, worst -30% (2003+), 8.2%/yr, -18% (2012+); next-close fills 12.5% / -30%. The quoted
   record stays. EXP-14: 8 of 42 labels moved, 2 robust ones (below_200/1 +0.37%, golden_cross/5 +1.31% on 6 events)
