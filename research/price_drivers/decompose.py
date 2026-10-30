@@ -1,7 +1,7 @@
 """How much of a share's daily move comes from the whole market, its sector, and the company itself.
 Last 250 sessions, the 500 most traded shares (adjusted closes), NIFTYBEES as the market, NSE industry peers."""
 import sys, statistics, collections
-sys.path.insert(0, "/Users/utkarshverma/nse-day-trader/tools")
+sys.path.insert(0, "tools")
 import _boot  # noqa
 import datetime
 from ndt import history as H, funnel as FN, drivers as D
