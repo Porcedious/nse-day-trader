@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-11-03 04:21 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-11-03 04:24 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 ## Under Rs 150 list for the next session (close of 2026-11-02; research on paper, not buys)
 
@@ -24,7 +24,7 @@ Updated 2026-11-03 04:21 IST by github-actions (evening run). Measurements and r
 5. **LAURUSLABS** Rs 2,348.00: Closed at its highest price in a year 4 trading days ago. Latest news: Laurus Labs Announces Rs 64 Crore Acquisitions to Boost Peptide, Oligonucleotide Manufacturing
 6. **NYKAA** Rs 353.65: Closed at its highest price in a year today. **[!] Results due on Wed 04 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.**
 7. **KOTAKBANK** Rs 458.35: Closed at its highest price in a year 2 trading days ago. Latest news: Kotak Mahindra Bank falls Monday, underperforms market
-8. **ETERNAL** Rs 344.00: Closed at its highest price in a year yesterday.
+8. **ETERNAL** Rs 344.00: Closed at its highest price in a year yesterday. Latest news: ETERNAL: A Powerful Elliott Wave & Time Cycle Setup!
 9. **INDHOTEL** Rs 822.50: Closed at its highest price in a year today. Latest news: Oriental Hotels passes all AGM resolutions; IHCL deal sees institutional dissent
 10. **COFORGE** Rs 2,099.00: Closed at its highest price in a year yesterday. Latest news: Coforge stock gains focus after Q2 growth and higher margin guidance
 
