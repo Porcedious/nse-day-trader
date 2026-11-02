@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-11-02 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-11-02 16:36 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 265.02 -> Rs 265.94 at 15:15 (said 51% up); at 10:20 Rs 265.48 -> Rs 265.94 at 15:15 (said 49% up); at 11:20 Rs 265.75 -> Rs 265.94 at 15:15 (said 49% up); at 12:20 Rs 266.05 -> Rs 265.94 at 15:15 (said 47% up); at 13:20 Rs 264.91 -> Rs 265.94 at 15:15 (said 61% up); at 14:20 Rs 265.25 -> Rs 265.94 at 15:15 (said 58% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 2 of 5 made money after charges, net Rs 136.11 (SBC -Rs 71.15; SOUTHBANK -Rs 101.61; CANHLIFE -Rs 42.61; BLSE +Rs 176.94; GEOJITFSL +Rs 174.54).
 - Outside the 90% range: BLSE from Rs 147.38 at 12:20 to Rs 153.00 (90% range Rs 143.85-Rs 149.30); RELIANCE from Rs 1,235.50 at 10:20 to Rs 1,274.60 (90% range Rs 1,219.05-Rs 1,250.10); BLSE from Rs 146.69 at 11:20 to Rs 153.00 (90% range Rs 143.55-Rs 149.05).
+- Market reason (noted 2026-11-02 16:36): Sensex rose about 1,233 points (1.66%) to 75,693 and Nifty about 388 points to 23,441, a third day of gains, as crude oil fell on hopes of progress in US-Iran talks; Reliance jumped about 12%. (source: https://www.business-standard.com/markets/news/stock-market-live-november-2-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-q2-results-jio-share-price-ipo-today-126110200053_1.html)
 
 ### 2026-10-30 (Friday)
 

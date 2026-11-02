@@ -98,3 +98,4 @@ One line per scheduled run, from any runner (GitHub Actions, the Mac, the master
 - 2026-11-02 14:20 IST | github-actions | hourly | sealed forward/2026-11-02/1420.json: 17 forecasts (sha256 bdce6aa71a9757fe); no open holdings in cloud/holdings.json; invest-today check: WAIT; not read: GDELT has no tone for 20261101 yet
 - 2026-11-02 15:20 IST | github-actions | close | graded 1 day(s): 2026-11-02 102 forecasts
 - 2026-11-02 15:50 IST | github-actions | close | graded 0 day(s): none due
+- 2026-11-02 16:36 IST | mac | live note | 2026-11-02: Sensex rose about 1,233 points (1.66%) to 75,693 and Nifty about 388 points to 23,441, a third day of gains, as crude oi
