@@ -1,16 +1,32 @@
 # Latest status
 
-Updated 2026-11-02 16:49 IST by github-actions (premarket run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-11-02 20:00 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
-## Should I invest today? WAIT
+## Under Rs 150 list for the next session (close of 2026-11-02; research on paper, not buys)
 
-The market's trend rule is OUT (NIFTY below its 10-month average): the tested rule says stay in cash and do not start new buys. Results are due today for BLSE: those shares can jump or fall sharply. (checked 2026-11-02 16:49 IST)
+1. **SBC** Rs 65.34: Closed at its highest price in a year 2 trading days ago.
+2. **SOUTHBANK** Rs 54.51: Closed at its highest price in a year 2 trading days ago.
+3. **CANHLIFE** Rs 121.13: Its price trend scores 1 out of 187 among the cheap shares checked today (steady rise, calmer swings).
+4. **IDFCFIRSTB** Rs 73.63: Its price trend scores 3 out of 187 among the cheap shares checked today (steady rise, calmer swings).
+5. **MUFIN** Rs 136.07: Its price trend scores 4 out of 187 among the cheap shares checked today (steady rise, calmer swings). **[!] Results due on Thu 05 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.**
+6. **ALEMBICLTD** Rs 89.80: Its price trend scores 5 out of 187 among the cheap shares checked today (steady rise, calmer swings). **[!] Results due on Fri 06 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.**
+7. **NTPCGREEN** Rs 83.42: Its price trend scores 6 out of 187 among the cheap shares checked today (steady rise, calmer swings).
+8. **EQUITASBNK** Rs 53.78: Its price trend scores 9 out of 187 among the cheap shares checked today (steady rise, calmer swings).
+9. **ANDHRSUGAR** Rs 81.23: Its price trend scores 10 out of 187 among the cheap shares checked today (steady rise, calmer swings). **[!] Results due on Sat 07 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.**
+10. **NIVABUPA** Rs 74.10: Its price trend scores 11 out of 187 among the cheap shares checked today (steady rise, calmer swings). **[!] Results due on Wed 04 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.**
 
-- This morning's headlines: 120 (32 good-sounding, 12 bad-sounding); themes: earnings 35, fii_flows 10, regulation 9, global_markets 7, budget_tax 6.
-- Overnight: S&P 500 -1.8%, Nasdaq -2.9%, Nikkei 225 -0.3%, Hang Seng +0.4%, WTI crude -4.3%, USD/INR -0.3%.
-- News tested (EXP-19): no reliable link to the next day found (but bigger swings).
+## All prices: the 500 most traded shares, any price (close of 2026-11-02; research on paper, not buys)
 
-Not advice: the trend rule is tested (EXP-11), the news part only as far as EXP-19 says.
+1. **ANANDRATHI** Rs 2,276.90: Closed at its highest price in a year today. Latest news: Anand Rathi Wealth Ltd Hits All-Time High of Rs 2,294.95 as Momentum Builds Across Timeframes
+2. **DIVISLAB** Rs 9,945.50: Closed at its highest price in a year 2 trading days ago. **[!] Results due on Sat 07 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.**
+3. **SBC** Rs 65.34: Closed at its highest price in a year 2 trading days ago.
+4. **ZYDUSLIFE** Rs 1,240.50: Closed at its highest price in a year yesterday. **[!] Results due on Wed 04 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.** Latest news: Zydus Lifesciences Completes Acquisition of Sterling Biotech API Business
+5. **LAURUSLABS** Rs 2,348.00: Closed at its highest price in a year 4 trading days ago. Latest news: Laurus Labs Announces Rs 64 Crore Acquisitions to Boost Peptide, Oligonucleotide Manufacturing
+6. **NYKAA** Rs 353.65: Closed at its highest price in a year today. **[!] Results due on Wed 04 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.**
+7. **KOTAKBANK** Rs 458.35: Closed at its highest price in a year 2 trading days ago. Latest news: Kotak Mahindra Bank falls Monday, underperforms market
+8. **ETERNAL** Rs 344.00: Closed at its highest price in a year yesterday. Latest news: ETERNAL: A Powerful Elliott Wave & Time Cycle Setup!
+9. **INDHOTEL** Rs 822.50: Closed at its highest price in a year today. Latest news: Oriental Hotels passes all AGM resolutions; IHCL deal sees institutional dissent
+10. **ATHERENERG** Rs 1,774.60: Closed at its highest price in a year yesterday. Latest news: Ather Energy vs Ola Electric: Best EV Stock to Buy?
 
 ## What the forecasts have learned
 
