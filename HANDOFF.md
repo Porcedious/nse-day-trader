@@ -1373,3 +1373,4 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   15:30. Correction: the first draft of this entry said the check raised on GitHub's runners. It did not: the check
   reached the cloud at 17:59 (4acf978), and the only runs since were evening and close runs, which do not run it.
   The first cloud check (manual premarket run, 23:30) worked: WAIT; GDELT has no tone for 2026-10-29 yet.
+- 2026-11-02 (market reason, Mac): EXP-18 day 6 of 20; Brier coin 0.2500 / same time of day 0.2685 / same kind of morning 0.2610 (6-day totals; today alone 0.2500 / 0.2475); inside the 90% range 80.2% (today 75.5%); open-run Under-list buys 2 of 5 made money after charges (net Rs 136.11); market: Sensex +1.66% to 75,693, Nifty ~+1.7% to 23,441, third day up, crude fell on US-Iran talk hopes, Reliance +12% (Business Standard, 2 Nov). The RELIANCE 10:20 forecast landing outside its 90% range fits that jump.
