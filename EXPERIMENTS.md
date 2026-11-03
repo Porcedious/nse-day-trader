@@ -652,3 +652,34 @@ EXP-14 note: "most of NIFTY's gain arrives overnight" was mostly the open flaw; 
 overnight gap is +0.07% and open-to-close -0.04% (NIFTYBEES showed +0.49% / -0.45%).
 tools/patterns.py now uses the fair opens (ndt/history.py fair_opens); data/lab/patterns.json was rebuilt.
 
+
+## EXP-20 Kronos (a pre-trained candlestick model) against the coin, on past days it cannot have seen  [registered 2026-11-03 19:20 IST]
+- Question (Utkarsh, 2026-11-03: "read about kronos pattern analysis and how can I use it into my system"): does
+  Kronos (github.com/shiyu-coder/Kronos, MIT; arXiv 2508.02739, AAAI 2026; a decoder-only model pre-trained on
+  candlesticks from 45+ exchanges) forecast the 15:15 IST price better than a coin and better than the EXP-18
+  history model? EXP-18 itself is untouched (frozen until day 20); this is a separate, retrospective test.
+- Why the past can be used: Kronos was released in August 2025, so its training data ends before then. Every test
+  day here is in Yahoo's last 60 sessions of 5-minute bars (August-November 2026), which it cannot have seen.
+- Code: tools/kronostest.py (standard library: snapshot, cases, grade) and research/kronos/run_kronos.py (needs
+  PyTorch; runs only on GitHub, .github/workflows/kronos.yml), at the commit of this registration. Kronos code
+  pinned at 67b630e67f6a18c9e9be918d9b4337c960db1e9a; model NeoQuasar/Kronos-mini (4.1M parameters, context
+  2048) with NeoQuasar/Kronos-Tokenizer-2k, chosen for CPU time (the runner has no GPU), not for results.
+- Data: one Yahoo snapshot of the EXP-18 market and panel shares (NIFTYBEES, BANKBEES, RELIANCE, HDFCBANK,
+  ICICIBANK, INFY, TCS, SBIN, ITC, LT, BHARTIARTL, SUNPHARMA), committed as research/kronos/bars.json.gz with its
+  sha256 before any Kronos run. The Under list is left out (it changes every day).
+- Cases: every session from the 21st in the snapshot (the history model needs 20 past sessions), run times 09:20
+  and 12:20, the EXP-18 rules for "price now" (latest closed bar within 30 minutes) and the 15:15 target. Kronos
+  gets the last 240 closed bars (about 3.3 sessions; the 09:15 bar's unknown volume as 0) and the timestamps of the
+  bars still to come; it never sees the answer (the case file has none).
+- Kronos forecast: 20 sample paths (T 1.0, top_p 0.9, seed 20; separate rows, because sample_count averages the
+  paths). Chance of up = (paths ending above the price now + half the ties + 0.5) / 21; ranges = the 25-75% and
+  5-95% points of the paths' 15:15 prices.
+- Scores (as EXP-18): Brier per model; gain over the coin per day; t over days; first and second half of the days.
+  Kronos "beats the coin" only with t >= 2.0 over days AND a positive gain in both halves. Also Kronos against the
+  history model on the same rows (same rule), the share of 15:15 prices inside each model's 50% and 90% ranges,
+  and the 09:20 paper buys (Rs 5,000, sold at 15:15, Upstox charges, no slippage) where Kronos said >= 55% up.
+- Sizing rule, decided before any result: a probe run (2 batches) times the job. If the full run would not fit in
+  5 hours on GitHub's runner, the 12:20 run is dropped (09:20 only); nothing else changes. Timing is not an outcome.
+- Decision: measurement only. If Kronos beats the coin here, it is proposed as a fourth model for a NEW forward
+  test (EXP-20b, registered first, 20 new trading days, the same pass rule) and shown only with its record. If it
+  does not, that is recorded and Kronos is not used. It never places, sizes or changes an order or a rule.
