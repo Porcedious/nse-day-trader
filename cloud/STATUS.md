@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-11-04 02:04 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-11-04 02:10 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 ## Under Rs 150 list for the next session (close of 2026-11-03; research on paper, not buys)
 
@@ -21,11 +21,11 @@ Updated 2026-11-04 02:04 IST by github-actions (evening run). Measurements and r
 2. **DIVISLAB** Rs 10,064.00: Closed at its highest price in a year 3 trading days ago. **[!] Results due on Sat 07 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.**
 3. **GLAND** Rs 3,158.90: Closed at its highest price in a year today. **[!] Results due on Fri 06 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.** Latest news: Gland Pharma gets USFDA nod for methylprednisolone injectable
 4. **SBC** Rs 66.71: Closed at its highest price in a year today. Latest news: Broad-Based Technical Strength Lifts SBC Exports Ltd to 52-Week High of Rs 67.54
-5. **ZYDUSLIFE** Rs 1,240.60: Closed at its highest price in a year 2 trading days ago. **[!] Results due on Wed 04 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.** Latest news: Zydus Lifesciences (NSE:ZYDUSLIFE) Completes API Business Acquisition Under 2024 Business Transfer Agreement
+5. **ZYDUSLIFE** Rs 1,240.60: Closed at its highest price in a year 2 trading days ago. **[!] Results due on Wed 04 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.** Latest news: Zydus Lifesciences - Indian Hotels Company among 6 stocks that hit 52-week highs and rallied up to 16% in a month
 6. **NYKAA** Rs 353.90: Closed at its highest price in a year yesterday. **[!] Results due on Wed 04 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.**
 7. **KOTAKBANK** Rs 464.65: Closed at its highest price in a year today. Latest news: CCI Approves Kotak Mahindra Bank’s Acquisition of Deutsche Bank’s India Banking Business
 8. **SAREGAMA** Rs 562.20: Closed at its highest price in a year today. **[!] Results due on Wed 04 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.**
-9. **GAIL** Rs 181.75: Closed at its highest price in a year today. Latest news: GAIL (India) Ltd Upgraded to Buy on Strong Financial and Technical Performance
+9. **GAIL** Rs 181.75: Closed at its highest price in a year today. Latest news: GAIL to host investor meet in Mumbai on November 5, 2026
 10. **COFORGE** Rs 2,060.80: Closed at its highest price in a year 2 trading days ago. Latest news: Press Release: Coforge Limited has informed the Exchange regarding a press release dated November 03, 2026, titled " Coforge Launches BridgeCX Real-Time Personalization Solution Built on Pega Customer Decision Hub and Ma
 
 ## What the forecasts have learned
