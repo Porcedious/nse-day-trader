@@ -116,3 +116,4 @@ One line per scheduled run, from any runner (GitHub Actions, the Mac, the master
 - 2026-11-03 15:20 IST | github-actions | close | graded 1 day(s): 2026-11-03 102 forecasts
 - 2026-11-03 15:50 IST | github-actions | close | graded 0 day(s): none due
 - 2026-11-03 16:27 IST | github-actions | premarket | invest-today check: WAIT; not read: Moneycontrol RSS: Moneycontrol RSS is not valid XML: not well-formed (invalid token): line 6, column 305; GDELT has no tone for 20261102 yet
+- 2026-11-03 16:47 IST | mac | live note | 2026-11-03: Sensex rose about 1,225 points to 76,918 and Nifty about 370 points to 23,811, a fourth day of gains and a two-month hig

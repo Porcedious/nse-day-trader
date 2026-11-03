@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-11-03 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-11-03 16:47 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 268.45 -> Rs 270.07 at 15:15 (said 51% up); at 10:20 Rs 269.40 -> Rs 270.07 at 15:15 (said 49% up); at 11:20 Rs 269.43 -> Rs 270.07 at 15:15 (said 51% up); at 12:20 Rs 269.45 -> Rs 270.07 at 15:15 (said 46% up); at 13:20 Rs 270.20 -> Rs 270.07 at 15:15 (said 61% up); at 14:20 Rs 269.90 -> Rs 270.07 at 15:15 (said 59% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 1 of 5 made money after charges, net -Rs 76.16 (SBC +Rs 63.85; SOUTHBANK -Rs 48.47; CANHLIFE -Rs 18.80; IDFCFIRSTB -Rs 29.15; MUFIN -Rs 43.59).
 - Outside the 90% range: SBIN from Rs 998.50 at 13:20 to Rs 969.90 (90% range Rs 992.90-Rs 1,006.55); ITC from Rs 268.30 at 14:20 to Rs 272.80 (90% range Rs 266.85-Rs 269.35); SBIN from Rs 995.40 at 12:20 to Rs 969.90 (90% range Rs 988.25-Rs 1,002.10).
+- Market reason (noted 2026-11-03 16:47): Sensex rose about 1,225 points to 76,918 and Nifty about 370 points to 23,811, a fourth day of gains and a two-month high; HDFC Bank and FMCG shares led, Marico jumped about 9% on Q2 results and Reliance recovered. (source: https://www.cnbctv18.com/market/market-at-2-month-high-what-drove-sensex-nifty-higher-for-a-fourth-day-20026011.htm)
 
 ### 2026-11-02 (Monday)
 
