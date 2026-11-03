@@ -1,16 +1,32 @@
 # Latest status
 
-Updated 2026-11-03 16:27 IST by github-actions (premarket run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-11-03 20:00 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
-## Should I invest today? WAIT
+## Under Rs 150 list for the next session (close of 2026-11-03; research on paper, not buys)
 
-The market's trend rule is OUT (NIFTY below its 10-month average): the tested rule says stay in cash and do not start new buys. (checked 2026-11-03 16:27 IST)
+1. **SBC** Rs 66.71: Closed at its highest price in a year today.
+2. **SOUTHBANK** Rs 53.96: Closed at its highest price in a year 3 trading days ago.
+3. **CANHLIFE** Rs 121.00: Its price trend scores 1 out of 185 among the cheap shares checked today (steady rise, calmer swings).
+4. **BLSE** Rs 147.30: Its price trend scores 2 out of 185 among the cheap shares checked today (steady rise, calmer swings).
+5. **IDFCFIRSTB** Rs 73.20: Its price trend scores 4 out of 185 among the cheap shares checked today (steady rise, calmer swings).
+6. **MUFIN** Rs 136.35: Its price trend scores 5 out of 185 among the cheap shares checked today (steady rise, calmer swings). **[!] Results due on Thu 05 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.**
+7. **ALEMBICLTD** Rs 89.35: Its price trend scores 7 out of 185 among the cheap shares checked today (steady rise, calmer swings). **[!] Results due on Fri 06 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.**
+8. **NTPCGREEN** Rs 82.37: Its price trend scores 8 out of 185 among the cheap shares checked today (steady rise, calmer swings).
+9. **RBA** Rs 88.73: Its price trend scores 9 out of 185 among the cheap shares checked today (steady rise, calmer swings).
+10. **BAJAJHFL** Rs 78.19: Its price trend scores 10 out of 185 among the cheap shares checked today (steady rise, calmer swings).
 
-- This morning's headlines: 115 (41 good-sounding, 9 bad-sounding); themes: earnings 29, rbi_rates 4, fii_flows 4, election 3, oil 3.
-- Overnight: S&P 500 -0.5%, Nasdaq -1.1%, Nikkei 225 -0.3%, Hang Seng +0.6%, WTI crude +1.3%, USD/INR -0.2%.
-- News tested (EXP-19): no reliable link to the next day found (but bigger swings).
+## All prices: the 500 most traded shares, any price (close of 2026-11-03; research on paper, not buys)
 
-Not advice: the trend rule is tested (EXP-11), the news part only as far as EXP-19 says.
+1. **ANANDRATHI** Rs 2,288.00: Closed at its highest price in a year yesterday. Latest news: Broad-Based Technical Strength Lifts Anand Rathi Wealth Ltd to 52-Week High of Rs 2272.35
+2. **DIVISLAB** Rs 10,064.00: Closed at its highest price in a year 3 trading days ago. **[!] Results due on Sat 07 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.**
+3. **GLAND** Rs 3,158.90: Closed at its highest price in a year today. **[!] Results due on Fri 06 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.** Latest news: Gland Pharma gets USFDA nod for methylprednisolone injectable
+4. **SBC** Rs 66.71: Closed at its highest price in a year today. Latest news: Broad-Based Technical Strength Lifts SBC Exports Ltd to 52-Week High of Rs 67.54
+5. **ZYDUSLIFE** Rs 1,240.60: Closed at its highest price in a year 2 trading days ago. **[!] Results due on Wed 04 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.** Latest news: Zydus Lifesciences (NSE:ZYDUSLIFE) Completes API Business Acquisition Under 2024 Business Transfer Agreement
+6. **NYKAA** Rs 353.90: Closed at its highest price in a year yesterday. **[!] Results due on Wed 04 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.**
+7. **KOTAKBANK** Rs 464.65: Closed at its highest price in a year today. Latest news: CCI approves Kotak Mahindra Bank's acquisition of Deutsche Bank's India retail banking business
+8. **SAREGAMA** Rs 562.20: Closed at its highest price in a year today. **[!] Results due on Wed 04 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.**
+9. **GAIL** Rs 181.75: Closed at its highest price in a year today. Latest news: GAIL shares up nearly 3% after strong Q2 results; Nomura raises target price, maintains 'Buy'
+10. **COFORGE** Rs 2,060.80: Closed at its highest price in a year 2 trading days ago. Latest news: Press Release: Coforge Limited has informed the Exchange regarding a press release dated November 03, 2026, titled " Coforge Launches BridgeCX Real-Time Personalization Solution Built on Pega Customer Decision Hub and Ma
 
 ## What the forecasts have learned
 
