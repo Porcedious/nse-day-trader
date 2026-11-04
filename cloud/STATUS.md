@@ -1,17 +1,32 @@
 # Latest status
 
-Updated 2026-11-04 16:32 IST by github-actions (premarket run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-11-04 20:00 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
-## Should I invest today? OK TO CONSIDER
+## Under Rs 150 list for the next session (close of 2026-11-04; research on paper, not buys)
 
-The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today. Results are due today for NYKAA, SAREGAMA, ZYDUSLIFE: those shares can jump or fall sharply. (checked 2026-11-04 16:32 IST)
+1. **SBC** Rs 67.16: Closed at its highest price in a year yesterday.
+2. **SOUTHBANK** Rs 55.85: Closed at its highest price in a year 4 trading days ago.
+3. **CANHLIFE** Rs 122.89: Its price trend scores 1 out of 179 among the cheap shares checked today (steady rise, calmer swings).
+4. **BLSE** Rs 148.44: Its price trend scores 2 out of 179 among the cheap shares checked today (steady rise, calmer swings).
+5. **IDFCFIRSTB** Rs 74.73: Its price trend scores 3 out of 179 among the cheap shares checked today (steady rise, calmer swings).
+6. **MUFIN** Rs 137.50: Its price trend scores 4 out of 179 among the cheap shares checked today (steady rise, calmer swings). **[!] Results due on Thu 05 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.**
+7. **RBA** Rs 89.63: Its price trend scores 8 out of 179 among the cheap shares checked today (steady rise, calmer swings).
+8. **PARADEEP** Rs 137.21: Its price trend scores 9 out of 179 among the cheap shares checked today (steady rise, calmer swings).
+9. **NTPCGREEN** Rs 83.51: Its price trend scores 12 out of 179 among the cheap shares checked today (steady rise, calmer swings).
+10. **DEVYANI** Rs 118.68: Its price trend scores 13 out of 179 among the cheap shares checked today (steady rise, calmer swings).
 
-- News mood (GDELT, 2026-11-03): tone -0.35, better than 45% of the past 250 days.
-- This morning's headlines: 116 (39 good-sounding, 8 bad-sounding); themes: earnings 33, election 10, rbi_rates 5, fii_flows 3, global_markets 3.
-- Overnight: S&P 500 +0.4%, Nasdaq +0.8%, Nikkei 225 -1.4%, Hang Seng +1.7%, WTI crude -0.9%, USD/INR -0.1%.
-- News tested (EXP-19): no reliable link to the next day found (but bigger swings).
+## All prices: the 500 most traded shares, any price (close of 2026-11-04; research on paper, not buys)
 
-Not advice: the trend rule is tested (EXP-11), the news part only as far as EXP-19 says.
+1. **ANANDRATHI** Rs 2,296.00: Closed at its highest price in a year 2 trading days ago. Latest news: Broad-Based Technical Strength Lifts Anand Rathi Wealth Ltd to 52-Week High of Rs 2272.35
+2. **LALPATHLAB** Rs 2,029.40: Closed at its highest price in a year today. Latest news: Press Release: Dr. Lal Path Labs Ltd. has informed the Exchange regarding a press release dated November 04, 2026, titled "Press Release on Un-audited Financial Results (Standalone and Consolidated) for the Quarter and H
+3. **SBC** Rs 67.16: Closed at its highest price in a year yesterday. Latest news: Broad-Based Technical Strength Lifts SBC Exports Ltd to 52-Week High of Rs 67.54
+4. **DIVISLAB** Rs 10,037.50: Closed at its highest price in a year 4 trading days ago. **[!] Results due on Sat 07 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.**
+5. **NYKAA** Rs 355.50: Closed at its highest price in a year 2 trading days ago. Latest news: Press Release: FSN E Commerce Ventures Limited has informed the Exchange regarding a press release dated November 04, 2026, titled ""Unaudited Standalone and Consolidated Financial Results for the quarter and half year e
+6. **GLAND** Rs 3,159.00: Closed at its highest price in a year yesterday. **[!] Results due on Fri 06 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.** Latest news: Gland Pharma - Ather Energy among 15 stocks that hit 52-week highs and rallied up to 30% in a month
+7. **ZYDUSLIFE** Rs 1,188.10: Closed at its highest price in a year 3 trading days ago. Latest news: Analysts/Institutional Investor Meet/Con. Call Updates: Zydus Lifesciences Limited has informed the Exchange about Link of Recording
+8. **NAZARA** Rs 421.05: Closed at its highest price in a year today. Latest news: Broad-Based Technical Strength Lifts Nazara Technologies Ltd to 52-Week High of Rs 424.2
+9. **KOTAKBANK** Rs 459.40: Closed at its highest price in a year yesterday. Latest news: Copy of Newspaper Publication: Newspaper Clipping - Special Window for Transfer and Dematerialisation of Physical Securities of the Bank
+10. **SHYAMMETL** Rs 1,231.40: Closed at its highest price in a year today. Latest news: General Updates: Shyam Metalics And Energy Limited has informed the Exchange about General Updates
 
 ## What the forecasts have learned
 
