@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-11-04 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-11-04 20:30 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 271.92 -> Rs 272.74 at 15:15 (said 53% up); at 10:20 Rs 272.03 -> Rs 272.74 at 15:15 (said 49% up); at 11:20 Rs 271.60 -> Rs 272.74 at 15:15 (said 51% up); at 12:20 Rs 270.93 -> Rs 272.74 at 15:15 (said 46% up); at 13:20 Rs 271.95 -> Rs 272.74 at 15:15 (said 59% up); at 14:20 Rs 272.39 -> Rs 272.74 at 15:15 (said 59% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 4 of 5 made money after charges, net Rs 323.89 (SBC -Rs 21.67; SOUTHBANK +Rs 197.28; CANHLIFE +Rs 80.32; BLSE +Rs 51.32; IDFCFIRSTB +Rs 16.64).
 - Outside the 90% range: SUNPHARMA from Rs 1,794.10 at 13:20 to Rs 1,778.00 (90% range Rs 1,786.05-Rs 1,806.90); SOUTHBANK from Rs 54.15 at 11:20 to Rs 55.83 (90% range Rs 53.30-Rs 55.00); NIFTYBEES from Rs 270.93 at 12:20 to Rs 272.74 (90% range Rs 269.75-Rs 272.05).
+- Market reason (noted 2026-11-04 20:30): Sensex rose about 384 points (0.50%) to 77,301 and Nifty about 150 points (0.63%) to 23,961, a fifth day of gains; FMCG, realty and metal shares and broad buying led, while IT was the only sector to fall. (source: https://www.business-standard.com/markets/news/stock-market-live-november-4-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-q2-results-ipo-today-126110400107_1.html)
 
 ### 2026-11-03 (Tuesday)
 
