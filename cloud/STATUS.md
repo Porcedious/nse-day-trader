@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-11-06 02:40 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-11-06 02:45 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 ## Under Rs 150 list for the next session (close of 2026-11-05; research on paper, not buys)
 
@@ -23,7 +23,7 @@ Updated 2026-11-06 02:40 IST by github-actions (evening run). Measurements and r
 4. **AUROPHARMA** Rs 1,785.00: Closed at its highest price in a year today. Latest news: Aurobindo Pharma Q2 FY27: Strong Growth Momentum Drives 33% Profit Surge
 5. **NYKAA** Rs 350.30: Closed at its highest price in a year 3 trading days ago. Latest news: Copy of Newspaper Publication: FSN E Commerce Ventures Limited has informed the Exchange about Copy of Newspaper Publication
 6. **SBC** Rs 66.79: Closed at its highest price in a year 2 trading days ago. Latest news: SBC Exports Purchase Officer Recruitment 2026 – Walkin
-7. **GLAND** Rs 3,145.20: Closed at its highest price in a year 2 trading days ago. **[!] Results due on Fri 06 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.** Latest news: Coforge, Nykaa, Sona BLW, Gland Pharma: Check midcap and smallcap stocks at 52-week highs
+7. **GLAND** Rs 3,145.20: Closed at its highest price in a year 2 trading days ago. **[!] Results due on Fri 06 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.** Latest news: Gland Pharma - Ather Energy among 15 stocks that hit 52-week highs and rallied up to 30% in a month
 8. **ZYDUSLIFE** Rs 1,193.00: Closed at its highest price in a year 4 trading days ago. Latest news: Analysts/Institutional Investor Meet/Con. Call Updates: Zydus Lifesciences Limited has informed the Exchange about Schedule of meet
 9. **KOTAKBANK** Rs 467.00: Closed at its highest price in a year today. Latest news: Kotak Mahindra Bank - Marico among 10 stocks hitting 52-week highs; rally up to 14% in a month
 10. **NAVINFLUOR** Rs 8,845.00: Closed at its highest price in a year yesterday. Latest news: NAVINFLUOR Share Price Today - Navin Fluorine International on NSE/BSE
