@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-11-05 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-11-05 16:48 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 277.49 -> Rs 279.59 at 15:15 (said 53% up); at 10:20 Rs 277.98 -> Rs 279.59 at 15:15 (said 49% up); at 11:20 Rs 277.75 -> Rs 279.59 at 15:15 (said 53% up); at 12:20 Rs 278.17 -> Rs 279.59 at 15:15 (said 47% up); at 13:20 Rs 278.80 -> Rs 279.59 at 15:15 (said 59% up); at 14:20 Rs 279.40 -> Rs 279.59 at 15:15 (said 59% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 2 of 5 made money after charges, net -Rs 71.64 (SBC -Rs 43.06; SOUTHBANK -Rs 37.23; CANHLIFE +Rs 10.47; BLSE -Rs 54.49; IDFCFIRSTB +Rs 52.67).
 - Outside the 90% range: SUNPHARMA from Rs 1,788.40 at 09:20 to Rs 1,836.00 (90% range Rs 1,760.40-Rs 1,808.30); BANKBEES from Rs 590.69 at 11:20 to Rs 597.90 (90% range Rs 587.15-Rs 593.80); ICICIBANK from Rs 1,473.80 at 12:20 to Rs 1,498.30 (90% range Rs 1,466.60-Rs 1,485.75).
+- Market reason (noted 2026-11-05 16:48): Sensex rose about 2,009 points (2.6%) to 79,310 and Nifty 576 points (2.4%) to 24,537, a sixth day of gains, as Brent crude fell below $95 on hopes of a US-Iran resolution after Democrats won the US midterms, and foreign investors kept buying. (source: https://www.financialexpress.com/market/share-market-today-live-stock-market-sensex-nifty-gold-silver-rate-crude-5th-november-2026-bse-us-midterm-election-result-q2fy27-ipo-news-4377402/)
 
 ### 2026-11-04 (Wednesday)
 
