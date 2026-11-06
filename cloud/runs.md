@@ -167,3 +167,4 @@ One line per scheduled run, from any runner (GitHub Actions, the Mac, the master
 - 2026-11-06 15:20 IST | github-actions | close | graded 1 day(s): 2026-11-06 102 forecasts
 - 2026-11-06 15:50 IST | github-actions | close | graded 0 day(s): none due
 - 2026-11-06 16:30 IST | github-actions | premarket | invest-today check: OK TO CONSIDER; not read: GDELT tone not read: could not reach api.gdeltproject.org: _ssl.c:994: The handshake operation timed out
+- 2026-11-06 17:08 IST | mac | live note | 2026-11-06: Sensex rose 1,718 points (2.17%) to 81,028 and Nifty 494 points (2.01%) to 25,030, a seventh day of gains despite a glob

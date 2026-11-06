@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-11-06 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-11-06 17:08 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 279.25 -> Rs 284.05 at 15:15 (said 54% up); at 10:20 Rs 280.95 -> Rs 284.05 at 15:15 (said 49% up); at 11:20 Rs 280.30 -> Rs 284.05 at 15:15 (said 53% up); at 12:20 Rs 280.97 -> Rs 284.05 at 15:15 (said 47% up); at 13:20 Rs 281.95 -> Rs 284.05 at 15:15 (said 59% up); at 14:20 Rs 282.65 -> Rs 284.05 at 15:15 (said 59% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 2 of 5 made money after charges, net Rs 61.47 (SBC +Rs 104.00; MUFIN -Rs 18.04; CCAVENUE -Rs 82.96; CANHLIFE -Rs 60.47; BLSE +Rs 118.94).
 - Outside the 90% range: NIFTYBEES from Rs 280.30 at 11:20 to Rs 284.05 (90% range Rs 278.55-Rs 281.65); BANKBEES from Rs 598.15 at 11:20 to Rs 609.50 (90% range Rs 594.60-Rs 602.05); CCAVENUE from Rs 127.57 at 14:20 to Rs 129.23 (90% range Rs 126.35-Rs 128.15).
+- Market reason (noted 2026-11-06 17:08): Sensex rose 1,718 points (2.17%) to 81,028 and Nifty 494 points (2.01%) to 25,030, a seventh day of gains despite a global tech sell-off; banks and financial shares led, and continued foreign institutional buying was cited as support. (source: https://www.tribuneindia.com/news/business/dhanteras-bonanza-on-d-street-sensex-jumps-1718-points-nifty-tops-25000/)
 
 ### 2026-11-05 (Thursday)
 
