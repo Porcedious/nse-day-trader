@@ -1,11 +1,14 @@
 {
-  "as_of": "2026-11-05",
+  "as_of": "2026-11-06",
   "cap": null,
   "positions": 5,
   "budget": 25000.0,
   "per_position": 5000.0,
   "universe": "the 500 most traded shares, any price from Rs 20",
-  "news_errors": [],
+  "news_errors": [
+    "NSE filings for SBC: nseindia.com answered network error talking to www.nseindia.com: The read operation timed out for corporate-announcements",
+    "NSE filings for TVSMOTOR: nseindia.com answered network error talking to www.nseindia.com: The read operation timed out for corporate-announcements"
+  ],
   "funnel_size": 500,
   "dropped_by_surveillance": [
     "CUPID",
@@ -14,11 +17,11 @@
     "MTARTECH",
     "ACUTAAS",
     "TFCILTD",
+    "SANSERA",
     "SKYGOLD",
     "PAISALO",
-    "SANSERA",
-    "AVALON",
     "SHILPAMED",
+    "AVALON",
     "SHREEJISPG",
     "RAYMOND",
     "BLUESTONE",
@@ -37,35 +40,35 @@
   ],
   "picks": [
     {
-      "symbol": "ANANDRATHI",
-      "close": 2370.0,
-      "median_value_cr": 59.98399396,
-      "change_6m": 0.3165537552973843,
+      "symbol": "GLAND",
+      "close": 3169.3,
+      "median_value_cr": 117.2525454,
+      "change_6m": 0.6767714979471302,
       "patterns": [
         [
           "high52_breakout",
-          3
+          0
         ]
       ],
-      "composite_pct": 0.9958071278825996,
-      "composite_rank": 3,
+      "composite_pct": 0.9979035639412998,
+      "composite_rank": 2,
       "composite_of": 477,
-      "stop": 2276.9500000000003,
-      "shares": 2,
+      "stop": 2971.4,
+      "shares": 1,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 186.1,
+      "risk_to_stop_rs": 197.9,
       "why": [
-        "high52_breakout 3 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 3 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 2 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "a stop is not guaranteed: gaps and circuit locks can skip it"
       ],
-      "name": "Anand Rathi Wealth Ltd.",
-      "industry": "Financial Services",
+      "name": "Gland Pharma Ltd.",
+      "industry": "Healthcare",
       "plain_why": [
-        "Closed at its highest price in a year 3 trading days ago.",
-        "Its price trend scores 3 out of 477 among the shares checked today (steady rise, calmer swings)."
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 2 out of 477 among the shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "pattern",
@@ -82,10 +85,121 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2026-11-13",
-        "2026-12-07"
+        "2026-11-16",
+        "2026-12-08"
       ],
       "news": [
+        {
+          "time": "2026-11-06 19:31",
+          "source": "Rediff MoneyWiz",
+          "kind": "headline",
+          "title": "Gland Pharma Q2 Net Profit Jumps 58% to Rs 290.75 Cr",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPQ3VXSFNieFZsWDdJNEs0TjVwNmxPeFdHNkkzeG1lYUlNOXd4WTNuUzdNX2tzVlJvYWlURmxTWnB2R0YwR052TEt1VXg4T0NZZklFS0JjYjhIWl8yLWExOWF0WHhMLXZlOExzNWtaeXhTU2hFQ0JRSElKY1FrQ3pnVmU4QzcwdUFVOGE4TVBCNnAzYjlLSXF3QnR0a3NfQVRkTGszbi1B0gGrAUFVX3lxTFA2TmNSeUd3R0d2TFF1Y1BlZmRVNnlQQU13d3ZhY3pxMGpNTXdnam43bjZwT1NybTZOeFpNTjdsRG01bl9telUzSVBWODhJV1g0OHVhSkhPbzF1c3pnbmtaSWJ1ZThiV1NCZmNGSDd2empDQlBWbVVnYXV6RDNpQi03eUt0OHBFSTc5djkwV0pRTDF1b08zQ25pOWtPU0UwaThqMFNEbTJ5R01OZw?oc=5",
+          "tags": [
+            "results"
+          ],
+          "tone": 1,
+          "important": false
+        },
+        {
+          "time": "2026-11-06 18:24",
+          "source": "The Financial Express",
+          "kind": "headline",
+          "title": "Gland Pharma Q2 Result: Profit rises 58% on strong CDMO revenue",
+          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOM0tVQ1hXYTBDd3I1bVV4YzRoc3NrbDJURkRQVzA1VTFzbkY2empQQkdDbjNxZlY1TWJpbDRHYjlMS2RVdG1HelNLLUNhRWYyODdIb2NpS0F1UmdiSUV0eG1MaVk2S2FLZmd0bHBEUHhFOWp6YlpYZ3RlXzhtMkN1U0w2V3BDLURwa291WVg5V1c3QVU4SHphWlJEd2kzeHRNTlZScG9UNGw0WmhpS04wNGp2STIwLVJoaVpocGVB0gHEAUFVX3lxTE90bEVPQml4dWhyVm00NXN5YUZjdThMS3o2azZDS2dfdS1GRlpwYW9wak0yZzNSM2VJcGNqMGFteEcxQzc5MTJyLXEtU0l1ZW01bVp0V1RYNURsaG05N0Y4VFY5ZjRoYnNHalBqZGhnN0d2UXc2djVocFE0RC1QZnh3aXlkYXZJYlM1Ry11alVYMGNZMk4zXzkxYU8tSmNRcHUyQkh1Vkd0OXBLSlJ0cE85WUU2ZGg4Q0JydGpzdG5CTGdXZm4?oc=5",
+          "tags": [
+            "results"
+          ],
+          "tone": 1,
+          "important": false
+        },
+        {
+          "time": "2026-11-06 17:50",
+          "source": "scanx.trade",
+          "kind": "headline",
+          "title": "Gland Pharma Q2 EBITDA rises 54% to ₹4.84B on margin expansion",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZ1paSVNoQXI2UTVZUDhSVDJYVUVUU2NlU3Z1c0Fvekc2SW03V2hCQUFyYUdBMmVyaUpOUkpFaUpubDFQbWRlOUtqQy1nZkZFY2JuZ05xYW9ua3ozOW1sNFBwSVdjb1JXOE5HSmhGMXVVVFhUd3FtLXk5Z2ZieFd4UDFwNzVYam0ySloxejJOeGl1b2Z6MjRZVEc1VHQ0UDZSMmJRckFOZFVTUWdwS25xcA?oc=5",
+          "tags": [
+            "results"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-06 17:11",
+          "source": "CNBC TV18",
+          "kind": "headline",
+          "title": "Gland Pharma Q2 Results: Net profit jumps 58% on strong business execution, CDMO revenue up 31%",
+          "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQNXRyeTk5TkY2WGUtcDFjSlJwd3oxY2s3UzVRZVdkSnhnN2hKWFBOYzdCMFFBRjZfc2RtZ3B3WUxsM2NtbXdWMDdFMkJoR0xoUkpPa1lPeTdtNWotUVR5MWp1SkRWUGdTdmxiOEI4bVZtOC1UdDQ5Z3Zja2tTUnhtSGkybDZrMEQ0WnNaR0tvVllxQ0tvTGhLXzd0MHRxR2M2eWluLUsyanBjMldZV0lPQ0ZiMUpsTi1FdW53M3FncXp4eHNzR1BWMmFnZmZfb3FvOWI0d1ZodVBlSjUwUnFWNmg2Z2lHN0FmMFVnaFhlejXSAfABQVVfeXFMUDV0cnk5OU5GNlhlLXAxY0pScHd6MWNrN1M1UWVXZEp4ZzdoSlhQTmM3QjBRQUY2X3NkbWdwd1lMbDNjbW13VjA3RTJCaEdMaFJKT2tZT3k3bTVqLVFUeTFqdUpEVlBnU3ZsYjhCOG1WbTgtVHQ0OWd2Y2trU1J4bUhpMmw2azBENFpzWkdLb1ZZcUNLb0xoS183dDB0cUdjNnlpbi1LMmpwYzJXWVdJT0NGYjFKbE4tRXVudzNxZ3F6eHhzc0dQVjJhZ2ZmX29xbzliNHdWaHVQZUo1MFJxVjZoNmdpRzdBZjBVZ2hYZXo1?oc=5",
+          "tags": [
+            "results"
+          ],
+          "tone": 1,
+          "important": false
+        }
+      ],
+      "news_count": 22
+    },
+    {
+      "symbol": "ANANDRATHI",
+      "close": 2373.5,
+      "median_value_cr": 59.98399396,
+      "change_6m": 0.3204709573406175,
+      "patterns": [
+        [
+          "high52_breakout",
+          4
+        ]
+      ],
+      "composite_pct": 0.9937106918238994,
+      "composite_rank": 4,
+      "composite_of": 477,
+      "stop": 2286.6,
+      "shares": 2,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 173.8,
+      "why": [
+        "high52_breakout 4 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 4 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Anand Rathi Wealth Ltd.",
+      "industry": "Financial Services",
+      "plain_why": [
+        "Closed at its highest price in a year 4 trading days ago.",
+        "Its price trend scores 4 out of 477 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-16",
+        "2026-12-08"
+      ],
+      "news": [
+        {
+          "time": "2026-11-04 20:07",
+          "source": "The Economic Times",
+          "kind": "headline",
+          "title": "Anand Rathi Wealth - Ather Energy among 15 stocks that hit 52-week highs and rallied up to 30% in a month",
+          "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQMUlzTDVkNF9kdURKanZiVXp3YW5DUU1CMXhwNU9VbG5mbnRTeDRsNnBwdVhNeWRBVk1pNTdmOUhScmVYMzE3Qmg0VGVRbmk4b1p1bEdsdEZaOFhYODl5aV9yS0J2dDNBVTZQcklvdkpndVhacnJMWjFKX2ZHLXR4OGpMNWhtYzI0VWtKbktQcU8zUEtIMUZOVFZVOW53R25kRllLYmJZdTREaWR3YWtPOWtabVNoM0lUNmpValBQdlVJeHJmNWs5V1hacEd4bGIySUhWN2VvMHRiVmxEc3ltRDJrbDRYamVPdWViQU11OUVPM3VGRGFpenNGcF9MZGkyS1RqNA?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
         {
           "time": "2026-11-04 06:24",
           "source": "scanx.trade",
@@ -97,41 +211,84 @@
           ],
           "tone": 0,
           "important": false
-        },
-        {
-          "time": "2026-11-03 10:00",
-          "source": "MarketsMojo",
-          "kind": "headline",
-          "title": "Anand Rathi Wealth Ltd is Rated Hold by MarketsMOJO",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOemY3bF9Ia0Vxek9sRmlzejlMb2ZYRkE3UzFhTDFYT3Z0ckFhUlJaNjZPczQ2UWt3Wnh4bEZSSV9PY2FyX1N1X1ZHT3dMcERnSnllTEVtLU5CLTJHWWNlUmtNRk1aVldaT0I0WTZfWGNleVpFTDBDcjNkQU5SQlF6OUxES0ZBTjgxaEFmRmVYeGRubTM3aV9XWjJOdEZaeF9EcWNlZldXNnh6NDJLTktDTUlnUQ?oc=5",
-          "tags": [],
-          "tone": 0,
-          "important": false
         }
       ],
       "news_count": 2
     },
     {
-      "symbol": "LALPATHLAB",
-      "close": 1966.8,
-      "median_value_cr": 44.20731525,
-      "change_6m": 0.26272832488837317,
+      "symbol": "DIVISLAB",
+      "close": 10320.5,
+      "median_value_cr": 353.9770787,
+      "change_6m": 0.5443050089988222,
       "patterns": [
         [
           "high52_breakout",
           1
         ]
       ],
-      "composite_pct": 0.9811320754716981,
-      "composite_rank": 10,
+      "composite_pct": 0.9790356394129979,
+      "composite_rank": 11,
       "composite_of": 477,
-      "stop": 1827.0,
-      "shares": 2,
+      "stop": 9828.15,
+      "shares": 0,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 279.6,
+      "risk_to_stop_rs": 0.0,
       "why": [
         "high52_breakout 1 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 10 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "composite score ranks 11 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Divi's Laboratories Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year yesterday.",
+        "Its price trend scores 11 out of 477 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "One share costs Rs 10,320.50, more than the Rs 5,000 set aside per position: it needs a bigger budget slot.",
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-16",
+        "2026-12-08"
+      ],
+      "news": [],
+      "news_count": 0
+    },
+    {
+      "symbol": "LALPATHLAB",
+      "close": 1970.0,
+      "median_value_cr": 44.20731525,
+      "change_6m": 0.20015605808978254,
+      "patterns": [
+        [
+          "high52_breakout",
+          2
+        ]
+      ],
+      "composite_pct": 0.9769392033542977,
+      "composite_rank": 12,
+      "composite_of": 477,
+      "stop": 1829.9,
+      "shares": 2,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 280.2,
+      "why": [
+        "high52_breakout 2 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 12 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "a stop is not guaranteed: gaps and circuit locks can skip it"
@@ -139,8 +296,8 @@
       "name": "Dr. Lal Path Labs Ltd.",
       "industry": "Healthcare",
       "plain_why": [
-        "Closed at its highest price in a year yesterday.",
-        "Its price trend scores 10 out of 477 among the shares checked today (steady rise, calmer swings)."
+        "Closed at its highest price in a year 2 trading days ago.",
+        "Its price trend scores 12 out of 477 among the shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "pattern",
@@ -157,10 +314,20 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2026-11-13",
-        "2026-12-07"
+        "2026-11-16",
+        "2026-12-08"
       ],
       "news": [
+        {
+          "time": "2026-11-05 14:54",
+          "source": "Upstox",
+          "kind": "headline",
+          "title": "Dr. Lal Path Labs Share Price - Live NSE: LALPATHLAB Stock Price & Chart",
+          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5WTVdNZF85cHByTVhRMTE1c3h2S0dsVlJRU0t1RWJNTC1WY09xZ0dNdEI5RjQ0cmtFS3NXVE54QjJJVXVILTlyWjQ4WkRmLVdQaGRVM0Y3cm1TYWE5U1RoUEFFNkwydGswVDNz?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
         {
           "time": "2026-11-05 12:22",
           "source": "NSE filing",
@@ -192,202 +359,31 @@
           ],
           "tone": 0,
           "important": true
-        },
-        {
-          "time": "2026-11-04 14:12",
-          "source": "NSE filing",
-          "kind": "filing",
-          "title": "Investor Presentation: Dr. Lal Path Labs Ltd. has informed the Exchange about Investor Presentation",
-          "link": "https://nsearchives.nseindia.com/corporate/LALPATHLAB_04112026140847_investorpresentation.pdf",
-          "tags": [],
-          "tone": 0,
-          "important": false
         }
       ],
-      "news_count": 10
-    },
-    {
-      "symbol": "DIVISLAB",
-      "close": 10140.5,
-      "median_value_cr": 351.6150559,
-      "change_6m": 0.5191818716665961,
-      "patterns": [
-        [
-          "high52_breakout",
-          0
-        ]
-      ],
-      "composite_pct": 0.9790356394129979,
-      "composite_rank": 11,
-      "composite_of": 477,
-      "stop": 9645.85,
-      "shares": 0,
-      "per_position": 5000.0,
-      "risk_to_stop_rs": 0.0,
-      "why": [
-        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 11 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
-      ],
-      "risks": [
-        "results due 2026-11-07 (NSE event calendar)",
-        "a stop is not guaranteed: gaps and circuit locks can skip it"
-      ],
-      "name": "Divi's Laboratories Ltd.",
-      "industry": "Healthcare",
-      "plain_why": [
-        "Closed at its highest price in a year today.",
-        "Its price trend scores 11 out of 477 among the shares checked today (steady rise, calmer swings)."
-      ],
-      "record": {
-        "kind": "pattern",
-        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
-        "count": 9016,
-        "made_money": 0.5748669032830523,
-        "typical": 0.03308446103593088,
-        "bad_case": -0.17650799863020394,
-        "worst": -0.7737623762376238,
-        "best": 8.233847600297834
-      },
-      "events": [
-        {
-          "date": "2026-11-07",
-          "purpose": "Financial Results",
-          "results": true,
-          "detail": "To consider and approve the financial results for the period ended September 30, 2026"
-        }
-      ],
-      "plain_risks": [
-        "Results due on Sat 07 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.",
-        "One share costs Rs 10,140.50, more than the Rs 5,000 set aside per position: it needs a bigger budget slot.",
-        "A stop-loss is not guaranteed: the price can open far below it."
-      ],
-      "check_dates": [
-        "2026-11-13",
-        "2026-12-07"
-      ],
-      "news": [],
-      "news_count": 0
-    },
-    {
-      "symbol": "AUROPHARMA",
-      "close": 1785.0,
-      "median_value_cr": 147.70638893,
-      "change_6m": 0.20714140799350766,
-      "patterns": [
-        [
-          "high52_breakout",
-          0
-        ]
-      ],
-      "composite_pct": 0.9769392033542977,
-      "composite_rank": 12,
-      "composite_of": 477,
-      "stop": 1691.3000000000002,
-      "shares": 2,
-      "per_position": 5000.0,
-      "risk_to_stop_rs": 187.4,
-      "why": [
-        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 12 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
-      ],
-      "risks": [
-        "a stop is not guaranteed: gaps and circuit locks can skip it"
-      ],
-      "name": "Aurobindo Pharma Ltd.",
-      "industry": "Healthcare",
-      "plain_why": [
-        "Closed at its highest price in a year today.",
-        "Its price trend scores 12 out of 477 among the shares checked today (steady rise, calmer swings)."
-      ],
-      "record": {
-        "kind": "pattern",
-        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
-        "count": 9016,
-        "made_money": 0.5748669032830523,
-        "typical": 0.03308446103593088,
-        "bad_case": -0.17650799863020394,
-        "worst": -0.7737623762376238,
-        "best": 8.233847600297834
-      },
-      "events": [],
-      "plain_risks": [
-        "A stop-loss is not guaranteed: the price can open far below it."
-      ],
-      "check_dates": [
-        "2026-11-13",
-        "2026-12-07"
-      ],
-      "news": [
-        {
-          "time": "2026-11-05 18:27",
-          "source": "MarketsMojo",
-          "kind": "headline",
-          "title": "Aurobindo Pharma Q2 FY27: Strong Growth Momentum Drives 33% Profit Surge",
-          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQRFg3XzhGZnJrak9tWkhSWXRXSEhLNzhCb3ZLcGcwWklaRWhQTVZfaG9nQl9UMGpfbzRRY1AyVEdSSVg3VWZENUhsVlRPTHplS1JLWDZUd3F2NjBFTF92bm1PQUJmZkZlVFF1cjNtbDlUb3JkanQ4SDF5c2U2SkpBaUpfZW1JSDRUcU9pbmlkSjZfdWdfall0SnJLd09wdGZ1QllQZEVJRG8tSGdRZll0Z1ZQVnJKTjI0ek03THZoMEh1ZkJZc2c?oc=5",
-          "tags": [
-            "results"
-          ],
-          "tone": 1,
-          "important": false
-        },
-        {
-          "time": "2026-11-05 17:16",
-          "source": "Multibagg AI",
-          "kind": "headline",
-          "title": "Aurobindo Pharma Q2 profit rises 32% to Rs 1,123.84 crore",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOVUpBYTA3WTVFRFlBSVIza1BtdGx5dlA1cXQ5dGtsQmNic0NoV2U4cnNSdHQ3WUlCTHJPYk5UQkctUHlENHJLM0dPazlob2JtMmRaQmNzY3VjNGlRNVFYRnd1ODdROE9SM0pNM0l5bnB1Y1UxLUU4NFhnSFY4NGFtWTZodkFJSTZTZlNBcTVyTGsxSzBKNy01TnVlVGpQZEZJVzg3Qk96RGp5VXBVbHZKaGl2SUFtTFVNbFE?oc=5",
-          "tags": [
-            "results"
-          ],
-          "tone": 1,
-          "important": false
-        },
-        {
-          "time": "2026-11-05 15:46",
-          "source": "MarketsMojo",
-          "kind": "headline",
-          "title": "Aurobindo Pharma Ltd. Surges 5.22% to Day's High of Rs 1785.5 — Outperforms Sector by 3.68 Percentage Points",
-          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOSWdGMTFKdVdhaWtiVTh2ZGY2N2I5TzNqMmVGVXVHLS1RWmYxUnl4Zm9DcG0tWUV3eGdfcjdLX0tKSXJtQXEwYkdyOVJWNTZHYzlwUWFqUmNVSkNGUnZoZmdZRXI0ZzU0RkR2SG5lcGJ1bFVDenNnR2l6elpEMlVWTTFtRTZYS2RVbkVCRThZQTk3am5pdE5HZXNaVjNqNTljV19XaW1sRTJTSkQ5RVlibU54bG1hVGdyZTMwRzN6QW9hMk9y?oc=5",
-          "tags": [],
-          "tone": 2,
-          "important": false
-        },
-        {
-          "time": "2026-11-05 10:37",
-          "source": "HDFC Sky",
-          "kind": "headline",
-          "title": "Aurobindo Pharma Q2 Profit Jumps 32% to ₹1,124 Cr",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOam9RTy04VDRveWRVdm9IOTdzZ0VFNjY5SzdGaHdSRjZCTlgxNDMxMlBpU2ZkU19vbkU4QUpTTjZyNTRmVDhfOUpNMzVGYm1NTV8wc1dqZEZLZUE2MTJnVW44THR2MjNNZkJTZXJvWWZPTHNYcnRrSmpYRG1vdk5oRFJ1aVdza0JjRE82NGR6UldoWUlkRnVUWHpaYw?oc=5",
-          "tags": [
-            "results"
-          ],
-          "tone": 1,
-          "important": false
-        }
-      ],
-      "news_count": 28
+      "news_count": 11
     },
     {
       "symbol": "NYKAA",
-      "close": 350.3,
-      "median_value_cr": 160.184321685,
-      "change_6m": 0.29812858995738356,
+      "close": 353.0,
+      "median_value_cr": 159.79067323499999,
+      "change_6m": 0.29398826979472137,
       "patterns": [
         [
           "high52_breakout",
-          3
+          4
         ]
       ],
-      "composite_pct": 0.960167714884696,
-      "composite_rank": 20,
+      "composite_pct": 0.9727463312368972,
+      "composite_rank": 14,
       "composite_of": 477,
-      "stop": 328.05,
+      "stop": 331.05,
       "shares": 14,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 311.5,
+      "risk_to_stop_rs": 307.3,
       "why": [
-        "high52_breakout 3 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 20 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "high52_breakout 4 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 14 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "a stop is not guaranteed: gaps and circuit locks can skip it"
@@ -395,8 +391,8 @@
       "name": "FSN E-Commerce Ventures Ltd.",
       "industry": "Consumer Services",
       "plain_why": [
-        "Closed at its highest price in a year 3 trading days ago.",
-        "Its price trend scores 20 out of 477 among the shares checked today (steady rise, calmer swings)."
+        "Closed at its highest price in a year 4 trading days ago.",
+        "Its price trend scores 14 out of 477 among the shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "pattern",
@@ -413,8 +409,8 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2026-11-13",
-        "2026-12-07"
+        "2026-11-16",
+        "2026-12-08"
       ],
       "news": [
         {
@@ -464,36 +460,35 @@
       "news_count": 7
     },
     {
-      "symbol": "SBC",
-      "close": 66.79,
-      "median_value_cr": 46.43415007,
-      "change_6m": 0.9649897028537806,
+      "symbol": "AUROPHARMA",
+      "close": 1800.0,
+      "median_value_cr": 147.70638893,
+      "change_6m": 0.210246755866335,
       "patterns": [
         [
           "high52_breakout",
-          2
+          1
         ]
       ],
-      "composite_pct": 0.949685534591195,
-      "composite_rank": 25,
+      "composite_pct": 0.9685534591194969,
+      "composite_rank": 16,
       "composite_of": 477,
-      "stop": 62.5,
-      "shares": 74,
+      "stop": 1707.5,
+      "shares": 2,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 317.46,
+      "risk_to_stop_rs": 185.0,
       "why": [
-        "high52_breakout 2 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 25 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "high52_breakout 1 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 16 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
-        "up 96% in 6 months: late-stage runs reverse hard",
         "a stop is not guaranteed: gaps and circuit locks can skip it"
       ],
-      "name": "SBC Exports Limited",
-      "industry": null,
+      "name": "Aurobindo Pharma Ltd.",
+      "industry": "Healthcare",
       "plain_why": [
-        "Closed at its highest price in a year 2 trading days ago.",
-        "Its price trend scores 25 out of 477 among the shares checked today (steady rise, calmer swings)."
+        "Closed at its highest price in a year yesterday.",
+        "Its price trend scores 16 out of 477 among the shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "pattern",
@@ -507,270 +502,178 @@
       },
       "events": [],
       "plain_risks": [
-        "Already up 96% in 6 months: shares that ran this far often fall back hard.",
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2026-11-13",
-        "2026-12-07"
+        "2026-11-16",
+        "2026-12-08"
       ],
       "news": [
         {
-          "time": "2026-11-05 15:31",
-          "source": "FreeJobAlert.Com",
+          "time": "2026-11-06 11:31",
+          "source": "Multibagg AI",
           "kind": "headline",
-          "title": "SBC Exports Purchase Officer Recruitment 2026 – Walkin",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPOE1Td0dSaWt0c3pob3FJRFFYZlBXWTBjQ2FTRzZKR2JXOF9TMEdBT3VSejQ1TVZIbk1OeDcyallOeThONWlfNUVseDQtbi1FeUZ0S2pKT3BHNUFvWmZLMkRxQ0c3R1BPRE5ZQjRpdElqMHBTcWZaTlhQR0dBS3RmRGNVRkZIYk5kdTVzZzVTUGlmQnpTa0E?oc=5",
-          "tags": [],
-          "tone": 0,
+          "title": "Aurobindo Pharma Q2 profit rises 32% to Rs 1,123.84 crore",
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNeGhzd1dyNThlZEczUUhERzg1TktzeXlxdGctNERVcjlNMEx4bjJENG14dGI2amd3Q3ZUQkNUMFNuMmJZV3VyR013YWZWMURSVUJqU1g3dXZrVWdWTW9BYkxvekJINWtVT3hucXdQSEtnSUNJUnF0SHFydF9wZXBFelp3YjBuTTl4NlExN2xYc2szSUtvVVhqYTIxckNsel9faUx5OG9hU3N1U3RMME1DVDJTYVhyRXBFNnpXdWp5b3VRWlNy?oc=5",
+          "tags": [
+            "results"
+          ],
+          "tone": 1,
           "important": false
         },
         {
-          "time": "2026-11-03 15:28",
+          "time": "2026-11-05 18:27",
           "source": "MarketsMojo",
           "kind": "headline",
-          "title": "Broad-Based Technical Strength Lifts SBC Exports Ltd to 52-Week High of Rs 67.54",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbGprTjBQTUNKN0tqblVyRlp2RkxXNDhERWRVNkh4eTVqSG5MNVNINzJYSGFmNWpXNDB6UVcwNzJZbnZZWU53ZXBpaVRfcnZZZHB5SDJMaU4yZHN3VEJMYjNyaHlfN01kVUUwbEgwRThlXzdvZHdDYlZNRHR3ZkRTQXdreU16b01PWmNURnRzenlmY1dXdFZSVWZ5UjBwMGprVWtUUHlnOUk?oc=5",
-          "tags": [],
-          "tone": 0,
+          "title": "Aurobindo Pharma Q2 FY27: Strong Growth Momentum Drives 33% Profit Surge",
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQRFg3XzhGZnJrak9tWkhSWXRXSEhLNzhCb3ZLcGcwWklaRWhQTVZfaG9nQl9UMGpfbzRRY1AyVEdSSVg3VWZENUhsVlRPTHplS1JLWDZUd3F2NjBFTF92bm1PQUJmZkZlVFF1cjNtbDlUb3JkanQ4SDF5c2U2SkpBaUpfZW1JSDRUcU9pbmlkSjZfdWdfall0SnJLd09wdGZ1QllQZEVJRG8tSGdRZll0Z1ZQVnJKTjI0ek03THZoMEh1ZkJZc2c?oc=5",
+          "tags": [
+            "results"
+          ],
+          "tone": 1,
           "important": false
         },
         {
-          "time": "2026-11-03 14:52",
+          "time": "2026-11-05 15:46",
           "source": "MarketsMojo",
           "kind": "headline",
-          "title": "SBC Exports Ltd Hits All-Time High of Rs 67.49 as Momentum Builds Across Timeframes",
-          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPb3dvWFlNZVVMMDdhMlo4bF9GbV9fQVJlT3VaQlk0MUFsdTVqZ0w2VEJhb2hMUnRzVEp6eG8xOE5SY18tSXNfWW5VLU9ZZTJ2UUtxTUV0dmxDbi1pNEFfLXdUd0M1Nkc5M2tVX1k0R1B2a2RmM2IzMTIwNXNiV2pNQ280ZXgyQVA2MEV0NU9hOXhxVDItRkxwWUw3clZxXzhkYVNET3RRTTlqXy0yOEFWU2F1RURGcFR5WDdNTVNVTEtUQ1ZJXzk2ZDFCb1k?oc=5",
+          "title": "Aurobindo Pharma Ltd. Surges 5.22% to Day's High of Rs 1785.5 — Outperforms Sector by 3.68 Percentage Points",
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOSWdGMTFKdVdhaWtiVTh2ZGY2N2I5TzNqMmVGVXVHLS1RWmYxUnl4Zm9DcG0tWUV3eGdfcjdLX0tKSXJtQXEwYkdyOVJWNTZHYzlwUWFqUmNVSkNGUnZoZmdZRXI0ZzU0RkR2SG5lcGJ1bFVDenNnR2l6elpEMlVWTTFtRTZYS2RVbkVCRThZQTk3am5pdE5HZXNaVjNqNTljV19XaW1sRTJTSkQ5RVlibU54bG1hVGdyZTMwRzN6QW9hMk9y?oc=5",
           "tags": [],
+          "tone": 2,
+          "important": false
+        },
+        {
+          "time": "2026-11-05 10:37",
+          "source": "HDFC Sky",
+          "kind": "headline",
+          "title": "Aurobindo Pharma Q2 Profit Jumps 32% to ₹1,124 Cr",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOam9RTy04VDRveWRVdm9IOTdzZ0VFNjY5SzdGaHdSRjZCTlgxNDMxMlBpU2ZkU19vbkU4QUpTTjZyNTRmVDhfOUpNMzVGYm1NTV8wc1dqZEZLZUE2MTJnVW44THR2MjNNZkJTZXJvWWZPTHNYcnRrSmpYRG1vdk5oRFJ1aVdza0JjRE82NGR6UldoWUlkRnVUWHpaYw?oc=5",
+          "tags": [
+            "results"
+          ],
           "tone": 1,
           "important": false
         }
       ],
-      "news_count": 3
+      "news_count": 26
     },
     {
-      "symbol": "GLAND",
-      "close": 3145.2,
-      "median_value_cr": 117.2525454,
-      "change_6m": 0.6940882970118869,
-      "patterns": [
-        [
-          "high52_breakout",
-          2
-        ]
-      ],
-      "composite_pct": 0.9454926624737946,
-      "composite_rank": 27,
-      "composite_of": 477,
-      "stop": 2940.25,
-      "shares": 1,
-      "per_position": 5000.0,
-      "risk_to_stop_rs": 204.95,
-      "why": [
-        "high52_breakout 2 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 27 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
-      ],
-      "risks": [
-        "results due 2026-11-06 (NSE event calendar)",
-        "a stop is not guaranteed: gaps and circuit locks can skip it"
-      ],
-      "name": "Gland Pharma Ltd.",
-      "industry": "Healthcare",
-      "plain_why": [
-        "Closed at its highest price in a year 2 trading days ago.",
-        "Its price trend scores 27 out of 477 among the shares checked today (steady rise, calmer swings)."
-      ],
-      "record": {
-        "kind": "pattern",
-        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
-        "count": 9016,
-        "made_money": 0.5748669032830523,
-        "typical": 0.03308446103593088,
-        "bad_case": -0.17650799863020394,
-        "worst": -0.7737623762376238,
-        "best": 8.233847600297834
-      },
-      "events": [
-        {
-          "date": "2026-11-06",
-          "purpose": "Financial Results",
-          "results": true,
-          "detail": "To consider and approve the financial results for the period ended September 30, 2026"
-        }
-      ],
-      "plain_risks": [
-        "Results due on Fri 06 Nov (NSE event calendar). Prices can jump or fall sharply when results come out, even good ones.",
-        "A stop-loss is not guaranteed: the price can open far below it."
-      ],
-      "check_dates": [
-        "2026-11-13",
-        "2026-12-07"
-      ],
-      "news": [
-        {
-          "time": "2026-11-04 19:11",
-          "source": "The Economic Times",
-          "kind": "headline",
-          "title": "Gland Pharma - Ather Energy among 15 stocks that hit 52-week highs and rallied up to 30% in a month",
-          "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNVi1ndlc5TjZZTkpjTFRRY0pUU0FlV1F5bDItNlNLYjMzbnBoc2ZmeDZyWTdKQTY1djJkOEhPQ3VrekppYnR6ZEhBX3hnNjZlYVRQekE2ZWV2RnI0bDUyR0drWFRWMEdWeU10cU1RZ0UyMjdLUlp5OVlQWkd0Unp2c3hfeHB0YzE2allORjJBbVRqeEJDMTRNNUZUZlFFLS1XSnV4eXlheTlFcjZnYnRxZTZ2czhBaTYzYUN0QzdJdmFUbVYtOGtGY25WVUxNS0FwNld5b3lZMUI4eWRGbktqUUlVMkRPdEJNN3FhMEg3WGZvX1pMNzJKdFJOZDNmN1FzZmVmM19kUS0?oc=5",
-          "tags": [],
-          "tone": 0,
-          "important": false
-        },
-        {
-          "time": "2026-11-04 13:16",
-          "source": "MarketsMojo",
-          "kind": "headline",
-          "title": "Broad-Based Technical Strength Lifts Gland Pharma Ltd to 52-Week High of Rs 3171",
-          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPcE9CdEhaSVlQaE1ZZFlVTGJxX1UzMUxraExRNmVtNk1fRkd0UThPT3p3bU9lMkNsSGtOWGc3dFNhRkdfam8zbnZIeVpWdmFQM05PR3pITXZPZVVKc1ZVNjk3QUJDVFRuMlVLUGtPNG82U25FUzJhV1NpbjVnWmUwaVhTdnRSNjZwM1J1bDBCZUFmWDZ0SncxcWtxUjhUTUpGUEVaZ0R6WTN5V2FSVE93d0c2UXRaWVZwWTRPOEV5MWhIbHRm?oc=5",
-          "tags": [],
-          "tone": 0,
-          "important": false
-        },
-        {
-          "time": "2026-11-04 09:45",
-          "source": "The Economic Times",
-          "kind": "headline",
-          "title": "Gland Pharma - CarTrade Tech among 4 stocks closing above VWAP",
-          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNdm9YSHl3WTgxSjczNU04QUtqUkR3NUxqR3BENllDR2pzN2d5a2toMjl1eFJ4dmFtQ3prWGNLeERrWHc1RGxIalNlSDVrbnF1MDliMzkwVm9YZEVuVDc4TXlXRmVKUmhTYVphUlNnUkxObHVzbndrcGo1SVd3eTJ5dG5FNWlmd0VRWEI2TGZLU0Jvb2NsSHJlQ3p3RC1HVjhZN0U0MDJkYV9OSlIzTnJhbDc2VDY3alExVU04U1lVTUJTMmZoYWFtbFRBbEc?oc=5",
-          "tags": [],
-          "tone": 0,
-          "important": false
-        },
-        {
-          "time": "2026-11-04 05:58",
-          "source": "scanx.trade",
-          "kind": "headline",
-          "title": "Gland Pharma FY26 PAT Rises 50%; Revenue Hits ₹64,307 Mn",
-          "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQNDN3UU4tYUxJaE56XzNjM0FObDFUYzRjWTcxN3RBazdYVjBmTTBscUFrdkZQOWhXMmVxYkhqQTdqTFNYYkRLWmp0UHFUemtJQzZuUnBiYVhrM2dSb0oxamRlTTNPX0hCRC1vWDAzNGlCTzVlcC1MODhFenA1ZEZ4TEFVcHFzZ0VzQnIwaEZ2OTFta3lSR0JqeGluZU9iY0tNVHFmN3l1ek9vdFhyN0pfZnNueFRFQ2gyUzk3Uk4yazQ2d2FESXpha1F5a0JUUWZCcXNKZU8zU0w?oc=5",
-          "tags": [
-            "results"
-          ],
-          "tone": 0,
-          "important": false
-        }
-      ],
-      "news_count": 6
-    },
-    {
-      "symbol": "ZYDUSLIFE",
-      "close": 1193.0,
-      "median_value_cr": 134.916628795,
-      "change_6m": 0.2698841544750734,
-      "patterns": [
-        [
-          "high52_breakout",
-          4
-        ]
-      ],
-      "composite_pct": 0.8972746331236897,
-      "composite_rank": 50,
-      "composite_of": 477,
-      "stop": 1120.55,
-      "shares": 4,
-      "per_position": 5000.0,
-      "risk_to_stop_rs": 289.8,
-      "why": [
-        "high52_breakout 4 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 50 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
-      ],
-      "risks": [
-        "a stop is not guaranteed: gaps and circuit locks can skip it"
-      ],
-      "name": "Zydus Lifesciences Ltd.",
-      "industry": "Healthcare",
-      "plain_why": [
-        "Closed at its highest price in a year 4 trading days ago.",
-        "Its price trend scores 50 out of 477 among the shares checked today (steady rise, calmer swings)."
-      ],
-      "record": {
-        "kind": "pattern",
-        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
-        "count": 9016,
-        "made_money": 0.5748669032830523,
-        "typical": 0.03308446103593088,
-        "bad_case": -0.17650799863020394,
-        "worst": -0.7737623762376238,
-        "best": 8.233847600297834
-      },
-      "events": [],
-      "plain_risks": [
-        "A stop-loss is not guaranteed: the price can open far below it."
-      ],
-      "check_dates": [
-        "2026-11-13",
-        "2026-12-07"
-      ],
-      "news": [
-        {
-          "time": "2026-11-05 19:27",
-          "source": "NSE filing",
-          "kind": "filing",
-          "title": "Analysts/Institutional Investor Meet/Con. Call Updates: Zydus Lifesciences Limited has informed the Exchange about Schedule of meet",
-          "link": "https://nsearchives.nseindia.com/corporate/Cadilahc_05112026192606_Investorconference05112026_1.pdf",
-          "tags": [],
-          "tone": 0,
-          "important": false
-        },
-        {
-          "time": "2026-11-05 14:25",
-          "source": "Multibagg AI",
-          "kind": "headline",
-          "title": "Zydus Lifesciences Q2 profit falls 27% as revenue rises 29%",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQalRJcGhDRm1pQjNzWGQtQWNQZk5oUlBLYnplLWxoNWlGd0VTTllSdThGanNyZkNwY1pueEZGdFJ1TmZJcWU2UE1CWnNiR2VQOHhDdnVQaDJqeGZGM0xpX1BhS2xwcTZlamVtTUIwY1pSQzNrbmg0Y1hIT1RnaWlIUjE1Xy1TMlFlRmJOZlJ2QlFUdy1wUGo0alFFNG0zMEplTGs4ZWluc1Z5VHVfUS15QWMzOTlZQlpXaldJ?oc=5",
-          "tags": [
-            "results"
-          ],
-          "tone": -1,
-          "important": false
-        },
-        {
-          "time": "2026-11-05 12:09",
-          "source": "NSE filing",
-          "kind": "filing",
-          "title": "Copy of Newspaper Publication: Zydus Lifesciences Limited has informed the Exchange about Copy of Newspaper Publication",
-          "link": "https://nsearchives.nseindia.com/corporate/Cadilahc_05112026120755_NewspaperPublication.pdf",
-          "tags": [],
-          "tone": 0,
-          "important": false
-        },
-        {
-          "time": "2026-11-05 12:01",
-          "source": "Zee Business",
-          "kind": "headline",
-          "title": "Zydus Lifesciences share price: 4 brokerages share fresh targets after Q2 results",
-          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUHpWaDVibGNrSkxYWnNVdmZBRGE1YWxIMTEyMVBpeFozZnh5TU9rQTQ1bC0tMFl1NG5IcWU1SF91eGYtQTd5RjV1UFBDazR1NEFkR3hMLXpXUjdhcDk5S2IzMTVPRDJPQXRkT3ZBV19GWG5vdzZiR01LUWtnZVdiRGJNS1gtei1xbjk3dThYRy00YV85ZHMweWpWNFgyNkg4OEZkeks2eWpkbFUyRnZxWEpHOE1PS0tFSWlHTjBjRVpOcEpfN0E?oc=5",
-          "tags": [
-            "results",
-            "analyst"
-          ],
-          "tone": 0,
-          "important": false
-        }
-      ],
-      "news_count": 25
-    },
-    {
-      "symbol": "KOTAKBANK",
-      "close": 467.0,
-      "median_value_cr": 585.93001961,
-      "change_6m": 0.23301592435389362,
+      "symbol": "SBC",
+      "close": 68.7,
+      "median_value_cr": 46.516443261,
+      "change_6m": 1.004668806536329,
       "patterns": [
         [
           "high52_breakout",
           0
         ]
       ],
-      "composite_pct": 0.8846960167714885,
-      "composite_rank": 56,
+      "composite_pct": 0.9538784067085954,
+      "composite_rank": 23,
       "composite_of": 477,
-      "stop": 447.6,
-      "shares": 10,
+      "stop": 64.4,
+      "shares": 72,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 194.0,
+      "risk_to_stop_rs": 309.6,
       "why": [
         "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 56 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "composite score ranks 23 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "up 100% in 6 months: late-stage runs reverse hard",
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "SBC Exports Limited",
+      "industry": null,
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 23 out of 477 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "Already up 100% in 6 months: shares that ran this far often fall back hard.",
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-16",
+        "2026-12-08"
+      ],
+      "news": [
+        {
+          "time": "2026-11-06 14:57",
+          "source": "MarketsMojo",
+          "kind": "headline",
+          "title": "Broad-Based Technical Strength Lifts SBC Exports Ltd to 52-Week High of Rs 69.31",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOUE9LX2RCNVFseTFDejI1SnNXdXBuVlhvVnN6QkJheFZLREVNY3FYRlhrMGFkMGVjYThXdWJyZWl3ZDJPaEpKMUtrU2ktY3RtWTFtYWtFQ3FtN3BXSTBaVG5xUHJ6aTAxVWFJYVFweFprTWlLYkY4OWRqMnl5QjBWUXpSQ2NOU0FLLTlQNGlKUXNFSldqM3BuZlQ2N2VUZjRobVNaVGh6SGU0dXJSSFhaa1d2cy1mNlRmbFkw?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-06 14:33",
+          "source": "MarketsMojo",
+          "kind": "headline",
+          "title": "SBC Exports Ltd Hits All-Time High of Rs 69.17 as Momentum Builds Across Timeframes",
+          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOSjFnTm00Z09aZ09KVGxwU1dQMTRxZWdURjNPYUExdFdmSnphMDBHSGlzREFWeWNObTVvLWV3V05wNThaN0pxT29xMmNUdFJvSjVkU09oTWxsdlVibUFITFhtZElNdjd3TFpQRmt4d2dvdklJdG1PWVFYQnlLbExlVFRVUVVtbld1X2xZeGZCTnp6UzBweW9mZmNjWVBqWVVhVE41QWF3T1pXRzVnb2lvSndLcUZRRTJDSEZzQUZIeDlQTXFnMFdsSHFELUY4ckQtZHZpcWZrbw?oc=5",
+          "tags": [],
+          "tone": 1,
+          "important": false
+        },
+        {
+          "time": "2026-11-06 12:00",
+          "source": "Moneycontrol.com",
+          "kind": "headline",
+          "title": "SBC Exports Standalone September 2026 Net Sales at Rs 138.31 crore, up 113.4% Y-o-Y",
+          "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNcEphSWtnaXVFTzFQVlk4WHdTTVRLTHNadHFJWkVUQi1tZWItWnVlbFA2R0hUMk5KWTU0UnF4TnRnYnNWOGlTY1REMzZURUswOWgwcUpQSkIxcEhHMzdxQUJvZmdyZFh0U19JbjR0R0VQTzhmQ1hzenRIMXJ4QVhuWGZvTWhILXdpUnB4THRGdm5WdDVZTko3WUNjajRMRnVkMlVFc0w1STdZX3RHQ0JfZU1GWnFfbTJ1dzVRVnFvXzNXbXM1blIxRzN6WmUxeFpiTzBESklMS3R1NjdfYW5JddIB5gFBVV95cUxQdm9SbUtEN295QW5lYVM2aFJfVnFMdWNkUF8zZzIxbG82TUtmTGNJS3NBTjBYc3lyeXRGMUx0MldPZkxwTGh5ZktWQUszNXM0TDN2OE1qWEgwaUlOZTlNNHJNT1dPalFzXzNreWlMdFpKNkE1bXE1cVRSOFJGMVJIOF9IMENvOTl1ZzdmSjl5UDFWVng2VEt5MW5QWGtqdjZwTUV3VFJKYU1NbHBJV0lLdmx0SjRhcjRkYjhKNk5jcXZjSkUxLTI1OEI4RWlSR0p2eGt2RkVlTXhtVWd4Y055cDNpcjJGQQ?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-06 11:22",
+          "source": "Moneycontrol.com",
+          "kind": "headline",
+          "title": "SBC Exports Consolidated September 2026 Net Sales at Rs 164.33 crore, up 94.02% Y-o-Y",
+          "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPVkVwRXE4MWhsY3ROQV9zZ3M0QWpQVE1vWjFaSlNGNlZfa1h0TlFoUlpPcFFyMlpVbFU5SV9oSGVMWEtnTC1sM3RoZTRXRFh6VkJ6UHZpLUpnMWFPa2hxRXEtMDBzYzFaR3JxbzJEN2hxZFlFOUdxZnVDdHROTU1Yd2pfTzNmeUZFTW9VZUMzV3NHaVJkTi1pVVF6X3AyMFRVanAtaDVnTW1UR3N6VlZScDNSanpMOFMzNzBMS2hDTEtqWktvVkUtaGtDREZkQkZOak5vUllXVXB4dVFWSmhDbFAxVU9SLUpI0gHoAUFVX3lxTE9WRXBFcTgxaGxjdE5BX3NnczRBalBUTW9aMVpKU0Y2Vl9rWHROUWhSWk9wUXIyWlVsVTlJX2hIZUxYS2dMLWwzdGhlNFdEWHpWQnpQdmktSmcxYU9raHFFcS0wMHNjMVpHcnFvMkQ3aHFkWUU5R3FmdUN0dE5NTVh3al9PM2Z5RkVNb1VlQzNXc0dpUmROLWlVUXpfcDIwVFVqcC1oNWdNbVRHc3pWVlJwM1Jqekw4UzM3MExLaENMS2paS29WRS1oa0NERmRCRk5qTm9SWVdVcHh1UVZKaENsUDFVT1ItSkg?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 5
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "close": 480.0,
+      "median_value_cr": 585.93001961,
+      "change_6m": 0.2626803709531622,
+      "patterns": [
+        [
+          "high52_breakout",
+          1
+        ]
+      ],
+      "composite_pct": 0.9014675052410901,
+      "composite_rank": 48,
+      "composite_of": 477,
+      "stop": 459.6,
+      "shares": 10,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 204.0,
+      "why": [
+        "high52_breakout 1 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 48 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "a stop is not guaranteed: gaps and circuit locks can skip it"
@@ -778,8 +681,8 @@
       "name": "Kotak Mahindra Bank Ltd.",
       "industry": "Financial Services",
       "plain_why": [
-        "Closed at its highest price in a year today.",
-        "Its price trend scores 56 out of 477 among the shares checked today (steady rise, calmer swings)."
+        "Closed at its highest price in a year yesterday.",
+        "Its price trend scores 48 out of 477 among the shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "pattern",
@@ -796,10 +699,30 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2026-11-13",
-        "2026-12-07"
+        "2026-11-16",
+        "2026-12-08"
       ],
       "news": [
+        {
+          "time": "2026-11-06 17:04",
+          "source": "bfsi.economictimes.indiatimes.com",
+          "kind": "headline",
+          "title": "Muhurat Trading 2026: HDFC Bank, Kotak Mahindra Bank, ICICI Bank, Ujjivan SFB among top banking picks",
+          "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOeWh6UUM0NkFJNkFyazJTdS03TGRzLTBuSFI1eU9GNDdBNXpHVk5NUXA3VjRxOHJ4dnQwNTh3UUZZQzA5MXpFQ3lFQWxaTGNXVXB4OWNsaVZrNC1DdnlGUjJNbmdJcVoxU01HcmFPUWhwQzRYb25qY2tXQXhsMzNvc29vMzJhTVhRV1dmX0ppOVRFQTU2NWRubDFyWjlHVU4taXJ3S25mVWxZRVlwbVRIVUItUmVFdFNRVkJQU0RwbEMxeHdkTkNCZVFWY01KOEZzSXBrejFpWFZ5VzdHbzVyQk9ueVg1M3pVUmxMRjN3ckdrYXBJ0gH0AUFVX3lxTE55aHpRQzQ2QUk2QXJrMlN1LTdMZHMtMG5IUjV5T0Y0N0E1ekdWTk1RcDdWNHE4cnh2dDA1OHdRRllDMDkxekVDeUVBbFpMY1dVcHg5Y2xpVms0LUN2eUZSMk1uZ0lxWjFTTUdyYU9RaHBDNFhvbmpja1dBeGwzM29zb28zMmFNWFFXV2ZfSmk5VEVBNTY1ZG5sMXJaOUdVTi1pcndLbmZVbFlFWXBtVEhVQi1SZUV0U1FWQlBTRHBsQzF4d2ROQ0JlUVZjTUo4RnNJcGt6MWlYVnlXN0dvNXJCT255WDUzelVSbExGM3dyR2thcEk?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-06 12:17",
+          "source": "MarketsMojo",
+          "kind": "headline",
+          "title": "Broad-Based Technical Strength Lifts Kotak Mahindra Bank Ltd to 52-Week High of Rs 472.8",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNV3JneWtOWWc3dXJGbER2MmhobHZjdHRaNWJ5aEpVM1VHeXRUM0NwR05PMU85emFTanhZR005UkxOdnRIRnVZcE5Kcm1kMllEcG1QMFJnZFpwZmt6ZE0xakd1Vnk0RC05M0o0UTJhZFVOTDh3T0xjeHFRUDZRbUJBZ1gyTl9YWEFYeWZ5THFoVUpETlI1Zmh4REtfTlZRRWI5aXpEcFppLUN3cXlxSlFvZ3VsVQ?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
         {
           "time": "2026-11-05 22:13",
           "source": "The Economic Times",
@@ -811,71 +734,48 @@
           "important": false
         },
         {
-          "time": "2026-11-05 12:35",
-          "source": "NDTV Profit",
+          "time": "2026-11-05 12:46",
+          "source": "Upstox",
           "kind": "headline",
-          "title": "Diwali Stock Picks 2026: Titan, BSE Kotak Mahindra Bank Among Motilal Oswal's Top 10 Bets For Samvat 2083",
-          "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPSDZtX3lIaTVpdTVNa0JnREEzcHVmOWtDNERwdkZYemZqNk82WGZUM2lVTXZpLVZITWlnRVpzVGtEaWpBNmtyb3ZFWHBMTzJVMzZicExZb2N2Y0xLOTR2ZXdGd3hYUUUwbktPUjg4cjhCd1hGVFZGa1VTM09JT25pR1RxRUlSbm1uTEpLbF9LMjlkNUlHSlZ2cUtxM3hRSHppMFpzc3B5Mi1FRkZHU05FWm40SF9oaGZpZlBmZDM0ZDZIdXhCaUNKYmltMEtHa1B4bUZ4SjM2RG02bFVVQlJnUURLRlN4a2FMSXlHcVhLeGdZaG1yZ3V6WG1zVm9zTkZpQU5sUEY1a9IBjwJBVV95cUxPbDlwZnpkOVBaSWZyVERIcEpNMHhRTFk0cEg0UzZaV3JEcXNJUm5TUi1Ra3p5a2UtNFRKZTRZbWdzRUVKZnM3b0p2UU1Dem1pVzRLQzlQU0VPbl9tUlREZEtHb0hZUkxUaWcxRFdUVmR0WnJibEZjZGR1TGc0cnNobl9kaGdnclVhdTFNMFozSGFuNUMxaVpEQTROdGFIblUtOXRrYTNHeHE3cC1SVTBxNEYwVHdrdlJvemhlOURBaHZoQk5LUWl0dEd2LWNpcFJHZDhRVi1wSmxFamhMa0hGUGVobHNZMTZmNkp1Mlg0d0ZWRmcybEVWdGtnWU9XbXJZekFKM0NTbThPcmxWVU1R?oc=5",
-          "tags": [],
-          "tone": 0,
-          "important": false
-        },
-        {
-          "time": "2026-11-04 22:04",
-          "source": "Technology For You",
-          "kind": "headline",
-          "title": "CCI approves acquisition of certain business of Deutsche Bank Aktiengesellschaft by Kotak Mahindra Bank, and other related transactions",
-          "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPdDE0ZTZZUllOZjVnOGI1ZXBMXzJwdVlxRDBFMGpGVHJVSG5PNjliUDF2Y01KYmR6QjNjSVdmTWg3Ylo1aVpjS0padGtRbkdLZ1JVVDZrUnVUOEpiZVh2emZ3TUt2WnlPVFA4ei1jNjZLMG5sMnY2LXEyY0Q3RDVhLWpmVFQ5Z01wdnZvamhnR2ludXE1bkswR29ESUtiX0ZYdkVOdUk1NlhySHctVU9HS05LSlhXRmp2QW5KdlJZZ2p6WkwyNGNJVUVNcVV6WFM5bkNnYVZMbldoTjVrZHdhNDZJcG1yOFRNUTZWWVFzazNDSVlPU2lHTldSMFU?oc=5",
-          "tags": [
-            "deal",
-            "regulatory"
-          ],
-          "tone": 1,
-          "important": false
-        },
-        {
-          "time": "2026-11-04 17:47",
-          "source": "NSE filing",
-          "kind": "filing",
-          "title": "Copy of Newspaper Publication: Newspaper Clipping - Special Window for Transfer and Dematerialisation of Physical Securities of the Bank",
-          "link": "https://nsearchives.nseindia.com/corporate/KMBLOMKAR_04112026174707_Binder1.pdf",
+          "title": "LG Electronics, Lenskart, Kotak Mahindra Bank: 17 stocks that hit fresh all-time highs on November 5",
+          "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPVHpyOU9JRWhHcFBRaTFycmpMWHdWWXo1eWp0S3RWZUxuLXNoQ3ZWVDZDQWZqTEE2TnRab1ozODZrcFVZLURPbzFXVGtRd0lQOW5DYUY5cHRSaEdxSEVGYUV3VjFBaHJxUWJzSzY2ZmdWdTN6NkVrM1N4QTIxcHBzTklacW5yOFo0RE5tMUtoWHgtSUNfZWUtY1UzZFdoYXpfcDJ5NmRMRDk5THdMNDR5V3pIV0paanlBZWVCeWJXc0J0UkVmZS0yRlFNZXVJSUVCRkZRaFRFTlktQmN1QWJWamJuZHRjcVhtRjZ4VA?oc=5",
           "tags": [],
           "tone": 0,
           "important": false
         }
       ],
-      "news_count": 16
+      "news_count": 19
     },
     {
-      "symbol": "NAVINFLUOR",
-      "close": 8845.0,
-      "median_value_cr": 95.11946985,
-      "change_6m": 0.2510533241724826,
+      "symbol": "SHYAMMETL",
+      "close": 1300.6,
+      "median_value_cr": 46.66955932,
+      "change_6m": 0.4458536099038375,
       "patterns": [
         [
           "high52_breakout",
-          1
+          2
         ]
       ],
-      "composite_pct": 0.8574423480083857,
-      "composite_rank": 69,
+      "composite_pct": 0.8616352201257862,
+      "composite_rank": 67,
       "composite_of": 477,
-      "stop": 8269.1,
-      "shares": 0,
+      "stop": 1200.95,
+      "shares": 3,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 0.0,
+      "risk_to_stop_rs": 298.95,
       "why": [
-        "high52_breakout 1 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 69 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "high52_breakout 2 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 67 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "a stop is not guaranteed: gaps and circuit locks can skip it"
       ],
-      "name": "Navin Fluorine International Ltd.",
-      "industry": "Chemicals",
+      "name": "Shyam Metalics and Energy Ltd.",
+      "industry": "Capital Goods",
       "plain_why": [
-        "Closed at its highest price in a year yesterday.",
-        "Its price trend scores 69 out of 477 among the shares checked today (steady rise, calmer swings)."
+        "Closed at its highest price in a year 2 trading days ago.",
+        "Its price trend scores 67 out of 477 among the shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "pattern",
@@ -889,63 +789,156 @@
       },
       "events": [],
       "plain_risks": [
-        "One share costs Rs 8,845.00, more than the Rs 5,000 set aside per position: it needs a bigger budget slot.",
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2026-11-13",
-        "2026-12-07"
+        "2026-11-16",
+        "2026-12-08"
       ],
       "news": [
         {
-          "time": "2026-11-05 13:33",
-          "source": "scanx.trade",
+          "time": "2026-11-06 13:00",
+          "source": "InvestyWise",
           "kind": "headline",
-          "title": "NAVINFLUOR Share Price Today - Navin Fluorine International on NSE/BSE",
-          "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5KVkRzcU5uaGJqRnktQVNCenZKQ1NlZERDM2duMTh3ZVBRWGRheFQxdkdZdzJoZHozc2dpcFhmUUl3Mmg1M1IwY3diN3hNMjBnVTVyRG1VOVdzOEdlVzlaY2taamYyRnYtNTJoQQ?oc=5",
+          "title": "Shyam Metalics and Energy Limited’s credit rating reaffirmed as CRISIL AA+/Stable",
+          "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNeV82N1gzVmRLM3MxYnJJcjhDNFdyQ2F4N1RFQkFQNjV6aEM3bXVvczFZc1FaS1VabUR5ZXd6S3l3ZGtJTFAtcG1mRElvMTJKcFlrMFFEZG9NamFtNTJKWUJUcENnX2tqQmxzcmZVM3lxZVVOREN1Y29TanZrZ0NZUVVpZHJFYnNlOGhRd1lEaEJpZw?oc=5",
           "tags": [],
           "tone": 0,
           "important": false
         },
         {
-          "time": "2026-11-05 11:55",
+          "time": "2026-11-06 10:00",
+          "source": "scanx.trade",
+          "kind": "headline",
+          "title": "SHYAMMETL Share Price Today - Shyam Metalics & Energy on NSE/BSE",
+          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBwZHp3ZmpybzhBa0JYdFFFZTBad0NuOG9MZUtOOVkxUWRQR3VKMThPMmhsOHhwS0xHNms1NUpFNVo5YW5qWUtkbVlLcjhvRDM0ZktWdU5BdG5kTkNBaHlCdnhBcw?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-05 12:44",
           "source": "NSE filing",
           "kind": "filing",
-          "title": "Copy of Newspaper Publication: Disclosure under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations",
-          "link": "https://nsearchives.nseindia.com/corporate/NAVINFLUOR_05112026115449_Binder1signed.pdf",
+          "title": "General Updates: Shyam Metalics And Energy Limited has informed the Exchange about General Updates",
+          "link": "https://nsearchives.nseindia.com/corporate/SHYAMMETL_05112026124437_SMELIntimationofExercise05112026.pdf",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-05 12:44",
+          "source": "InvestyWise",
+          "kind": "headline",
+          "title": "Shyam Metalics and Energy approves employee stock option exercise",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQeU10bGlrRkg0UHpxMHRiVzkzOGtILUZ4bUdsRXdCZ2VtSUFSWVo5eERCc1dNRndxSXdLN2xnVWotVnFBc1pLRE96MkF3YzRFMklVY3hiTjdZc1pPMXhFbVZYRDljOURGN0p4dDdlM2htSzZMNXJ5Q0FsRzBnUURDcVNKTHN6WEJaZkhpVVp1Q2J1bUJQSG96eQ?oc=5",
+          "tags": [],
+          "tone": 1,
+          "important": false
+        }
+      ],
+      "news_count": 7
+    },
+    {
+      "symbol": "TVSMOTOR",
+      "close": 4491.7,
+      "median_value_cr": 305.70679277,
+      "change_6m": 0.21554990257631523,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.8448637316561844,
+      "composite_rank": 75,
+      "composite_of": 477,
+      "stop": 4248.45,
+      "shares": 1,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 243.25,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 75 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "TVS Motor Company Ltd.",
+      "industry": "Automobile and Auto Components",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 75 out of 477 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-16",
+        "2026-12-08"
+      ],
+      "news": [
+        {
+          "time": "2026-11-06 07:39",
+          "source": "ad-hoc-news.de",
+          "kind": "headline",
+          "title": "TVS Motor stock in focus after 52% Q2 profit rise",
+          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTzhZTU9pMXY4cW03ZmR3bXVQNHFfTm4wTkxfc3FQVVNXOWtVTlhueU5mcVRPRkJsYURjYVZWWXNHZ1B1NVFaeG1WbUlJWFFHdnZUcmFYX3JoenNWVUo1YzE3NzlhSlB5VC1qdWNhTEZ1WDFnNGE0TUxjZTFjNTZpV2NoMWIzMlQ0d2J5enJjbnBaVXdWVEtzTmJRWTlOVlh1UExINFMxZ0k0MkE?oc=5",
           "tags": [
-            "regulatory",
-            "IPO"
+            "results"
           ],
           "tone": 0,
           "important": false
         },
         {
-          "time": "2026-11-04 21:40",
-          "source": "HDFC Sky",
+          "time": "2026-11-06 07:30",
+          "source": "Trade Brains",
           "kind": "headline",
-          "title": "Navin Fluorine International Ltd. Change in Open Interest | Live Navin Fluorine International Ltd. OI Data & Trends",
-          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1lbklEczlUdFBjeGFyUHFncDY2dWZHMi1Lc1JoaFJZY3lqUGw0bXpmUkxVbmZyN1BZOE9IWTc1VVB2SGxEWUZaSWRkQ2h2eHJkdWJDaW9feG1uS3FpM3E5dE02dHhqUEFPXzluS05ZVFRKTTJtTjVXRA?oc=5",
+          "title": "TVS Motor, Adani Ports, and 3 Other Stocks Breaking Their All-Time Highs",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZW1ZTmZLcUpaZ244ZnZQOUh6bG5GQVlRWUpGbXRKc0w1ZmRSbk1Yajg1QVMzajh5X1N2cWFzNVhzeDc1bG9fUVhMMEMzYW5OQ2FXNWZURTFWX2JHR09CdWNMYzJIUEZncDlRVVpkME5PeHNBR2hRSEJxc0hpc01DZmVJVmExWGQ0TFRZdFhDRUprZkYxWUFhLWtPRjRSUXgxOU9zRHprMUJMQWtmbVZqclVfVFl2Rk8x?oc=5",
           "tags": [],
           "tone": 0,
           "important": false
         },
         {
-          "time": "2026-11-04 15:37",
-          "source": "NSE filing",
-          "kind": "filing",
-          "title": "Copy of Newspaper Publication: Newspaper advertisement regarding opening of the Special Window for transfer and dematerialisation (demat) of physical shares",
-          "link": "https://nsearchives.nseindia.com/corporate/NAVINFLUOR_04112026153739_Binder1signed.pdf",
+          "time": "2026-11-05 22:13",
+          "source": "The Economic Times",
+          "kind": "headline",
+          "title": "TVS Motor Company - Marico among 10 stocks hitting 52-week highs; rally up to 14% in a month",
+          "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNZ09kQ19aWnB5X1lYb004YkNTYVNxWW9COE5seXI4UHhtQ0xsd0tZaDVMSjNFVGM0ZXQ0S2VlVUZqanVodFQ4OVJkR2thNXBQVE5DeTZQbVpsa1FLU3NlSlk0NUtRX0gtanJXdFgzNEp5UF81N2stQnZITEMwNmpDUE1SSE5NcVRNM0RnMnYyVGFtSFdPMTNLNUtnbFAxcDVtY2NLZGMxWTBXaDFrTm9PMWNZcVVmZy04bTFRaDQ2X2t2dWhlMzZ0U25HdUU4Zi04X1BIUWloU1dnMG1KdkhQRFdlc3dLVkNtYXIzdXAyODlKUQ?oc=5",
           "tags": [],
+          "tone": 1,
+          "important": false
+        },
+        {
+          "time": "2026-11-05 15:34",
+          "source": "Multibagg AI",
+          "kind": "headline",
+          "title": "TVS Motor expects Q4 commodity costs to stabilise or ease",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPbEhOWjNZajFjUzJ6clNpb3JiZVI1aFBfYUx0YUp2NUUzMEdscWtNS3U3UlFLUGJTNFdyaklXM1hMUmdPaXN1bUIzWjdGb0ZJbnoyRzBpbVpuQUNKT3ZoR0JfYWxVLU1MYU9VWGFzOFFJalg4MVo3cjl2S3BOWGVqRHpkMnppLTNhZDd1TmFNbDNYdzhaODRHRTdORi1YbHR1eFRVaXgxRUJZdEgwZ3c?oc=5",
+          "tags": [
+            "results"
+          ],
           "tone": 0,
           "important": false
         }
       ],
-      "news_count": 5
+      "news_count": 15
     }
   ],
   "source": "NSE bhavcopy (end of day), rules from EXP-15/EXP-16",
-  "events_checked": "2026-11-06 02:41:49",
+  "events_checked": "2026-11-06 20:02:03",
   "events_error": null,
   "paper_only": "watch for at least 3 months before using money (HANDOFF 10.6)"
 }
