@@ -1,6 +1,16 @@
 # Latest status
 
-Updated 2026-11-06 15:50 IST by github-actions (close run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-11-06 16:30 IST by github-actions (premarket run). Measurements and rule checks under test, not tips; nothing here places an order.
+
+## Should I invest today? OK TO CONSIDER
+
+The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today. Results are due today for CCAVENUE, GLAND: those shares can jump or fall sharply. (checked 2026-11-06 16:30 IST)
+
+- This morning's headlines: 116 (20 good-sounding, 13 bad-sounding); themes: earnings 10, global_markets 6, rupee 4, fii_flows 3, rbi_rates 2.
+- Overnight: S&P 500 -4.4%, Nasdaq -5.5%, Nikkei 225 -6.0%, Hang Seng -1.3%, WTI crude +0.2%, USD/INR -0.6%.
+- News tested (EXP-19): no reliable link to the next day found (but bigger swings).
+
+Not advice: the trend rule is tested (EXP-11), the news part only as far as EXP-19 says.
 
 ## What the forecasts have learned
 
