@@ -12,6 +12,7 @@ it runs on GitHub's servers (.github/workflows/kronos.yml), not on the Mac. It s
 
 import argparse
 import json
+import os
 import sys
 import time
 
@@ -32,6 +33,10 @@ def main():
     ap.add_argument("--paths", type=int, default=20)
     ap.add_argument("--seed", type=int, default=20)
     ap.add_argument("--probe", type=int, default=0)
+    ap.add_argument("--only-run", default=None, help="keep only cases of this run time (e.g. 09:20)")
+    ap.add_argument("--full", action="store_true", help="also write every path's close at every step (live fan chart)")
+    ap.add_argument("--device", default="cpu", help="cpu or cuda")
+    ap.add_argument("--threads", type=int, default=0, help="torch threads (0 = all cores)")
     a = ap.parse_args()
     mini = a.model.endswith("Kronos-mini")
     a.tokenizer = a.tokenizer or ("NeoQuasar/Kronos-Tokenizer-2k" if mini else "NeoQuasar/Kronos-Tokenizer-base")
@@ -45,13 +50,17 @@ def main():
     from model import Kronos, KronosPredictor, KronosTokenizer
 
     torch.manual_seed(a.seed)
-    torch.set_num_threads(max(1, torch.get_num_threads()))
+    if a.device.startswith("cuda"):
+        torch.cuda.manual_seed_all(a.seed)
+    torch.set_num_threads(a.threads or max(1, os.cpu_count() or 1))
     tok = KronosTokenizer.from_pretrained(a.tokenizer)
     mdl = Kronos.from_pretrained(a.model)
-    pred = KronosPredictor(mdl, tok, device="cpu", max_context=a.max_context)
+    pred = KronosPredictor(mdl, tok, device=a.device, max_context=a.max_context)
 
     with open(a.cases, encoding="utf-8") as fh:
         cases = [json.loads(line) for line in fh if line.strip()]
+    if a.only_run:
+        cases = [c for c in cases if c["run"] == a.only_run]
     # one batch per (day, run): every case in it has the same context length and the same number of steps
     batches = {}
     for c in cases:
@@ -76,7 +85,13 @@ def main():
                                      sample_count=1, verbose=False)
             for j, c in enumerate(group):
                 ends = [round(float(res[j * a.paths + p]["close"].iloc[-1]), 4) for p in range(a.paths)]
-                out.write(json.dumps({"id": c["id"], "ends": ends}) + "\n")
+                row = {"id": c["id"], "ends": ends}
+                if a.full:
+                    row["paths"] = [[round(float(v), 4) for v in res[j * a.paths + p]["close"]]
+                                    for p in range(a.paths)]
+                    row["highs"] = [round(float(res[j * a.paths + p]["high"].max()), 4) for p in range(a.paths)]
+                    row["lows"] = [round(float(res[j * a.paths + p]["low"].min()), 4) for p in range(a.paths)]
+                out.write(json.dumps(row) + "\n")
             out.flush()
             took = time.time() - t0
             print("batch %d/%d %s %s: %d cases, %.0fs so far, about %.0f min for all %d batches" % (

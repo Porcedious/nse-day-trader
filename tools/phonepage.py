@@ -213,6 +213,19 @@ def days(learning):
             "</section>" % "".join(rows))
 
 
+def kronos_card(s):
+    """A short Kronos line with a link to its chart page (site/kronos.html, tools/kronospage.py)."""
+    if not s or not s.get("days"):
+        line = "Kronos (a pre-trained candlestick model) forecasts the same shares every market hour; graded after 15:20."
+    else:
+        k = (s.get("models") or {}).get("kronos") or {}
+        line = ("%d of 20 test days: Kronos score %s (coin 0.250, lower is better); %s of 15:15 prices inside its 90%% "
+                "range." % (s["days"], "%.3f" % k["brier"] if k.get("brier") is not None else "-",
+                            pct((s.get("inside_90") or {}).get("kronos"))))
+    return ("<section id='kronos'><h2>Kronos</h2><p class='small'>%s</p><p><a href='kronos.html'><b>Open the Kronos "
+            "charts →</b></a></p></section>" % e(line))
+
+
 def render(now=None):
     now = now or now_ist()
     nm = _load("cloud", "newsmood", "latest.json") or _load("data", "newsmood", "today.json")   # Mac preview
@@ -224,6 +237,7 @@ def render(now=None):
             doc = json.load(fh)
     body = "".join([invest(nm), holdings(_load("cloud", "hourly.json"), _load("cloud", "holdings.json")),
                     forecasts(doc, learning, _load("cloud", "events.json")),
+                    kronos_card(_load("forward-kronos", "learning.json")),
                     pick_list(_load("cloud", "under100", "today.json"), "Under ₹150", "under"),
                     pick_list(_load("cloud", "allprices", "today.json"), "All prices", "all"), days(learning),
                     week(learning)])
@@ -231,7 +245,7 @@ def render(now=None):
             "content='width=device-width, initial-scale=1'><meta name='robots' content='noindex, nofollow'>"
             "<title>NSE research</title><style>%s</style></head><body><header><b>NSE research</b> "
             "<span class='muted small'>%supdated %s IST%s</span><nav><a href='#today'>Today</a>"
-            "<a href='#holdings'>Holdings</a><a href='#forecasts'>Forecasts</a><a href='#under'>Under ₹150</a>"
+            "<a href='#holdings'>Holdings</a><a href='#forecasts'>Forecasts</a><a href='kronos.html'>Kronos</a><a href='#under'>Under ₹150</a>"
             "<a href='#all'>All prices</a><a href='#days'>Days</a><a href='#week'>Each day</a></nav></header><main>%s<p class='small muted'>"
             "Built from the cloud runs (GitHub). %s Nothing here places an order.</p></main></body></html>\n" % (
                 CSS, STAMP, now.strftime("%d %b %H:%M"), STAMP, body, e(DISCLAIMER)))

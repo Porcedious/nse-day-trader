@@ -14,6 +14,10 @@ on:
         description: "comma-separated: mini, small, base"
         required: false
         default: "mini,small,base"
+      only_run:
+        description: "blank = every case; 09:20 = the open run only (if a size is too slow for 6 hours)"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -59,7 +63,8 @@ jobs:
           mkdir -p "research/kronos/${{ matrix.model }}"
           python research/kronos/run_kronos.py --kronos "$RUNNER_TEMP/Kronos" --cases data/kronos/cases.jsonl \
             --model "NeoQuasar/Kronos-${{ matrix.model }}" \
-            --out "research/kronos/${{ matrix.model }}/preds.jsonl" --probe "${{ inputs.probe }}"
+            --out "research/kronos/${{ matrix.model }}/preds.jsonl" --probe "${{ inputs.probe }}" \
+            ${{ inputs.only_run && format('--only-run {0}', inputs.only_run) || '' }}
       - name: Grade and commit (full run only)
         if: inputs.probe == '0'
         run: |

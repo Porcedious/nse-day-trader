@@ -683,3 +683,43 @@ tools/patterns.py now uses the fair opens (ndt/history.py fair_opens); data/lab/
 - Decision: measurement only. If Kronos beats the coin here, it is proposed as a fourth model for a NEW forward
   test (EXP-20b, registered first, 20 new trading days, the same pass rule) and shown only with its record. If it
   does not, that is recorded and Kronos is not used. It never places, sizes or changes an order or a rule.
+
+
+## EXP-20 amendment: three Kronos sizes, and EXP-20b (live, in parallel)  [registered 2026-11-07 13:35 IST, before any Kronos result]
+- Why (Utkarsh, 2026-11-07: "best prediction model ... use all capability of kronos ... run it parallely using cron
+  jobs ... graph in frontend ... analyse the model prediction accuracy"): EXP-20 as registered tested only
+  Kronos-mini, chosen for CPU time. This amendment tests every open Kronos size and runs the chosen one live.
+  No Kronos forecast had been run when this was written (the only run so far is a timing probe, 1 batch per size,
+  which commits nothing).
+- EXP-20 past days, three sizes: NeoQuasar/Kronos-mini (4.1M, tokenizer 2k, context 2048), Kronos-small (24.7M) and
+  Kronos-base (102.3M), both with Kronos-Tokenizer-base and context 512, at the pinned Kronos commit, on the same
+  960 cases (the committed snapshot, sha256 f13dccb7), 20 paths, T 1.0, top_p 0.9, seed 20, the same grading
+  (tools/kronostest.py grade --out research/kronos/<size>). A size that cannot finish within GitHub's 6-hour job
+  limit runs the 09:20 cases only, and then all sizes are compared on the 09:20 cases. Results are reported for
+  every size, good or bad.
+- Which size goes live (decided now): the lowest Brier on the past days among the sizes whose one-hour live batch
+  (17 shares) takes at most 25 minutes on GitHub's runner (timing from the probe, not from results); a size within
+  0.002 of the best counts as tied and the smaller, faster one is taken. Paths for the live run: the most of 20, 30
+  or 50 that keeps the batch within 25 minutes (more paths only make the chances finer; the model is unchanged).
+- Change to the EXP-20 decision rule, by Utkarsh's request: the chosen size goes live as EXP-20b WHATEVER the
+  past-days verdict, as a measurement shown with its record, never as advice. If EXP-20 says "no edge", the page says
+  so beside the live record.
+- EXP-20b (forward test, frozen): from the first trading day after its settings are committed to
+  forward-kronos/settings.json, for 20 trading days. Same shares, run times (09:20 and each hour to 14:20), 15:15
+  target, "price now" rule and grading as EXP-18; 240 context bars. Code: tools/kronoslive.py (cases, seal, grade,
+  learn), research/kronos/run_kronos.py --full, research/kronos/modal_app.py (Modal's scheduler, in parallel with
+  GitHub's live.yml; it never touches forward/ or LEARNING.md). Sealed files forward-kronos/<date>/<HHMM>.json with sha256.
+- Scores: Brier against the coin and against EXP-18's history and same-morning models on the SAME rows (EXP-18's
+  forecast of the same share in the same hour); pass rule unchanged (t >= 2.0 over days and a gain in both halves);
+  share of 15:15 prices inside the 50% and 90% ranges (Kronos and EXP-18 on the same rows); calibration buckets;
+  by hour; the first-run Rs 5,000 paper buys where Kronos said >= 55% up. Also shown, not scored: the fan of paths
+  for the rest of the day and the likely day high/low.
+- Fine-tuning Kronos on NSE history is NOT part of this; it would be a new experiment (EXP-21) registered first, with
+  training data ending before its test days.
+- Display: site/kronos.html (tools/kronospage.py, inline SVG charts, no scripts) on the Cloudflare page, linked from
+  the home page. Nothing here places, sizes or changes an order or a rule.
+- Compute note (2026-11-07 14:20 IST, timing only, no result seen): GitHub's CPU runner needed more than 12 minutes
+  for ONE Kronos-mini batch (240 rows x 71 steps), so the timing probe was cancelled and every Kronos run moved to
+  Modal (T4 GPU, Utkarsh's account, $30 free credit a month, spend limit set by him). T4 timing per past-days batch
+  (240 rows): mini ~8-17 s, small ~37-77 s, base ~320 s for a 09:20 batch. Base is run as two jobs (09:20 cases and
+  12:20 cases) so each fits Modal's 6-hour limit; all 960 cases are still run for every size.
