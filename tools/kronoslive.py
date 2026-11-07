@@ -170,7 +170,8 @@ def view(case, row):
                        b[4]] for b in case["x"] if b[0][:10] == case["day"]]}
     if row.get("paths"):
         steps = len(row["paths"][0])
-        out["fan"] = {"times": [t[11:16] for t in case["y_times"]][:steps],
+        out["fan"] = {"times": [(datetime.datetime.fromisoformat(t) + datetime.timedelta(seconds=L.STEP_S)).strftime(
+                          "%H:%M") for t in case["y_times"]][:steps],
                       "q": [[_q([p[i] for p in row["paths"]], q) for i in range(steps)] for q in FAN_Q]}
     if row.get("highs"):
         out["day_high"] = [_q(row["highs"], 0.25), _q(row["highs"], 0.5), _q(row["highs"], 0.75)]
