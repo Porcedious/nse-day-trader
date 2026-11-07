@@ -1,6 +1,6 @@
 # EXP-20: Kronos (a pre-trained candlestick model) on past days, scored against the coin and the EXP-18 history model.
-# Run by hand only: Actions > kronos > Run workflow. Start with probe = 2 (times two batches, commits nothing), then
-# probe = 0 for the full run, which commits research/kronos/ (the paths, result.json and RESULT.md).
+# Run by hand only: Actions > kronos > Run workflow. Start with probe = 1 (times one batch per model, commits nothing),
+# then probe = 0 for the full run, which commits research/kronos/<model>/ (the paths, result.json and RESULT.md).
 # PyTorch and the Kronos code are installed here on GitHub's server only; the Mac toolkit stays standard-library.
 name: kronos
 on:
@@ -9,44 +9,64 @@ on:
       probe:
         description: "batches to time first (0 = the full run, which commits the result)"
         required: false
-        default: "2"
+        default: "1"
+      models:
+        description: "comma-separated: mini, small, base"
+        required: false
+        default: "mini,small,base"
 permissions:
   contents: write
 concurrency:
-  group: nse-kronos
+  group: nse-kronos-${{ inputs.models }}
   cancel-in-progress: false
 env:
   TZ: Asia/Kolkata
   PYTHONUNBUFFERED: "1"
   KRONOS_COMMIT: 67b630e67f6a18c9e9be918d9b4337c960db1e9a   # the same commit as tools/kronostest.py
 jobs:
-  run:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    outputs:
+      models: ${{ steps.m.outputs.models }}
+    steps:
+      - id: m
+        run: echo "models=$(echo '${{ inputs.models }}' | python3 -c 'import json,sys; print(json.dumps([m.strip() for m in sys.stdin.read().split(",") if m.strip()]))')" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ${{ fromJson(needs.plan.outputs.models) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: research/kronos/requirements.txt
       - name: Test cases from the committed bar snapshot (no answers in them)
         run: python3 tools/kronostest.py cases
       - name: Kronos code at the pinned commit, CPU PyTorch
         run: |
-          git clone https://github.com/shiyu-coder/Kronos.git "$RUNNER_TEMP/Kronos"
-          git -C "$RUNNER_TEMP/Kronos" checkout "$KRONOS_COMMIT"
-          pip install --index-url https://download.pytorch.org/whl/cpu torch
-          pip install numpy pandas einops huggingface_hub safetensors tqdm
+          git clone -q https://github.com/shiyu-coder/Kronos.git "$RUNNER_TEMP/Kronos"
+          git -C "$RUNNER_TEMP/Kronos" checkout -q "$KRONOS_COMMIT"
+          pip install -r research/kronos/requirements.txt
+          nproc; free -g
       - name: Kronos sample paths
         run: |
+          mkdir -p "research/kronos/${{ matrix.model }}"
           python research/kronos/run_kronos.py --kronos "$RUNNER_TEMP/Kronos" --cases data/kronos/cases.jsonl \
-            --out research/kronos/preds.jsonl --probe "${{ inputs.probe }}"
+            --model "NeoQuasar/Kronos-${{ matrix.model }}" \
+            --out "research/kronos/${{ matrix.model }}/preds.jsonl" --probe "${{ inputs.probe }}"
       - name: Grade and commit (full run only)
         if: inputs.probe == '0'
         run: |
-          python3 tools/kronostest.py grade --preds research/kronos/preds.jsonl
+          python3 tools/kronostest.py grade --preds "research/kronos/${{ matrix.model }}/preds.jsonl" \
+            --model "NeoQuasar/Kronos-${{ matrix.model }}" --out "research/kronos/${{ matrix.model }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research/kronos/preds.jsonl research/kronos/result.json research/kronos/RESULT.md
-          git commit -m "EXP-20 Kronos result (github-actions)"
-          git pull --rebase
-          git push
+          git add "research/kronos/${{ matrix.model }}"
+          git commit -m "EXP-20 Kronos-${{ matrix.model }} result (github-actions)"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 20 + 5)); done

@@ -16,18 +16,28 @@ import sys
 import time
 
 
+def torch_threads():
+    import torch
+    return torch.get_num_threads()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kronos", required=True, help="path to the Kronos checkout")
     ap.add_argument("--cases", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--model", default="NeoQuasar/Kronos-mini")
-    ap.add_argument("--tokenizer", default="NeoQuasar/Kronos-Tokenizer-2k")
-    ap.add_argument("--max-context", type=int, default=2048)
+    ap.add_argument("--tokenizer", default=None, help="default: the tokenizer published with --model")
+    ap.add_argument("--max-context", type=int, default=None, help="default: 2048 for mini, 512 for small/base")
     ap.add_argument("--paths", type=int, default=20)
     ap.add_argument("--seed", type=int, default=20)
     ap.add_argument("--probe", type=int, default=0)
     a = ap.parse_args()
+    mini = a.model.endswith("Kronos-mini")
+    a.tokenizer = a.tokenizer or ("NeoQuasar/Kronos-Tokenizer-2k" if mini else "NeoQuasar/Kronos-Tokenizer-base")
+    a.max_context = a.max_context or (2048 if mini else 512)
+    print("model %s, tokenizer %s, max context %d, %d paths, %d threads" % (
+        a.model, a.tokenizer, a.max_context, a.paths, torch_threads()), flush=True)
 
     sys.path.insert(0, a.kronos)
     import pandas as pd

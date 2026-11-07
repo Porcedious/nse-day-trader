@@ -276,7 +276,7 @@ def result_md(s, meta):
     return "\n".join(lines)
 
 
-def grade(preds_path, meta=None):
+def grade(preds_path, meta=None, out=OUT):
     snap = load_snapshot()
     cases, truth = build(snap)
     preds = load_preds(preds_path)
@@ -285,8 +285,9 @@ def grade(preds_path, meta=None):
     s = score(cases, truth, preds)
     meta = dict(meta or {}, fetched_ist=snap["fetched_ist"], sha256=snap["sha256"])
     s["meta"] = meta
-    write_json(RESULT, s)
-    with open(RESULT_MD, "w", encoding="utf-8") as fh:
+    os.makedirs(out, exist_ok=True)
+    write_json(os.path.join(out, "result.json"), s)
+    with open(os.path.join(out, "RESULT.md"), "w", encoding="utf-8") as fh:
         fh.write(result_md(s, meta))
     return s
 
@@ -297,6 +298,7 @@ def main():
     ap.add_argument("--preds", help="Kronos paths, one JSON line per case: {id, ends}")
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--paths", type=int, default=PATHS)
+    ap.add_argument("--out", default=OUT, help="folder for result.json and RESULT.md")
     a = ap.parse_args()
     try:
         if a.cmd == "snapshot":
@@ -309,7 +311,7 @@ def main():
         elif a.cmd == "grade":
             if not a.preds:
                 raise NDTError("grade needs --preds")
-            s = grade(a.preds, {"model": a.model, "paths": a.paths})
+            s = grade(a.preds, {"model": a.model, "paths": a.paths}, out=a.out)
             print("graded %d forecasts over %d days: kronos %s; history %s" % (
                 s["forecasts"], s["days"], s["verdict"]["kronos"], s["verdict"]["history"]))
         else:
