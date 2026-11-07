@@ -723,3 +723,18 @@ tools/patterns.py now uses the fair opens (ndt/history.py fair_opens); data/lab/
   Modal (T4 GPU, Utkarsh's account, $30 free credit a month, spend limit set by him). T4 timing per past-days batch
   (240 rows): mini ~8-17 s, small ~37-77 s, base ~320 s for a 09:20 batch. Base is run as two jobs (09:20 cases and
   12:20 cases) so each fits Modal's 6-hour limit; all 960 cases are still run for every size.
+
+## EXP-20 result, three sizes (run 2026-11-07 on Modal T4; code at registration 025d332; graded 17:55 IST)
+960 forecasts per size, 40 sessions 2026-09-04..2026-11-03, 12 shares, 09:20 and 12:20; 45.4% of 15:15 prices ended
+above. Coin 0.2500; EXP-18 history 0.2562 (t -1.12).
+| Size | Brier | t vs coin | Inside 50% / 90% | Paper buys where it said >= 55% up |
+|---|---|---|---|---|
+| Kronos-mini | 0.3034 | -5.51 | 30.8% / 60.1% | 43 of 147 made money, net Rs -2,625.65 |
+| Kronos-small | 0.3565 | -6.27 | 20.0% / 44.5% | 58 of 163, net Rs -1,770.09 |
+| Kronos-base | 0.3477 | -5.89 | 23.4% / 49.5% | 52 of 153, net Rs -2,047.62 |
+Verdict: every size is reliably WORSE than the coin; no direction skill (mini AUC 0.507, calls right 51.3%). The
+paths are off-centre, not just narrow: mini's 90% range is ~1.27% of the price wide (median actual move to 15:15
+0.44%), but its middle path leans down by about -0.14% on average against an actual average of -0.04%.
+By the registered rule Kronos-mini goes live (EXP-20b, forward-kronos/settings.json: 50 paths), shown with this
+record. Proposed next (not registered yet): EXP-21, fine-tune Kronos on NSE 5-minute history ending before its test
+days, and/or sample without top-p truncation, tested on new days against the coin.

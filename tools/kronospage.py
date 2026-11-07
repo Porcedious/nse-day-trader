@@ -354,8 +354,10 @@ def selection(research=RESEARCH):
     if not rows:
         return ""
     return ("<section id='selection'><h2>How the model was chosen (EXP-20, past days)</h2><p class='small muted'>Each "
-            "Kronos size forecast the same 40 past sessions it cannot have seen. Coin = 0.2500.</p><table><tr><th>Model"
-            "</th><th>Score</th><th>t vs coin</th><th>In 50% / 90%</th><th>History score</th></tr>%s</table></section>"
+            "Kronos size forecast the same 40 past sessions it cannot have seen. Coin = 0.2500 (lower is better). All three "
+            "sizes did worse than the coin and had no up/down skill; the best (lowest) one is the one forecasting live, "
+            "so its live record starts from a known weak base.</p><table><tr><th>Model"
+            "</th><th>Score</th><th>t vs coin</th><th>In 50%% / 90%%</th><th>History score</th></tr>%s</table></section>"
             % "".join(rows))
 
 
@@ -380,8 +382,8 @@ def render(now=None):
     s = _load(os.path.join(FK, "learning.json"))
     files = sorted(glob.glob(os.path.join(FK, "2*", "[0-9][0-9][0-9][0-9].json")))
     latest = _load(files[-1]) if files else None
-    body = "".join([headline(s, latest), score_chart(s), fans(latest), calibration_chart(s), ranges_chart(s),
-                    hours_chart(s), daily_table(s), history_days(), selection()])
+    body = "".join([headline(s, latest), selection() if not (s or {}).get("days") else "", score_chart(s), fans(latest), calibration_chart(s), ranges_chart(s),
+                    hours_chart(s), daily_table(s), history_days(), selection() if (s or {}).get("days") else ""])
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' "
             "content='width=device-width, initial-scale=1'><meta name='robots' content='noindex, nofollow'>"
             "<title>Kronos record</title><style>%s</style></head><body><header><b>Kronos</b> <span class='muted small'>"

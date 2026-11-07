@@ -1379,3 +1379,23 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
 - 2026-11-04 (market reason, Mac): EXP-18 day 8 of 20; Brier coin 0.2500 / same time of day 0.2642 / same kind of morning 0.2580 (8-day totals; today alone 0.2532 / 0.2545); inside the 90% range 81.2% (today 92.2%); open-run Under-list buys 4 of 5 made money after charges (net Rs 323.89); market: Sensex +384 to 77,301, Nifty +150 to 23,961, fifth day up, FMCG, realty and metal led, IT the only sector down (Business Standard, 4 Nov). NIFTYBEES at 12:20 and SUNPHARMA at 13:20 ended outside their 90% ranges.
 - 2026-11-05 (market reason, Mac): EXP-18 day 9 of 20; Brier coin 0.2500 / same time of day 0.2634 / same kind of morning 0.2580 (9-day totals; today alone 0.2571 / 0.2579); inside the 90% range 80.5% (today 74.5%); open-run Under-list buys 2 of 5 made money after charges (net -Rs 71.64); market: Sensex +2,009 to 79,310, Nifty +576 to 24,537, sixth day up, Brent below $95 on US-Iran hopes after Democrats won the US midterms, foreign investors buying (Financial Express, 5 Nov). SUNPHARMA, BANKBEES and ICICIBANK were among those that ended outside their 90% ranges.
 - 2026-11-06 (market reason, Mac): EXP-18 day 10 of 20; Brier coin 0.2500 / same time of day 0.2630 / same kind of morning 0.2571 (10-day totals; today alone 0.2594 / 0.2484); inside the 90% range 78.2% (today 57.8%); open-run Under-list buys 2 of 5 made money after charges (net Rs 61.47); market: Sensex +1,718 to 81,028, Nifty +494 to 25,030, seventh day up despite a global tech sell-off, banks and financials led, foreign institutional buying cited (ANI via The Tribune, 6 Nov). NIFTYBEES and BANKBEES at 11:20 and CCAVENUE at 14:20 ended outside their 90% ranges.
+- 2026-11-07 (Saturday, Mac + cloud session): KRONOS UPGRADE (Utkarsh: "best prediction model ... use all capability
+  of kronos ... run it parallely using cron jobs ... graph in frontend ... analyse the model prediction accuracy").
+  * Compute: GitHub's CPU runner needed > 12 min for ONE Kronos-mini batch, so all Kronos work moved to MODAL
+    (Utkarsh's account "porcedious", Starter plan, $30 free credit a month, card added, spend limit set by him).
+    Modal CLI lives in its own venv on the Mac: ~/.ndt-modal/bin/modal (Python 3.11; cbor2 pinned 5.9.0 because
+    the newer one needs Rust). Modal secret "ndt-github" = a WRITE deploy key for this repo only (GitHub deploy key
+    "nse-kronos (Modal, write)"); the private key exists only in Modal.
+  * research/kronos/modal_app.py: kronos_live / kronos_backtest (T4 GPU, Kronos at the pinned commit, weights baked
+    into the image), schedule forecast (Cron "20 9-14 * * 1-5" Asia/Kolkata) and close ("50 15 * * 1-5"), selftest
+    (clone + Yahoo + push dry run: OK from Modal), entrypoints probe / backtest / check.
+    Deploy: ~/.ndt-modal/bin/modal deploy research/kronos/modal_app.py
+  * tools/kronoslive.py (EXP-20b: cases, seal, grade, learn, show, setting), forward-kronos/ (sealed files,
+    grade.json, learning.json, settings.json = the FROZEN live model/paths), KRONOS.md (record).
+  * tools/kronospage.py -> site/kronos.html (inline SVG, no scripts): headline tiles, running score vs coin and the
+    EXP-18 models, latest fans (paths for the rest of the day), calibration, range coverage, by hour, day table,
+    past days' fans vs reality, the EXP-20 size table. phonepage.py links it (nav "Kronos" + a Kronos card).
+  * EXPERIMENTS.md: "EXP-20 amendment ... EXP-20b" registered (commit 025d332) before any Kronos result.
+  * .github/workflows/kronos.yml now takes models/only_run inputs (CPU; kept for reference, too slow to use).
+  * Cloudflare: ask Utkarsh to set Pages > Settings > Builds > Build watch paths: include site/* and functions/*,
+    so the hourly data commits do not use up the 500 free builds a month.
