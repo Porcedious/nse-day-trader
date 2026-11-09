@@ -1,0 +1,860 @@
+{
+  "as_of": "2026-11-09",
+  "cap": null,
+  "positions": 5,
+  "budget": 25000.0,
+  "per_position": 5000.0,
+  "universe": "the 500 most traded shares, any price from Rs 20",
+  "news_errors": [],
+  "funnel_size": 500,
+  "dropped_by_surveillance": [
+    "CUPID",
+    "ATHERENERG",
+    "WELCORP",
+    "MTARTECH",
+    "ACUTAAS",
+    "TFCILTD",
+    "SANSERA",
+    "PAISALO",
+    "SKYGOLD",
+    "SHILPAMED",
+    "AVALON",
+    "SHREEJISPG",
+    "RAYMOND",
+    "BLUESTONE",
+    "AGIIL",
+    "MANINDS",
+    "SHANTIGOLD",
+    "EBGNG",
+    "RUBICON",
+    "CYIENTDLM",
+    "SBCL",
+    "GCSL",
+    "SSWL",
+    "WHEELS"
+  ],
+  "kept_patterns": [
+    "high52_breakout"
+  ],
+  "picks": [
+    {
+      "symbol": "NYKAA",
+      "close": 359.7,
+      "median_value_cr": 160.184321685,
+      "change_6m": 0.3800115096873202,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.9831932773109243,
+      "composite_rank": 9,
+      "composite_of": 476,
+      "stop": 338.20000000000005,
+      "shares": 13,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 279.5,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 9 of 476 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "FSN E-Commerce Ventures Ltd.",
+      "industry": "Consumer Services",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 9 out of 476 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-17",
+        "2026-12-09"
+      ],
+      "news": [
+        {
+          "time": "2026-11-07 21:54",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "ESOP/ESOS/ESPS: FSN E Commerce Ventures Limited has informed the Exchange regarding Allotment of 661020 Equity Shares pursuant to the exercise of vested stock option by employees under the Employee Stock Option schemes o",
+          "link": "https://nsearchives.nseindia.com/corporate/NYKAA_07112026215438_NykaaIntimation.pdf",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-07 07:35",
+          "source": "Simply Wall St",
+          "kind": "headline",
+          "title": "Here's What Analysts Are Forecasting For FSN E-Commerce Ventures Limited (NSE:NYKAA) After Its Second-Quarter Results",
+          "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPWHhheGZwQUpvSUFudDBzTkZLMVlOaWJSZTc0Ui0ybkltTlNrQ091bEd2WDBYLVNKcVJsZE5zb2VlamVsRmlXOUpNeXVDU3pMWEg3Ty16b1Rtc00ydktDSkNpLW5qUmdmV0NqRWxaTkYzc0xoZmZVTDlzZXBwZElYcXVpWWNsUWhWZXBxbjN1N3Y3QnM5RlU2NlN6dDB6cEEwWXhhVm9XLVpWZXFwTGlsRHhrTFBlVWk0eGE5eW9aNG5zOFhPaGs2MUZwcmlucnhZYXBTOWRXMXFyUFFJS3NxdG9ld9IB4wFBVV95cUxPWHhheGZwQUpvSUFudDBzTkZLMVlOaWJSZTc0Ui0ybkltTlNrQ091bEd2WDBYLVNKcVJsZE5zb2VlamVsRmlXOUpNeXVDU3pMWEg3Ty16b1Rtc00ydktDSkNpLW5qUmdmV0NqRWxaTkYzc0xoZmZVTDlzZXBwZElYcXVpWWNsUWhWZXBxbjN1N3Y3QnM5RlU2NlN6dDB6cEEwWXhhVm9XLVpWZXFwTGlsRHhrTFBlVWk0eGE5eW9aNG5zOFhPaGs2MUZwcmlucnhZYXBTOWRXMXFyUFFJS3NxdG9ldw?oc=5",
+          "tags": [
+            "results"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-06 22:21",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "Analysts/Institutional Investor Meet/Con. Call Updates: FSN E Commerce Ventures Limited has informed the Exchange about Transcript",
+          "link": "https://nsearchives.nseindia.com/corporate/NYKAA_06112026222127_TranscriptQ2FY27.pdf",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-06 22:21",
+          "source": "Kalkine India",
+          "kind": "headline",
+          "title": "Nykaa (NSE:NYKAA) Q2 FY27 Earnings Call Key Highlights",
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPNGhadXBwNHVVbUJXUDAzbDlaLU9MOFY3TnZNVVk2X2d5czZ2eXh4WFRzeWdpeXVtSWItb21fNGkzLTNFa05RMnlOOU5oaEQ0YmFNZGFnQWhHYXg2OWRzNHM0QkwwOHM0SGVNa1NjUkhyWldNbmRwMjc0cHZ1aHhVTmhrcmV2T2RRVk1mSmxHS1Z3Wk5URFczWEIweE15RnpXTjU1QXNwMTExaUtubXRtQnR0RWYxbG5ia0E?oc=5",
+          "tags": [
+            "results"
+          ],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 5
+    },
+    {
+      "symbol": "SBC",
+      "close": 68.73,
+      "median_value_cr": 46.43415007,
+      "change_6m": 0.9858422421265531,
+      "patterns": [
+        [
+          "high52_breakout",
+          2
+        ]
+      ],
+      "composite_pct": 0.9747899159663865,
+      "composite_rank": 13,
+      "composite_of": 476,
+      "stop": 64.5,
+      "shares": 72,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 304.56,
+      "why": [
+        "high52_breakout 2 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 13 of 476 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "up 99% in 6 months: late-stage runs reverse hard",
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "SBC Exports Limited",
+      "industry": null,
+      "plain_why": [
+        "Closed at its highest price in a year 2 trading days ago.",
+        "Its price trend scores 13 out of 476 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "Already up 99% in 6 months: shares that ran this far often fall back hard.",
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-17",
+        "2026-12-09"
+      ],
+      "news": [],
+      "news_count": 0
+    },
+    {
+      "symbol": "AUROPHARMA",
+      "close": 1855.3,
+      "median_value_cr": 147.70638893,
+      "change_6m": 0.2466738341620749,
+      "patterns": [
+        [
+          "high52_breakout",
+          3
+        ]
+      ],
+      "composite_pct": 0.9663865546218487,
+      "composite_rank": 17,
+      "composite_of": 476,
+      "stop": 1765.3500000000001,
+      "shares": 2,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 179.9,
+      "why": [
+        "high52_breakout 3 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 17 of 476 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Aurobindo Pharma Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year 3 trading days ago.",
+        "Its price trend scores 17 out of 476 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-17",
+        "2026-12-09"
+      ],
+      "news": [
+        {
+          "time": "2026-11-09 17:52",
+          "source": "The Economic Times",
+          "kind": "headline",
+          "title": "Aurobindo Pharma - Uno Minda among 7 stocks hitting 52-week highs; rally up to 26% in a month",
+          "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOSVJRenk4SWsxajNKRzJXZ0JVWjZ5bnJuUTV6MEItQjJGcl9WTTM2MVR2RmFWdFhPM3JFQ1p1NGZWdVRoZ3hCY3F6YmdsSlY1Rm5yeVdjNndFckk3NHdudDhPX1NfZFNNV0NRc2UyNmlCMDRGM3g1UUZZbkRLZW1fWWZ1cVppQjNPRHVZTFZqeGtCRDgtVnNOVEcxSjNkWkJUeVdkNzB0S2ZtcFcwd0JIaXEySEZ1N2dtUHBsQmhYMkZsRGRzLVFWbEkxM1VOci1BTmJHYTdjN0djMTBYZXdhSDVMX1hEZlptdVBjdlA1bTVJdXM?oc=5",
+          "tags": [],
+          "tone": 1,
+          "important": false
+        },
+        {
+          "time": "2026-11-09 15:40",
+          "source": "TipRanks",
+          "kind": "headline",
+          "title": "Aurobindo Pharma to Participate in JM Financial Investor Conference",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQdmlEdEthVVE5b3JzUlpCazlrU1hTRzg5TFpobnBESlN5YTFMcW9tVWU1bFhZZEZTU2ZHRlltb0FUZldrdGFYM3Y2QmZ3TXpvT0RCNnNkcjNRaEMyb0FmamhPMFhqU2RkS0wxakNXbVZYeWc5RlU2MTFjbjcteEtmV3llRThRWFBFLXlBSzlVWVY0RzJsM0xfc093UWhXU0R5aHJmRmhNbFY2WjZNU01Zb0xaWmI2NUhTUDhn?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-09 15:05",
+          "source": "scanx.trade",
+          "kind": "headline",
+          "title": "Aurobindo Pharma to host investor meet on November 16, 2026",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPNDRZS2hHbW1BcnFJTWN5Q2V5bS1IZnpaRXJrUVVlQURLUXVWeDQtX3Rmc3MxZ1pCNXE4MHJlMTdjTkdTQXZaWHdaMWxScEQ1clpPWmdwUVpjMkswdWxQNjhMODZMYlJDdExRN1ZQeFJQMTVvSGtPeUZzcFJSNkFMb1hjb2doX0JXTGxMWEE3M0s3ZzctWGV4NHpCeFZ6aW5YT1Q2eHpLQkxybHlWTlE?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-09 14:48",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "Analysts/Institutional Investor Meet/Con. Call Updates: Aurobindo Pharma Limited has informed the Exchange about Schedule of meet",
+          "link": "https://nsearchives.nseindia.com/corporate/AUROPHARMA_09112026144815_LtrToSEsInvestorMeetAvendus17112026JMfin09112026.pdf",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 11
+    },
+    {
+      "symbol": "LALPATHLAB",
+      "close": 2016.5,
+      "median_value_cr": 43.95876689,
+      "change_6m": 0.27709761656080945,
+      "patterns": [
+        [
+          "high52_breakout",
+          4
+        ]
+      ],
+      "composite_pct": 0.9642857142857143,
+      "composite_rank": 18,
+      "composite_of": 476,
+      "stop": 1876.0,
+      "shares": 2,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 281.0,
+      "why": [
+        "high52_breakout 4 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 18 of 476 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Dr. Lal Path Labs Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year 4 trading days ago.",
+        "Its price trend scores 18 out of 476 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-17",
+        "2026-12-09"
+      ],
+      "news": [],
+      "news_count": 0
+    },
+    {
+      "symbol": "GLAND",
+      "close": 3302.4,
+      "median_value_cr": 117.87019437000001,
+      "change_6m": 0.7773351816238045,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.9621848739495799,
+      "composite_rank": 19,
+      "composite_of": 476,
+      "stop": 3087.15,
+      "shares": 1,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 215.25,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 19 of 476 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Gland Pharma Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 19 out of 476 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-17",
+        "2026-12-09"
+      ],
+      "news": [
+        {
+          "time": "2026-11-09 18:19",
+          "source": "Moneycontrol.com",
+          "kind": "headline",
+          "title": "Gland Pharma shares rally 8% to hit 4-year-high post strong Q2; what brokerages say, check target prices",
+          "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPNFBLby1hQmNtYlhYN0RncEp3bFVCa203NGZkRDdZTXJiZVhESnpBLUN4X0JpY21qNjVUaWZzZlM5Sk1PVlRDcU00d2ZVVk5iX1hUaGl3bE1vYzluM1ZiZGlKUjJaTWtSZVpzVlRtY0R5Zkw0YnFYbklZNEswVG5LYWY1QU9wWDNxSW5uajBnMXRwdVRuTU5FT1dobHF1cFpPRXZrSFk1dDlOTXBBUGtFTmo2ZU9pNFRLNndPWE1KM0x4S1doQVlPX3F5U1BQRThwVGN0aF9xMmtIWHphZDcyQmdBajRJY2pEVFJHVFpJdWtsdFQ0NzBYWmtB0gH_AUFVX3lxTE11OW5yckNLX2RFYTdPOF9pY1Nmek9UT0poQk9sSHVZWkdtdnpCN2MyeTlfV1gxdy12LV9yX0t6NzdUbmFNNUF6NjlGS3NQTXJPSVpBbHluWXlCU2JtNUtwOE1pRkFIbTJDSDVGdXEyU3ZjTHNpR2lRanRaaFlVa2cxVl80SjdjXzBZSkk1cTU0N1B4WWtvQ2VlNzN0V0xuQUZTTnhaaEVyWWRFWklqakNmOFFEQllDOFpKbjcyR0xSeHBzY0dpRmUtMGlhcFc3NHpqMjNTOVYwTFo5a3luc3dTSTU2RXJXSkhhN1Ewa2ItTzU2RE5OTUd6dGhDb1hUVQ?oc=5",
+          "tags": [
+            "results",
+            "analyst"
+          ],
+          "tone": 1,
+          "important": false
+        },
+        {
+          "time": "2026-11-09 13:56",
+          "source": "Upstox",
+          "kind": "headline",
+          "title": "NIFTY Pharma rallies nearly 3% to hit fresh new peak; Divi’s Labs, Gland Pharma lead gains after Q2 results",
+          "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPWHhteDh3YnJ0amFWMkpBSWhEU0dsY2FsYjFRNXc1dGhzall5ME9IRmV4Zm85QVY0QXpUVVBrOW42Ym03SWlVZkJDcThzMDB2anRzUDFsdEFDTE8ycG9LY19aUWVLQ3hMS0xVUXF0NjR6Sl9LaC11MzNJOHhCM1pVZEhhZUZ3ekJ4LU9XSGNSV1J1Mm0xekxyd1pnR2ZxdUV2UmQ1S2xDbkdKbzh3R0RyRDZ4cUh5QzF5MmN1YzRuWGRBM2kyWGtyb1QyWVR5RVVSbHVicG9OMWpVMmc0QlNyMXNqZ1JFb3BXWFA1TGlJUE9lZTNkN0E?oc=5",
+          "tags": [
+            "results",
+            "macro"
+          ],
+          "tone": 2,
+          "important": false
+        },
+        {
+          "time": "2026-11-09 13:34",
+          "source": "TradingView",
+          "kind": "headline",
+          "title": "Gland Pharma shares hit 52-week high; jump 7% despite market sell-off | Will rally continue after 93% YTD rise?",
+          "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQcFh4NWRuSnhRUGQyTDZ5b2FPS0VpX1U5bzJyY0VIZUFfMTRfQ05iU2tLel83ZnlXSHdZSS1EY2FSTWxMMWl5M2p4VXpTbXI0OElhOWNyWmttc054d0lOVjJqblo4ZnJIdjl2OUhhSVpaUjVUX0ZBS1hpc0VzNUxFSW92MGdDY0pxdjJZdlJHQ29LYlpuTjhiT0FoTjFjbjBtYlhWRnZxQUJ5alVDeTJWWUUzMFZ4V3Y3T0NSN2Z3UTJpdE5aUDR5OUNOVDZ0VmpwVFpUd3pIdXRlaEUyamlFTUYycGRKX0xNYW9FeWMzYm5iTTdR?oc=5",
+          "tags": [],
+          "tone": 2,
+          "important": false
+        },
+        {
+          "time": "2026-11-09 12:57",
+          "source": "LinkedIn",
+          "kind": "headline",
+          "title": "Gland Pharma shares jump 7% to 52-week high; Nomura sees re-rating but Citi says 'sell' - CNBC TV18",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSXlNQjlnXzRFXzkyMHF6eFl0WXY0X25VaGFMWk5ZVkNNTm5BbGxJbGQ4T3NSdGhOX09SSzlDdTNmSHI0Qi1mY3ZSTXNGNFhMNmJLUXVoZ1ozR0xtUjdXcjZWRFF4OGNmaUpPOXhvbXlNOXZaaGpQQlNqWGM3all4dnV2anZkZ3dLUWVOaFRfOTM0UmllVnNjMWxvOV8tRFBPeWtiZnE0Q2lLQ0lJMFBxNEZEal9lQ29f?oc=5",
+          "tags": [],
+          "tone": 1,
+          "important": false
+        }
+      ],
+      "news_count": 25
+    },
+    {
+      "symbol": "ANTHEM",
+      "close": 958.15,
+      "median_value_cr": 39.219215535000004,
+      "change_6m": 0.2022377945861289,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.9411764705882353,
+      "composite_rank": 29,
+      "composite_of": 476,
+      "stop": 902.5500000000001,
+      "shares": 5,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 278.0,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 29 of 476 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Anthem Biosciences Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 29 out of 476 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-17",
+        "2026-12-09"
+      ],
+      "news": [
+        {
+          "time": "2026-11-08 14:51",
+          "source": "scanx.trade",
+          "kind": "headline",
+          "title": "Anthem Biosciences Q2FY27 results: Profit up 21.9%; Unit 4 capex intact",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOeGtOeEpmR18yWGRJY3BoZGdIc0l6d2Y2WEZ5QWJNZWlvWGdBZENTV21POTZZU1ZmLXBWZXNfdVdtbjFyLWQtcElxOXNsUXpFWEtaQjNUTzlseFVVbkR0dDAtNU1BckxvTVR5dVN1UzdPV1FsamhRZzJJOWZSRWh2N1BWOUh1ZHlBYXdrX1M3Y0J3Q1hqVnI3VkhRb1h3WlBkaDg4cmxnS2U1MTNMSlg3cjR2NVk2eGdjWWdhVDJySQ?oc=5",
+          "tags": [
+            "results"
+          ],
+          "tone": 1,
+          "important": false
+        }
+      ],
+      "news_count": 1
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "close": 479.5,
+      "median_value_cr": 585.7264796449999,
+      "change_6m": 0.2774676118222148,
+      "patterns": [
+        [
+          "high52_breakout",
+          3
+        ]
+      ],
+      "composite_pct": 0.9222689075630253,
+      "composite_rank": 38,
+      "composite_of": 476,
+      "stop": 459.20000000000005,
+      "shares": 10,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 203.0,
+      "why": [
+        "high52_breakout 3 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 38 of 476 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Kotak Mahindra Bank Ltd.",
+      "industry": "Financial Services",
+      "plain_why": [
+        "Closed at its highest price in a year 3 trading days ago.",
+        "Its price trend scores 38 out of 476 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-17",
+        "2026-12-09"
+      ],
+      "news": [
+        {
+          "time": "2026-11-09 17:52",
+          "source": "The Economic Times",
+          "kind": "headline",
+          "title": "Kotak Mahindra Bank - Uno Minda among 7 stocks hitting 52-week highs; rally up to 26% in a month",
+          "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPYmdKdmh1NExnS1JGejZpQy1GU3RFS00tdnFSQjNqNWZpQUNXUUttMkZqWktJRC1td3A2STJnNDlZTElWV2JRNkxOREkxT3QtOWJXQk90RHowak5QdlhMYXE3eG0yaV9HVWk2UEhQSTdIUjRhMzRGNFpXZ0J3eXVhSUVnelJrdmplT21XRkZKaWhXdTFpVGVqM1k3cWdoRFhic1JlSEJ0ZEJhQ015N1NScUtsVlFkdjFPNVI5MDVMN3I1R0FJRG4xakdzN2FrNWliOEdnSHhPS3Q0OEFmYlV6NjhrNVF0bWJOZnJKeldlMjBqNWtQRGx3?oc=5",
+          "tags": [],
+          "tone": 1,
+          "important": false
+        },
+        {
+          "time": "2026-11-09 13:20",
+          "source": "Free Press Journal",
+          "kind": "headline",
+          "title": "Kotak Mahindra Bank Brings Richa Dholi On Board To Lead Credit Card Marketing, Former Qure.ai Global Marketing Director Begins A New Chapter In Banking",
+          "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxPVjBKNWhvYXBlbFRFUXI5RGZJaVh1c1NyVVlsN3YxUnd4WG8wWnBpN2p4SzM4RkpOX3lKR1NLUUZnVDN2OFBLNGc1QmFhOW9yOFZObDhYR2d2VmU3dl9hOHdBRXloUUxTclBJaTNfVFJXU0tudTUwRjdaX09Rb09iLXl2aC0yLXNrZ29HWXY5V21DUzh6bEFSRUEwTE9RRzB6UWVpRHBkYXBLZFR0cWFsNnF3aXVlQktSNVRaQmVGOUlJWlFaaE54dmZZeWxxN1R2eUdkQnpvS1ROcm4zUzdnN29LM1hUYUJEXzl4d2hJMjMzdlpQbFc1SldOeEhLZlUtWFFodTdpdW9iZU1aVS1TMFptMDNWNmVscnc?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-09 08:09",
+          "source": "Exchange4Media",
+          "kind": "headline",
+          "title": "Richa Dholi joins Kotak Mahindra Bank as Head of Marketing, Credit Cards",
+          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOYmVtZ0pUcGJSaFBHelVaX3ZjVmZaYm9Db3pyb1Q5VWJCTC1tR1VRYURTRTlWNGNqaFlka2ZNekpFZWZkbm44YVlBdENDWE03T1M3MkZ6YmR3MVRPUC1yV3ZFeHIyTHJuT1VDVzlYanIyZ3ZhTFEwTmk5aWVDSTdvU1VSUy1HUmxHWE5kMVpjYnVIUDNjSHJFV1F4ZTkwYmRBbDBSMGhiby14MW90bmgwTnRKeXBBNER2MVlRajRBRGltUWdoN0NkRTNxejRGV0hv?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-06 20:55",
+          "source": "The Economic Times",
+          "kind": "headline",
+          "title": "Kotak Mahindra Bank - Largecap dhamaka! 6 bluechip stocks with upside of up to 48% to buy this Diwali",
+          "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxPLUpRakRIMGxrTTlWOWtjLWd6WW9DbXE1Q3BseUhNbzVldHBvUF9lS0ZSRnhETlVfb0ZLenpPMk9qbndmcl9fWWpfU3NzRDEzVHhJclY4TzN0b2J4cXZiNjZ3ZzN3SkJWVUdWVUNUck9ZWWRIb1ZhMTBDSWxiVWU4MjN2dDdZd0ZwNEhjZHZzU25RWmlkQm5zLW5udXJ6SzExSTdoeWlBRU9RcEtpV2czU1hMVWFibkV6OFF3MWVqbnU5LWtIeTRDaTlGdm9WclJCejB5XzVJcXJGM3dyYlhpWEpTV1pNZFZORF9aTGtrSlFGOVNBUlRPRTVyMURuUQ?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 4
+    },
+    {
+      "symbol": "LGEINDIA",
+      "close": 1793.8,
+      "median_value_cr": 66.10842837999999,
+      "change_6m": 0.19962549321206446,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.907563025210084,
+      "composite_rank": 45,
+      "composite_of": 476,
+      "stop": 1697.75,
+      "shares": 2,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 192.1,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 45 of 476 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "LG Electronics India Ltd.",
+      "industry": "Consumer Durables",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 45 out of 476 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-17",
+        "2026-12-09"
+      ],
+      "news": [
+        {
+          "time": "2026-11-09 08:26",
+          "source": "ET Now",
+          "kind": "headline",
+          "title": "Stocks to BUY, SELL or HOLD Today, November 9: Tata Steel, LG Electronics, ONGC, Voltas, Bharti Airtel and others",
+          "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNbGE1anlXSXZMVExPV09CMThtUTFyeDdoOUIweU1pT2tCVEFDN2lHUy02RlZRaVcyX2Y1VFBDWGx6TmxGS250U3ZWRVFqd2RZN1VCd250WUkyNzY2cnhSQnpyb2F3ZjFLVU9VanNmNjZOekZnZ1JSSl9ycDltaFA3VEtQZlF0eVBKNWV3SDZsc1c1ZjVLMFZqVG51MnRodm9Bam1HT0dJeDJma1Z3UXhEUFBYWEh0eFpDR2JLQ1A1OE5oeDVxVTQ3QlhXQThsS1d2UmU2b2lXc1RBZzJMc3lfNHFmdkJNU1M3NVpqX2FwWdIB9AFBVV95cUxNYWU1dmlyUUszM0JqMnpiSjZYNU1jcDBIU1g2TG8tdFNMdjROdTBUVnFZNG5mZERVdWFaNWR6ZDlESVNKb2RKTEFSSDBtOFZTUlpzR19rQmNiR0I2OEJfbzNpaTBWdzRRbFlYRWxPN25HNHVnejgzRi05QW9rbXI0Nm1WbE9xYW02RG9KbGNsSjlUWWtQTFRpTmpmVnhqMkhNYzBFNEp2UzhGN3R4Ym80MHVIQkZYYTRpZ1dmWFc0SlFISi1zTkFqU0Y5VG5GZjhTb1VJS2duMFFKUHQtaHhvNlBZZjNucjUyS1ZZWGtjTUJmNWhD?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-09 06:30",
+          "source": "Yahoo Finance",
+          "kind": "headline",
+          "title": "LG ELECTRONICS EARNS FIRST ASIL D PRODUCT CERTIFICATION FOR AUTOMOTIVE CENTRAL GATEWAY SYSTEM",
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObVE3QzFfZzRReEhQZTVfMkkxM2N6Sl8xYUw2LS0tclNORWlPaE5CQU9xRGk0RnVyVjAxUFlqWkFjV2E0eDQ4eDVzSGRIMGpwZThBVzgzS3NSbnEzWExFWDBXSjdFdEhxWmU2VGRCb3NHUkl1LWJhWC13b3FneWR6VkVRdUZpY1BKaXFDZUppNFhXQlV0TG5n?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-09 05:48",
+          "source": "Simply Wall St",
+          "kind": "headline",
+          "title": "LG Electronics India Limited (NSE:LGEINDIA) Just Released Its Interim Results And Analysts Are Updating Their Estimates",
+          "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNNjM4NUVzTVJoY1N6dlI5ZkkyYkdBcHR6VzB5MmZuZWVsZzN0cTl2ZjhjUzE2VVFlUUEzOFVkVThaOFo3LU5HbjdtNXlxMGp1QWF0NkpyTEpSaUhJNW5wM1FLalE4SG5ybHhmQ1ktZTc1Q01VMGd1UHhfRkllUWgtYWNNd2U3NnpSREtZY1BGWW52N0tNZEFDZG85b1VVRE5tOFhacEhmcUZ4b3NiU01keFRFdHdFMkl6N3VHS0xkR3FHSkp3ZWRPQ05takFJd0pVUllrMU9feGtEUWRWbndKdFhHVWVXYXk5MEhRcdIB8gFBVV95cUxOUDlmZ2ZoUWJ6RFVTMHl3S0pnLTFkWFJOdF9vZ0RBdHZSUlQ1VVRETXJUY0pWeWIzZi1ZZTBVMG9iSG4tTDFaUV9jeFBrc09ONXQ0ZkhOMUZrODZTU1huVUZYc3dONGN5X2NNeTc0elNZWkM3Q3c0UF9kOF9DSGQtMmVDR1ZyVlVaV2JXcDBKazloUTA1TlZ6MXVGZnhtcXpBclM3NnExMGVqOFU0WkEzeEJhWThRVDZwcUphTnlOWXVEVlYwY0UwQVZrbXpReGZpbzdEb2h3ZFZ6b01SblBaT3k5Slkwa1pvaHVRdzJHS1ZBdw?oc=5",
+          "tags": [
+            "results"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-08 19:58",
+          "source": "Simply Wall St",
+          "kind": "headline",
+          "title": "LG Electronics Climbed While Profit Fell",
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxONTVFdXhLQ1FoY2NYYlhrX2I2MGstdDNmd3hKdmtUT2lyMGJjMjRWcGJGaXpfRzVZb2dsemdrUHNZMExha0s4dUZickdBUGlLLURVdEltYURDLWVyZ1NMNXBGaml0b3l1cmxNUXBIaG1nMUtoUVRLZTRWWXhYTk90WlJFeVo3a3F0NVRhV1ZOa2JodXJzZHpKZGpyY2I5NEN3T3JkazBRTkNtTU5vRWs3dy1Gb29abHRsV29fcXE0Q09zOUdqYmY1UlZn0gHPAUFVX3lxTFB5NVM1cFo4cDVoV2d5aFJBSjc3UmFGM21ZRnZOVFh6dGpsbkFfSGxpeWktVmd1dUVXWHh6bVQ1c3k4TUhnbVBhc1RITVFOSnBPTFg0eGxldEhQbmFveVk3cWdqZnV1T3hVQ3RBa0dBOFRKNFNhLWFjVzRmMlJXaC1aZnI2Y1ZRVXFIRHM0Tm52QVl4MXFQMFpjeVNOa0twdk8waFVsZkJGZjZKdWdXNmZjYTFpb1d0SnRPWWtsVE9ic3ViQU9TUU1BcUVadXlpVQ?oc=5",
+          "tags": [
+            "results"
+          ],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 16
+    },
+    {
+      "symbol": "NAZARA",
+      "close": 407.9,
+      "median_value_cr": 55.586983835000005,
+      "change_6m": 0.550361079437476,
+      "patterns": [
+        [
+          "high52_breakout",
+          4
+        ]
+      ],
+      "composite_pct": 0.8634453781512605,
+      "composite_rank": 66,
+      "composite_of": 476,
+      "stop": 379.5,
+      "shares": 12,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 340.8,
+      "why": [
+        "high52_breakout 4 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 66 of 476 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Nazara Technologies Ltd.",
+      "industry": "Media Entertainment & Publication",
+      "plain_why": [
+        "Closed at its highest price in a year 4 trading days ago.",
+        "Its price trend scores 66 out of 476 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-17",
+        "2026-12-09"
+      ],
+      "news": [
+        {
+          "time": "2026-11-08 12:00",
+          "source": "scanx.trade",
+          "kind": "headline",
+          "title": "Nazara Technologies shareholders approve board appointments and re-designation",
+          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPMHA3TjNta2JKakNTU0ZMR2E1LWlfQ3BPRmN6eXU4YXdaU212NzR6dlJnbEJscGtmd2ROMVRCeEhyTTBnYk8xTW4xTHpXSUw2cldsQjdRSHZ2bTk1LWNNdGsxUlp0bDNUU21jelBySnNjUXJheDdQQnY3WmFSaXZpbWJQbFBqUldLQW81M2RsZVlEY3FHU3lCWXZ6amhLU0JGUG1lZVBqdC01TFlLSTVUdmlkSVNBOVBIVjYtVnFFUk9pMnNMNXktdW9FY19OdkU4?oc=5",
+          "tags": [
+            "people"
+          ],
+          "tone": 1,
+          "important": false
+        },
+        {
+          "time": "2026-11-07 06:06",
+          "source": "scanx.trade",
+          "kind": "headline",
+          "title": "NCLT allows Nazara Technologies to withdraw Paper Boat Apps merger scheme",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTHZXWTYzbFh6SDhUTjRPZERGRUZNTUlEYVlXd1lyV21nNnlMVENMaUk2dlNUNnc1MEVnTEpST3lFYlpXV0FPaVlDZUZleDh6cmZqTUJoT0E2RVNtV243eXY3NTdSSkp6MkNLSUd0MFpvcWdLdTNELXI2QUR4ekRza0NwcEF6bzJVYWowOS1hZV9RU0hBZ1NBdUhkTVhLYm9rdllRVEoxR09wV0sxaElPMHcyalh6X25oSXMtbg?oc=5",
+          "tags": [
+            "deal",
+            "regulatory"
+          ],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 2
+    },
+    {
+      "symbol": "LAURUSLABS",
+      "close": 2454.0,
+      "median_value_cr": 295.66826648,
+      "change_6m": 0.9361565314482119,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.8571428571428572,
+      "composite_rank": 69,
+      "composite_of": 476,
+      "stop": 2301.55,
+      "shares": 2,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 304.9,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 69 of 476 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "up 94% in 6 months: late-stage runs reverse hard",
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Laurus Labs Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 69 out of 476 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "Already up 94% in 6 months: shares that ran this far often fall back hard.",
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-17",
+        "2026-12-09"
+      ],
+      "news": [
+        {
+          "time": "2026-11-09 17:52",
+          "source": "Livemint",
+          "kind": "headline",
+          "title": "Top 3 stocks to buy this week: Union Bank, Ather Energy, Laurus Labs by market expert; check stop-loss, target price",
+          "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQOTNGbUE0MzZrclo0QlNvVGVjcTlTM19IdlVYUEp2RGhHY1prYV9oQlc4bmNYNTYzb1djVU5lMUdza3RTclZvSkR3T1dfSzRyTE5rbTZzVEdQcVJwenZWV2NIb2tpb3BmaGtuMnE4MnRXN0JJcUF3SmV5S2psVGhNZEoyMUIwM3pjbWlxQVZwbUpZWUZzWHFtc3A4Si1TeE5vRHVWb3R6dlg2eDJOM1dDSUtPMlJTNTg5NTRpanh5cnpDRUNBSmZFaU5hbHB1SFJ6S0dMdThMM0E1SXcxVVVLcVRfR28xcHlhdTU5MjdyN0I4ekRPM1ZyTkRrWm01bUxXTU1tMjlwdjhxWkdwMVHSAZMCQVVfeXFMT2dsbGR2c1drdnVrLWFSWEozU1hpa0lkQnZZd3d6Y25zdW5DaUY1cTduSlBiXzNPLUl3ZU5fRHNkbUV6dGVhZlU0bFRJd041ZHVMQl9XaVJwSy1FYWIwOWc1cFk5TTdCWlN1UWpaSkpCQXdlaHA2TnJyd3hKbXpTQjJFSGpZSlFRYTBIMTNRcWptcmV3b2k1OV93VFlNbE0wYmVqVk9BNjhoRkpua0x4Q3VpeUxuS0lfSnozaGIxLWZYVnJxY2x5ak9wRGRMY1paMmtGV0l1alJMVUhuc1VrcThPc2UwYjFsQTE1ZnZMOUFjTEJLdDFEbVQtamZFR2wxQVZ1WktaMC1CM1lUOVpoOHdRa2c?oc=5",
+          "tags": [
+            "analyst"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-08 12:00",
+          "source": "Trade Brains",
+          "kind": "headline",
+          "title": "Laurus Labs’ ₹3,000 Crore Capex Plan: Reviewing its Asset Turnover, Cash Generation, and Long Term Profitability",
+          "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNd0xZSUJrSDg1ekZLYThSVEJUWldkbXBkbjlTOEFSbnN2MHJISzFHbjRuSmVKX25LRVI3bWhHZ0YyaHN4N0ZNOU8xVnJfRWRhdE1nX1JkM2Q5ODFCUkJhNGtXdGEtWFdHWmxoeVcwNGJqUmJVaGU2cTh4X0xxb0d5SVUwVlVaRlFLdEtQWTF6T1o1MGlVdUtOVFNEcHRiQ1lLYVZ2STlBN3NTekpXX0ctVGlGSUhXUmRrUHRTdWVmQWpLSkd4TlRucktvcXNuVTY2T1g4OHNaU2d2VGliUk52ODNndU5iQWVz?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-07 10:22",
+          "source": "Upstox",
+          "kind": "headline",
+          "title": "Laurus Labs Share Price - Live NSE: LAURUSLABS Stock Price & Chart",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAwUkgyOV9sYnJhNVFYV2RkNkd2TmRHamNNMmV6NF83ajlvdU5QMmViUjI2d3RIbW5QZ01MQ2JMcF96ZnNNVEJhcms2ZHRFWWFPTDd4MnM3WUVFU29SX0lmMUNBTHZ4b0xLMWc?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 3
+    }
+  ],
+  "source": "NSE bhavcopy (end of day), rules from EXP-15/EXP-16",
+  "events_checked": "2026-11-09 20:02:01",
+  "events_error": null,
+  "paper_only": "watch for at least 3 months before using money (HANDOFF 10.6)"
+}
