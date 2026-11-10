@@ -829,6 +829,8 @@ blocked; charges push loss over the limit -> BLOCK), ticket parse_yes table, res
   Illusion" 2026: Sharpe 0.43 -> 0.22 after costs, lost to buy-and-hold on 4 of 5 stocks; LLM memorisation of the
   test period); its useful idea (LLM only reads text, rules decide) is how news/results/ipo tools already work.
 
+- 2026-11-10 (NSE holiday, Mac, Claude Code): RESEARCH ONLY, nothing registered or run. Utkarsh asked to use the spare Modal credit to speed up and improve prediction. Findings and five proposals R1-R5 are in PROPOSALS.md (round 2), awaiting his yes. Key facts: Upstox 5-minute history works back to 2022-01 with the Analytics Token (checked: RELIANCE Jan 2022, 20 sessions, 1,500 bars) -> ~1,200 sessions for retro tests; an independent Kronos NSE fine-tune (HF sahil007123/kronos-nse-1d) improved range size but had zero ranking skill; foundation models do not clearly beat Log-HAR on volatility (arXiv 2607.05291). EXP-18 (day 11 next, 11 Nov) and EXP-20b (day 1 graded) untouched.
+
 ## 9. NEXT PLAN (written 2026-10-25 by the Cowork session for the next agent; Utkarsh approved "do it for BSE and NSE")
 
 State at handoff: everything above is committed (last commit 98de950). data/history (NSE 2002-2026, 340 MB),
