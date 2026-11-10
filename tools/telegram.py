@@ -135,10 +135,11 @@ def evening_text(today):
         L.append("Morning's top %d at 15:15:\n%s\nTotal Rs %+.0f" % (len(best), "\n".join(
             "%s: %s -> %s, Rs %+.0f" % (r["symbol"], _r(r["price"]), _r(r["end"]), r["net"]) for r in best),
             sum(r["net"] for r in best)))
-        b = [r["brier"]["history"] for r in rows if (r.get("brier") or {}).get("history") is not None]
+        b = [r["brier"]["history"] for f in FOLDERS for r in (_load(f, today, "grade.json") or {}).get("rows", [])
+             if (r.get("brier") or {}).get("history") is not None]       # every forecast of the day, all hours
         L.append("All %d paper buys: %d won, net Rs %+.0f.%s" % (
             len(rows), sum(1 for r in rows if r["net"] > 0), sum(r["net"] for r in rows),
-            " Forecasts %s a coin today." % ("beat" if sum(b) / len(b) < 0.25 else "worse than") if b else ""))
+            " The day's %d forecasts %s a coin." % (len(b), "beat" if sum(b) / len(b) < 0.25 else "did worse than") if b else ""))
     else:
         L.append("Today's forecasts are not graded yet.")
     L += [movers_line(_load("cloud", "movers", "today.json"), "tomorrow"),
