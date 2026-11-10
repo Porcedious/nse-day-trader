@@ -18,6 +18,7 @@ import glob
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -129,8 +130,14 @@ def send(text):
     try:
         with urllib.request.urlopen("https://api.telegram.org/bot%s/sendMessage" % token, data=data, timeout=30) as r:
             ok = json.load(r).get("ok")
-    except Exception as e:                                     # never print the URL: it holds the token
-        raise NDTError("Telegram did not accept the message (%s)" % type(e).__name__)
+    except urllib.error.HTTPError as e:                        # never print the URL: it holds the token
+        try:
+            why = json.loads(e.read().decode("utf-8", "replace")).get("description", "")
+        except ValueError:
+            why = ""
+        raise NDTError("Telegram refused the message: HTTP %s %s" % (e.code, why.replace(token, "***")[:200]))
+    except Exception as e:
+        raise NDTError("Telegram could not be reached (%s)" % type(e).__name__)
     if not ok:
         raise NDTError("Telegram answered not ok")
     return True
