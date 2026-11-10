@@ -59,6 +59,13 @@ catches up on any missed day (up to 55 days).
 To run a job by hand from the phone: GitHub app > the repository > Actions > `live` or `evening` > Run workflow
 (the `job` box takes auto, open, hourly or close).
 
+## Telegram messages (since 2026-11-10)
+tools/telegram.py runs at the end of every live and evening workflow run and sends at most two messages a trading
+day: one after the 09:20 forecasts (about 09:30 IST) and one after the 20:00 evening job. It needs two repository
+secrets that only Utkarsh sets (GitHub > Settings > Secrets and variables > Actions): TELEGRAM_BOT_TOKEN (from
+@BotFather) and TELEGRAM_CHAT_ID. Without them it sends nothing. `python3 tools/telegram.py preview` prints both
+messages without sending. cloud/telegram.json remembers what was sent, so back-up triggers do not repeat it.
+
 ## The phone page
 
 https://nse-day-trader.pages.dev (Cloudflare Pages, free; project nse-day-trader, production branch master, output

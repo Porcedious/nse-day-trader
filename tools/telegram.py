@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Telegram updates (nse-telegram): a short morning and evening message from the cloud's committed results.
+
+    python3 tools/telegram.py auto        # by the clock: morning after the 09:20 forecasts, evening after 20:00
+    python3 tools/telegram.py morning     # send now (also: evening)
+    python3 tools/telegram.py preview     # print both messages, send nothing
+
+Needs two environment variables, set by Utkarsh as GitHub Actions secrets (never in the repo):
+TELEGRAM_BOT_TOKEN (from @BotFather) and TELEGRAM_CHAT_ID. Without them it prints the message and sends nothing.
+Each message is sent once a day (cloud/telegram.json remembers). The text only repeats tested numbers: the invest
+check, the EXP-22 movers list (size of move, not direction) and the EXP-18 forecasts with their record. Not advice;
+nothing here places an order. Exit code 0 on success or nothing to do, 1 on an error.
+"""
+
+import argparse
+import datetime
+import glob
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+
+import _boot  # noqa: F401
+from ndt import gitsync
+from ndt.clock import now_ist
+from ndt.util import NDTError, write_json
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SENT = os.path.join(ROOT, "cloud", "telegram.json")
+TOP = 3
+
+
+def _say(*a):
+    print(" ".join(str(x) for x in a), flush=True)
+
+
+def _load(*parts):
+    try:
+        with open(os.path.join(ROOT, *parts), encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def _day(d):
+    return datetime.date.fromisoformat(d).strftime("%a %-d %b")
+
+
+def invest_line(nm, today):
+    if not nm or (nm.get("checked_ist") or "")[:10] != today:
+        return "Invest today? No check ran this morning."
+    trend = (nm.get("trend") or {}).get("state")
+    line = "Invest today? %s (market trend %s)" % (nm.get("verdict"), trend or "unknown")
+    if nm.get("results_today"):
+        line += "\nResults today: %s" % ", ".join(nm["results_today"][:6])
+    return line
+
+
+def movers_line(mv, when):
+    if not mv or not mv.get("picks"):
+        return None
+    return "Likely to move most %s (how much, NOT which way; a watch list):\n%s" % (
+        when, ", ".join(r["symbol"] for r in mv["picks"][:10]))
+
+
+def record_line(L):
+    if not L:
+        return None
+    m = (L.get("models") or {}).get("history") or {}
+    gain = m.get("gain_vs_coin_per_day")
+    return "Forecast record: day %s of %s, %s a coin flip so far." % (
+        L.get("days"), L.get("review_at_days"), "ahead of" if (gain or 0) > 0 else "not better than")
+
+
+def morning_text(today):
+    files = sorted(glob.glob(os.path.join(ROOT, "forward", today, "[0-9][0-9][0-9][0-9].json")))
+    if not files:
+        return None
+    with open(files[0], encoding="utf-8") as fh:
+        doc = json.load(fh)
+    L = ["NSE morning - %s, %s" % (_day(today), doc["made_ist"][11:16]),
+         invest_line(_load("cloud", "newsmood", "latest.json"), today)]
+    best = sorted([p for p in doc.get("predictions", []) if p.get("p_profit") is not None],
+                  key=lambda p: -p["p_profit"])[:TOP]
+    if best:
+        L.append("Best model odds of a profit by 15:15 (Rs 5,000, after charges):\n" + "\n".join(
+            "%s %d%% (now Rs %s, needs Rs %s)" % (p["symbol"], round(100 * p["p_profit"]), p["price"], p["breakeven"])
+            for p in best))
+        if best[0]["p_profit"] < 0.5:
+            L.append("None is above 50%: the model does not expect a profit after charges on any of them.")
+    L += [movers_line(_load("cloud", "movers", "today.json"), "today"), record_line(_load("forward", "learning.json")),
+          "Measurements under test, not tips. No forecast is safe or certain."]
+    return "\n\n".join(x for x in L if x)
+
+
+def evening_text(today):
+    L = ["NSE evening - %s" % _day(today)]
+    learning = _load("forward", "learning.json")
+    d = next((x for x in (learning or {}).get("days_log", []) if x.get("day") == today), None)
+    if d:
+        b = d.get("brier") or {}
+        if b.get("history") is not None:
+            L.append("Today's %d forecasts %s a coin flip (score %.3f against 0.250, lower is better)." % (
+                d["forecasts"], "beat" if b["history"] < 0.25 else "did worse than", b["history"]))
+        n = wins = 0
+        net = 0.0
+        for g in ((d.get("open_run") or {}).get("by_group") or {}).values():
+            if isinstance(g, dict):
+                n += g.get("n", 0)
+                wins += g.get("wins", 0)
+                net += g.get("net", 0.0)
+        if n:
+            L.append("Paper buys at the open (Rs 5,000 each, sold 15:15): %d of %d made money, net Rs %+.0f after "
+                     "charges." % (wins, n, net))
+    else:
+        L.append("Today's forecasts are not graded yet.")
+    L += [record_line(learning), movers_line(_load("cloud", "movers", "today.json"), "tomorrow"),
+          "Measurements under test, not tips. No forecast is safe or certain."]
+    return "\n\n".join(x for x in L if x)
+
+
+def send(text):
+    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not token or not chat:
+        _say("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set: nothing sent. The message would be:\n" + text)
+        return False
+    data = urllib.parse.urlencode({"chat_id": chat, "text": text, "disable_web_page_preview": "true"}).encode()
+    try:
+        with urllib.request.urlopen("https://api.telegram.org/bot%s/sendMessage" % token, data=data, timeout=30) as r:
+            ok = json.load(r).get("ok")
+    except Exception as e:                                     # never print the URL: it holds the token
+        raise NDTError("Telegram did not accept the message (%s)" % type(e).__name__)
+    if not ok:
+        raise NDTError("Telegram answered not ok")
+    return True
+
+
+def deliver(kind, today, force=False):
+    sent = _load("cloud", "telegram.json") or {}
+    if sent.get(kind) == today and not force:
+        _say("%s message for %s was already sent" % (kind, today))
+        return 0
+    text = morning_text(today) if kind == "morning" else evening_text(today)
+    if not text:
+        _say("no %s message: today's first forecasts are not sealed yet" % kind)
+        return 0
+    if send(text):
+        sent[kind] = today
+        write_json(SENT, sent)
+        gitsync.commit([SENT], "Telegram %s message sent %s" % (kind, today))
+        _say("sent the %s message" % kind)
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("what", choices=("auto", "morning", "evening", "preview"))
+    ap.add_argument("--day", help="YYYY-MM-DD (default today, IST)")
+    a = ap.parse_args()
+    now = now_ist()
+    today = a.day or now.date().isoformat()
+    try:
+        if a.what == "preview":
+            _say(morning_text(today) or "(no morning message: no forecasts for %s)" % today)
+            _say("\n" + "-" * 30 + "\n")
+            _say(evening_text(today))
+            return 0
+        if a.what == "auto":
+            if not glob.glob(os.path.join(ROOT, "forward", today, "[0-9][0-9][0-9][0-9].json")):
+                _say("no forecasts today (holiday or before the open): nothing to send")
+                return 0
+            t = now.time()
+            kind = "morning" if t < datetime.time(12, 0) else "evening" if t >= datetime.time(19, 30) else None
+            if not kind:
+                _say("between the morning and evening messages: nothing to send")
+                return 0
+            return deliver(kind, today)
+        return deliver(a.what, today, force=True)
+    except NDTError as e:
+        _say("error:", e)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

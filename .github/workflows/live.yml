@@ -74,3 +74,9 @@ jobs:
           tar -xzf "$RUNNER_TEMP/snap/data-rest.tar.gz"
       - name: Run
         run: python3 tools/cloud.py run "${{ steps.job.outputs.job }}"
+      - name: Telegram update (once each morning and evening; does nothing until the two secrets are set)
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 tools/telegram.py auto

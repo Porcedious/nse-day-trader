@@ -218,8 +218,14 @@ def show(doc):
             name, 100 * s["ret"], 100 * s["first"], 100 * s["second"], s["t"], "YES" if s["direction_edge"] else "no"))
 
 
-def cmd_today(a):
-    p = H.panel_cached(first=datetime.date(2002, 1, 1))
+RECORD = ("EXP-22, 4,175 days 2010-2026: shares on this list moved 1.56x as much in the day as the average of "
+          "the 200 most traded (1.52x and 1.59x in the two halves). Buying all ten at the open and selling at the "
+          "close LOST 0.51% a day after charges (up on 37% of days), so this is a watch list, not a buy list.")
+
+
+def build(p=None):
+    """The list for the session after the latest stored day."""
+    p = p or H.panel_cached(first=datetime.date(2002, 1, 1))
     i = len(p.dates)
     rows = []
     for sym in universe(p, i):
@@ -231,13 +237,17 @@ def cmd_today(a):
             f.update(symbol=sym, close=s.raw[len(s) - 1])
             rows.append(f)
     top = sorted(score(rows), key=lambda r: -r["a"])[:TOP]
-    doc = {"experiment": "EXP-22", "data_to": p.dates[-1].isoformat(), "note": "likely to move most in the next "
-           "session (size, not direction); not a buy list", "picks": [
-               {"symbol": r["symbol"], "close": round(r["close"], 2), "usual_range_pct": round(100 * r["usual"], 2),
-                "relative_volume": round(r["relvol"], 2), "range_expansion": round(r["expand"], 2),
-                "score": round(r["a"], 3)} for r in top]}
+    return {"experiment": "EXP-22", "as_of": p.dates[-1].isoformat(), "note": "likely to move most in the next "
+            "session (size, not direction); not a buy list", "record": RECORD, "picks": [
+                {"symbol": r["symbol"], "close": round(r["close"], 2), "usual_range_pct": round(100 * r["usual"], 2),
+                 "relative_volume": round(r["relvol"], 2), "range_expansion": round(r["expand"], 2),
+                 "score": round(r["a"], 3)} for r in top]}
+
+
+def cmd_today(a):
+    doc = build()
     write_json(TODAY, doc)
-    _say("Movers list for the session after %s (size of move, not direction; not a buy list):" % doc["data_to"])
+    _say("Movers list for the session after %s (size of move, not direction; not a buy list):" % doc["as_of"])
     for n, r in enumerate(doc["picks"], 1):
         _say("%2d. %-12s Rs %-9.2f usual range %.1f%%, yesterday's volume %.1fx normal, range %.1fx normal" % (
             n, r["symbol"], r["close"], r["usual_range_pct"], r["relative_volume"], r["range_expansion"]))

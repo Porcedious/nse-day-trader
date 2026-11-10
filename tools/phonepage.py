@@ -168,6 +168,20 @@ def pick_list(doc, title, anchor):
             "watch on paper, not buys.</p>%s</section>" % (anchor, e(title), e(doc["as_of"]), "".join(rows)))
 
 
+def movers_list(doc):
+    """EXP-22: the shares likely to move most in the next session. Rebuilt every evening; size, not direction."""
+    if not doc or not doc.get("picks"):
+        return ""
+    rows = "".join(
+        "<div class='row'><b>%d. %s</b> %s<br><span class='small'>Usually moves %.1f%% in a day · last session's "
+        "trading %.1f× normal · its range %.1f× normal</span></div>" % (
+            n, e(r["symbol"]), inr(r["close"]), r["usual_range_pct"], r["relative_volume"], r["range_expansion"])
+        for n, r in enumerate(doc["picks"][:10], 1))
+    return ("<section id='movers'><h2>Likely to move most <span class='muted small'>after the close of %s</span></h2>"
+            "<p class='small muted'>Changes every day. It says how MUCH a share may move, not which way. Not buys.</p>"
+            "%s<p class='small muted'>%s</p></section>" % (e(doc["as_of"]), rows, e(doc.get("record", ""))))
+
+
 def week(learning, max_days=10):
     """Each graded day: what it predicted at the first run against where prices were at 15:15 (newest first)."""
     import cloud as CL
@@ -238,6 +252,7 @@ def render(now=None):
     body = "".join([invest(nm), holdings(_load("cloud", "hourly.json"), _load("cloud", "holdings.json")),
                     forecasts(doc, learning, _load("cloud", "events.json")),
                     kronos_card(_load("forward-kronos", "learning.json")),
+                    movers_list(_load("cloud", "movers", "today.json")),
                     pick_list(_load("cloud", "under100", "today.json"), "Under ₹150", "under"),
                     pick_list(_load("cloud", "allprices", "today.json"), "All prices", "all"), days(learning),
                     week(learning)])
@@ -245,7 +260,7 @@ def render(now=None):
             "content='width=device-width, initial-scale=1'><meta name='robots' content='noindex, nofollow'>"
             "<title>NSE research</title><style>%s</style></head><body><header><b>NSE research</b> "
             "<span class='muted small'>%supdated %s IST%s</span><nav><a href='#today'>Today</a>"
-            "<a href='#holdings'>Holdings</a><a href='#forecasts'>Forecasts</a><a href='kronos.html'>Kronos</a><a href='#under'>Under ₹150</a>"
+            "<a href='#holdings'>Holdings</a><a href='#forecasts'>Forecasts</a><a href='kronos.html'>Kronos</a><a href='#movers'>Movers</a><a href='#under'>Under ₹150</a>"
             "<a href='#all'>All prices</a><a href='#days'>Days</a><a href='#week'>Each day</a></nav></header><main>%s<p class='small muted'>"
             "Built from the cloud runs (GitHub). %s Nothing here places an order.</p></main></body></html>\n" % (
                 CSS, STAMP, now.strftime("%d %b %H:%M"), STAMP, body, e(DISCLAIMER)))

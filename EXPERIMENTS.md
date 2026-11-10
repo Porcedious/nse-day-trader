@@ -765,3 +765,18 @@ days, and/or sample without top-p truncation, tested on new days against the coi
 - Decision: if "finds the movers" passes, the list is shown each day as "likely to move most today (size, not
   direction)", with this record, beside the frozen EXP-18 panel, which is unchanged. It is shown as a buy list only if
   "direction edge" passes. Nothing places, sizes or changes an order or a rule.
+
+## EXP-22 result (run 2026-11-10, code at registration commit 338c122; 4,175 days 2010-01-04..2026-10-30, split 2018-05-29)
+Usual day's range (high-low over the open): the 200 most traded shares 3.36%, the 10 fixed EXP-18 panel shares 2.33%.
+| List | Range that day | vs universe (halves) | t | New names a day | Buy all 10 at open, sell at close, after charges |
+|---|---|---|---|---|---|
+| A (before the open) | 5.23% | 1.56x (1.52x / 1.59x) | 102 | 7.0 of 10 | -0.511% a day (halves -0.533% / -0.488%; t -17.9; up on 37% of days) |
+| B (with the opening gap) | 5.07% | 1.51x (1.48x / 1.54x) | 96 | 7.8 of 10 | -0.513% a day (t -18.1; up on 37% of days) |
+List B's gap-up shares only: -0.825% a day (t -25.7). Gap-down shares only: +0.147% (t 2.7) but +0.425% in the first
+half and -0.138% in the second -> fails the both-halves rule. Charges 0.27% a round trip on Rs 5,000; the universe's
+own open-to-close move averaged -0.13% before charges.
+Verdict as registered: "finds the movers" PASSES for both lists; "direction edge" FAILS for every variant. Plain
+reading: the list reliably finds the shares that will move about one and a half times as much as the rest, and it
+changes about 7 names in 10 every day, but buying them at the open loses money (busy shares tend to open high and
+fade). List A is shown each day as "likely to move most (size, not direction)", never as a buy list:
+cloud/movers/today.json (evening job), the phone page and the Telegram messages. EXP-18's panel is unchanged.

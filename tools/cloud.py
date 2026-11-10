@@ -48,6 +48,7 @@ LOCAL_UNDER = data_path("under100", "today.json")
 ALLP = os.path.join(CLOUD, "allprices")                # each evening's any-price list (the 500 most traded)
 DAILY = os.path.join(CLOUD, "daily")                   # one permanent report per market day + README.md index
 MOOD = os.path.join(CLOUD, "newsmood")                 # the "should I invest today?" check: latest.json + <date>.json
+MOVERS = os.path.join(CLOUD, "movers")                 # each evening's EXP-22 list: likely to move most tomorrow
 TREND = os.path.join(CLOUD, "trend.json")              # the EXP-11 trend rule's state, saved by the evening run
 LOCAL_ALLP = data_path("allprices", "today.json")
 SNAP = "data-snapshot"
@@ -339,6 +340,15 @@ def run(kind, now=None):
             for name in ("%s.json" % allp["as_of"], "today.json"):
                 write_json(os.path.join(ALLP, name), allp)
                 paths.append(os.path.join(ALLP, name))
+        import movers as MV
+        mv, _, err = quiet(MV.build)
+        if err:
+            notes.append("Movers list failed: %s" % err)
+        if mv:
+            os.makedirs(MOVERS, exist_ok=True)
+            for name in ("%s.json" % mv["as_of"], "today.json"):
+                write_json(os.path.join(MOVERS, name), mv)
+                paths.append(os.path.join(MOVERS, name))
         result = "sync: %s; Under list %s; All prices %s%s" % (
             last[:120], "as of %s (%d picks)" % (doc["as_of"], len(doc["picks"])) if doc else "not built",
             "as of %s (%d picks)" % (allp["as_of"], len(allp["picks"])) if allp else "not built",
