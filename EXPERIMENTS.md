@@ -738,3 +738,30 @@ paths are off-centre, not just narrow: mini's 90% range is ~1.27% of the price w
 By the registered rule Kronos-mini goes live (EXP-20b, forward-kronos/settings.json: 50 paths), shown with this
 record. Proposed next (not registered yet): EXP-21, fine-tune Kronos on NSE 5-minute history ending before its test
 days, and/or sample without top-p truncation, tested on new days against the coin.
+
+## EXP-22 Today's movers: a watch list that changes with the market  [registered 2026-11-10, before any result]
+- Question (Utkarsh, 2026-11-10: "why do I see same stocks everyday ... model should analyse the market then decide
+  which stocks to watch for in that specific day"): the EXP-18 panel is 12 fixed shares by design, and the Under list
+  ranks on slow features (12-month momentum, low volatility), so it barely changes (SBC on all 11 days so far). Can a
+  list built fresh each morning find the shares that will actually MOVE most that day, and is there any direction
+  edge in it after charges? (EXP-21 stays reserved for the Kronos fine-tune.)
+- Code: tools/movers.py at the commit of this registration. Data: the NSE bhavcopy panel (ndt/history.py, adjusted),
+  2010-01-01 to the latest stored day. Standard library, Mac only, free.
+- Universe, refreshed at each month's first session from earlier days only: series EQ, not an ETF, raw close >= Rs 50,
+  the 200 highest by median traded value over the previous 126 sessions.
+- Score before the open (yesterday's data only), each ranked across the universe, then averaged: usual daily range
+  (mean (high-low)/close, 20 sessions), relative volume (yesterday's traded value / median of the 20 before),
+  range expansion (yesterday's range / mean of the 20 before). List A = top 10. List B (known at 09:15) adds the
+  rank of the opening gap size (|open / previous close - 1| / usual range). Days with a gap above 20% are dropped
+  for that share (missed corporate action).
+- Outcomes that day: range (high-low)/open, |close/open - 1|, and close/open - 1. Compared, per day: List A, List B,
+  the whole universe, and the 10 fixed EXP-18 panel shares.
+- Pass rules (fixed; no variant is chosen after the result). Days split in two halves by count.
+  "Finds the movers": the list's mean range is at least 1.25x the universe's in BOTH halves, and the daily
+  difference has t >= 2. "Direction edge": buying every share on the list at the open and selling at the close makes
+  money after Upstox intraday charges on Rs 5,000 (ndt/costs, no slippage) with t >= 2 over days AND a gain in both
+  halves; also reported for List B's gap-up shares only and gap-down shares only. Expected from EXP-2, EXP-5..9 and
+  the ORB backtest: movers yes, direction no.
+- Decision: if "finds the movers" passes, the list is shown each day as "likely to move most today (size, not
+  direction)", with this record, beside the frozen EXP-18 panel, which is unchanged. It is shown as a buy list only if
+  "direction edge" passes. Nothing places, sizes or changes an order or a rule.
