@@ -182,3 +182,4 @@ One line per scheduled run, from any runner (GitHub Actions, the Mac, the master
 - 2026-11-09 15:50 IST | github-actions | close | graded 0 day(s): none due
 - 2026-11-09 17:11 IST | github-actions | premarket | invest-today check: OK TO CONSIDER
 - 2026-11-09 20:00 IST | github-actions | evening | sync: bhav: 1 to fetch, 1 stored, 0 no file (holidays), 0 failed; Under list as of 2026-11-09 (10 picks); All prices as of 2026-11-09 (10 picks)
+- 2026-11-11 02:27 IST | github-actions | evening | sync: bhav: 2 to fetch, 0 stored, 2 no file (holidays), 0 failed; Under list as of 2026-11-09 (10 picks); All prices as of 2026-11-09 (10 picks); NSE's file for 2026-11-11 is not stored yet (newest 2026-11-09): the list stays on that close; the next evening run catches up
