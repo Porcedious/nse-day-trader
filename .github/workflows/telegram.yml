@@ -1,0 +1,43 @@
+# Send one Telegram message by hand, to test the connection or resend a day's message.
+# GitHub app: Actions > telegram > Run workflow. The daily messages are sent by live.yml and evening.yml.
+name: telegram
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "morning or evening"
+        required: false
+        default: evening
+      day:
+        description: "YYYY-MM-DD (a day that has forecasts)"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: nse-cloud
+  cancel-in-progress: false
+env:
+  TZ: Asia/Kolkata
+  PYTHONUNBUFFERED: "1"
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Send
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WHAT: ${{ inputs.what }}
+          DAY: ${{ inputs.day }}
+        run: python3 tools/telegram.py "$WHAT" --day "$DAY"
