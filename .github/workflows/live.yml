@@ -74,6 +74,9 @@ jobs:
           tar -xzf "$RUNNER_TEMP/snap/data-rest.tar.gz"
       - name: Run
         run: python3 tools/cloud.py run "${{ steps.job.outputs.job }}"
+      - name: Movers forecasts (EXP-22b; its own folder, EXP-18 untouched)
+        if: always()
+        run: python3 tools/moverslive.py run
       - name: Telegram update (once each morning and evening; does nothing until the two secrets are set)
         if: always()
         env:

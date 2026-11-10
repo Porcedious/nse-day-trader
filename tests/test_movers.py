@@ -35,10 +35,10 @@ class Movers(unittest.TestCase):
 
     def test_telegram_lines_never_promise(self):
         line = TG.movers_line({"picks": [{"symbol": "ABC"}, {"symbol": "XYZ"}]}, "today")
-        self.assertIn("NOT which way", line)
+        self.assertIn("NOT direction", line)
         self.assertIn("ABC, XYZ", line)
         self.assertIsNone(TG.movers_line({}, "today"))
-        self.assertIn("No check", TG.invest_line({"checked_ist": "2026-11-06 08:50"}, "2026-11-09"))
+        self.assertIn("not run", TG.invest_line({"checked_ist": "2026-11-06 08:50"}, "2026-11-09"))
         self.assertFalse(TG.send.__doc__)            # send() needs the secrets; without them nothing is sent
         os.environ.pop("TELEGRAM_BOT_TOKEN", None)
         self.assertFalse(TG.send("x"))

@@ -780,3 +780,20 @@ reading: the list reliably finds the shares that will move about one and a half 
 changes about 7 names in 10 every day, but buying them at the open loses money (busy shares tend to open high and
 fade). List A is shown each day as "likely to move most (size, not direction)", never as a buy list:
 cloud/movers/today.json (evening job), the phone page and the Telegram messages. EXP-18's panel is unchanged.
+
+## EXP-22b Live forecasts for the day's movers (forward test)  [registered 2026-11-10, before any such forecast]
+- Question (Utkarsh, 2026-11-10: "it should be dynamic ... the stock that would be performing good on that specific
+  day"): EXP-18 forecasts the same 12 shares every day. Do the same forecasts, made for a list that changes daily
+  (EXP-22 List A: the ten shares likely to move most), beat the coin, and do their Rs 5,000 paper buys make money?
+- Code: tools/moverslive.py at the commit of this registration. It calls the EXP-18 functions in tools/live.py
+  unchanged (the same three models, ranges, 15:15 target, "price now" rule, profit check, sealing and grading) with
+  the shares of cloud/movers/today.json (group "movers") and writes to forward-movers/<date>/. EXP-18's files,
+  shares, scores and LEARNING.md are not touched.
+- When: every run of the live workflow on a regular session (09:20 and each hour to 14:20 IST), one sealed file an
+  hour; graded after 15:20. From the first trading day after this commit, for 20 graded trading days.
+- Scores: as EXP-18 (Brier against the coin per day, t over days, both halves; share of 15:15 prices inside the 50%
+  and 90% ranges; first-run paper buys after charges). Pass rule unchanged: t >= 2.0 over days AND a gain in both
+  halves. Also reported: the three shares with the best profit odds in each day's first run, and what they made.
+- Expected (EXP-22 past days, EXP-2): these shares move more, direction no better than a coin, paper buys lose
+  after charges. Decision: measurement only, shown with its record on the page and in the Telegram messages, never
+  as tips. Nothing places, sizes or changes an order or a rule.

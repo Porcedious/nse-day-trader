@@ -168,18 +168,43 @@ def pick_list(doc, title, anchor):
             "watch on paper, not buys.</p>%s</section>" % (anchor, e(title), e(doc["as_of"]), "".join(rows)))
 
 
-def movers_list(doc):
-    """EXP-22: the shares likely to move most in the next session. Rebuilt every evening; size, not direction."""
+def latest_movers():
+    files = sorted(glob.glob(os.path.join(ROOT, "forward-movers", "2*", "[0-9][0-9][0-9][0-9].json")))
+    if not files:
+        return None
+    with open(files[-1], encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def movers_list(doc, live=None, record=None):
+    """EXP-22: the shares likely to move most in the next session, rebuilt every evening; with EXP-22b's latest
+    live forecast for each (price now -> expected 15:15 price) once the market is open."""
     if not doc or not doc.get("picks"):
         return ""
-    rows = "".join(
-        "<div class='row'><b>%d. %s</b> %s<br><span class='small'>Usually moves %.1f%% in a day · last session's "
-        "trading %.1f× normal · its range %.1f× normal</span></div>" % (
-            n, e(r["symbol"]), inr(r["close"]), r["usual_range_pct"], r["relative_volume"], r["range_expansion"])
-        for n, r in enumerate(doc["picks"][:10], 1))
+    fc = {}
+    if live and live.get("movers_as_of") == doc.get("as_of"):
+        fc = {p["symbol"]: p for p in live.get("predictions", [])}
+    rows = []
+    for n, r in enumerate(doc["picks"][:10], 1):
+        f = fc.get(r["symbol"])
+        rows.append(
+            "<div class='row'><b>%d. %s</b> %s%s<br><span class='small muted'>Usually moves %.1f%% in a day · last "
+            "session's trading %.1f× normal · its range %.1f× normal</span></div>" % (
+                n, e(r["symbol"]), inr(f["price"] if f else r["close"]),
+                "<br><span class='small'>At %s: expects %s by 15:15 (likely %s–%s) · %s chance higher · %s chance "
+                "of a profit after charges</span>" % (
+                    e(f["price_time"]), inr(f["median"]), inr(f["band90"][0]), inr(f["band90"][1]),
+                    pct(f["p"]["history"]), pct(f["p_profit"])) if f else "",
+                r["usual_range_pct"], r["relative_volume"], r["range_expansion"]))
+    rec = ""
+    if record and record.get("days"):
+        m = (record.get("models") or {}).get("history") or {}
+        rec = " Live record on this list (EXP-22b): day %s of 20, score %.3f against the coin's 0.250." % (
+            record["days"], m.get("brier") or 0)
     return ("<section id='movers'><h2>Likely to move most <span class='muted small'>after the close of %s</span></h2>"
             "<p class='small muted'>Changes every day. It says how MUCH a share may move, not which way. Not buys.</p>"
-            "%s<p class='small muted'>%s</p></section>" % (e(doc["as_of"]), rows, e(doc.get("record", ""))))
+            "%s<p class='small muted'>%s%s</p></section>" % (e(doc["as_of"]), "".join(rows),
+                                                             e(doc.get("record", "")), e(rec)))
 
 
 def week(learning, max_days=10):
@@ -252,7 +277,8 @@ def render(now=None):
     body = "".join([invest(nm), holdings(_load("cloud", "hourly.json"), _load("cloud", "holdings.json")),
                     forecasts(doc, learning, _load("cloud", "events.json")),
                     kronos_card(_load("forward-kronos", "learning.json")),
-                    movers_list(_load("cloud", "movers", "today.json")),
+                    movers_list(_load("cloud", "movers", "today.json"), latest_movers(),
+                                _load("forward-movers", "learning.json")),
                     pick_list(_load("cloud", "under100", "today.json"), "Under ₹150", "under"),
                     pick_list(_load("cloud", "allprices", "today.json"), "All prices", "all"), days(learning),
                     week(learning)])

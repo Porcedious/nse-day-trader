@@ -48,11 +48,14 @@ def _day(d):
     return datetime.date.fromisoformat(d).strftime("%a %-d %b")
 
 
+def _r(x):
+    return ("%.2f" % x).rstrip("0").rstrip(".") if x < 1000 else "%.0f" % x
+
+
 def invest_line(nm, today):
     if not nm or (nm.get("checked_ist") or "")[:10] != today:
-        return "Invest today? No check ran this morning."
-    trend = (nm.get("trend") or {}).get("state")
-    line = "Invest today? %s (market trend %s)" % (nm.get("verdict"), trend or "unknown")
+        return "Invest check: not run today"
+    line = "Invest check: %s (trend %s)" % (nm.get("verdict"), (nm.get("trend") or {}).get("state") or "?")
     if nm.get("results_today"):
         line += "\nResults today: %s" % ", ".join(nm["results_today"][:6])
     return line
@@ -61,63 +64,85 @@ def invest_line(nm, today):
 def movers_line(mv, when):
     if not mv or not mv.get("picks"):
         return None
-    return "Likely to move most %s (how much, NOT which way; a watch list):\n%s" % (
-        when, ", ".join(r["symbol"] for r in mv["picks"][:10]))
+    return "Big movers %s (size, NOT direction):\n%s" % (when, ", ".join(r["symbol"] for r in mv["picks"][:5]))
 
 
 def record_line(L):
     if not L:
         return None
-    m = (L.get("models") or {}).get("history") or {}
-    gain = m.get("gain_vs_coin_per_day")
-    return "Forecast record: day %s of %s, %s a coin flip so far." % (
-        L.get("days"), L.get("review_at_days"), "ahead of" if (gain or 0) > 0 else "not better than")
+    gain = ((L.get("models") or {}).get("history") or {}).get("gain_vs_coin_per_day")
+    return "Record: day %s/%s, %s a coin flip." % (
+        L.get("days"), L.get("review_at_days"), "ahead of" if (gain or 0) > 0 else "no better than")
+
+
+FOLDERS = ("forward", "forward-movers")                    # EXP-18's fixed shares and EXP-22b's daily movers
+
+
+def top_picks(rows):
+    """The three shares with the best model odds of a profit after charges."""
+    rows = [p for p in rows if p.get("p_profit") is not None and p.get("qty")]
+    return sorted(rows, key=lambda p: -p["p_profit"])[:TOP]
+
+
+def first_runs(today):
+    """The day's first sealed forecasts from both folders. -> (predictions, time made)"""
+    preds, made = [], None
+    for folder in FOLDERS:
+        files = sorted(glob.glob(os.path.join(ROOT, folder, today, "[0-9][0-9][0-9][0-9].json")))
+        if files:
+            with open(files[0], encoding="utf-8") as fh:
+                doc = json.load(fh)
+            preds += doc.get("predictions", [])
+            made = made or doc["made_ist"][11:16]
+    return preds, made
+
+
+def graded_first_runs(today):
+    rows = []
+    for folder in FOLDERS:
+        g = _load(folder, today, "grade.json")
+        rows += [r for r in (g or {}).get("rows", []) if r.get("first_run")]
+    return rows
 
 
 def morning_text(today):
-    files = sorted(glob.glob(os.path.join(ROOT, "forward", today, "[0-9][0-9][0-9][0-9].json")))
-    if not files:
+    from live import net_pnl
+    preds, made = first_runs(today)
+    if not preds:
         return None
-    with open(files[0], encoding="utf-8") as fh:
-        doc = json.load(fh)
-    L = ["NSE morning - %s, %s" % (_day(today), doc["made_ist"][11:16]),
-         invest_line(_load("cloud", "newsmood", "latest.json"), today)]
-    best = sorted([p for p in doc.get("predictions", []) if p.get("p_profit") is not None],
-                  key=lambda p: -p["p_profit"])[:TOP]
+    L = ["NSE %s %s\n%s" % (_day(today), made, invest_line(_load("cloud", "newsmood", "latest.json"), today))]
+    best = top_picks(preds)
     if best:
-        L.append("Best model odds of a profit by 15:15 (Rs 5,000, after charges):\n" + "\n".join(
-            "%s %d%% (now Rs %s, needs Rs %s)" % (p["symbol"], round(100 * p["p_profit"]), p["price"], p["breakeven"])
-            for p in best))
-        if best[0]["p_profit"] < 0.5:
-            L.append("None is above 50%: the model does not expect a profit after charges on any of them.")
-    L += [movers_line(_load("cloud", "movers", "today.json"), "today"), record_line(_load("forward", "learning.json")),
-          "Measurements under test, not tips. No forecast is safe or certain."]
+        rows = ["Model's top %d of %d shares (Rs 5,000 each, sell 15:15):" % (len(best), len(preds))]
+        for p in best:
+            rows.append("%s: now %s -> expects %s (range %s-%s)\n  %d shares, expected Rs %+.0f, win odds %d%%" % (
+                p["symbol"], _r(p["price"]), _r(p["median"]), _r(p["band90"][0]), _r(p["band90"][1]), p["qty"],
+                net_pnl(p["qty"], p["price"], p["median"]), round(100 * p["p_profit"])))
+        L.append("\n".join(rows))
+        L.append("Model's call: %s" % ("NO BUY today, best odds under 50%" if best[0]["p_profit"] < 0.5 else
+                                      "odds above 50% on %s" % ", ".join(
+                                          p["symbol"] for p in best if p["p_profit"] >= 0.5)))
+    L += [movers_line(_load("cloud", "movers", "today.json"), "today"),
+          "%s Not advice." % (record_line(_load("forward", "learning.json")) or "")]
     return "\n\n".join(x for x in L if x)
 
 
 def evening_text(today):
-    L = ["NSE evening - %s" % _day(today)]
-    learning = _load("forward", "learning.json")
-    d = next((x for x in (learning or {}).get("days_log", []) if x.get("day") == today), None)
-    if d:
-        b = d.get("brier") or {}
-        if b.get("history") is not None:
-            L.append("Today's %d forecasts %s a coin flip (score %.3f against 0.250, lower is better)." % (
-                d["forecasts"], "beat" if b["history"] < 0.25 else "did worse than", b["history"]))
-        n = wins = 0
-        net = 0.0
-        for g in ((d.get("open_run") or {}).get("by_group") or {}).values():
-            if isinstance(g, dict):
-                n += g.get("n", 0)
-                wins += g.get("wins", 0)
-                net += g.get("net", 0.0)
-        if n:
-            L.append("Paper buys at the open (Rs 5,000 each, sold 15:15): %d of %d made money, net Rs %+.0f after "
-                     "charges." % (wins, n, net))
+    L = ["NSE %s close" % _day(today)]
+    rows = [r for r in graded_first_runs(today) if r.get("net") is not None]
+    if rows:
+        best = top_picks(rows)
+        L.append("Morning's top %d at 15:15:\n%s\nTotal Rs %+.0f" % (len(best), "\n".join(
+            "%s: %s -> %s, Rs %+.0f" % (r["symbol"], _r(r["price"]), _r(r["end"]), r["net"]) for r in best),
+            sum(r["net"] for r in best)))
+        b = [r["brier"]["history"] for r in rows if (r.get("brier") or {}).get("history") is not None]
+        L.append("All %d paper buys: %d won, net Rs %+.0f.%s" % (
+            len(rows), sum(1 for r in rows if r["net"] > 0), sum(r["net"] for r in rows),
+            " Forecasts %s a coin today." % ("beat" if sum(b) / len(b) < 0.25 else "worse than") if b else ""))
     else:
         L.append("Today's forecasts are not graded yet.")
-    L += [record_line(learning), movers_line(_load("cloud", "movers", "today.json"), "tomorrow"),
-          "Measurements under test, not tips. No forecast is safe or certain."]
+    L += [movers_line(_load("cloud", "movers", "today.json"), "tomorrow"),
+          "%s Not advice." % (record_line(_load("forward", "learning.json")) or "")]
     return "\n\n".join(x for x in L if x)
 
 
@@ -174,7 +199,7 @@ def main():
             _say(evening_text(today))
             return 0
         if a.what == "auto":
-            if not glob.glob(os.path.join(ROOT, "forward", today, "[0-9][0-9][0-9][0-9].json")):
+            if not first_runs(today)[0]:
                 _say("no forecasts today (holiday or before the open): nothing to send")
                 return 0
             t = now.time()
