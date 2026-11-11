@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-11-12 03:05 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-11-12 03:30 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 ## Under Rs 150 list for the next session (close of 2026-11-11; research on paper, not buys)
 
@@ -24,7 +24,7 @@ Updated 2026-11-12 03:05 IST by github-actions (evening run). Measurements and r
 5. **GLAND** Rs 3,263.90: Closed at its highest price in a year yesterday. Latest news: Gland Pharma Share Price: 27.0% CAGR in 3 Years as the Injectables Specialist Faces Divi's Labs and Cipla
 6. **AUROPHARMA** Rs 1,827.50: Closed at its highest price in a year 4 trading days ago. Latest news: Stocks to Watch Today: Bajaj Finance, Tata Power, Mishra Dhatu Nigam, Aurobindo Pharma, ITC, Aditya...
 7. **FLUOROCHEM** Rs 4,824.40: Closed at its highest price in a year today. Latest news: Gujarat Fluorochemicals to attend investor conferences in Mumbai
-8. **ANTHEM** Rs 957.50: Closed at its highest price in a year yesterday.
+8. **ANTHEM** Rs 957.50: Closed at its highest price in a year yesterday. Latest news: Anthem Biosciences Ltd Downgraded to Hold Amid Valuation Concerns Despite Strong Financials
 9. **LGEINDIA** Rs 1,740.60: Closed at its highest price in a year yesterday. Latest news: LG Electronics Launches App to Manage E-Paper Displays by Phone
 10. **KOTAKBANK** Rs 487.70: Closed at its highest price in a year today. Latest news: Analysts/Institutional Investor Meet/Con. Call Updates: Kotak Mahindra Bank Limited has informed the Exchange about Schedule of meet
 
