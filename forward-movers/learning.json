@@ -1,0 +1,332 @@
+{
+  "experiment": "EXP-22b",
+  "updated_ist": "2026-11-11 15:20",
+  "days": 1,
+  "forecasts": 62,
+  "review_at_days": 20,
+  "models": {
+    "coin": {
+      "brier": 0.25,
+      "gain_vs_coin_per_day": 0.0,
+      "t_over_days": null,
+      "first_half_gain": null,
+      "second_half_gain": null,
+      "up_calls": 0,
+      "up_calls_right": null,
+      "down_calls": 0,
+      "down_calls_right": null,
+      "verdict": "baseline"
+    },
+    "history": {
+      "brier": 0.22961,
+      "gain_vs_coin_per_day": 0.02039,
+      "t_over_days": null,
+      "first_half_gain": null,
+      "second_half_gain": null,
+      "up_calls": 15,
+      "up_calls_right": 0.533,
+      "down_calls": 14,
+      "down_calls_right": 0.857,
+      "verdict": "too early: 1 of 20 trading days graded"
+    },
+    "same_morning": {
+      "brier": 0.2476,
+      "gain_vs_coin_per_day": 0.0024,
+      "t_over_days": null,
+      "first_half_gain": null,
+      "second_half_gain": null,
+      "up_calls": 13,
+      "up_calls_right": 0.308,
+      "down_calls": 12,
+      "down_calls_right": 0.75,
+      "verdict": "too early: 1 of 20 trading days graded"
+    }
+  },
+  "bands": {
+    "in50": 0.484,
+    "in90": 0.919,
+    "scale_needed_for_90": 0.9,
+    "verdict": "too early"
+  },
+  "by_hour": {
+    "9": {
+      "n": 10,
+      "coin": 0.25,
+      "history": 0.2636,
+      "same_morning": 0.2746,
+      "in90": 0.9,
+      "share_up": 0.3
+    },
+    "10": {
+      "n": 10,
+      "coin": 0.25,
+      "history": 0.2113,
+      "same_morning": 0.2462,
+      "in90": 1.0,
+      "share_up": 0.4
+    },
+    "11": {
+      "n": 10,
+      "coin": 0.25,
+      "history": 0.2013,
+      "same_morning": 0.2241,
+      "in90": 0.8,
+      "share_up": 0.5
+    },
+    "12": {
+      "n": 10,
+      "coin": 0.25,
+      "history": 0.2266,
+      "same_morning": 0.2568,
+      "in90": 0.9,
+      "share_up": 0.3
+    },
+    "13": {
+      "n": 10,
+      "coin": 0.25,
+      "history": 0.2321,
+      "same_morning": 0.2525,
+      "in90": 0.9,
+      "share_up": 0.2
+    },
+    "14": {
+      "n": 10,
+      "coin": 0.25,
+      "history": 0.2315,
+      "same_morning": 0.2259,
+      "in90": 1.0,
+      "share_up": 0.2
+    },
+    "15": {
+      "n": 2,
+      "coin": 0.25,
+      "history": 0.2857,
+      "same_morning": 0.2749,
+      "in90": 1.0,
+      "share_up": 0.0
+    }
+  },
+  "by_group": {
+    "movers": {
+      "n": 62,
+      "coin": 0.25,
+      "history": 0.2296,
+      "same_morning": 0.2476,
+      "in90": 0.919,
+      "share_up": 0.306
+    }
+  },
+  "calibration": [
+    {
+      "from": 0.0,
+      "to": 0.35,
+      "n": 2,
+      "said": 0.314,
+      "happened": 0.0
+    },
+    {
+      "from": 0.35,
+      "to": 0.45,
+      "n": 12,
+      "said": 0.411,
+      "happened": 0.167
+    },
+    {
+      "from": 0.45,
+      "to": 0.55,
+      "n": 33,
+      "said": 0.498,
+      "happened": 0.273
+    },
+    {
+      "from": 0.55,
+      "to": 0.65,
+      "n": 15,
+      "said": 0.577,
+      "happened": 0.533
+    }
+  ],
+  "days_log": [
+    {
+      "day": "2026-11-11",
+      "forecasts": 62,
+      "files": 7,
+      "share_up": 0.306,
+      "brier": {
+        "coin": 0.25,
+        "history": 0.2296,
+        "same_morning": 0.2476
+      },
+      "in50": 0.484,
+      "in90": 0.919,
+      "nifty": [],
+      "misses": [
+        {
+          "symbol": "RVNL",
+          "made": "11:21",
+          "price": 219.5,
+          "end": 209.18,
+          "band90": [
+            215.85,
+            222.95
+          ]
+        },
+        {
+          "symbol": "RVNL",
+          "made": "12:21",
+          "price": 214.67,
+          "end": 209.18,
+          "band90": [
+            211.8,
+            218.05
+          ]
+        },
+        {
+          "symbol": "RVNL",
+          "made": "13:20",
+          "price": 211.95,
+          "end": 209.18,
+          "band90": [
+            210.0,
+            214.95
+          ]
+        }
+      ],
+      "open_run": {
+        "made": "09:22",
+        "by_group": {},
+        "rows": [
+          {
+            "symbol": "DATAPATTNS",
+            "group": "movers",
+            "price": 4080.1,
+            "end": 4051.7,
+            "qty": 1,
+            "net": -39.44,
+            "p_profit": 0.3729
+          },
+          {
+            "symbol": "TDPOWERSYS",
+            "group": "movers",
+            "price": 594.3,
+            "end": 606.75,
+            "qty": 8,
+            "net": 86.55,
+            "p_profit": 0.3559
+          },
+          {
+            "symbol": "GLAND",
+            "group": "movers",
+            "price": 3317.5,
+            "end": 3267.0,
+            "qty": 1,
+            "net": -59.43,
+            "p_profit": 0.4407
+          },
+          {
+            "symbol": "RRKABEL",
+            "group": "movers",
+            "price": 1973.3,
+            "end": 1952.4,
+            "qty": 2,
+            "net": -52.45,
+            "p_profit": 0.4237
+          },
+          {
+            "symbol": "GLENMARK",
+            "group": "movers",
+            "price": 2681.7,
+            "end": 2672.0,
+            "qty": 1,
+            "net": -16.97,
+            "p_profit": 0.4068
+          },
+          {
+            "symbol": "AEGISLOG",
+            "group": "movers",
+            "price": 1231.9,
+            "end": 1227.6,
+            "qty": 4,
+            "net": -30.55,
+            "p_profit": 0.4237
+          },
+          {
+            "symbol": "MTARTECH",
+            "group": "movers",
+            "price": 5642.5,
+            "end": 5792.0,
+            "qty": 1,
+            "net": 133.96,
+            "p_profit": 0.4746
+          },
+          {
+            "symbol": "LAURUSLABS",
+            "group": "movers",
+            "price": 2446.8,
+            "end": 2422.0,
+            "qty": 2,
+            "net": -62.81,
+            "p_profit": 0.5085
+          },
+          {
+            "symbol": "WOCKPHARMA",
+            "group": "movers",
+            "price": 2058.2,
+            "end": 2029.7,
+            "qty": 2,
+            "net": -68.09,
+            "p_profit": 0.3559
+          },
+          {
+            "symbol": "RVNL",
+            "group": "movers",
+            "price": 204.05,
+            "end": 209.18,
+            "qty": 24,
+            "net": 109.64,
+            "p_profit": 0.3898
+          }
+        ]
+      },
+      "refused_edited": [],
+      "notes": []
+    }
+  ],
+  "share_up": 0.306,
+  "profit": {
+    "forecasts": 62,
+    "made_profit": 0.21,
+    "said": 0.383,
+    "calibration": [
+      {
+        "from": 0.0,
+        "to": 0.2,
+        "n": 1,
+        "said": 0.119,
+        "happened": 0.0
+      },
+      {
+        "from": 0.2,
+        "to": 0.35,
+        "n": 17,
+        "said": 0.289,
+        "happened": 0.059
+      },
+      {
+        "from": 0.35,
+        "to": 0.5,
+        "n": 42,
+        "said": 0.42,
+        "happened": 0.262
+      },
+      {
+        "from": 0.5,
+        "to": 0.65,
+        "n": 2,
+        "said": 0.517,
+        "happened": 0.5
+      }
+    ],
+    "open_run": {}
+  }
+}
