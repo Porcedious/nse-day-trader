@@ -1,17 +1,32 @@
 # Latest status
 
-Updated 2026-11-11 16:36 IST by github-actions (premarket run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-11-11 20:00 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
-## Should I invest today? OK TO CONSIDER
+## Under Rs 150 list for the next session (close of 2026-11-11; research on paper, not buys)
 
-The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today. (checked 2026-11-11 16:36 IST)
+1. **SBC** Rs 68.51: Closed at its highest price in a year 3 trading days ago.
+2. **MUFIN** Rs 141.15: Closed at its highest price in a year 4 trading days ago.
+3. **SOUTHBANK** Rs 60.46: Closed at its highest price in a year 3 trading days ago.
+4. **PNB** Rs 138.48: Closed at its highest price in a year yesterday.
+5. **ALEMBICLTD** Rs 115.67: Closed at its highest price in a year today.
+6. **CCAVENUE** Rs 126.53: Closed at its highest price in a year 4 trading days ago.
+7. **CANHLIFE** Rs 122.63: Its price trend scores 1 out of 176 among the cheap shares checked today (steady rise, calmer swings).
+8. **BLSE** Rs 147.79: Its price trend scores 3 out of 176 among the cheap shares checked today (steady rise, calmer swings).
+9. **NTPCGREEN** Rs 83.50: Its price trend scores 6 out of 176 among the cheap shares checked today (steady rise, calmer swings).
+10. **NIVABUPA** Rs 76.95: Its price trend scores 7 out of 176 among the cheap shares checked today (steady rise, calmer swings).
 
-- News mood (GDELT, 2026-11-10): tone -0.57, better than 39% of the past 250 days.
-- This morning's headlines: 112 (26 good-sounding, 4 bad-sounding); themes: earnings 11, fii_flows 9, rupee 2, war_geopolitics 2, rbi_rates 1.
-- Overnight: S&P 500 -0.4%, Nasdaq -0.7%, Nikkei 225 +1.3%, Hang Seng -1.0%, WTI crude +1.1%, USD/INR -0.3%.
-- News tested (EXP-19): no reliable link to the next day found (but bigger swings).
+## All prices: the 500 most traded shares, any price (close of 2026-11-11; research on paper, not buys)
 
-Not advice: the trend rule is tested (EXP-11), the news part only as far as EXP-19 says.
+1. **ANANDRATHI** Rs 2,385.00: Closed at its highest price in a year today. Latest news: Broad-Based Technical Strength Lifts Anand Rathi Wealth Ltd to 52-Week High of Rs 2391.15
+2. **LALPATHLAB** Rs 2,028.70: Closed at its highest price in a year today. Latest news: Analysts/Institutional Investor Meet/Con. Call Updates: Dr. Lal Path Labs Ltd. has informed the Exchange about Schedule of meet
+3. **SBC** Rs 68.51: Closed at its highest price in a year 3 trading days ago.
+4. **NYKAA** Rs 356.80: Closed at its highest price in a year yesterday. Latest news: FE Leadership Awards | Standout Unicorn: NYKAA – Betting big on beauty and beyond
+5. **GLAND** Rs 3,263.90: Closed at its highest price in a year yesterday. Latest news: Gland Pharma Share Price: 27.0% CAGR in 3 Years as the Injectables Specialist Faces Divi's Labs and Cipla
+6. **AUROPHARMA** Rs 1,827.50: Closed at its highest price in a year 4 trading days ago. Latest news: Aurobindo Pharma arm gets 'Voluntary Action Indicated' classification for Telengana facility from USFDA
+7. **FLUOROCHEM** Rs 4,824.40: Closed at its highest price in a year today. Latest news: Gujarat Fluorochemicals to attend investor conferences in Mumbai
+8. **ANTHEM** Rs 957.50: Closed at its highest price in a year yesterday.
+9. **LGEINDIA** Rs 1,740.60: Closed at its highest price in a year yesterday. Latest news: LG Electronics Launches App to Manage E-Paper Displays by Phone
+10. **KOTAKBANK** Rs 487.70: Closed at its highest price in a year today. Latest news: Analysts/Institutional Investor Meet/Con. Call Updates: Kotak Mahindra Bank Limited has informed the Exchange about Schedule of meet
 
 ## What the forecasts have learned
 
