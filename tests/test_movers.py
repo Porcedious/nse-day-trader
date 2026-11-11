@@ -44,5 +44,15 @@ class Movers(unittest.TestCase):
         self.assertFalse(TG.send("x"))
 
 
+class Messages(unittest.TestCase):
+    def test_both_messages_build_for_every_stored_day(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        days = sorted(d for d in os.listdir(os.path.join(root, "forward")) if d[:2] == "20" and len(d) == 10)
+        self.assertTrue(days)
+        for d in days:                                # days with odds above and below 50% both occur
+            self.assertIn("Model's call", TG.morning_text(d))
+            self.assertTrue(TG.evening_text(d))
+
+
 if __name__ == "__main__":
     unittest.main()

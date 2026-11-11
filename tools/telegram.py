@@ -119,9 +119,12 @@ def morning_text(today):
                 p["symbol"], _r(p["price"]), _r(p["median"]), _r(p["band90"][0]), _r(p["band90"][1]), p["qty"],
                 net_pnl(p["qty"], p["price"], p["median"]), round(100 * p["p_profit"])))
         L.append("\n".join(rows))
-        L.append("Model's call: %s" % ("NO BUY today, best odds under 50%" if best[0]["p_profit"] < 0.5 else
-                                      "odds above 50% on %s" % ", ".join(
-                                          p["symbol"] for p in best if p["p_profit"] >= 0.5)))
+        top = best[0]["p_profit"]
+        L.append("Model's call: %s" % (
+            "NO BUY today, best odds under 50%" if top < 0.5 else
+            "no clear buy, best odds %d%% (%s) is close to a coin flip" % (round(100 * top), best[0]["symbol"])
+            if top < 0.55 else
+            "odds of 55%% or more on %s" % ", ".join(p["symbol"] for p in best if p["p_profit"] >= 0.55)))
     L += [movers_line(_load("cloud", "movers", "today.json"), "today"),
           "%s Not advice." % (record_line(_load("forward", "learning.json")) or "")]
     return "\n\n".join(x for x in L if x)
