@@ -71,7 +71,7 @@ def record_line(L):
     if not L:
         return None
     gain = ((L.get("models") or {}).get("history") or {}).get("gain_vs_coin_per_day")
-    return "Record: day %s/%s, %s a coin flip." % (
+    return "History model record: day %s/%s, %s a coin flip." % (
         L.get("days"), L.get("review_at_days"), "ahead of" if (gain or 0) > 0 else "no better than")
 
 
@@ -113,7 +113,7 @@ def morning_text(today):
     L = ["NSE %s %s\n%s" % (_day(today), made, invest_line(_load("cloud", "newsmood", "latest.json"), today))]
     best = top_picks(preds)
     if best:
-        rows = ["Model's top %d of %d shares (Rs 5,000 each, sell 15:15):" % (len(best), len(preds))]
+        rows = ["History model's top %d of %d shares (Rs 5,000 each, sell 15:15):" % (len(best), len(preds))]
         for p in best:
             rows.append("%s: now %s -> expects %s (range %s-%s)\n  %d shares, expected Rs %+.0f, win odds %d%%" % (
                 p["symbol"], _r(p["price"]), _r(p["median"]), _r(p["band90"][0]), _r(p["band90"][1]), p["qty"],
@@ -125,9 +125,25 @@ def morning_text(today):
             "no clear buy, best odds %d%% (%s) is close to a coin flip" % (round(100 * top), best[0]["symbol"])
             if top < 0.55 else
             "odds of 55%% or more on %s" % ", ".join(p["symbol"] for p in best if p["p_profit"] >= 0.55)))
-    L += [movers_line(_load("cloud", "movers", "today.json"), "today"),
+    L += [kronos_line(today), movers_line(_load("cloud", "movers", "today.json"), "today"),
           "%s Not advice." % (record_line(_load("forward", "learning.json")) or "")]
     return "\n\n".join(x for x in L if x)
+
+
+def kronos_line(today):
+    """Kronos's own best pick from its first run of the day (EXP-20b, a separate model on the fixed shares)."""
+    files = sorted(glob.glob(os.path.join(ROOT, "forward-kronos", today, "[0-9][0-9][0-9][0-9].json")))
+    if not files:
+        return None
+    with open(files[0], encoding="utf-8") as fh:
+        best = top_picks(json.load(fh).get("predictions", []))
+    if not best:
+        return None
+    p, k = best[0], _load("forward-kronos", "learning.json") or {}
+    gain = ((k.get("models") or {}).get("kronos") or {}).get("gain_vs_coin_per_day")
+    return "Kronos's top (day %s/20, %s a coin): %s now %s -> expects %s, win odds %d%%" % (
+        k.get("days", 0), "ahead of" if (gain or 0) > 0 else "no better than", p["symbol"], _r(p["price"]),
+        _r(p["median"]), round(100 * p["p_profit"]))
 
 
 def evening_text(today):
@@ -203,6 +219,7 @@ def main():
             _say(evening_text(today))
             return 0
         if a.what == "auto":
+            gitsync.pull()                                   # Kronos (Modal) commits its 09:20 file separately
             if not first_runs(today)[0]:
                 _say("no forecasts today (holiday or before the open): nothing to send")
                 return 0
