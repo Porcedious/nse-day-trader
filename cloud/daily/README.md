@@ -4,6 +4,7 @@ One report per market day, newest first, kept for good. Scores: 0.25 is what a c
 
 | Day | Ended higher | Same time of day | Same kind of morning | Inside 90% range | First-run Under buys | Market |
 |---|---|---|---|---|---|---|
+| [2026-11-12](2026-11-12.md) | 58% | 0.2449 | 0.2429 | 89% | 2 of 5, +Rs 48.77 | - |
 | [2026-11-11](2026-11-11.md) | 19% | 0.2455 | 0.2680 | 68% | 1 of 5, -Rs 14.22 | - |
 | [2026-11-09](2026-11-09.md) | 72% | 0.2671 | 0.2789 | 87% | 1 of 5, -Rs 329.36 | - |
 | [2026-11-06](2026-11-06.md) | 78% | 0.2594 | 0.2484 | 58% | 2 of 5, +Rs 61.47 | Sensex rose 1,718 points (2.17%) to 81,028 and Nifty 494 points (2.01%) to 25,030, a seven... |
