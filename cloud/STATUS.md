@@ -1,32 +1,36 @@
 # Latest status
 
-Updated 2026-11-12 03:30 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-11-12 09:20 IST by github-actions (open run). Measurements and rule checks under test, not tips; nothing here places an order.
 
-## Under Rs 150 list for the next session (close of 2026-11-11; research on paper, not buys)
+## Should I invest today? OK TO CONSIDER
 
-1. **SBC** Rs 68.51: Closed at its highest price in a year 3 trading days ago.
-2. **MUFIN** Rs 141.15: Closed at its highest price in a year 4 trading days ago.
-3. **SOUTHBANK** Rs 60.46: Closed at its highest price in a year 3 trading days ago.
-4. **PNB** Rs 138.48: Closed at its highest price in a year yesterday.
-5. **ALEMBICLTD** Rs 115.67: Closed at its highest price in a year today.
-6. **CCAVENUE** Rs 126.53: Closed at its highest price in a year 4 trading days ago.
-7. **CANHLIFE** Rs 122.63: Its price trend scores 1 out of 176 among the cheap shares checked today (steady rise, calmer swings).
-8. **BLSE** Rs 147.79: Its price trend scores 3 out of 176 among the cheap shares checked today (steady rise, calmer swings).
-9. **NTPCGREEN** Rs 83.50: Its price trend scores 6 out of 176 among the cheap shares checked today (steady rise, calmer swings).
-10. **NIVABUPA** Rs 76.95: Its price trend scores 7 out of 176 among the cheap shares checked today (steady rise, calmer swings).
+The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today. (checked 2026-11-12 09:20 IST)
 
-## All prices: the 500 most traded shares, any price (close of 2026-11-11; research on paper, not buys)
+- This morning's headlines: 72 (10 good-sounding, 10 bad-sounding); themes: earnings 8, global_markets 6, fii_flows 4, rbi_rates 4, inflation 3.
+- Overnight: S&P 500 +1.3%, Nasdaq +1.6%, Nikkei 225 +0.1%, Hang Seng -0.8%, WTI crude -0.9%, USD/INR -0.2%.
+- News tested (EXP-19): no reliable link to the next day found (but bigger swings).
 
-1. **ANANDRATHI** Rs 2,385.00: Closed at its highest price in a year today. Latest news: Broad-Based Technical Strength Lifts Anand Rathi Wealth Ltd to 52-Week High of Rs 2391.15
-2. **LALPATHLAB** Rs 2,028.70: Closed at its highest price in a year today. Latest news: Analysts/Institutional Investor Meet/Con. Call Updates: Dr. Lal Path Labs Ltd. has informed the Exchange about Schedule of meet
-3. **SBC** Rs 68.51: Closed at its highest price in a year 3 trading days ago.
-4. **NYKAA** Rs 356.80: Closed at its highest price in a year yesterday. Latest news: FE Leadership Awards | Standout Unicorn: NYKAA – Betting big on beauty and beyond
-5. **GLAND** Rs 3,263.90: Closed at its highest price in a year yesterday. Latest news: Gland Pharma Share Price: 27.0% CAGR in 3 Years as the Injectables Specialist Faces Divi's Labs and Cipla
-6. **AUROPHARMA** Rs 1,827.50: Closed at its highest price in a year 4 trading days ago. Latest news: Stocks to Watch Today: Bajaj Finance, Tata Power, Mishra Dhatu Nigam, Aurobindo Pharma, ITC, Aditya...
-7. **FLUOROCHEM** Rs 4,824.40: Closed at its highest price in a year today. Latest news: Gujarat Fluorochemicals to attend investor conferences in Mumbai
-8. **ANTHEM** Rs 957.50: Closed at its highest price in a year yesterday. Latest news: Anthem Biosciences Ltd Downgraded to Hold Amid Valuation Concerns Despite Strong Financials
-9. **LGEINDIA** Rs 1,740.60: Closed at its highest price in a year yesterday. Latest news: LG Electronics Launches App to Manage E-Paper Displays by Phone
-10. **KOTAKBANK** Rs 487.70: Closed at its highest price in a year today. Latest news: Analysts/Institutional Investor Meet/Con. Call Updates: Kotak Mahindra Bank Limited has informed the Exchange about Schedule of meet
+Not advice: the trend rule is tested (EXP-11), the news part only as far as EXP-19 says.
+
+## Forecasts sealed at 09:20 IST (for the price at 15:15)
+
+- **NIFTYBEES** Rs 288.25 (+0.5% since 09:15): 54% chance above now at 15:15, likely Rs 287.25 to Rs 289.30; Rs 5,000 bought now makes money after charges in 32% of past days (needs Rs 289.05).
+- **BANKBEES** Rs 632.70 (+0.6% since 09:15): 51% chance above now at 15:15, likely Rs 630.60 to Rs 634.35; Rs 5,000 bought now makes money after charges in 24% of past days (needs Rs 634.45).
+- **RELIANCE** Rs 1,337.00 (+0.2% since 09:15): 47% chance above now at 15:15, likely Rs 1,327.60 to Rs 1,346.20; Rs 5,000 bought now makes money after charges in 37% of past days (needs Rs 1,340.65).
+- **HDFCBANK** Rs 808.75 (+0.5% since 09:15): 51% chance above now at 15:15, likely Rs 805.00 to Rs 814.70; Rs 5,000 bought now makes money after charges in 44% of past days (needs Rs 810.95).
+- **ICICIBANK** Rs 1,585.60 (+0.5% since 09:15): 44% chance above now at 15:15, likely Rs 1,572.75 to Rs 1,598.30; Rs 5,000 bought now makes money after charges in 37% of past days (needs Rs 1,589.95).
+- **INFY** Rs 1,148.50 (+0.3% since 09:15): 37% chance above now at 15:15, likely Rs 1,135.45 to Rs 1,154.70; Rs 5,000 bought now makes money after charges in 32% of past days (needs Rs 1,151.65).
+- **TCS** Rs 2,460.40 (+0.5% since 09:15): 37% chance above now at 15:15, likely Rs 2,432.50 to Rs 2,472.85; Rs 5,000 bought now makes money after charges in 29% of past days (needs Rs 2,467.10).
+- **SBIN** Rs 1,071.15 (+1.1% since 09:15): 47% chance above now at 15:15, likely Rs 1,062.45 to Rs 1,077.20; Rs 5,000 bought now makes money after charges in 36% of past days (needs Rs 1,074.10).
+- **ITC** Rs 287.50 (+0.0% since 09:15): 41% chance above now at 15:15, likely Rs 285.05 to Rs 289.75; Rs 5,000 bought now makes money after charges in 32% of past days (needs Rs 288.30).
+- **LT** Rs 4,187.10 (-0.4% since 09:15): 51% chance above now at 15:15, likely Rs 4,157.30 to Rs 4,209.30; Rs 5,000 bought now makes money after charges in 41% of past days (needs Rs 4,198.50).
+- **BHARTIARTL** Rs 2,090.10 (-0.1% since 09:15): 53% chance above now at 15:15, likely Rs 2,080.10 to Rs 2,101.55; Rs 5,000 bought now makes money after charges in 29% of past days (needs Rs 2,095.80).
+- **SUNPHARMA** Rs 1,884.00 (-0.5% since 09:15): 44% chance above now at 15:15, likely Rs 1,871.60 to Rs 1,893.15; Rs 5,000 bought now makes money after charges in 34% of past days (needs Rs 1,889.15).
+- **SBC** Rs 68.49 (+0.8% since 09:15): 44% chance above now at 15:15, likely Rs 67.95 to Rs 69.50; Rs 5,000 bought now makes money after charges in 42% of past days (needs Rs 68.69).
+- **MUFIN** Rs 142.50 (+0.7% since 09:15): 39% chance above now at 15:15, likely Rs 141.20 to Rs 143.45; Rs 5,000 bought now makes money after charges in 34% of past days (needs Rs 142.90).
+- **SOUTHBANK** Rs 61.50 (+0.7% since 09:15): 46% chance above now at 15:15, likely Rs 60.95 to Rs 62.00; Rs 5,000 bought now makes money after charges in 39% of past days (needs Rs 61.70).
+- **PNB** Rs 138.64 (-0.5% since 09:15): 54% chance above now at 15:15, likely Rs 137.60 to Rs 139.75; Rs 5,000 bought now makes money after charges in 41% of past days (needs Rs 139.04).
+- **ALEMBICLTD** Rs 114.58 (-0.7% since 09:15): 51% chance above now at 15:15, likely Rs 112.95 to Rs 116.05; Rs 5,000 bought now makes money after charges in 42% of past days (needs Rs 114.93).
 
 ## What the forecasts have learned
 
@@ -34,6 +38,5 @@ Learning so far (12 days, 1224 forecasts): Brier coin 0.2500, same time of day 0
 
 Full record: [LEARNING.md](../LEARNING.md). Every run: [runs.md](runs.md).
 
-- note: NSE's file for 2026-11-12 is not stored yet (newest 2026-11-11): the list stays on that close; the next evening run catches up
 
 Education and tooling, not financial advice. Most people who day trade lose money.
