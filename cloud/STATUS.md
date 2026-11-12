@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-11-13 03:06 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-11-13 03:21 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 ## Under Rs 150 list for the next session (close of 2026-11-12; research on paper, not buys)
 
@@ -25,7 +25,7 @@ Updated 2026-11-13 03:06 IST by github-actions (evening run). Measurements and r
 6. **LGEINDIA** Rs 1,728.80: Closed at its highest price in a year 2 trading days ago. Latest news: LG Electronics Launches App to Manage E-Paper Displays
 7. **FLUOROCHEM** Rs 4,814.00: Closed at its highest price in a year yesterday.
 8. **ANTHEM** Rs 938.45: Closed at its highest price in a year 2 trading days ago. Latest news: Anthem Biosciences Ltd Downgraded to Hold Amid Valuation Concerns Despite Strong Financials
-9. **ABDL** Rs 758.00: Closed at its highest price in a year today.
+9. **ABDL** Rs 758.00: Closed at its highest price in a year today. Latest news: Allied Blenders and Distillers Q2 FY27 Results Revenue Rises 15.8% to ₹1,152 Crore as Quarterly Sales Cross 10 Million Cases
 10. **KOTAKBANK** Rs 490.40: Closed at its highest price in a year yesterday. Latest news: Kotak Mahindra Bank - Punjab National Bank among 4 stocks hitting 52-week highs; rally up to 22% in a month
 
 ## What the forecasts have learned
