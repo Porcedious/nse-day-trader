@@ -1,0 +1,86 @@
+{
+  "experiment": "EXP-22b",
+  "version": 2,
+  "kind": "live forecast",
+  "day": "2026-11-12",
+  "made_ist": "2026-11-12 15:20:36",
+  "source": "yahoo",
+  "target": "price at 15:15",
+  "under_list_as_of": null,
+  "models": [
+    "coin",
+    "history",
+    "same_morning"
+  ],
+  "predictions": [
+    {
+      "n": 59,
+      "n_same": 30,
+      "p": {
+        "coin": 0.5,
+        "history": 0.4576,
+        "same_morning": 0.575
+      },
+      "median": 19780.35,
+      "band50": [
+        19762.25,
+        19806.75
+      ],
+      "band90": [
+        19683.45,
+        19836.25
+      ],
+      "qty": 1,
+      "breakeven": 19840.85,
+      "p_profit": 0.0508,
+      "symbol": "FORCEMOT",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 19787.0,
+      "open": 19929.0,
+      "move_so_far": -0.00713,
+      "data_time": "2026-11-12 15:14:56"
+    }
+  ],
+  "skipped": [
+    {
+      "symbol": "IIFL",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "APOLLO",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "KALYANKJIL",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "RVNL",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "TDPOWERSYS",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "SWIGGY",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "NETWEB",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "GRSE",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "WAAREEENER",
+      "why": "too late: the 15:15 price is already known"
+    }
+  ],
+  "sha256": "4ee3be179ca529e437655f16b176e4f4c9a0058610a8f47a7b9323edf738551b",
+  "movers_as_of": "2026-11-11"
+}
