@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-11-13 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-11-13 18:00 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 286.57 -> Rs 286.75 at 15:15 (said 53% up); at 10:20 Rs 287.20 -> Rs 286.75 at 15:15 (said 47% up); at 11:20 Rs 287.00 -> Rs 286.75 at 15:15 (said 49% up); at 12:20 Rs 286.08 -> Rs 286.75 at 15:15 (said 47% up); at 13:20 Rs 286.69 -> Rs 286.75 at 15:15 (said 58% up); at 14:20 Rs 286.10 -> Rs 286.75 at 15:15 (said 56% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 3 of 5 made money after charges, net -Rs 145.01 (SBC +Rs 61.24; PNB +Rs 19.33; SOUTHBANK +Rs 8.30; ROTO -Rs 110.40; ALEMBICLTD -Rs 123.48).
 - Outside the 90% range: SUNPHARMA from Rs 1,910.00 at 10:20 to Rs 1,877.70 (90% range Rs 1,889.55-Rs 1,930.65); PNB from Rs 144.84 at 13:20 to Rs 143.29 (90% range Rs 143.60-Rs 146.05); SUNPHARMA from Rs 1,899.40 at 11:20 to Rs 1,877.70 (90% range Rs 1,882.10-Rs 1,916.50).
+- Market reason (noted 2026-11-13 18:00): Sensex fell about 319 points to 81,592 and Nifty 155 to 25,144, ending a three-day rise; October retail inflation of 6.09%, a two-year high above the RBI's comfort limit, and a weaker rupee on higher oil weighed on shares. (source: https://www.ndtv.com/business-news/stock-market-sensex-share-market-nifty-live-updates-today-13-november-us-iran-war-oil-price-12320329)
 
 ### 2026-11-12 (Thursday)
 
