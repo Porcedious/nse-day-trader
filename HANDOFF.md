@@ -1406,3 +1406,4 @@ journaled and graded at 1 week / 1 month (tools/grade.py); paper only for >= 3 m
   * .github/workflows/kronos.yml now takes models/only_run inputs (CPU; kept for reference, too slow to use).
   * Cloudflare: ask Utkarsh to set Pages > Settings > Builds > Build watch paths: include site/* and functions/*,
     so the hourly data commits do not use up the 500 free builds a month.
+- 2026-11-13 (market reason, Mac): EXP-18 day 14 of 20; Brier coin 0.2500 / same time of day 0.2589 / same kind of morning 0.2580 (14-day totals; today alone 0.2366 / 0.2519); inside the 90% range 80.0% (today 94.1%); open-run Under-list buys 3 of 5 made money after charges (net -Rs 145.01); market: Sensex -319 to 81,592, Nifty -155 to 25,144, ending a three-day rise, October retail inflation 6.09% (two-year high, above RBI comfort) and a weaker rupee weighed (NDTV, 13 Nov). SUNPHARMA (10:20, 11:20) and PNB (13:20) ended outside their 90% ranges.
