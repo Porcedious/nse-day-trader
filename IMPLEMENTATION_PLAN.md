@@ -68,7 +68,12 @@ keep themselves honest, (b) a combined forecast that can never be much worse tha
 2. Timing: the probe prints "N cases in S s". One batch = one (day, run) = 12 shares x 20 paths = 240 rows. The grid
    is 602 batches per cell (301 sessions x 2 runs), 4 cells. Estimated cost = 4 x 602 x (S / 2) / 3600 x $0.59
    (T4 per hour; check Modal's current price). The image build and model load are in S, so this over-estimates.
-3. If the estimate is under $1.60, run all four cells, one after the other, in the background:
+3. MEASURED 2026-11-16: the probe took 14 s for batch 1 (model load included) and 8 s for batch 2, so one cell is
+   602 x ~8-14 s = about 80-140 min on a T4 (about $0.80-1.40). Four cells would be $3-5, over budget, so the
+   registered fallback was applied: ONLY `topp0.9_ctx240` was started on 2026-11-16 ~16:50 IST (output
+   `research/kronos/p2/topp0.9_ctx240.jsonl`, log in the scratchpad). The other three cells are NOT run; do not run
+   them without Utkarsh's yes to more spend. Report P2 as a single-cell partial result. (Original wording follows.)
+   If the estimate is under $1.60, run all four cells, one after the other, in the background:
    `cd research/kronos && ~/.ndt-modal/bin/modal run modal_app.py::p2 --cell topp0.9_ctx240` (then `topp0.9_ctx480`,
    `topp1.0_ctx240`, `topp1.0_ctx480`). If it is over, run ONLY `topp0.9_ctx240` and say so in the result
    (this fallback is in the registration).
