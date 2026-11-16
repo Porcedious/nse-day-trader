@@ -173,13 +173,24 @@ def league_lines(today):
         for m in v["models"]:
             c = next((x for x in v["curve"][m] if x["day"] == today), None)
             if c:
-                parts.append("%s %+.0f today (capital Rs %s)" % (PLAIN.get(m, m), c["day_net"],
-                              _r(next(r["capital"] for r in v["table"] if r["model"] == m))))
+                parts.append("%s %+.0f today (lifetime capital Rs %s)" % (
+                    PLAIN.get(m, m), c["day_net"], _r(next(r["capital"] for r in v["table"] if r["model"] == m))))
         if parts:
             out.append("%s: %s" % (v["title"], "; ".join(parts)))
+        rd = v["rounds"][-1] if v["rounds"] else None
+        if rd and today in rd["days"]:
+            lead = rd["table"][0] if rd["table"] else None
+            out.append("Round %d (day %d of %d%s): %s leads, Rs %+.0f. Rounds won so far: %s." % (
+                rd["round"], rd["days"].index(today) + 1, v["round_len"], "" if rd["complete"] else " so far",
+                lead["plain"] if lead else "-", lead["pnl"] if lead else 0,
+                ", ".join("%s %d" % (PLAIN.get(m, m), v["tally"][m])
+                          for m in sorted(v["models"], key=lambda m: -v["tally"][m]))))
     if len(out) == 1:
         return None
-    out.append("A reward/punish scoreboard can only rank the models fairly; it cannot create skill neither has.")
+    out.append("A reward/punish scoreboard can only rank the models fairly; it cannot create skill neither has. "
+               "None of history/same_morning/Kronos has a dial a reward or punishment can turn -- they give the "
+               "same forecast tomorrow either way (frozen on purpose). Punishing resets that model to equal "
+               "footing at the next round, and benches it for the rest of a round if it hits Rs 0.")
     return "\n".join(out)
 
 

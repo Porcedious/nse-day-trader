@@ -61,6 +61,28 @@ class League(unittest.TestCase):
         self.assertEqual(hist["stopped_on"], "2026-01-01")        # the first harsh loss already wipes it out
         self.assertLess(hist["capital"], 0.0)                     # the punishment is not floored at zero
 
+    def test_rounds_reset_capital_and_pick_a_winner_per_round(self):
+        # round 1 (days 1-4): history wins big; round 2 (days 5-8): history loses big, same_morning wins
+        rows = ([row("2026-01-0%d" % d, {"history": 0.60, "same_morning": 0.50}, 500.0) for d in range(1, 5)] +
+                [row("2026-01-0%d" % d, {"history": 0.60, "same_morning": 0.50}, -200.0) for d in range(5, 8)] +
+                [row("2026-01-08", {"history": 0.50, "same_morning": 0.60}, 300.0)])
+        view = {"folder": "x", "models": ("coin", "history", "same_morning"), "title": "t"}
+        LG._rows = lambda folder, _r=rows: _r  # noqa: SLF001
+        try:
+            s = LG.standings(view)
+        finally:
+            del LG._rows
+        self.assertEqual(LG.ROUND_LEN, 4)
+        self.assertEqual(len(s["rounds"]), 2)
+        self.assertTrue(s["rounds"][0]["complete"])
+        self.assertEqual(s["rounds"][0]["winner"], "history")   # +2000 beats coin's +0
+        self.assertEqual(s["rounds"][1]["winner"], "same_morning")
+        self.assertEqual(s["tally"]["history"], 1)
+        self.assertEqual(s["tally"]["same_morning"], 1)
+        # round 2's capital must have reset to START_CAPITAL before round 2's losses, not carried from round 1
+        r2_hist = next(r for r in s["rounds"][1]["table"] if r["model"] == "history")
+        self.assertAlmostEqual(r2_hist["pnl"], -200.0 * LG.PUNISH * 3)
+
     def test_weights_sum_to_one_and_favour_the_better_model(self):
         rows = [row("2026-01-01", {"history": 0.60, "kronos": 0.60}, 100.0)] + \
                [row("2026-01-01", {"history": 0.60, "kronos": 0.60}, -50.0)]
