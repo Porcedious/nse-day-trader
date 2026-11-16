@@ -1,0 +1,21 @@
+NSE models: update 16 Nov, evening
+
+CHANGED TODAY
+- Profit league: each model has a paper account (Rs 25,000). Losses count 2.25x. Rounds of 4 days.
+- Tested the old model on 1,177 days (was 60). Kronos weights now pinned.
+- Full build plan written; coding starts now.
+
+EVIDENCE SO FAR
+- Neither model beats a coin yet. Old model day 15/20: 0.257 vs 0.250. Kronos day 5/20: 0.264.
+- League: every model is below Rs 25,000. Coin (no trades) leads.
+- 1,177-day test: nothing passes. Looking back 250 days instead of 60 makes ranges honest (89% vs 86%).
+- Starting at 9:40 instead of 9:20 does NOT help.
+
+WHAT IMPROVES
+- Ranges (honest now with more history), "no buy" days, a self-updating layer from tomorrow.
+- NOT improved: calling up or down. No evidence of skill at that.
+
+NEXT
+- Kronos 301-day test running (one setting, cost limit).
+- From 17 Nov: adaptive layer forecasts alongside the others.
+- Short daily messages after this one. Not advice.

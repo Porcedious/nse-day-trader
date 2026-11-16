@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       what:
-        description: "morning or evening"
+        description: "morning, evening or note (sends cloud/note.txt)"
         required: false
         default: evening
       day:

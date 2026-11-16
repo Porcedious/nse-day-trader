@@ -259,7 +259,7 @@ def deliver(kind, today, force=False):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("what", choices=("auto", "morning", "evening", "preview"))
+    ap.add_argument("what", choices=("auto", "morning", "evening", "note", "preview"))
     ap.add_argument("--day", help="YYYY-MM-DD (default today, IST)")
     a = ap.parse_args()
     now = now_ist()
@@ -281,6 +281,12 @@ def main():
                 _say("between the morning and evening messages: nothing to send")
                 return 0
             return deliver(kind, today)
+        if a.what == "note":                                 # a hand-written update, committed as cloud/note.txt
+            with open(os.path.join(ROOT, "cloud", "note.txt"), encoding="utf-8") as fh:
+                text = fh.read().strip()
+            send(text)
+            _say("sent the note (%d characters)" % len(text))
+            return 0
         return deliver(a.what, today, force=True)
     except NDTError as e:
         _say("error:", e)
