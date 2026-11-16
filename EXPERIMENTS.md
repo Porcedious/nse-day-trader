@@ -945,3 +945,19 @@ cloud/movers/today.json (evening job), the phone page and the Telegram messages.
   four levels (log units) and by coverage. "Better" = lower pinball loss with t >= 2.0 over confirm days and in both
   halves, AND coverage inside 85-95% (90% range) and 40-60% (50% range). Otherwise the plain 250-day range stays.
 - Measurement only; changes nothing live. A winner may be proposed as an amendment to EXP-24 for NEW days, registered first.
+
+## EXP-25 Monthly ranking, forward paper cohorts  [registered 2026-11-16, before any cohort exists]
+- Question: does EXP-13's M2 composite ranking (the only result here that held on unseen years: held-out rank-IC t 3.0)
+  keep ranking shares on NEW months? Forward, paper, delivery, monthly. It never touches intraday work or any order.
+- Rule, frozen: at each month-end close from 30 Nov 2026, the top 10 of the EXP-13 candidate model (M2, as chosen on
+  development in data/lab/rank-dev.json, same universe and features as EXP-13) are recorded and sealed
+  (forward-rank/<month-end>.json, sha256) BEFORE the next session. The cohort is bought at the next session's open and
+  valued at the next month-end close (adjusted prices), equal weight, Rs 2,00,000 paper capital (EXP-13's size: at
+  Rs 25,000 the flat Rs 20 brokerage alone would cost about 1.6% a round trip per name), Upstox delivery charges
+  (ndt/costs.delivery_order), no slippage. The same Rs 2,00,000 in NIFTYBEES over the same dates is the comparison.
+- Scores (tools/rankpaper.py mark): per cohort net return and excess over NIFTYBEES; after >= 12 cohorts the mean
+  monthly excess with its t and the share of cohorts that beat NIFTYBEES. Review at 12 cohorts (about December 2027).
+  Before then the table is shown with its size and no verdict. Expectation from EXP-13 after the research haircut:
+  about the index return plus 1-3 points a year, with falls worse than -31%; a negative result is reported plainly.
+- Run on the Mac after `python3 tools/history.py sync` (the cloud cache has no panel): `rankpaper.py record` on the
+  first trading day after a month end, `rankpaper.py mark` any time.
