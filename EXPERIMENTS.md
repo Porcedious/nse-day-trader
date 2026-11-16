@@ -797,3 +797,67 @@ cloud/movers/today.json (evening job), the phone page and the Telegram messages.
 - Expected (EXP-22 past days, EXP-2): these shares move more, direction no better than a coin, paper buys lose
   after charges. Decision: measurement only, shown with its record on the page and in the Telegram messages, never
   as tips. Nothing places, sizes or changes an order or a rule.
+
+# Registrations, round 5 (2026-11-16, before any result; Utkarsh approved P1 and P2 from PROPOSALS.md round 3, and
+# asked for a reward/punish capital league between the models and daily Telegram updates with full analysis)
+
+## EXP-23 Profit league: paper capital scoreboard between the models, reward/punish  [registered 2026-11-16, before any result]
+- Question (Utkarsh, 2026-11-16: "have a comparison between both models and reward which then makes better profit,
+  punishment should be harsh enough so it does not make mistakes"): a NEW measurement layer on top of the already
+  sealed, already frozen EXP-18 and EXP-20b forecasts, never changing them. It tracks what each model's own calls
+  would have done to a paper account, and ranks the models by that. It is not a new forecasting model and places no
+  order; "harsh punishment" is an asymmetric scorekeeping weight, not a bigger real loss.
+- Universe: EXP-18 rows (forward/, coin + history + same_morning, all 15 graded days so far) scored on their own;
+  EXP-20b rows (forward-kronos/, all four models on the same rows, 5 graded days) scored separately, because only
+  there are all four models compared on identical forecasts (price, symbol, hour). The two views are never mixed.
+- A model "takes" a forecast when it says p >= 0.55 (EXP-18's own CALL threshold); the trade is the EXISTING
+  Rs 5,000 whole-share paper buy at the forecast price, sold at 15:15, after Upstox charges (net_pnl, already
+  computed and sealed in every graded row) -- no new price data, no re-pricing. Every forecast is used (not just
+  the day's first run), matching the "over every forecast" profit table already in LEARNING.md.
+- Capital: each model starts a separate paper account at Rs 25,000 (Utkarsh's budget). A day's taken trades are
+  summed and applied once: capital += sum(net) if the sum is >= 0, else capital += PUNISH * sum(net), PUNISH = 2.25
+  (Kahneman-Tversky's loss-aversion coefficient from prospect theory, Econometrica 1979 -- a published number, not
+  one fit to these 15/5 days, so it is not data-snooping). A model that runs out of paper capital stops taking new
+  trades for the rest of its account's history (shown, not hidden).
+- Display: a Hedge-style weight too, w_model = exp(eta * cumulative scored return), eta chosen so day-1 weights
+  are near-equal and the spread stays readable at today's sample size (eta = 1 / (3 * Rs 25,000); shown only as "if
+  you split one account between the models today, this is the split their own record would suggest" -- a
+  measurement, never executed, never advice, and resets to equal weights at every new review point.
+- Code: tools/league.py (coin/history/same_morning + coin/history/same_morning/kronos tables, capital curve, Hedge
+  weights), reading only committed grade.json files, writing research/league/result.json + a short markdown report.
+  Review: shown from the first day it has data, re-shown every EXP-18/EXP-20b close; no pass/fail bar of its own
+  (it inherits whichever underlying model it is scoring). If every model's capital ends the review below Rs 25,000,
+  the honest report is "neither model makes money here", not a forced pick.
+- What this cannot do, said once and then not repeated: EXP-2, EXP-18 (0.257 vs coin's 0.250) and EXP-20 (every
+  Kronos size worse than the coin, AUC ~0.50-0.60) all found no 15-60 minute direction skill. A reward/punish
+  scorekeeper can only rank two models fairly and stop paper capital following the worse one faster; it cannot
+  create edge that is not there. Said in LEARNING.md/KRONOS.md/Telegram every time this table is shown.
+
+## P1 (round-2 R1 + R2, PROPOSALS.md round 3) Upstox 5-minute history re-test of the EXP-18 models  [registered 2026-11-16]
+- Upstox 5-minute candles for the 12 EXP-18 shares (NIFTYBEES, BANKBEES, RELIANCE, HDFCBANK, ICICIBANK, INFY, TCS,
+  SBIN, ITC, LT, BHARTIARTL, SUNPHARMA), 2022-01-01 to the day before this registration (Utkarsh's Analytics
+  Token, already in secrets/upstox.json; free, read-only, no trading scope). Re-run EXP-18's exact rule (history,
+  same_morning, coin) on every regular session and hourly run -> ~1,200 sessions instead of 60.
+- Pre-declared variants, same data, fixed BEFORE any result is seen: (a) look-back 60 (current) / 120 / 250
+  sessions; (b) a volatility-scaled range (yesterday's, last 5 and last 22 sessions' realised slot-to-15:15 move,
+  HAR-style, widened by the small-sample factor 0.9*(n-1)/(n+1) found in the 2026-11-16 code review) in place of
+  the raw sample quantile; (c) each probability shrunk toward 50% by one fixed factor (1/2) as a check only (EXP-20
+  showed shrinking cannot help a model with no ranking skill, so this is expected to do nothing here either).
+- Pick: 2022-01-01..2024-12-31 (development), confirm on 2025-01-01..2026-10-23 (held out), same scores and pass
+  rule as EXP-18 (t >= 2.0, gain in both halves of the CONFIRM window only). Code: tools/p1history.py. This result
+  never changes EXP-18 itself; a variant that passes is proposed as a NEW forward test, registered first.
+
+## P2 (round-2 R3, PROPOSALS.md round 3) Kronos re-test on clean post-release sessions  [registered 2026-11-16, before any result]
+- Kronos-mini on every regular session from 2025-08-25 (one month after the 2025-08 release cited in EXPERIMENTS.md
+  EXP-20) to the day before this registration, Yahoo 5-minute bars (same source as EXP-20/EXP-18), 09:20 and 12:20
+  runs, the EXP-18 panel + market shares, 20 paths (matching EXP-20) -> about 310 sessions instead of 40.
+- Small fixed grid, decided now, not after any result: top_p 0.9 (EXP-20's setting) vs 1.0 (no nucleus truncation);
+  context 240 bars (EXP-20b's live setting) vs 480 bars; the 09:15 bar's volume filled from the prior day's 09:15
+  bar vs left at 0 (current code). 2x2x2 = 8 runs. Pick the lowest-Brier cell on the first half of the 310 sessions,
+  confirm on the second half, same pass rule as EXP-20 (t >= 2.0, positive gain in both halves vs the coin).
+- Cost control (Utkarsh approved "under $2"): a --probe run on one cell first; if 8 full cells would exceed $2 on
+  Modal's T4 pricing from the probe's timing, the grid drops to the single most-promising cell by the probe
+  (context 240, top_p 0.9, as EXP-20) run alone, reported as a partial result, not silently expanded later.
+- Code: research/kronos/run_kronos.py (unchanged, --top-p and a --fill-open-volume flag added, both off by default
+  so EXP-20/EXP-20b's own runs are bit-for-bit unchanged), tools/p2kronos.py (cases + grade). This result never
+  changes EXP-20b itself; a cell that passes is proposed as a NEW forward test, registered first.
