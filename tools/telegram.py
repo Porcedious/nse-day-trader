@@ -146,6 +146,46 @@ def kronos_line(today):
         _r(p["median"]), round(100 * p["p_profit"]))
 
 
+def kronos_evening_line(today):
+    """Kronos's own day, same shape as the EXP-18 lines above (EXP-20b, graded separately)."""
+    g = _load("forward-kronos", today, "grade.json") or {}
+    rows = [r for r in g.get("rows", []) if r.get("net") is not None and r.get("first_run")]
+    if not rows:
+        return None
+    best = top_picks(rows)
+    return "Kronos's first run at 15:15:\n%s\nTotal Rs %+.0f" % ("\n".join(
+        "%s: %s -> %s, Rs %+.0f" % (r["symbol"], _r(r["price"]), _r(r["end"]), r["net"]) for r in best),
+        sum(r["net"] for r in best))
+
+
+def league_lines(today):
+    """EXP-23: each model's own paper account, reward/punish scorekeeping on top of the already-sealed, already-
+    charged forecasts above -- never a second real trade. Read from the file tools/league.py just rebuilt this
+    run (research/league/result.json), never recomputed here."""
+    doc = _load("research", "league", "result.json")
+    if not doc or not doc.get("views"):
+        return None
+    out = ["Profit league (reward/punish paper accounts, start Rs %s each):" % _r(doc["start_capital"])]
+    for v in doc["views"].values():
+        if today not in v["days"]:
+            continue
+        parts = []
+        for m in v["models"]:
+            c = next((x for x in v["curve"][m] if x["day"] == today), None)
+            if c:
+                parts.append("%s %+.0f today (capital Rs %s)" % (PLAIN.get(m, m), c["day_net"],
+                              _r(next(r["capital"] for r in v["table"] if r["model"] == m))))
+        if parts:
+            out.append("%s: %s" % (v["title"], "; ".join(parts)))
+    if len(out) == 1:
+        return None
+    out.append("A reward/punish scoreboard can only rank the models fairly; it cannot create skill neither has.")
+    return "\n".join(out)
+
+
+PLAIN = {"coin": "Coin", "history": "Same time of day", "same_morning": "Same morning", "kronos": "Kronos"}
+
+
 def evening_text(today):
     L = ["NSE %s close" % _day(today)]
     rows = [r for r in graded_first_runs(today) if r.get("net") is not None]
@@ -161,7 +201,8 @@ def evening_text(today):
             " The day's %d forecasts %s a coin." % (len(b), "beat" if sum(b) / len(b) < 0.25 else "did worse than") if b else ""))
     else:
         L.append("Today's forecasts are not graded yet.")
-    L += [movers_line(_load("cloud", "movers", "today.json"), "tomorrow"),
+    L += [kronos_evening_line(today), league_lines(today),
+          movers_line(_load("cloud", "movers", "today.json"), "tomorrow"),
           "%s Not advice." % (record_line(_load("forward", "learning.json")) or "")]
     return "\n\n".join(x for x in L if x)
 

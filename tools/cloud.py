@@ -359,6 +359,13 @@ def run(kind, now=None):
         paths += daily_log(learning)
     else:
         raise NDTError("unknown job %r (premarket, open, hourly, close, evening, auto)" % kind)
+    if kind in ("close", "evening"):
+        try:
+            import league as LG
+            LG.run()
+            paths += [LG.RESULT, LG.REPORT]
+        except Exception as e:
+            notes.append("profit league not rebuilt: %s" % str(e)[:160])
     if pulled.startswith("pull failed"):
         notes.append(pulled)
     try:
