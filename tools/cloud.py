@@ -232,6 +232,28 @@ def status_md(kind, now, forecast=None, plan=None, learning=None, under=None, no
     return STATUS
 
 
+HEADLINES = os.path.join(CLOUD, "headlines")
+
+
+def archive_headlines(now, fetch_feeds=None):
+    """cloud/headlines/<date>.json: the day's dated market headlines (title, source, time, themes, tone; no article
+    text), kept so a later news test can use headlines collected AS THEY HAPPENED (no look-ahead). One file a day,
+    never rewritten with fewer items (a re-run only adds titles not stored yet)."""
+    import newsmood as NM
+    snap = NM.headlines_now(hours=26, fetch_feeds=fetch_feeds)
+    path = os.path.join(HEADLINES, "%s.json" % now.date().isoformat())
+    have = read_json(path, "headline archive", required=False) or {"day": now.date().isoformat(), "headlines": []}
+    seen = {h["title"].lower() for h in have["headlines"]}
+    fresh = [h for h in snap.get("headlines", []) if h["title"].lower() not in seen]
+    if not fresh and have["headlines"]:
+        return []
+    have["headlines"] += [{k: h.get(k) for k in ("time", "source", "title", "link", "themes", "tone")} for h in fresh]
+    have["collected_ist"] = now.strftime("%Y-%m-%d %H:%M")
+    os.makedirs(HEADLINES, exist_ok=True)
+    write_json(path, have)
+    return [path]
+
+
 def run(kind, now=None):
     import live as L
     now = now or now_ist()
@@ -359,6 +381,19 @@ def run(kind, now=None):
         paths += daily_log(learning)
     else:
         raise NDTError("unknown job %r (premarket, open, hourly, close, evening, auto)" % kind)
+    if kind == "evening":
+        try:                                                # WP1: the long intraday archive (Yahoo, finished sessions)
+            import intraday as IT
+            from ndt import intraday as IA
+            added, inotes = IT.append(now=now)
+            notes += ["intraday archive: %s" % n for n in inotes]
+            paths += [IA.path(sym) for sym in IT.SYMBOLS if os.path.exists(IA.path(sym))]
+        except Exception as e:
+            notes.append("intraday archive not extended: %s" % str(e)[:160])
+        try:                                                # WP5: a dated headline archive, collected as it happens
+            paths += archive_headlines(now)
+        except Exception as e:
+            notes.append("headline archive not written: %s" % str(e)[:160])
     if kind in ("close", "evening"):
         try:
             import league as LG
