@@ -112,3 +112,18 @@ Claude app (Scheduled) if GitHub stops.
 - GitHub turns off scheduled workflows after 60 days without a commit; the jobs commit every market day.
 - Prices come from Yahoo (free, can lag) until the Upstox token is saved; a token would live only on the Mac
   (secrets/), so the cloud keeps using Yahoo.
+
+
+## Added 2026-11-16 (EXP-23 to EXP-25, long archive)
+- live.yml, every market hour and after the close: a new step `python3 tools/adaptive.py run` (EXP-24 adaptive layer:
+  pull, seal this hour's forecasts, grade, update the state, rebuild ADAPTIVE.md; its own folder forward-adaptive/ and
+  its own commit). It runs after EXP-18's step and the movers step; Kronos's file (Modal, a minute or two later) is used
+  only when it is there and its slot matches.
+- evening.yml, 20:00 IST: also extends cloud/intraday/ (the long intraday archive, tools/intraday.py append), saves the
+  day's dated headlines to cloud/headlines/<date>.json, and rebuilds the profit league (LEAGUE.md).
+- Telegram: short morning and evening messages (tools/telegram.py); `python3 tools/telegram.py note --day <date>` sends
+  cloud/note.txt (workflow `telegram`, input what=note) for a hand-written update.
+- Mac only, monthly (EXP-25): after `python3 tools/history.py sync`, on the first trading day after a month end run
+  `python3 tools/rankpaper.py record` (first cohort: 30 Nov 2026 close), then `python3 tools/rankpaper.py mark`.
+- Modal (EXP-20b live) is unchanged. The Kronos weights pin is in run_kronos.py and modal_app.py but NOT deployed: a
+  `modal deploy` after market hours picks it up (check the first live run prints "pinned revisions").

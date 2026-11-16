@@ -9,6 +9,16 @@ shapes, the tests, and what "done" means. Do not redesign. Where this file and t
 fix the smallest thing, and log it in HANDOFF.md section 8. Stop and call the advisor at every line marked
 **ADVISOR CHECKPOINT**; do not skip one because the tests pass.
 
+## STATUS (updated 2026-11-16 ~17:30 IST by the coding session)
+Done: WP0 (P2 grading rule, tests; P2's single Modal cell is still running, ~18:45 IST), WP1 (cloud/intraday, 1,198
+sessions x 12 shares, nightly append), WP2 (P1b run: nothing passes; HAR range does NOT beat the plain 250-day range
+under the registered both-halves rule), WP3 (EXP-24 built, retro-tested, state seeded, forward test starts 2026-11-17),
+WP4 (short Telegram, league view; the page card is NOT done), WP5 step 1 (headline archive from tonight), WP6 (EXP-25
+registered, tools/rankpaper.py built; first cohort 30 Nov 2026). Deviations: ETA grid {5,20,50,100,200}; the adaptive step is
+its own live.yml step (advisor), not inside cloud.py. Open: grade P2 when its file is complete (`python3 tools/p2kronos.py grade`),
+the phone-page card, WP5 step 2 (results-day test, needs weeks of headlines), WP7 reviews (about 23 Nov and 4 Dec), Modal deploy
+of the Kronos pin (after market hours, advisor checkpoint).
+
 ---
 
 ## 0. Rules that override everything below
