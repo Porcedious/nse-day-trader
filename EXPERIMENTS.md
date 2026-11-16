@@ -930,3 +930,18 @@ cloud/movers/today.json (evening job), the phone page and the Telegram messages.
   otherwise it is absent and the others' weights are shared out pro rata. The adaptive layer runs as its own
   workflow step (`python3 tools/adaptive.py run`, after EXP-18's and the movers' steps, its own commit) and pulls
   first, because Kronos seals on Modal a minute or two after EXP-18. ADAPTIVE.md reports how often Kronos was present.
+
+## P1b The EXP-18 rule on every hourly run, and a movement-size range  [registered 2026-11-16, before any result]
+- Data: cloud/intraday/ (Upstox to 2026-11-13, Yahoo after), the 12 EXP-18 shares, run times 09:20, 10:20, 11:20,
+  12:20, 13:20, 14:20; dev <= 2024-12-31, confirm after. Walk-forward only (earlier sessions feed a forecast).
+- (a) EXP-18's history and same-morning rules with look-back 60 / 120 / 250, scored per run time and pooled (P1
+  covered 09:20 only). Same pass rule as P1: t >= 2.0 over confirm days and a gain in both halves of them.
+- (b) A HAR-style range: for share i, session d, slot k: a = |ln(15:15 price / price at slot k)|; features known
+  before d: a1 (previous session), a5 (mean of the previous 5), a22 (mean of the previous 22; at least a1 present,
+  means over the sessions that have a value). One least-squares fit per run time, pooled over shares, on dev only:
+  a = b0 + b1*a1 + b5*a5 + b22*a22; the prediction is clipped to [0.25*a22, 4*a22]. Range: the look-back-250 past log
+  moves rescaled around their median by s = predicted a / the window's mean |move|; the 5/25/75/95% points of the
+  rescaled moves are the range. Scored on confirm against the plain look-back-250 range by mean pinball loss at those
+  four levels (log units) and by coverage. "Better" = lower pinball loss with t >= 2.0 over confirm days and in both
+  halves, AND coverage inside 85-95% (90% range) and 40-60% (50% range). Otherwise the plain 250-day range stays.
+- Measurement only; changes nothing live. A winner may be proposed as an amendment to EXP-24 for NEW days, registered first.
