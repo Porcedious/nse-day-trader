@@ -885,3 +885,39 @@ cloud/movers/today.json (evening job), the phone page and the Telegram messages.
   coverage, and the realised move's size at that minute vs at 09:20, to see directly whether the early minutes
   are noisier). The later hourly runs (10:00-15:00) are unchanged in every arm. A time that passes becomes a new
   forward test proposed next to EXP-18, never a silent change to EXP-18's own 09:20 run.
+
+## EXP-24 The adaptive layer: a recipe frozen once, whose numbers re-learn every evening  [registered 2026-11-16, before any result]
+- Question (Utkarsh, 2026-11-16: "keeps on improving day by day and we don't have to implement new coding changes"):
+  does a forecast whose trust in each model, range widths and buy bar update every evening by FIXED rules stay
+  honest on its ranges, never fall far behind the coin, and avoid the losing paper buys, on NEW days? The recipe
+  below is frozen at this commit; only its numbers move, by these rules. A new rule is a new experiment.
+- Members (chance the 15:15 price ends above the price now): coin 0.5; hist250 = EXP-18's history rule with a
+  250-session look-back (P1: honest ranges, coin-level score); morn250 = the same-morning rule, 250 sessions;
+  kronos = EXP-20b's own sealed chance for the same share and hour (absent when that file is missing: the
+  others' weights are used pro rata, a missing member is never treated as 0.5). Past sessions come from
+  cloud/intraday/ (Upstox to 2026-11-13, Yahoo after) and Yahoo's 60 days for shares with no archive (flagged
+  short_history). Same shares as EXP-18 that hour.
+- Trust: Hedge with a fixed share. Each evening, for each member present that day, loss = its mean Brier over the
+  day's forecasts; w *= exp(-ETA * loss); normalise; then w = (1 - 0.02) * w + 0.02 / N. Combined p = sum(w * p)
+  over present members / sum(w).
+- Ranges: base = the 5/25/50/75/95% points of the 250 past log moves (slot to 15:15). Width multipliers M90 and
+  M50, per group (market, panel, under), start 1.0: lo = med + M * (q_lo - med), hi = med + M * (q_hi - med).
+  Each evening, per group with at least 5 forecasts that day: M *= exp(G * (miss - target)), target 0.10 for the
+  90% range and 0.50 for the 50% range, miss = share of that day's 15:15 prices outside the range used, M clipped
+  to [0.5, 3.0] (the multiplier form of adaptive conformal inference, Gibbs and Candes 2021).
+- Buy bar: p_profit = share of the 250 past moves that clear Upstox intraday charges for whole shares of about
+  Rs 5,000 (ndt.costs); p_profit_adj = clip(p_profit + (combined p - hist250 p), 0, 1). Each evening, over the
+  last 60 graded days of THIS layer's own first-run forecasts, the bar TH is the lowest c in {0.50, 0.55, 0.60,
+  0.65, 0.70} with at least 30 forecasts at or above c, positive net rupees after charges and t >= 1.0 over days;
+  if none, TH = None and the call is NO BUY for every share. A forecast at or above TH says "buy", else "no buy".
+- Settings picked on the retro test (Upstox/Yahoo archive 2022-01..2026-11-16, 12 EXP-18 shares, run times 09:20
+  to 14:20, no Kronos member): ETA from {5, 20, 50, 100, 200} by lowest combined Brier on dev (<= 2024-12-31);
+  G from {0.05, 0.1, 0.2} by smallest mean |coverage - target| on dev; both reported on confirm (2025-01-01 on).
+  (The plan's first grid {1, 2, 5, 10} was replaced before any result: daily Brier gaps are about 0.005, so those
+  values could not move a weight in 20 days. Both grids are bigger than the data can separate; dev picks.)
+  The state the retro run ends in (weights, M, bar, last 60 days' ledger) seeds forward-adaptive/state.json.
+- Forward test: from the first trading day after state.json is committed, 20 trading days, own folder
+  forward-adaptive/, sealed like EXP-18. Pass marks: (1) 90% range holds 85-95% and 50% range 40-60%; (2) combined
+  Brier not worse than the coin by more than 0.002; "beats the coin" needs t >= 2.0 and a gain in both halves, as
+  everywhere; (3) the "buy" calls' net rupees after charges, with their count, beside the "no buy" ones.
+  Nothing here is a trading rule; EXP-18, EXP-20b and EXP-22b are untouched. Implementation: IMPLEMENTATION_PLAN.md WP3.
