@@ -96,3 +96,53 @@ first. Not intraday and not "almost always right".
 
 Not proposed: Chronos / TimesFM / Moirai for direction (no evidence they beat a coin on returns; for volatility
 they do not clearly beat Log-HAR), and re-running Kronos-base (most of the $4.64 spent so far).
+
+# Proposals, round 3 (2026-11-16, Claude Code session) — NOT approved yet, nothing registered, built or run
+
+Asked by Utkarsh: "analyse the whole source code ... enhance the working of Kronos and the older model". Read for
+this: tools/live.py (forecast, predict, grade, summarise), tools/kronoslive.py, tools/kronostest.py,
+research/kronos/run_kronos.py, research/kronos/modal_app.py, tools/moverslive.py, tools/cloud.py (outline),
+.github/workflows/live.yml and kronos.yml. Not read line by line: the rest of tools/ and ndt/ (not part of the two
+models). Tests: 273 pass offline. Both live tests ran every hour on every day so far (no missed runs).
+
+**Where they stand (2026-11-16 close; measurements on the FROZEN days, used to diagnose only, never to pick settings)**
+- EXP-18 (older model), 15 of 20 days, 1,530 forecasts: history 0.2572, same-morning 0.2571, coin 0.2500. The
+  forecasts leaned down (average chance of up 47%) while 57% of prices ended up: the last 60 sessions' afternoons
+  were weaker than these weeks'. Ranges too narrow: 80.8% inside the 90% range, 40.6% inside the 50% range.
+- EXP-20b (Kronos-mini live), 5 of 20 days, 503 forecasts: Kronos 0.2639 (worse than coin), EXP-18 history 0.2477 on
+  the same rows. 82.3% inside its 90% range. Ordering skill within a day is a coin-flip (AUC per day 0.37-0.71,
+  mean 0.54; 0.507 on the 960 past cases of EXP-20); pooled AUC 0.60 is mostly whole-day market moves, not skill.
+- Most of each day's score is the market's own direction that day (19% to 80% of prices ended up). Neither model
+  knows that in advance, so neither can beat the coin by much on direction. This matches EXP-2, EXP-20 and the
+  outside research (round 2).
+
+**What the code review found**
+- F1 (arithmetic, explains part of the narrow ranges). A 5-95% range read off n past values covers about
+  0.9 x (n-1)/(n+1) of new outcomes: 87% for EXP-18 (n = 59 sessions in every forecast) and 86% for Kronos
+  (50 paths). So about 3 of the ~9 missing points are small-sample arithmetic, fixable by a rule set in advance.
+  It does NOT explain the 50% range (40% held), which points to the market's calm/busy spells changing (R2).
+- F2 (reproducibility). Kronos's code is pinned (commit 67b630e), but its weights are not: modal_app.py downloads
+  NeoQuasar/Kronos-mini without a revision, so the frozen model is whatever Hugging Face served when the Modal
+  image was built. Fix: record and pin the revision hashes of the model and tokenizer (no change to forecasts if
+  the hash matches the one in the built image). Safe to do now; it changes no model.
+- F3 (data ceiling). EXP-18 uses Yahoo's 60-day 5-minute window, so it can never look back more than ~59 sessions;
+  Kronos-era tests had only 40 past days. Upstox gives 5-minute bars back to 2022 for free (round 2).
+- F4 (Kronos input). The 09:15 bar has no volume from Yahoo and is passed as 0 three times in each 240-bar context,
+  and the context crosses overnight gaps. Possible small distortion of Kronos's scaling; testable in R3.
+- No bug found that changes any sealed forecast or grade.
+
+**Proposed (each needs Utkarsh's yes, then a registration in EXPERIMENTS.md BEFORE any run)**
+- P1 = round-2 R1 + R2 (free, Mac only, first). Upstox 5-minute history 2022-01..2026-10 for the 12 EXP-18 shares.
+  Re-run the EXP-18 models on ~1,200 sessions, plus pre-declared variants: (a) longer look-back (120 / 250
+  sessions); (b) probabilities shrunk toward 50% by one factor; (c) ranges from a volatility model (recent 1-day,
+  5-day, 22-day realised movement + time of day, HAR-style) and the small-sample widening of F1. Pick on
+  2022-2024, confirm on 2025-2026. Goal: honest ranges (90% range holds 85-95%, 50% holds 40-60%) at the
+  narrowest width; direction only if t >= 2 in both halves.
+- P2 = round-2 R3 (Modal, under $2). Kronos-mini on the ~310 clean sessions after its August 2025 release, small
+  fixed grid: top_p 0.9 vs 1.0, context 240 vs 480 bars, 09:15 volume filled vs zero (F4); one range-width
+  multiplier and one probability shrink chosen on the first half, confirmed on the second.
+- P3. Winners from P1/P2 run as NEW shadow forward tests in their own folders (like forward-movers/), from the first
+  trading day after registration, beside the unchanged EXP-18 and EXP-20b. The frozen tests finish their 20 days
+  (EXP-18 about 2026-11-23, EXP-20b about 2026-12-04) and are reviewed by their own rules.
+- Fine-tuning Kronos (round-2 R4) stays last: only if P2 shows the ranges are the problem and P1's simple model does
+  not already fix them.
