@@ -77,6 +77,9 @@ jobs:
       - name: Movers forecasts (EXP-22b; its own folder, EXP-18 untouched)
         if: always()
         run: python3 tools/moverslive.py run
+      - name: Adaptive layer (EXP-24; its own folder and commit, EXP-18 untouched)
+        if: always()
+        run: python3 tools/adaptive.py run
       - name: Telegram update (once each morning and evening; does nothing until the two secrets are set)
         if: always()
         env:

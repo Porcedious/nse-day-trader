@@ -37,9 +37,12 @@ VIEWS = {
               "title": "EXP-18 (older model), every graded day"},
     "kronos": {"folder": "forward-kronos", "models": ("coin", "history", "same_morning", "kronos"),
                "title": "EXP-20b days, all four models on the same forecasts"},
+    "adaptive": {"folder": "forward-adaptive", "models": ("coin", "hist250", "morn250", "kronos", "adaptive"),
+                 "title": "EXP-24 (adaptive layer) days: its members and the combined forecast"},
 }
 PLAIN = {"coin": "Coin (always 50%)", "history": "Same time of day", "same_morning": "Same kind of morning",
-         "kronos": "Kronos"}
+         "kronos": "Kronos", "hist250": "Same time of day (250 days)", "morn250": "Same morning (250 days)",
+         "adaptive": "Adaptive layer"}
 
 
 def _say(*a):
@@ -66,7 +69,7 @@ def _play(by_day, days, models):
     for d in days:
         for m in models:
             already_stopped = stopped[m] is not None
-            day_rows = [] if already_stopped else [r for r in by_day.get(d, []) if r["p"][m] >= CALL_AT]
+            day_rows = [] if already_stopped else [r for r in by_day.get(d, []) if r["p"].get(m) is not None and r["p"][m] >= CALL_AT]
             day_net = sum(r["net"] for r in day_rows)
             scored = day_net if day_net >= 0 else PUNISH * day_net
             if not already_stopped:
@@ -98,7 +101,7 @@ def standings(view):
     winner and a running tally (see EXPERIMENTS.md, amendment 2026-11-16)."""
     rows = _rows(view["folder"])
     days = sorted({r["day"] for r in rows})
-    models = [m for m in view["models"] if rows and m in rows[0]["p"]]
+    models = [m for m in view["models"] if any(m in r["p"] for r in rows)]
     by_day = {d: [r for r in rows if r["day"] == d] for d in days}
     table, curve = _play(by_day, days, models)
     rounds = []

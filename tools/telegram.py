@@ -105,117 +105,124 @@ def graded_first_runs(today):
     return rows
 
 
-def morning_text(today):
-    from live import net_pnl
-    preds, made = first_runs(today)
-    if not preds:
-        return None
-    L = ["NSE %s %s\n%s" % (_day(today), made, invest_line(_load("cloud", "newsmood", "latest.json"), today))]
-    best = top_picks(preds)
-    if best:
-        rows = ["History model's top %d of %d shares (Rs 5,000 each, sell 15:15):" % (len(best), len(preds))]
-        for p in best:
-            rows.append("%s: now %s -> expects %s (range %s-%s)\n  %d shares, expected Rs %+.0f, win odds %d%%" % (
-                p["symbol"], _r(p["price"]), _r(p["median"]), _r(p["band90"][0]), _r(p["band90"][1]), p["qty"],
-                net_pnl(p["qty"], p["price"], p["median"]), round(100 * p["p_profit"])))
-        L.append("\n".join(rows))
-        top = best[0]["p_profit"]
-        L.append("Model's call: %s" % (
-            "NO BUY today, best odds under 50%" if top < 0.5 else
-            "no clear buy, best odds %d%% (%s) is close to a coin flip" % (round(100 * top), best[0]["symbol"])
-            if top < 0.55 else
-            "odds of 55%% or more on %s" % ", ".join(p["symbol"] for p in best if p["p_profit"] >= 0.55)))
-    L += [kronos_line(today), movers_line(_load("cloud", "movers", "today.json"), "today"),
-          "%s Not advice." % (record_line(_load("forward", "learning.json")) or "")]
-    return "\n\n".join(x for x in L if x)
+PLAIN = {"coin": "Coin", "history": "Old model", "same_morning": "Old morning", "kronos": "Kronos",
+         "hist250": "Old 250d", "morn250": "Morning 250d", "adaptive": "Adaptive"}
 
 
-def kronos_line(today):
-    """Kronos's own best pick from its first run of the day (EXP-20b, a separate model on the fixed shares)."""
-    files = sorted(glob.glob(os.path.join(ROOT, "forward-kronos", today, "[0-9][0-9][0-9][0-9].json")))
+def _first_file(folder, today):
+    files = sorted(glob.glob(os.path.join(ROOT, folder, today, "[0-9][0-9][0-9][0-9].json")))
     if not files:
         return None
     with open(files[0], encoding="utf-8") as fh:
-        best = top_picks(json.load(fh).get("predictions", []))
-    if not best:
+        return json.load(fh)
+
+
+def adaptive_call(today):
+    """The adaptive layer's own call from its first sealed file: NO BUY, or the shares at or over its buy bar."""
+    doc = _first_file("forward-adaptive", today)
+    if not doc or not doc.get("predictions"):
         return None
-    p, k = best[0], _load("forward-kronos", "learning.json") or {}
-    gain = ((k.get("models") or {}).get("kronos") or {}).get("gain_vs_coin_per_day")
-    return "Kronos's top (day %s/20, %s a coin): %s now %s -> expects %s, win odds %d%%" % (
-        k.get("days", 0), "ahead of" if (gain or 0) > 0 else "no better than", p["symbol"], _r(p["price"]),
-        _r(p["median"]), round(100 * p["p_profit"]))
+    preds = doc["predictions"]
+    buys = sorted((p for p in preds if p["call"] == "buy"), key=lambda p: -p["p_profit_adj"])[:3]
+    best = max(preds, key=lambda p: p["p_profit_adj"])
+    th = preds[0].get("threshold_used")
+    if not buys:
+        return "Adaptive call: NO BUY today (best profit odds %d%%, %s; bar %s)." % (
+            round(100 * best["p_profit_adj"]), best["symbol"], "none qualifies" if th is None else "%d%%" % round(100 * th))
+    return "Adaptive call: bar %d%% met by %s." % (round(100 * th), "; ".join(
+        "%s %s->%s (%d%%)" % (p["symbol"], _r(p["price"]), _r(p["median"]), round(100 * p["p_profit_adj"])) for p in buys))
 
 
-def kronos_evening_line(today):
-    """Kronos's own day, same shape as the EXP-18 lines above (EXP-20b, graded separately)."""
-    g = _load("forward-kronos", today, "grade.json") or {}
-    rows = [r for r in g.get("rows", []) if r.get("net") is not None and r.get("first_run")]
-    if not rows:
+def record_short(today):
+    bits = []
+    for label, folder, model in (("Old", "forward", "history"), ("Kronos", "forward-kronos", "kronos")):
+        L_ = _load(folder, "learning.json") or {}
+        gain = ((L_.get("models") or {}).get(model) or {}).get("gain_vs_coin_per_day")
+        if L_.get("days"):
+            bits.append("%s day %s/20 %s" % (label, L_["days"], "ahead of" if (gain or 0) > 0 else "behind"))
+    A_ = _load("forward-adaptive", "learning.json") or {}
+    if A_.get("days"):
+        g = (A_.get("adaptive_vs_coin") or {}).get("gain_per_day") or 0
+        bits.append("Adaptive day %s/20 %s" % (A_["days"], "ahead of" if g > 0 else "behind"))
+    return ("Records vs a coin: " + ", ".join(bits) + ".") if bits else None
+
+
+def morning_text(today):
+    preds, made = first_runs(today)
+    if not preds:
         return None
-    best = top_picks(rows)
-    return "Kronos's first run at 15:15:\n%s\nTotal Rs %+.0f" % ("\n".join(
-        "%s: %s -> %s, Rs %+.0f" % (r["symbol"], _r(r["price"]), _r(r["end"]), r["net"]) for r in best),
-        sum(r["net"] for r in best))
+    L = ["NSE %s %s" % (_day(today), made), invest_line(_load("cloud", "newsmood", "latest.json"), today)]
+    call = adaptive_call(today)
+    if not call:                                       # before the adaptive layer exists for this day
+        best = top_picks(preds)
+        top = best[0]["p_profit"] if best else 0
+        call = "Old model's call: %s." % (
+            "NO BUY today, best odds %d%%" % round(100 * top) if top < 0.55 else
+            "odds of 55%% or more on %s" % ", ".join(p["symbol"] for p in best if p["p_profit"] >= 0.55))
+    L += [call, movers_line(_load("cloud", "movers", "today.json"), "today"), record_short(today), "Not advice."]
+    return "\n".join(x for x in L if x)
 
 
-def league_lines(today):
-    """EXP-23: each model's own paper account, reward/punish scorekeeping on top of the already-sealed, already-
-    charged forecasts above -- never a second real trade. Read from the file tools/league.py just rebuilt this
-    run (research/league/result.json), never recomputed here."""
+def _gain(rows, model):
+    xs = [r["brier"][model] for r in rows if (r.get("brier") or {}).get(model) is not None]
+    return None if not xs else 0.25 - sum(xs) / len(xs)
+
+
+def _fmt_gain(g):
+    return "n/a" if g is None else "%+.3f" % g
+
+
+def league_line():
     doc = _load("research", "league", "result.json")
-    if not doc or not doc.get("views"):
+    if not doc:
         return None
-    out = ["Profit league (reward/punish paper accounts, start Rs %s each):" % _r(doc["start_capital"])]
-    for v in doc["views"].values():
-        if today not in v["days"]:
-            continue
-        parts = []
-        for m in v["models"]:
-            c = next((x for x in v["curve"][m] if x["day"] == today), None)
-            if c:
-                parts.append("%s %+.0f today (lifetime capital Rs %s)" % (
-                    PLAIN.get(m, m), c["day_net"], _r(next(r["capital"] for r in v["table"] if r["model"] == m))))
-        if parts:
-            out.append("%s: %s" % (v["title"], "; ".join(parts)))
-        rd = v["rounds"][-1] if v["rounds"] else None
-        if rd and today in rd["days"]:
-            lead = rd["table"][0] if rd["table"] else None
-            out.append("Round %d (day %d of %d%s): %s leads, Rs %+.0f. Rounds won so far: %s." % (
-                rd["round"], rd["days"].index(today) + 1, v["round_len"], "" if rd["complete"] else " so far",
-                lead["plain"] if lead else "-", lead["pnl"] if lead else 0,
-                ", ".join("%s %d" % (PLAIN.get(m, m), v["tally"][m])
-                          for m in sorted(v["models"], key=lambda m: -v["tally"][m]))))
-    if len(out) == 1:
-        return None
-    out.append("A reward/punish scoreboard can only rank the models fairly; it cannot create skill neither has. "
-               "None of history/same_morning/Kronos has a dial a reward or punishment can turn -- they give the "
-               "same forecast tomorrow either way (frozen on purpose). Punishing resets that model to equal "
-               "footing at the next round, and benches it for the rest of a round if it hits Rs 0.")
-    return "\n".join(out)
+    caps = []
+    for key, model in (("exp18", "history"), ("kronos", "kronos"), ("adaptive", "adaptive")):
+        v = (doc.get("views") or {}).get(key)
+        row = next((r for r in (v or {}).get("table", []) if r["model"] == model), None)
+        if row:
+            caps.append("%s Rs %s" % (PLAIN[model], "{:,.0f}".format(row["capital"])))
+    return ("League (paper, start Rs 25,000, losses count 2.25x): Coin Rs 25,000 | " + " | ".join(caps)) if caps else None
 
 
-PLAIN = {"coin": "Coin", "history": "Same time of day", "same_morning": "Same morning", "kronos": "Kronos"}
+def improving_line():
+    A_ = _load("forward-adaptive", "learning.json") or {}
+    if not A_.get("coverage"):
+        return None
+    c, k = A_["coverage"], A_.get("calls") or {}
+    bits = ["ranges: adaptive held %d%% of 90%% (fixed width %d%%)" % (round(100 * c["in90"]), round(100 * c["in90_base"]))]
+    if k.get("nobuy_n"):
+        bits.append("its NO BUY days avoided Rs %s of paper losses" % _r(-k["nobuy_net"]) if k["nobuy_net"] < 0 else
+                    "its NO BUY days missed Rs %s of paper gains" % _r(k["nobuy_net"]))
+    return "Improving: " + "; ".join(bits) + "."
 
 
 def evening_text(today):
     L = ["NSE %s close" % _day(today)]
     rows = [r for r in graded_first_runs(today) if r.get("net") is not None]
     if rows:
-        best = top_picks(rows)
-        L.append("Morning's top %d at 15:15:\n%s\nTotal Rs %+.0f" % (len(best), "\n".join(
-            "%s: %s -> %s, Rs %+.0f" % (r["symbol"], _r(r["price"]), _r(r["end"]), r["net"]) for r in best),
-            sum(r["net"] for r in best)))
-        b = [r["brier"]["history"] for f in FOLDERS for r in (_load(f, today, "grade.json") or {}).get("rows", [])
-             if (r.get("brier") or {}).get("history") is not None]       # every forecast of the day, all hours
-        L.append("All %d paper buys: %d won, net Rs %+.0f.%s" % (
-            len(rows), sum(1 for r in rows if r["net"] > 0), sum(r["net"] for r in rows),
-            " The day's %d forecasts %s a coin." % (len(b), "beat" if sum(b) / len(b) < 0.25 else "did worse than") if b else ""))
+        L.append("9:20 paper buys (%d, Rs 5,000 each): %d won, net Rs %+.0f." % (
+            len(rows), sum(1 for r in rows if r["net"] > 0), sum(r["net"] for r in rows)))
     else:
         L.append("Today's forecasts are not graded yet.")
-    L += [kronos_evening_line(today), league_lines(today),
-          movers_line(_load("cloud", "movers", "today.json"), "tomorrow"),
-          "%s Not advice." % (record_line(_load("forward", "learning.json")) or "")]
-    return "\n\n".join(x for x in L if x)
+    old = (_load("forward", today, "grade.json") or {}).get("rows", [])
+    kr = (_load("forward-kronos", today, "grade.json") or {}).get("rows", [])
+    ad = (_load("forward-adaptive", today, "grade.json") or {}).get("rows", [])
+    if old or kr or ad:
+        L.append("Today vs a coin (+ is better): Old %s | Kronos %s | Adaptive %s." % (
+            _fmt_gain(_gain(old, "history")), _fmt_gain(_gain(kr, "kronos")), _fmt_gain(_gain(ad, "adaptive"))))
+    first_ad = [r for r in ad if r.get("first_run")]
+    if first_ad:
+        buys = [r for r in first_ad if r["call"] == "buy"]
+        L.append("Adaptive said BUY on %d (net Rs %+.0f), NO BUY on %d (they would have netted Rs %+.0f)." % (
+            len(buys), sum(r["net"] for r in buys), len(first_ad) - len(buys),
+            sum(r["net"] for r in first_ad if r["call"] != "buy")))
+    st = _load("forward-adaptive", "state.json")
+    trust = ("Trust now: " + ", ".join("%s %d%%" % (PLAIN.get(m, m), round(100 * w))
+                                       for m, w in st["weights"].items())) if st else None
+    L += [league_line(), improving_line(), trust, movers_line(_load("cloud", "movers", "today.json"), "tomorrow"),
+          "Not advice."]
+    return "\n".join(x for x in L if x)
 
 
 def send(text):

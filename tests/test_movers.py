@@ -50,8 +50,11 @@ class Messages(unittest.TestCase):
         days = sorted(d for d in os.listdir(os.path.join(root, "forward")) if d[:2] == "20" and len(d) == 10)
         self.assertTrue(days)
         for d in days:                                # days with odds above and below 50% both occur
-            self.assertIn("Model's call", TG.morning_text(d))
-            self.assertTrue(TG.evening_text(d))
+            m, e = TG.morning_text(d), TG.evening_text(d)
+            self.assertIn("call", m)
+            self.assertTrue(e)
+            self.assertLess(len(m), 1200)             # short on purpose: one glance on a phone
+            self.assertLess(len(e), 1500)
 
 
 if __name__ == "__main__":
