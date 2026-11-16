@@ -1,0 +1,475 @@
+{
+  "experiment": "P1",
+  "symbols": [
+    "NIFTYBEES",
+    "BANKBEES",
+    "RELIANCE",
+    "HDFCBANK",
+    "ICICIBANK",
+    "INFY",
+    "TCS",
+    "SBIN",
+    "ITC",
+    "LT",
+    "BHARTIARTL",
+    "SUNPHARMA"
+  ],
+  "start": "2022-01-01",
+  "dev_end": "2024-12-31",
+  "lookback_variants": {
+    "60": {
+      "dev": {
+        "coin": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.25,
+          "gain_per_day": 0.0,
+          "t_over_days": null,
+          "first_half_gain": 0.0,
+          "second_half_gain": 0.0
+        },
+        "history": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.25419417086132745,
+          "gain_per_day": -0.00419,
+          "t_over_days": -5.2,
+          "first_half_gain": -0.00497,
+          "second_half_gain": -0.00342
+        },
+        "same_morning": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.25377884694060215,
+          "gain_per_day": -0.00378,
+          "t_over_days": -4.83,
+          "first_half_gain": -0.00484,
+          "second_half_gain": -0.00273
+        }
+      },
+      "confirm": {
+        "coin": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.25,
+          "gain_per_day": 0.0,
+          "t_over_days": null,
+          "first_half_gain": 0.0,
+          "second_half_gain": 0.0
+        },
+        "history": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.253040031035979,
+          "gain_per_day": -0.00303,
+          "t_over_days": -2.44,
+          "first_half_gain": -0.00395,
+          "second_half_gain": -0.00213
+        },
+        "same_morning": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.25364570208642195,
+          "gain_per_day": -0.00364,
+          "t_over_days": -3.12,
+          "first_half_gain": -0.00462,
+          "second_half_gain": -0.00267
+        }
+      },
+      "coverage_confirm": {
+        "in50": 0.4847,
+        "in90": 0.8642
+      }
+    },
+    "120": {
+      "dev": {
+        "coin": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.25,
+          "gain_per_day": 0.0,
+          "t_over_days": null,
+          "first_half_gain": 0.0,
+          "second_half_gain": 0.0
+        },
+        "history": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.2521133940392886,
+          "gain_per_day": -0.00211,
+          "t_over_days": -3.76,
+          "first_half_gain": -0.00274,
+          "second_half_gain": -0.00149
+        },
+        "same_morning": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.252071071964431,
+          "gain_per_day": -0.00207,
+          "t_over_days": -3.17,
+          "first_half_gain": -0.00314,
+          "second_half_gain": -0.00101
+        }
+      },
+      "confirm": {
+        "coin": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.25,
+          "gain_per_day": 0.0,
+          "t_over_days": null,
+          "first_half_gain": 0.0,
+          "second_half_gain": 0.0
+        },
+        "history": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.25091858451455434,
+          "gain_per_day": -0.00091,
+          "t_over_days": -0.96,
+          "first_half_gain": -0.0023,
+          "second_half_gain": 0.00047
+        },
+        "same_morning": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.25157469583981196,
+          "gain_per_day": -0.00157,
+          "t_over_days": -1.5,
+          "first_half_gain": -0.00293,
+          "second_half_gain": -0.00021
+        }
+      },
+      "coverage_confirm": {
+        "in50": 0.4912,
+        "in90": 0.8814
+      }
+    },
+    "250": {
+      "dev": {
+        "coin": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.25,
+          "gain_per_day": 0.0,
+          "t_over_days": null,
+          "first_half_gain": 0.0,
+          "second_half_gain": 0.0
+        },
+        "history": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.2514353125816576,
+          "gain_per_day": -0.00143,
+          "t_over_days": -3.21,
+          "first_half_gain": -0.00199,
+          "second_half_gain": -0.00089
+        },
+        "same_morning": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.2517452659758224,
+          "gain_per_day": -0.00174,
+          "t_over_days": -3.3,
+          "first_half_gain": -0.00238,
+          "second_half_gain": -0.00112
+        }
+      },
+      "confirm": {
+        "coin": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.25,
+          "gain_per_day": 0.0,
+          "t_over_days": null,
+          "first_half_gain": 0.0,
+          "second_half_gain": 0.0
+        },
+        "history": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.24962764936539508,
+          "gain_per_day": 0.00037,
+          "t_over_days": 0.59,
+          "first_half_gain": -0.00049,
+          "second_half_gain": 0.00124
+        },
+        "same_morning": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.2502783511390345,
+          "gain_per_day": -0.00027,
+          "t_over_days": -0.36,
+          "first_half_gain": -0.00153,
+          "second_half_gain": 0.00098
+        }
+      },
+      "coverage_confirm": {
+        "in50": 0.4943,
+        "in90": 0.8903
+      }
+    }
+  },
+  "open_minute_variants": {
+    "09:20": {
+      "dev": {
+        "coin": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.25,
+          "gain_per_day": 0.0,
+          "t_over_days": null,
+          "first_half_gain": 0.0,
+          "second_half_gain": 0.0
+        },
+        "history": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.25419417086132745,
+          "gain_per_day": -0.00419,
+          "t_over_days": -5.2,
+          "first_half_gain": -0.00497,
+          "second_half_gain": -0.00342
+        },
+        "same_morning": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.25377884694060215,
+          "gain_per_day": -0.00378,
+          "t_over_days": -4.83,
+          "first_half_gain": -0.00484,
+          "second_half_gain": -0.00273
+        }
+      },
+      "confirm": {
+        "coin": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.25,
+          "gain_per_day": 0.0,
+          "t_over_days": null,
+          "first_half_gain": 0.0,
+          "second_half_gain": 0.0
+        },
+        "history": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.253040031035979,
+          "gain_per_day": -0.00303,
+          "t_over_days": -2.44,
+          "first_half_gain": -0.00395,
+          "second_half_gain": -0.00213
+        },
+        "same_morning": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.25364570208642195,
+          "gain_per_day": -0.00364,
+          "t_over_days": -3.12,
+          "first_half_gain": -0.00462,
+          "second_half_gain": -0.00267
+        }
+      },
+      "coverage_confirm": {
+        "in50": 0.4847,
+        "in90": 0.8642
+      },
+      "median_abs_move_to_1515": 0.00576
+    },
+    "09:30": {
+      "dev": {
+        "coin": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.25,
+          "gain_per_day": 0.0,
+          "t_over_days": null,
+          "first_half_gain": 0.0,
+          "second_half_gain": 0.0
+        },
+        "history": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.2542229152446821,
+          "gain_per_day": -0.00422,
+          "t_over_days": -5.07,
+          "first_half_gain": -0.00519,
+          "second_half_gain": -0.00326
+        },
+        "same_morning": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.2544115859537371,
+          "gain_per_day": -0.00441,
+          "t_over_days": -5.44,
+          "first_half_gain": -0.00535,
+          "second_half_gain": -0.00349
+        }
+      },
+      "confirm": {
+        "coin": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.25,
+          "gain_per_day": 0.0,
+          "t_over_days": null,
+          "first_half_gain": 0.0,
+          "second_half_gain": 0.0
+        },
+        "history": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.25365586307177723,
+          "gain_per_day": -0.00365,
+          "t_over_days": -3.16,
+          "first_half_gain": -0.00427,
+          "second_half_gain": -0.00305
+        },
+        "same_morning": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.25383465794431387,
+          "gain_per_day": -0.00383,
+          "t_over_days": -3.62,
+          "first_half_gain": -0.00456,
+          "second_half_gain": -0.00312
+        }
+      },
+      "coverage_confirm": {
+        "in50": 0.4835,
+        "in90": 0.8662
+      },
+      "median_abs_move_to_1515": 0.00538
+    },
+    "09:40": {
+      "dev": {
+        "coin": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.25,
+          "gain_per_day": 0.0,
+          "t_over_days": null,
+          "first_half_gain": 0.0,
+          "second_half_gain": 0.0
+        },
+        "history": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.25398135218993373,
+          "gain_per_day": -0.00398,
+          "t_over_days": -4.75,
+          "first_half_gain": -0.00469,
+          "second_half_gain": -0.00328
+        },
+        "same_morning": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.2539755748634197,
+          "gain_per_day": -0.00397,
+          "t_over_days": -4.86,
+          "first_half_gain": -0.00475,
+          "second_half_gain": -0.0032
+        }
+      },
+      "confirm": {
+        "coin": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.25,
+          "gain_per_day": 0.0,
+          "t_over_days": null,
+          "first_half_gain": 0.0,
+          "second_half_gain": 0.0
+        },
+        "history": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.25360040714156573,
+          "gain_per_day": -0.0036,
+          "t_over_days": -3.46,
+          "first_half_gain": -0.00414,
+          "second_half_gain": -0.00308
+        },
+        "same_morning": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.25503008269933103,
+          "gain_per_day": -0.00502,
+          "t_over_days": -5.09,
+          "first_half_gain": -0.00549,
+          "second_half_gain": -0.00457
+        }
+      },
+      "coverage_confirm": {
+        "in50": 0.4818,
+        "in90": 0.8655
+      },
+      "median_abs_move_to_1515": 0.00524
+    },
+    "09:50": {
+      "dev": {
+        "coin": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.25,
+          "gain_per_day": 0.0,
+          "t_over_days": null,
+          "first_half_gain": 0.0,
+          "second_half_gain": 0.0
+        },
+        "history": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.25452912843775427,
+          "gain_per_day": -0.00453,
+          "t_over_days": -5.76,
+          "first_half_gain": -0.00569,
+          "second_half_gain": -0.00338
+        },
+        "same_morning": {
+          "days": 717,
+          "forecasts": 8603,
+          "brier": 0.25483399645937466,
+          "gain_per_day": -0.00483,
+          "t_over_days": -6.36,
+          "first_half_gain": -0.0056,
+          "second_half_gain": -0.00408
+        }
+      },
+      "confirm": {
+        "coin": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.25,
+          "gain_per_day": 0.0,
+          "t_over_days": null,
+          "first_half_gain": 0.0,
+          "second_half_gain": 0.0
+        },
+        "history": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.25347138694811067,
+          "gain_per_day": -0.00347,
+          "t_over_days": -2.82,
+          "first_half_gain": -0.00461,
+          "second_half_gain": -0.00234
+        },
+        "same_morning": {
+          "days": 461,
+          "forecasts": 5531,
+          "brier": 0.2541749173512927,
+          "gain_per_day": -0.00417,
+          "t_over_days": -3.69,
+          "first_half_gain": -0.00495,
+          "second_half_gain": -0.00341
+        }
+      },
+      "coverage_confirm": {
+        "in50": 0.4773,
+        "in90": 0.8631
+      },
+      "median_abs_move_to_1515": 0.005
+    }
+  }
+}

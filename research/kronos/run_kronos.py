@@ -16,6 +16,19 @@ import os
 import sys
 import time
 
+# Code review finding F2 (2026-11-16): from_pretrained() downloaded whatever Hugging Face was serving at image-
+# build time, with no revision pinned, so EXP-20's "Kronos cannot have seen these days" and the freeze rule both
+# rested on Hugging Face never changing the files. Pinned here to each repo's commit as read on 2026-11-16 (the
+# same commit the already-built Modal image already has cached, so no run's result changes); a size/tokenizer
+# not listed here, or --revision passed explicitly, falls back to the latest, exactly as before this fix.
+REVISIONS = {
+    "NeoQuasar/Kronos-mini": "f4e68697d9d5aed55cef5c96aabc3376bcad9f81",
+    "NeoQuasar/Kronos-small": "901c26c1332695a2a8f243eb2f37243a37bea320",
+    "NeoQuasar/Kronos-base": "2b554741eca47781b64468546e77fef3e85130e6",
+    "NeoQuasar/Kronos-Tokenizer-2k": "26966d0035065a0cae0ebad7af8ece35bc1fb51c",
+    "NeoQuasar/Kronos-Tokenizer-base": "0e0117387f39004a9016484a186a908917e22426",
+}
+
 
 def torch_threads():
     import torch
@@ -31,12 +44,17 @@ def main():
     ap.add_argument("--tokenizer", default=None, help="default: the tokenizer published with --model")
     ap.add_argument("--max-context", type=int, default=None, help="default: 2048 for mini, 512 for small/base")
     ap.add_argument("--paths", type=int, default=20)
+    ap.add_argument("--top-p", type=float, default=0.9, help="P2 grid only; EXP-20/EXP-20b never pass this, so "
+                    "their own runs are unchanged")
     ap.add_argument("--seed", type=int, default=20)
     ap.add_argument("--probe", type=int, default=0)
     ap.add_argument("--only-run", default=None, help="keep only cases of this run time (e.g. 09:20)")
     ap.add_argument("--full", action="store_true", help="also write every path's close at every step (live fan chart)")
     ap.add_argument("--device", default="cpu", help="cpu or cuda")
     ap.add_argument("--threads", type=int, default=0, help="torch threads (0 = all cores)")
+    ap.add_argument("--revision", default=None, help="override REVISIONS' pin for --model (rare: a deliberate "
+                    "version bump, registered first)")
+    ap.add_argument("--tokenizer-revision", default=None, help="override REVISIONS' pin for --tokenizer")
     a = ap.parse_args()
     mini = a.model.endswith("Kronos-mini")
     a.tokenizer = a.tokenizer or ("NeoQuasar/Kronos-Tokenizer-2k" if mini else "NeoQuasar/Kronos-Tokenizer-base")
@@ -53,8 +71,11 @@ def main():
     if a.device.startswith("cuda"):
         torch.cuda.manual_seed_all(a.seed)
     torch.set_num_threads(a.threads or max(1, os.cpu_count() or 1))
-    tok = KronosTokenizer.from_pretrained(a.tokenizer)
-    mdl = Kronos.from_pretrained(a.model)
+    tok_rev = a.tokenizer_revision or REVISIONS.get(a.tokenizer)
+    mdl_rev = a.revision or REVISIONS.get(a.model)
+    print("pinned revisions: tokenizer %s@%s, model %s@%s" % (a.tokenizer, tok_rev, a.model, mdl_rev), flush=True)
+    tok = KronosTokenizer.from_pretrained(a.tokenizer, revision=tok_rev)
+    mdl = Kronos.from_pretrained(a.model, revision=mdl_rev)
     pred = KronosPredictor(mdl, tok, device=a.device, max_context=a.max_context)
 
     with open(a.cases, encoding="utf-8") as fh:

@@ -25,11 +25,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SIZES = {"mini": "NeoQuasar/Kronos-mini", "small": "NeoQuasar/Kronos-small", "base": "NeoQuasar/Kronos-base"}
 
 
+# F2 (code review, 2026-11-16): pinned to each repo's commit as read that day -- the image already has these
+# exact files cached, so this changes no model; it only stops a future `modal deploy` from silently picking up
+# a changed upload. _download_weights() runs inside Modal's remote build sandbox (no access to this Mac's
+# files), so this is kept identical to run_kronos.py's REVISIONS by hand rather than imported across that
+# boundary; a mismatch would only show up as a different revision being fetched, never silently.
+REVISIONS = {
+    "NeoQuasar/Kronos-mini": "f4e68697d9d5aed55cef5c96aabc3376bcad9f81",
+    "NeoQuasar/Kronos-small": "901c26c1332695a2a8f243eb2f37243a37bea320",
+    "NeoQuasar/Kronos-base": "2b554741eca47781b64468546e77fef3e85130e6",
+    "NeoQuasar/Kronos-Tokenizer-2k": "26966d0035065a0cae0ebad7af8ece35bc1fb51c",
+    "NeoQuasar/Kronos-Tokenizer-base": "0e0117387f39004a9016484a186a908917e22426",
+}
+
+
 def _download_weights():
     from huggingface_hub import snapshot_download
-    for name in ("NeoQuasar/Kronos-mini", "NeoQuasar/Kronos-small", "NeoQuasar/Kronos-base",
-                 "NeoQuasar/Kronos-Tokenizer-2k", "NeoQuasar/Kronos-Tokenizer-base"):
-        snapshot_download(name)
+    for name, rev in REVISIONS.items():
+        snapshot_download(name, revision=rev)
 
 
 gpu_image = (
@@ -47,13 +60,15 @@ app = modal.App("nse-kronos")
 github = modal.Secret.from_name("ndt-github")
 
 
-def _paths(cases_jsonl, model, paths, full, probe=0, only_run=None):
+def _paths(cases_jsonl, model, paths, full, probe=0, only_run=None, top_p=0.9, max_context=None):
     os.makedirs("/tmp/k", exist_ok=True)
     with open("/tmp/k/cases.jsonl", "w") as fh:
         fh.write(cases_jsonl)
     cmd = ["python", "/opt/run_kronos.py", "--kronos", "/opt/Kronos", "--cases", "/tmp/k/cases.jsonl",
            "--out", "/tmp/k/preds.jsonl", "--model", model, "--paths", str(paths), "--device", "cuda",
-           "--probe", str(probe)]
+           "--probe", str(probe), "--top-p", str(top_p)]
+    if max_context:
+        cmd += ["--max-context", str(max_context)]
     if full:
         cmd.append("--full")
     if only_run:
@@ -66,12 +81,18 @@ def _paths(cases_jsonl, model, paths, full, probe=0, only_run=None):
 
 @app.function(image=gpu_image, gpu="T4", timeout=20 * 60)
 def kronos_live(cases_jsonl: str, model: str, paths: int):
-    return _paths(cases_jsonl, model, paths, full=True)
+    return _paths(cases_jsonl, model, paths, full=True)                     # top_p 0.9, max_context default: unchanged
 
 
 @app.function(image=gpu_image, gpu="T4", timeout=6 * 60 * 60)
 def kronos_backtest(cases_jsonl: str, model: str, paths: int, probe: int = 0, only_run: str = ""):
     return _paths(cases_jsonl, model, paths, full=False, probe=probe, only_run=only_run or None)
+
+
+@app.function(image=gpu_image, gpu="T4", timeout=6 * 60 * 60)
+def kronos_p2(cases_jsonl: str, model: str, paths: int, top_p: float, max_context: int, probe: int = 0):
+    """P2 (EXPERIMENTS.md, 2026-11-16): the small settings grid, never touching EXP-20/EXP-20b's own calls above."""
+    return _paths(cases_jsonl, model, paths, full=False, probe=probe, top_p=top_p, max_context=max_context)
 
 
 # ---- the live schedule ------------------------------------------------------------------------------------------
@@ -164,6 +185,28 @@ def backtest(model: str = "base", paths: int = 20, only_run: str = ""):
     with open(os.path.join(out, name), "w") as fh:
         fh.write(preds)
     print("%s: %d cases in %.0f s -> %s" % (model, preds.count("\n"), took, os.path.join(out, name)))
+
+
+@app.local_entrypoint()
+def p2(cell: str = "", probe: int = 0, paths: int = 20):
+    """P2 (EXPERIMENTS.md, 2026-11-16): one grid cell on Kronos-mini -> research/kronos/p2/<cell>.jsonl.
+    cell is "topp<0.9|1.0>_ctx<240|480>", e.g. topp0.9_ctx240 (EXP-20's own setting, as a baseline inside the
+    grid). Cases come from tools/p2kronos.py cases (Upstox data, the clean post-release window), not EXP-20's
+    Yahoo snapshot."""
+    top_p, ctx = 0.9, 240
+    for part in cell.split("_"):
+        if part.startswith("topp"):
+            top_p = float(part[4:])
+        elif part.startswith("ctx"):
+            ctx = int(part[3:])
+    cases = open(os.path.join(HERE, "..", "..", "data", "p2kronos", "cases.jsonl")).read()
+    preds, took = kronos_p2.remote(cases, SIZES["mini"], paths, top_p, ctx, probe=probe)
+    out = os.path.join(HERE, "p2")
+    os.makedirs(out, exist_ok=True)
+    name = "%s.jsonl" % (cell or "topp%s_ctx%d" % (top_p, ctx))
+    with open(os.path.join(out, name), "w") as fh:
+        fh.write(preds)
+    print("%s: %d cases in %.0f s -> %s" % (cell, preds.count("\n"), took, os.path.join(out, name)))
 
 
 @app.function(image=cpu_image, secrets=[github], timeout=10 * 60)
