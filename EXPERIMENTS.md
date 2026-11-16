@@ -861,3 +861,27 @@ cloud/movers/today.json (evening job), the phone page and the Telegram messages.
 - Code: research/kronos/run_kronos.py (unchanged, --top-p and a --fill-open-volume flag added, both off by default
   so EXP-20/EXP-20b's own runs are bit-for-bit unchanged), tools/p2kronos.py (cases + grade). This result never
   changes EXP-20b itself; a cell that passes is proposed as a NEW forward test, registered first.
+
+## Amendments, before any result of EXP-23 or P1 was re-looked-at (2026-11-16, Utkarsh: rounds, and does 09:20 have
+## too much open-minute noise)
+- EXP-23 amendment -- ROUNDS: the league now runs in rounds instead of one continuous score. A round = the next 4
+  newly graded trading days (5 rounds inside the existing 20-day review, matching EXP-18/EXP-20b's own review
+  point; a 6th, shorter round covers any extra days before the review). Each model's capital and Hedge weight
+  RESET to the round's start values (Rs 25,000, equal weights) at every round boundary; a round's winner is
+  whichever model ends that round with the higher capital (coin included, so "nobody beat doing nothing" is a
+  valid round result and is reported as such). A running tally of rounds won is kept across rounds. What a harsh
+  punishment can and cannot do, said plainly because Utkarsh asked for it in human terms ("create trauma", "work
+  more diligently"): history, same_morning and Kronos are fixed formulas with NO parameter that a reward or
+  punishment can change -- they give the identical forecast tomorrow whatever happened today (that is also the
+  freeze rule in [[no-auto-rule-changes]]: Utkarsh does not want them silently re-tuning on their own results).
+  What the harsh punishment actually changes is this league's bookkeeping: a model that loses badly in a round
+  starts the next round with its capital and Hedge weight already reset to equal, so it carries no debt forward,
+  but a model that is BENCHED (hits Rs 0 and stops trading, see EXP-23's main entry) inside a round is shown as
+  benched for the rest of that round, not quietly revived. Real improvement comes only from P1/P2 (a variant that
+  passes becomes a new forward test) or from EXP-18/EXP-20b's own 20-day review -- never from this league.
+- P1 amendment -- OPEN-MINUTE NOISE: Utkarsh noticed 09:20 (5 minutes after the open) may be noisier than later.
+  Added as a fourth pre-declared P1 variant, same Upstox data, same pick-on-dev/confirm-on-held-out split: the
+  day's FIRST run at 09:20 (current), 09:30, 09:40 and 09:50, each scored on its own forecasts only (Brier,
+  coverage, and the realised move's size at that minute vs at 09:20, to see directly whether the early minutes
+  are noisier). The later hourly runs (10:00-15:00) are unchanged in every arm. A time that passes becomes a new
+  forward test proposed next to EXP-18, never a silent change to EXP-18's own 09:20 run.
