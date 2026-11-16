@@ -134,7 +134,10 @@ def _load_preds(path):
     return out
 
 
-def score_cell(cs, truth, preds):
+FIRST_HALF_DAYS = 150          # registered: pick on the first 150 sessions by date, confirm on the rest
+
+
+def _rows_by_day(cs, truth, preds):
     rows_by_day = {}
     for c in cs:
         ends = preds.get(c["id"])
@@ -145,27 +148,57 @@ def score_cell(cs, truth, preds):
         k = kronos_view(c["price"], ends, h["qty"])
         up = 1 if end > c["price"] else 0
         p = {"coin": 0.5, "history": h["p"], "kronos": k["p"]}
-        rows_by_day.setdefault(c["day"], []).append({"up": up, "p": p,
-            "brier": {m: round((p[m] - up) ** 2, 5) for m in p},
+        rows_by_day.setdefault(c["day"], []).append({
+            "up": up, "p": p, "brier": {m: round((p[m] - up) ** 2, 5) for m in p},
             "in90": {"kronos": k["band90"][0] <= end <= k["band90"][1],
                      "history": h["band90"][0] <= end <= h["band90"][1]}})
-    days = sorted(rows_by_day)
-    gains = [sum(rows_by_day[d][i]["brier"]["coin"] - rows_by_day[d][i]["brier"]["kronos"]
-                for i in range(len(rows_by_day[d]))) / len(rows_by_day[d]) for d in days]
-    half = len(gains) // 2
+    return rows_by_day
+
+
+def _t(gains):
     n = len(gains)
-    m = sum(gains) / n if n else None
-    sd = (sum((g - m) ** 2 for g in gains) / (n - 1)) ** 0.5 if n > 1 else None
-    t_stat = (m / (sd / n ** 0.5)) if sd else None
-    all_rows = [r for rs in rows_by_day.values() for r in rs]
-    return {"days": len(days), "forecasts": len(all_rows),
-            "brier": {mod: round(sum(r["brier"][mod] for r in all_rows) / len(all_rows), 5) for mod in
-                      ("coin", "history", "kronos")} if all_rows else None,
-            "gain_per_day": round(m, 5) if m is not None else None, "t_over_days": round(t_stat, 2) if t_stat else None,
+    if n < 2:
+        return None
+    m = sum(gains) / n
+    sd = (sum((g - m) ** 2 for g in gains) / (n - 1)) ** 0.5
+    return m / (sd / n ** 0.5) if sd else None
+
+
+def score_days(rows_by_day, days):
+    """Kronos against the coin over `days` (sorted): Brier, t over days, gain in each half of these days."""
+    gains = [sum(r["brier"]["coin"] - r["brier"]["kronos"] for r in rows_by_day[d]) / len(rows_by_day[d])
+             for d in days if rows_by_day.get(d)]
+    rows = [r for d in days for r in rows_by_day.get(d, [])]
+    if not rows:
+        return None
+    half = len(gains) // 2
+    t = _t(gains)
+    return {"days": len(gains), "forecasts": len(rows),
+            "brier_coin": round(sum(r["brier"]["coin"] for r in rows) / len(rows), 5),
+            "brier_kronos": round(sum(r["brier"]["kronos"] for r in rows) / len(rows), 5),
+            "brier_history": round(sum(r["brier"]["history"] for r in rows) / len(rows), 5),
+            "gain_per_day": round(sum(gains) / len(gains), 5), "t_over_days": round(t, 2) if t else None,
             "first_half_gain": round(sum(gains[:half]) / half, 5) if half else None,
-            "second_half_gain": round(sum(gains[half:]) / half, 5) if half else None,
-            "inside_90_kronos": round(sum(1 for r in all_rows if r["in90"]["kronos"]) / len(all_rows), 4)
-                               if all_rows else None}
+            "second_half_gain": round(sum(gains[half:]) / (len(gains) - half), 5) if len(gains) - half else None,
+            "inside_90_kronos": round(sum(1 for r in rows if r["in90"]["kronos"]) / len(rows), 4)}
+
+
+def score_cell(cs, truth, preds):
+    """Registered rule: first FIRST_HALF_DAYS sessions pick the cell, the later sessions confirm it."""
+    rbd = _rows_by_day(cs, truth, preds)
+    days = sorted(rbd)
+    return {"pick": score_days(rbd, days[:FIRST_HALF_DAYS]), "confirm": score_days(rbd, days[FIRST_HALF_DAYS:])}
+
+
+def passed(confirm):
+    return bool(confirm) and (confirm["t_over_days"] or -9) >= 2.0 and (confirm["first_half_gain"] or -1) > 0 \
+        and (confirm["second_half_gain"] or -1) > 0
+
+
+def pick_cell(results):
+    """The cell with the lowest Kronos Brier on the pick sessions (None when no cell has any)."""
+    have = {c: r for c, r in results.items() if r.get("pick")}
+    return min(have, key=lambda c: have[c]["pick"]["brier_kronos"]) if have else None
 
 
 def grade():
@@ -176,13 +209,14 @@ def grade():
     results = {}
     for path in sorted(glob.glob(os.path.join(OUT, "*.jsonl"))):
         cell = os.path.splitext(os.path.basename(path))[0]
-        preds = _load_preds(path)
-        results[cell] = score_cell(cs, truth, preds)
+        results[cell] = score_cell(cs, truth, _load_preds(path))
         _say(cell, results[cell])
     if not results:
         _say("no research/kronos/p2/<cell>.jsonl found yet -- run the Modal grid first")
         return None
-    doc = {"experiment": "P2", "cells": CELLS, "results": results}
+    best = pick_cell(results)
+    doc = {"experiment": "P2", "cells": CELLS, "picked": best, "results": results,
+           "passed": passed(results[best]["confirm"]) if best else False}
     write_json(RESULT, doc)
     with open(RESULT_MD, "w", encoding="utf-8") as fh:
         fh.write(result_md(doc))
@@ -192,28 +226,24 @@ def grade():
 
 def result_md(doc):
     lines = ["# P2: Kronos-mini re-tested on clean post-release sessions", "",
-             "Written by `python3 tools/p2kronos.py grade`. Upstox 5-minute bars, sessions from %s onward, the "
-             "EXP-18 panel + market shares, 09:20 and 12:20 runs. Pick the best cell on the first half of days, "
-             "confirm on the second half -- same pass rule as EXP-20 (t >= 2.0 over days AND a gain in both "
-             "halves). This never changes EXP-20 or the live EXP-20b.", "",
-             "| Cell | Days | Forecasts | Brier coin | Brier Kronos | Brier history | t over days | 1st half | "
-             "2nd half | Inside 90%% | Pass? |",
-             "|---|---|---|---|---|---|---|---|---|---|---|"]
+             "Written by `python3 tools/p2kronos.py grade`. Upstox 5-minute bars, sessions from %s, EXP-18 panel + "
+             "market shares, 09:20 and 12:20 runs. Cells are PICKED on the first %d sessions and CONFIRMED on the "
+             "later ones; pass = t >= 2.0 over the confirm days and a gain in both halves of them. Cells not run "
+             "(cost limit) are listed as not run. This never changes EXP-20 or the live EXP-20b." % (
+                 CLEAN_FROM, FIRST_HALF_DAYS), "",
+             "| Cell | Pick Brier (Kronos) | Confirm days | Confirm Brier coin / Kronos / history | t | 1st half | "
+             "2nd half | Inside 90% | Passes |", "|---|---|---|---|---|---|---|---|---|"]
     for cell in doc["cells"]:
         r = doc["results"].get(cell)
-        if not r:
-            lines.append("| %s | - | - | - | - | - | - | - | - | - | not run |" % cell)
+        if not r or not r.get("confirm"):
+            lines.append("| %s | - | - | - | - | - | - | - | not run |" % cell)
             continue
-        passed = (r["t_over_days"] or -9) >= 2.0 and (r["first_half_gain"] or -1) > 0 and \
-            (r["second_half_gain"] or -1) > 0
-        b = r["brier"] or {}
-        lines.append("| %s | %d | %d | %.4f | %.4f | %.4f | %s | %s | %s | %s | %s |" % (
-            cell, r["days"], r["forecasts"], b.get("coin", 0), b.get("kronos", 0), b.get("history", 0),
-            r["t_over_days"], r["first_half_gain"], r["second_half_gain"],
-            ("%.0f%%" % (100 * r["inside_90_kronos"])) if r["inside_90_kronos"] is not None else "-",
-            "YES" if passed else "no"))
-    lines.append("")
-    lines.append("Education and tooling, not financial advice.")
+        c = r["confirm"]
+        lines.append("| %s%s | %.4f | %d | %.4f / %.4f / %.4f | %s | %s | %s | %.0f%% | %s |" % (
+            cell, " (picked)" if cell == doc["picked"] else "", r["pick"]["brier_kronos"], c["days"],
+            c["brier_coin"], c["brier_kronos"], c["brier_history"], c["t_over_days"], c["first_half_gain"],
+            c["second_half_gain"], 100 * c["inside_90_kronos"], "YES" if passed(c) else "no"))
+    lines += ["", "Education and tooling, not financial advice."]
     return "\n".join(lines) + "\n"
 
 

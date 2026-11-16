@@ -221,7 +221,7 @@ def result_md(doc):
                 lb, m, d["brier"] or 0, d["days"], c["brier"] or 0, c["t_over_days"],
                 c["first_half_gain"], c["second_half_gain"], "YES" if passed else "no"))
     lines.append("")
-    lines.append("Confirm-window range coverage (should be ~50%% / ~90%%): " + "; ".join(
+    lines.append("Confirm-window range coverage (should be about 50% / 90%): " + "; ".join(
         "look-back %s: %.0f%% / %.0f%%" % (lb, 100 * (v["coverage_confirm"]["in50"] or 0),
                                            100 * (v["coverage_confirm"]["in90"] or 0))
         for lb, v in doc["lookback_variants"].items()))
