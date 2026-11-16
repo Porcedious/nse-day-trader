@@ -921,3 +921,12 @@ cloud/movers/today.json (evening job), the phone page and the Telegram messages.
   Brier not worse than the coin by more than 0.002; "beats the coin" needs t >= 2.0 and a gain in both halves, as
   everywhere; (3) the "buy" calls' net rupees after charges, with their count, beside the "no buy" ones.
   Nothing here is a trading rule; EXP-18, EXP-20b and EXP-22b are untouched. Implementation: IMPLEMENTATION_PLAN.md WP3.
+
+## EXP-24 amendment: the Kronos member  [2026-11-16, before the retro run was re-read and before any forward forecast; no EXP-24 result exists yet]
+- Start trust: the retro test has no Kronos member, so the forward state starts with Kronos at 25% (an equal share for
+  a fourth member) and the three retro-learned weights scaled by 0.75. Fixed now; never set from forward-kronos grades.
+- Kronos counts as PRESENT for a forecast only when its sealed file for that hour exists, passes its sha256 check, and
+  its `slot` for that share equals the adaptive forecast's own slot (its chance refers to its own price now);
+  otherwise it is absent and the others' weights are shared out pro rata. The adaptive layer runs as its own
+  workflow step (`python3 tools/adaptive.py run`, after EXP-18's and the movers' steps, its own commit) and pulls
+  first, because Kronos seals on Modal a minute or two after EXP-18. ADAPTIVE.md reports how often Kronos was present.
