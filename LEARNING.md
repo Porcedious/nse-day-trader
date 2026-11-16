@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-11-16 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-11-16 16:38 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 287.88 -> Rs 287.40 at 15:15 (said 54% up); at 10:20 Rs 288.45 -> Rs 287.40 at 15:15 (said 47% up); at 11:20 Rs 287.50 -> Rs 287.40 at 15:15 (said 49% up); at 12:20 Rs 288.12 -> Rs 287.40 at 15:15 (said 49% up); at 13:20 Rs 287.92 -> Rs 287.40 at 15:15 (said 59% up); at 14:20 Rs 287.25 -> Rs 287.40 at 15:15 (said 56% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 1 of 5 made money after charges, net -Rs 243.64 (SBC -Rs 8.52; PNB -Rs 75.93; DHANBANK +Rs 2.75; ROTO -Rs 145.15; ALEMBICLTD -Rs 16.79).
 - Outside the 90% range: SUNPHARMA from Rs 1,879.00 at 13:20 to Rs 1,864.50 (90% range Rs 1,870.60-Rs 1,890.90); ITC from Rs 285.30 at 09:20 to Rs 294.55 (90% range Rs 280.75-Rs 290.95); ICICIBANK from Rs 1,590.20 at 12:20 to Rs 1,578.90 (90% range Rs 1,582.20-Rs 1,607.70).
+- Market reason (noted 2026-11-16 16:38): Sensex rose 512 points (0.63%) to 82,104.79 and Nifty 147 points (0.58%) to 25,291.10, lifted by FMCG and bank shares and continued foreign fund inflows, while auto, metal and pharma stocks lagged. (source: https://www.business-standard.com/markets/news/stock-market-live-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-november-16-126111600051_1.html)
 
 ### 2026-11-13 (Friday)
 
