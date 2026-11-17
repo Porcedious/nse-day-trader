@@ -258,3 +258,4 @@ One line per scheduled run, from any runner (GitHub Actions, the Mac, the master
 - 2026-11-17 15:20 IST | github-actions | close | graded 1 day(s): 2026-11-17 102 forecasts
 - 2026-11-17 15:50 IST | github-actions | close | graded 0 day(s): none due
 - 2026-11-17 17:28 IST | github-actions | premarket | invest-today check: OK TO CONSIDER; not read: GDELT has no tone for 20261116 yet
+- 2026-11-17 19:19 IST | mac | live note | 2026-11-17: Sensex rose 427 points (0.5%) to 82,532 and Nifty 96 points (0.4%) to 25,387, a third straight gain; financial, auto, me

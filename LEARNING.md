@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-11-17 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-11-17 19:19 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 288.79 -> Rs 289.66 at 15:15 (said 54% up); at 10:20 Rs 289.50 -> Rs 289.66 at 15:15 (said 47% up); at 11:20 Rs 289.99 -> Rs 289.66 at 15:15 (said 49% up); at 12:20 Rs 290.45 -> Rs 289.66 at 15:15 (said 49% up); at 13:20 Rs 289.34 -> Rs 289.66 at 15:15 (said 58% up); at 14:20 Rs 290.01 -> Rs 289.66 at 15:15 (said 56% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 4 of 5 made money after charges, net Rs 99.67 (SBC -Rs 128.72; PNB +Rs 60.58; DHANBANK +Rs 137.36; ROTO +Rs 30.40; ALEMBICLTD +Rs 0.05).
 - Outside the 90% range: RELIANCE from Rs 1,339.80 at 10:20 to Rs 1,368.50 (90% range Rs 1,322.00-Rs 1,354.00); RELIANCE from Rs 1,343.40 at 11:20 to Rs 1,368.50 (90% range Rs 1,324.85-Rs 1,359.75); SBC from Rs 69.60 at 14:20 to Rs 68.82 (90% range Rs 69.05-Rs 70.50).
+- Market reason (noted 2026-11-17 19:19): Sensex rose 427 points (0.5%) to 82,532 and Nifty 96 points (0.4%) to 25,387, a third straight gain; financial, auto, metal and realty shares were bought, with lower crude oil and steady foreign fund inflows helping, and Nifty Bank closed at a record 62,273. (source: https://www.zeebiz.com/market-news/news-sensex-nifty50-niftybank-rise-for-3rd-day-in-a-row-share-market-highlights-405667)
 
 ### 2026-11-16 (Monday)
 
