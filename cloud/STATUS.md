@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-11-18 04:03 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-11-18 04:11 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 ## Under Rs 150 list for the next session (close of 2026-11-17; research on paper, not buys)
 
@@ -25,7 +25,7 @@ Updated 2026-11-18 04:03 IST by github-actions (evening run). Measurements and r
 6. **GLAND** Rs 3,248.40: Closed at its highest price in a year 3 trading days ago. Latest news: Gland Pharma Investor Analysis | StockIQ
 7. **LALPATHLAB** Rs 1,980.20: Closed at its highest price in a year 4 trading days ago.
 8. **ABDL** Rs 791.65: Closed at its highest price in a year yesterday. Latest news: Allied Blenders And Distillers 52 Week High Streak Update
-9. **HONASA** Rs 517.80: Closed at its highest price in a year today. Latest news: Top stock picks: Analysts recommend Honasa Consumer, Welspun Corp, ICICI Bank, Reliance, CDSL, Indian Hotels
+9. **HONASA** Rs 517.80: Closed at its highest price in a year today. Latest news: Honasa Consumer Ltd is Rated Buy
 10. **FLUOROCHEM** Rs 4,752.00: Closed at its highest price in a year 4 trading days ago.
 
 ## What the forecasts have learned
