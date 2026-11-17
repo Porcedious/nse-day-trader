@@ -49,4 +49,26 @@ Rounds won so far: Coin (always 50%) 2, Same time of day 0, Same kind of morning
 
 5 graded trading days: 2026-11-09, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16
 
+## EXP-24 (adaptive layer) days: its members and the combined forecast
+
+Lifetime (continuous, never resets):
+
+| Model | Paper capital | P&L | Trades taken | Win rate | Stopped | Split if pooled today |
+|---|---|---|---|---|---|---|
+| Coin (always 50%) | Rs 25,000 | Rs 0 | 0 | - | no | 20% |
+| Same time of day (250 days) | Rs 24,836 | -Rs 164 | 1 | 0% | no | 20% |
+| Same morning (250 days) | Rs 24,739 | -Rs 261 | 4 | 0% | no | 20% |
+| Adaptive layer | Rs 24,739 | -Rs 261 | 9 | 0% | no | 20% |
+| Kronos | Rs 23,810 | -Rs 1,190 | 29 | 14% | no | 20% |
+
+Rounds (4 trading days each, capital and weight reset to equal at every round start; the 6th-or-later round may be short if it is still open):
+
+| Round | Days | Winner | Coin (always 50%) P&L | Same time of day (250 days) P&L | Same morning (250 days) P&L | Kronos P&L | Adaptive layer P&L |
+|---|---|---|---|---|---|---|---|
+| 1 (open) | 2026-11-17-2026-11-17 | Coin (always 50%) | Rs 0 | -Rs 164 | -Rs 261 | -Rs 1,190 | -Rs 261 |
+
+Rounds won so far: Coin (always 50%) 1, Same time of day (250 days) 0, Same morning (250 days) 0, Kronos 0, Adaptive layer 0
+
+1 graded trading days: 2026-11-17
+
 Education and tooling, not financial advice. Most people who day trade lose money.
