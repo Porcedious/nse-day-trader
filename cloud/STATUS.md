@@ -1,16 +1,32 @@
 # Latest status
 
-Updated 2026-11-17 17:28 IST by github-actions (premarket run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-11-17 20:00 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
-## Should I invest today? OK TO CONSIDER
+## Under Rs 150 list for the next session (close of 2026-11-17; research on paper, not buys)
 
-The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today. (checked 2026-11-17 17:28 IST)
+1. **SBC** Rs 68.99: Closed at its highest price in a year 3 trading days ago.
+2. **MAHABANK** Rs 95.99: Closed at its highest price in a year today.
+3. **DHANBANK** Rs 43.17: Closed at its highest price in a year 2 trading days ago.
+4. **ALEMBICLTD** Rs 113.83: Closed at its highest price in a year 4 trading days ago.
+5. **ROTO** Rs 70.93: Closed at its highest price in a year 3 trading days ago.
+6. **BLSE** Rs 148.18: Its price trend scores 2 out of 180 among the cheap shares checked today (steady rise, calmer swings).
+7. **MUFIN** Rs 139.27: Its price trend scores 5 out of 180 among the cheap shares checked today (steady rise, calmer swings).
+8. **SAGILITY** Rs 43.89: Its price trend scores 6 out of 180 among the cheap shares checked today (steady rise, calmer swings).
+9. **RBA** Rs 91.93: Its price trend scores 7 out of 180 among the cheap shares checked today (steady rise, calmer swings).
+10. **ONEPOINT** Rs 75.87: Its price trend scores 8 out of 180 among the cheap shares checked today (steady rise, calmer swings).
 
-- This morning's headlines: 119 (33 good-sounding, 7 bad-sounding); themes: earnings 7, fii_flows 3, regulation 2, rupee 1, rbi_rates 1.
-- Overnight: S&P 500 -1.9%, Nasdaq -2.5%, Nikkei 225 -1.3%, Hang Seng -1.0%, WTI crude +0.4%, USD/INR -0.8%.
-- News tested (EXP-19): no reliable link to the next day found (but bigger swings).
+## All prices: the 500 most traded shares, any price (close of 2026-11-17; research on paper, not buys)
 
-Not advice: the trend rule is tested (EXP-11), the news part only as far as EXP-19 says.
+1. **ANANDRATHI** Rs 2,375.30: Closed at its highest price in a year yesterday. Latest news: Anand Rathi Wealth (NSE:ANANDRATHI) to Invest GBP 500,000 in UK Unit
+2. **NYKAA** Rs 358.00: Closed at its highest price in a year 3 trading days ago.
+3. **SBC** Rs 68.99: Closed at its highest price in a year 3 trading days ago. Latest news: Sbc Exports wins Rs 0.53 crore work order from NICSI for manpower supply
+4. **NAZARA** Rs 422.00: Closed at its highest price in a year 2 trading days ago. Latest news: Nazara Technologies to hold investor meeting with Jupiter Asset Management
+5. **LENSKART** Rs 739.05: Closed at its highest price in a year yesterday.
+6. **GLAND** Rs 3,248.40: Closed at its highest price in a year 3 trading days ago. Latest news: Gland Pharma falls 4.06% in Tuesday's session
+7. **LALPATHLAB** Rs 1,980.20: Closed at its highest price in a year 4 trading days ago.
+8. **ABDL** Rs 791.65: Closed at its highest price in a year yesterday. Latest news: Allied Blenders And Distillers 52 Week High Streak Update
+9. **HONASA** Rs 517.80: Closed at its highest price in a year today. Latest news: Top stock picks: Analysts recommend Honasa Consumer, Welspun Corp, ICICI Bank, Reliance, CDSL, Indian Hotels
+10. **FLUOROCHEM** Rs 4,752.00: Closed at its highest price in a year 4 trading days ago.
 
 ## What the forecasts have learned
 
