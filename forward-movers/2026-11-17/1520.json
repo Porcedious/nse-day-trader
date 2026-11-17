@@ -1,0 +1,186 @@
+{
+  "experiment": "EXP-22b",
+  "version": 2,
+  "kind": "live forecast",
+  "day": "2026-11-17",
+  "made_ist": "2026-11-17 15:20:35",
+  "source": "yahoo",
+  "target": "price at 15:15",
+  "under_list_as_of": null,
+  "models": [
+    "coin",
+    "history",
+    "same_morning"
+  ],
+  "predictions": [
+    {
+      "n": 59,
+      "n_same": 35,
+      "p": {
+        "coin": 0.5,
+        "history": 0.4068,
+        "same_morning": 0.4667
+      },
+      "median": 6247.85,
+      "band50": [
+        6241.1,
+        6257.45
+      ],
+      "band90": [
+        6227.1,
+        6279.4
+      ],
+      "qty": 1,
+      "breakeven": 6267.0,
+      "p_profit": 0.1017,
+      "symbol": "AMBER",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 6250.0,
+      "open": 6286.5,
+      "move_so_far": -0.00581,
+      "data_time": "2026-11-17 15:14:52"
+    },
+    {
+      "n": 59,
+      "n_same": 31,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5085,
+        "same_morning": 0.5366
+      },
+      "median": 2338.35,
+      "band50": [
+        2335.55,
+        2341.75
+      ],
+      "band90": [
+        2331.6,
+        2346.9
+      ],
+      "qty": 2,
+      "breakeven": 2344.5,
+      "p_profit": 0.0847,
+      "symbol": "LAURUSLABS",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 2338.1,
+      "open": 2229.9,
+      "move_so_far": 0.04852,
+      "data_time": "2026-11-17 15:14:59"
+    },
+    {
+      "n": 59,
+      "n_same": 32,
+      "p": {
+        "coin": 0.5,
+        "history": 0.4746,
+        "same_morning": 0.5238
+      },
+      "median": 681.05,
+      "band50": [
+        680.35,
+        681.95
+      ],
+      "band90": [
+        678.5,
+        683.3
+      ],
+      "qty": 7,
+      "breakeven": 683.05,
+      "p_profit": 0.0847,
+      "symbol": "KALYANKJIL",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 681.15,
+      "open": 705.25,
+      "move_so_far": -0.03417,
+      "data_time": "2026-11-17 15:14:59"
+    },
+    {
+      "n": 59,
+      "n_same": 20,
+      "p": {
+        "coin": 0.5,
+        "history": 0.7458,
+        "same_morning": 0.7
+      },
+      "median": 403.9,
+      "band50": [
+        402.75,
+        404.75
+      ],
+      "band90": [
+        400.9,
+        406.7
+      ],
+      "qty": 12,
+      "breakeven": 403.85,
+      "p_profit": 0.5254,
+      "symbol": "PATANJALI",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 402.75,
+      "open": 401.9,
+      "move_so_far": 0.00211,
+      "data_time": "2026-11-17 15:14:59"
+    },
+    {
+      "n": 59,
+      "n_same": 26,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5763,
+        "same_morning": 0.5278
+      },
+      "median": 1905.95,
+      "band50": [
+        1903.2,
+        1911.0
+      ],
+      "band90": [
+        1899.0,
+        1917.7
+      ],
+      "qty": 2,
+      "breakeven": 1910.2,
+      "p_profit": 0.2881,
+      "symbol": "PAYTM",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 1905.0,
+      "open": 1888.2,
+      "move_so_far": 0.0089,
+      "data_time": "2026-11-17 15:14:59"
+    }
+  ],
+  "skipped": [
+    {
+      "symbol": "KAYNES",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "PREMIERENE",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "POLICYBZR",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "CUPID",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "ATHERENERG",
+      "why": "too late: the 15:15 price is already known"
+    }
+  ],
+  "sha256": "de17770374d746fd645331b3fd383e7c18aba0dce3d3b2b94dc75f2d230acdd4",
+  "movers_as_of": "2026-11-16"
+}

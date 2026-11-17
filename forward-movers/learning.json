@@ -1,8 +1,8 @@
 {
   "experiment": "EXP-22b",
-  "updated_ist": "2026-11-16 15:35",
-  "days": 4,
-  "forecasts": 247,
+  "updated_ist": "2026-11-17 15:20",
+  "days": 5,
+  "forecasts": 312,
   "review_at_days": 20,
   "models": {
     "coin": {
@@ -18,135 +18,286 @@
       "verdict": "baseline"
     },
     "history": {
-      "brier": 0.24581,
-      "gain_vs_coin_per_day": 0.00424,
-      "t_over_days": 0.46,
+      "brier": 0.24325,
+      "gain_vs_coin_per_day": 0.00669,
+      "t_over_days": 0.89,
       "first_half_gain": 0.02013,
-      "second_half_gain": -0.01164,
-      "up_calls": 28,
-      "up_calls_right": 0.5,
-      "down_calls": 118,
-      "down_calls_right": 0.602,
-      "verdict": "too early: 4 of 20 trading days graded"
+      "second_half_gain": -0.00227,
+      "up_calls": 42,
+      "up_calls_right": 0.524,
+      "down_calls": 136,
+      "down_calls_right": 0.632,
+      "verdict": "too early: 5 of 20 trading days graded"
     },
     "same_morning": {
-      "brier": 0.24935,
-      "gain_vs_coin_per_day": 0.00066,
-      "t_over_days": 0.09,
+      "brier": 0.24658,
+      "gain_vs_coin_per_day": 0.00332,
+      "t_over_days": 0.53,
       "first_half_gain": 0.01122,
-      "second_half_gain": -0.0099,
-      "up_calls": 33,
-      "up_calls_right": 0.545,
-      "down_calls": 107,
-      "down_calls_right": 0.561,
-      "verdict": "too early: 4 of 20 trading days graded"
+      "second_half_gain": -0.00195,
+      "up_calls": 52,
+      "up_calls_right": 0.558,
+      "down_calls": 127,
+      "down_calls_right": 0.591,
+      "verdict": "too early: 5 of 20 trading days graded"
     }
   },
   "bands": {
-    "in50": 0.482,
+    "in50": 0.487,
     "in90": 0.907,
-    "scale_needed_for_90": 0.97,
+    "scale_needed_for_90": 0.96,
     "verdict": "too early"
   },
   "by_hour": {
     "9": {
-      "n": 40,
+      "n": 50,
       "coin": 0.25,
-      "history": 0.2499,
-      "same_morning": 0.2561,
-      "in90": 0.875,
-      "share_up": 0.375
+      "history": 0.2464,
+      "same_morning": 0.2539,
+      "in90": 0.86,
+      "share_up": 0.38
     },
     "10": {
-      "n": 40,
+      "n": 50,
       "coin": 0.25,
-      "history": 0.2293,
-      "same_morning": 0.2355,
-      "in90": 0.925,
-      "share_up": 0.35
+      "history": 0.2311,
+      "same_morning": 0.2348,
+      "in90": 0.92,
+      "share_up": 0.32
     },
     "11": {
-      "n": 40,
+      "n": 50,
       "coin": 0.25,
-      "history": 0.2473,
-      "same_morning": 0.2523,
-      "in90": 0.925,
-      "share_up": 0.525
+      "history": 0.2385,
+      "same_morning": 0.2433,
+      "in90": 0.92,
+      "share_up": 0.48
     },
     "12": {
-      "n": 40,
+      "n": 50,
       "coin": 0.25,
-      "history": 0.2426,
-      "same_morning": 0.2601,
-      "in90": 0.9,
-      "share_up": 0.5
+      "history": 0.2352,
+      "same_morning": 0.2481,
+      "in90": 0.88,
+      "share_up": 0.46
     },
     "13": {
-      "n": 40,
+      "n": 50,
       "coin": 0.25,
-      "history": 0.2401,
-      "same_morning": 0.2359,
-      "in90": 0.9,
-      "share_up": 0.4
+      "history": 0.2465,
+      "same_morning": 0.2434,
+      "in90": 0.92,
+      "share_up": 0.44
     },
     "14": {
-      "n": 40,
+      "n": 50,
       "coin": 0.25,
-      "history": 0.2587,
-      "same_morning": 0.2586,
-      "in90": 0.9,
-      "share_up": 0.55
+      "history": 0.2598,
+      "same_morning": 0.2605,
+      "in90": 0.92,
+      "share_up": 0.52
     },
     "15": {
-      "n": 7,
+      "n": 12,
       "coin": 0.25,
-      "history": 0.2849,
-      "same_morning": 0.2362,
+      "history": 0.252,
+      "same_morning": 0.2274,
       "in90": 1.0,
-      "share_up": 0.286
+      "share_up": 0.333
     }
   },
   "by_group": {
     "movers": {
-      "n": 247,
+      "n": 312,
       "coin": 0.25,
-      "history": 0.2458,
-      "same_morning": 0.2493,
+      "history": 0.2432,
+      "same_morning": 0.2466,
       "in90": 0.907,
-      "share_up": 0.445
+      "share_up": 0.429
     }
   },
   "calibration": [
     {
       "from": 0.0,
       "to": 0.35,
-      "n": 17,
-      "said": 0.317,
-      "happened": 0.353
+      "n": 19,
+      "said": 0.319,
+      "happened": 0.316
     },
     {
       "from": 0.35,
       "to": 0.45,
-      "n": 101,
-      "said": 0.402,
-      "happened": 0.406
+      "n": 117,
+      "said": 0.403,
+      "happened": 0.376
     },
     {
       "from": 0.45,
       "to": 0.55,
-      "n": 101,
-      "said": 0.488,
-      "happened": 0.485
+      "n": 134,
+      "said": 0.493,
+      "happened": 0.463
     },
     {
       "from": 0.55,
       "to": 0.65,
-      "n": 28,
+      "n": 37,
       "said": 0.578,
-      "happened": 0.5
+      "happened": 0.486
+    },
+    {
+      "from": 0.65,
+      "to": 1.0,
+      "n": 5,
+      "said": 0.708,
+      "happened": 0.8
     }
   ],
   "days_log": [
+    {
+      "day": "2026-11-17",
+      "forecasts": 65,
+      "files": 7,
+      "share_up": 0.369,
+      "brier": {
+        "coin": 0.25,
+        "history": 0.2335,
+        "same_morning": 0.236
+      },
+      "in50": 0.508,
+      "in90": 0.908,
+      "nifty": [],
+      "misses": [
+        {
+          "symbol": "LAURUSLABS",
+          "made": "10:22",
+          "price": 2254.6,
+          "end": 2343.6,
+          "band90": [
+            2222.65,
+            2312.1
+          ]
+        },
+        {
+          "symbol": "LAURUSLABS",
+          "made": "11:20",
+          "price": 2281.6,
+          "end": 2343.6,
+          "band90": [
+            2249.95,
+            2323.45
+          ]
+        },
+        {
+          "symbol": "LAURUSLABS",
+          "made": "12:22",
+          "price": 2293.5,
+          "end": 2343.6,
+          "band90": [
+            2268.6,
+            2332.35
+          ]
+        }
+      ],
+      "open_run": {
+        "made": "09:20",
+        "by_group": {},
+        "rows": [
+          {
+            "symbol": "AMBER",
+            "group": "movers",
+            "price": 6324.5,
+            "end": 6243.0,
+            "qty": 1,
+            "net": -98.55,
+            "p_profit": 0.3898
+          },
+          {
+            "symbol": "KAYNES",
+            "group": "movers",
+            "price": 2997.9,
+            "end": 2858.0,
+            "qty": 1,
+            "net": -147.83,
+            "p_profit": 0.3898
+          },
+          {
+            "symbol": "LAURUSLABS",
+            "group": "movers",
+            "price": 2265.7,
+            "end": 2343.6,
+            "qty": 2,
+            "net": 143.27,
+            "p_profit": 0.4915
+          },
+          {
+            "symbol": "KALYANKJIL",
+            "group": "movers",
+            "price": 711.85,
+            "end": 680.85,
+            "qty": 7,
+            "net": -230.21,
+            "p_profit": 0.4407
+          },
+          {
+            "symbol": "PREMIERENE",
+            "group": "movers",
+            "price": 824.55,
+            "end": 835.05,
+            "qty": 6,
+            "net": 49.48,
+            "p_profit": 0.4237
+          },
+          {
+            "symbol": "POLICYBZR",
+            "group": "movers",
+            "price": 1085.4,
+            "end": 1051.0,
+            "qty": 4,
+            "net": -149.18,
+            "p_profit": 0.4915
+          },
+          {
+            "symbol": "PATANJALI",
+            "group": "movers",
+            "price": 401.8,
+            "end": 402.85,
+            "qty": 12,
+            "net": -0.51,
+            "p_profit": 0.4576
+          },
+          {
+            "symbol": "CUPID",
+            "group": "movers",
+            "price": 366.45,
+            "end": 365.6,
+            "qty": 13,
+            "net": -23.97,
+            "p_profit": 0.4746
+          },
+          {
+            "symbol": "ATHERENERG",
+            "group": "movers",
+            "price": 1962.0,
+            "end": 1913.5,
+            "qty": 2,
+            "net": -107.51,
+            "p_profit": 0.4746
+          },
+          {
+            "symbol": "PAYTM",
+            "group": "movers",
+            "price": 1893.6,
+            "end": 1904.9,
+            "qty": 2,
+            "net": 12.29,
+            "p_profit": 0.4407
+          }
+        ]
+      },
+      "refused_edited": [],
+      "notes": []
+    },
     {
       "day": "2026-11-16",
       "forecasts": 60,
@@ -724,39 +875,39 @@
       "notes": []
     }
   ],
-  "share_up": 0.445,
+  "share_up": 0.429,
   "profit": {
-    "forecasts": 247,
-    "made_profit": 0.291,
-    "said": 0.338,
+    "forecasts": 312,
+    "made_profit": 0.282,
+    "said": 0.345,
     "calibration": [
       {
         "from": 0.0,
         "to": 0.2,
-        "n": 8,
-        "said": 0.125,
-        "happened": 0.25
+        "n": 11,
+        "said": 0.116,
+        "happened": 0.182
       },
       {
         "from": 0.2,
         "to": 0.35,
-        "n": 132,
+        "n": 154,
         "said": 0.286,
-        "happened": 0.265
+        "happened": 0.253
       },
       {
         "from": 0.35,
         "to": 0.5,
-        "n": 102,
-        "said": 0.413,
-        "happened": 0.324
+        "n": 138,
+        "said": 0.417,
+        "happened": 0.312
       },
       {
         "from": 0.5,
         "to": 0.65,
-        "n": 5,
-        "said": 0.512,
-        "happened": 0.4
+        "n": 9,
+        "said": 0.537,
+        "happened": 0.444
       }
     ],
     "open_run": {}
