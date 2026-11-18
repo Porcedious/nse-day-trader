@@ -1,6 +1,16 @@
 # Latest status
 
-Updated 2026-11-18 15:50 IST by github-actions (close run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-11-18 17:21 IST by github-actions (premarket run). Measurements and rule checks under test, not tips; nothing here places an order.
+
+## Should I invest today? OK TO CONSIDER
+
+The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today. (checked 2026-11-18 17:21 IST)
+
+- This morning's headlines: 115 (16 good-sounding, 16 bad-sounding); themes: earnings 4, oil 3, global_markets 3, fii_flows 2, regulation 2.
+- Overnight: S&P 500 -1.0%, Nasdaq -0.7%, Nikkei 225 +0.3%, Hang Seng -0.9%, WTI crude -2.5%, USD/INR -0.6%.
+- News tested (EXP-19): no reliable link to the next day found (but bigger swings).
+
+Not advice: the trend rule is tested (EXP-11), the news part only as far as EXP-19 says.
 
 ## What the forecasts have learned
 
