@@ -1,0 +1,161 @@
+{
+  "experiment": "EXP-22b",
+  "version": 2,
+  "kind": "live forecast",
+  "day": "2026-11-18",
+  "made_ist": "2026-11-18 15:20:34",
+  "source": "yahoo",
+  "target": "price at 15:15",
+  "under_list_as_of": null,
+  "models": [
+    "coin",
+    "history",
+    "same_morning"
+  ],
+  "predictions": [
+    {
+      "n": 59,
+      "n_same": 27,
+      "p": {
+        "coin": 0.5,
+        "history": 0.4237,
+        "same_morning": 0.4324
+      },
+      "median": 338.65,
+      "band50": [
+        338.0,
+        339.0
+      ],
+      "band90": [
+        337.55,
+        339.9
+      ],
+      "qty": 14,
+      "breakeven": 339.7,
+      "p_profit": 0.0847,
+      "symbol": "ANGELONE",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 338.75,
+      "open": 352.7,
+      "move_so_far": -0.03955,
+      "data_time": "2026-11-18 15:14:58"
+    },
+    {
+      "n": 59,
+      "n_same": 40,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5593,
+        "same_morning": 0.52
+      },
+      "median": 3717.9,
+      "band50": [
+        3713.05,
+        3723.4
+      ],
+      "band90": [
+        3708.9,
+        3732.85
+      ],
+      "qty": 1,
+      "breakeven": 3727.65,
+      "p_profit": 0.1864,
+      "symbol": "KEI",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 3717.5,
+      "open": 3802.0,
+      "move_so_far": -0.02223,
+      "data_time": "2026-11-18 15:14:56"
+    },
+    {
+      "n": 59,
+      "n_same": 25,
+      "p": {
+        "coin": 0.5,
+        "history": 0.6271,
+        "same_morning": 0.5143
+      },
+      "median": 162.05,
+      "band50": [
+        161.8,
+        162.3
+      ],
+      "band90": [
+        161.45,
+        162.75
+      ],
+      "qty": 30,
+      "breakeven": 162.44,
+      "p_profit": 0.1695,
+      "symbol": "ASHOKLEY",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 161.99,
+      "open": 159.03,
+      "move_so_far": 0.01861,
+      "data_time": "2026-11-18 15:14:58"
+    },
+    {
+      "n": 59,
+      "n_same": 27,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5254,
+        "same_morning": 0.4865
+      },
+      "median": 449.4,
+      "band50": [
+        448.95,
+        450.65
+      ],
+      "band90": [
+        447.3,
+        451.65
+      ],
+      "qty": 11,
+      "breakeven": 450.55,
+      "p_profit": 0.2712,
+      "symbol": "DELHIVERY",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 449.3,
+      "open": 458.4,
+      "move_so_far": -0.01985,
+      "data_time": "2026-11-18 15:14:59"
+    }
+  ],
+  "skipped": [
+    {
+      "symbol": "KAYNES",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "KALYANKJIL",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "IIFL",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "LAURUSLABS",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "POLICYBZR",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "FORCEMOT",
+      "why": "too late: the 15:15 price is already known"
+    }
+  ],
+  "sha256": "7f4f1ba0b5f1849ef620fb3109aecf55deb204a3dd63711ac69f3a9d24a2bd29",
+  "movers_as_of": "2026-11-17"
+}
