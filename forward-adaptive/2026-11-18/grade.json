@@ -1,0 +1,4449 @@
+{
+  "experiment": "EXP-24",
+  "kind": "adaptive grade",
+  "day": "2026-11-18",
+  "graded_ist": "2026-11-18 15:20:41",
+  "files": [
+    "0922.json",
+    "1021.json",
+    "1122.json",
+    "1221.json",
+    "1322.json",
+    "1422.json",
+    "1520.json"
+  ],
+  "refused_edited": [],
+  "no_end_price": [],
+  "rows": [
+    {
+      "day": "2026-11-18",
+      "file": "0922.json",
+      "made": "09:22",
+      "symbol": "NIFTYBEES",
+      "group": "market",
+      "price": 288.86,
+      "end": 287.78,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.508,
+        "morn250": 0.481,
+        "adaptive": 0.4988
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.25806,
+        "morn250": 0.23136,
+        "adaptive": 0.2488
+      },
+      "median": 288.9,
+      "band50": [
+        287.75,
+        290.0
+      ],
+      "band90": [
+        285.75,
+        291.8
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 17,
+      "p_profit_adj": 0.2828,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -31.66,
+      "first_run": true
+    },
+    {
+      "day": "2026-11-18",
+      "file": "0922.json",
+      "made": "09:22",
+      "symbol": "BANKBEES",
+      "group": "market",
+      "price": 646.28,
+      "end": 640.91,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.476,
+        "morn250": 0.49,
+        "adaptive": 0.4951
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.22658,
+        "morn250": 0.2401,
+        "adaptive": 0.24512
+      },
+      "median": 646.15,
+      "band50": [
+        643.5,
+        649.25
+      ],
+      "band90": [
+        637.25,
+        655.5
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 7,
+      "p_profit_adj": 0.3111,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -49.82,
+      "first_run": true
+    },
+    {
+      "day": "2026-11-18",
+      "file": "0922.json",
+      "made": "09:22",
+      "symbol": "RELIANCE",
+      "group": "panel",
+      "price": 1364.6,
+      "end": 1364.2,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.468,
+        "morn250": 0.4297,
+        "kronos": 0.2255,
+        "adaptive": 0.4654
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.21902,
+        "morn250": 0.18464,
+        "kronos": 0.05085,
+        "adaptive": 0.2166
+      },
+      "median": 1363.7,
+      "band50": [
+        1354.2,
+        1373.15
+      ],
+      "band90": [
+        1335.5,
+        1387.3
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 3,
+      "p_profit_adj": 0.3334,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -12.31,
+      "first_run": true
+    },
+    {
+      "day": "2026-11-18",
+      "file": "0922.json",
+      "made": "09:22",
+      "symbol": "HDFCBANK",
+      "group": "panel",
+      "price": 816.0,
+      "end": 806.45,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.456,
+        "morn250": 0.5,
+        "kronos": 0.5784,
+        "adaptive": 0.5001
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.20794,
+        "morn250": 0.25,
+        "kronos": 0.33455,
+        "adaptive": 0.2501
+      },
+      "median": 815.6,
+      "band50": [
+        810.1,
+        821.15
+      ],
+      "band90": [
+        803.3,
+        831.9
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 6,
+      "p_profit_adj": 0.4001,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -70.51,
+      "first_run": true
+    },
+    {
+      "day": "2026-11-18",
+      "file": "0922.json",
+      "made": "09:22",
+      "symbol": "ICICIBANK",
+      "group": "panel",
+      "price": 1605.8,
+      "end": 1596.7,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.464,
+        "morn250": 0.4672,
+        "kronos": 0.4804,
+        "adaptive": 0.4896
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.2153,
+        "morn250": 0.21828,
+        "kronos": 0.23078,
+        "adaptive": 0.23971
+      },
+      "median": 1604.95,
+      "band50": [
+        1593.95,
+        1618.3
+      ],
+      "band90": [
+        1580.1,
+        1634.15
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 3,
+      "p_profit_adj": 0.3896,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -40.34,
+      "first_run": true
+    },
+    {
+      "day": "2026-11-18",
+      "file": "0922.json",
+      "made": "09:22",
+      "symbol": "INFY",
+      "group": "panel",
+      "price": 1124.1,
+      "end": 1109.0,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4,
+        "morn250": 0.4275,
+        "adaptive": 0.4757
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.16,
+        "morn250": 0.18276,
+        "adaptive": 0.22629
+      },
+      "median": 1121.55,
+      "band50": [
+        1111.35,
+        1131.1
+      ],
+      "band90": [
+        1101.15,
+        1146.7
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 4,
+      "p_profit_adj": 0.4037,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -72.52,
+      "first_run": true
+    },
+    {
+      "day": "2026-11-18",
+      "file": "0922.json",
+      "made": "09:22",
+      "symbol": "TCS",
+      "group": "panel",
+      "price": 2394.0,
+      "end": 2385.9,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.384,
+        "morn250": 0.363,
+        "kronos": 0.1667,
+        "adaptive": 0.4412
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.14746,
+        "morn250": 0.13177,
+        "kronos": 0.02779,
+        "adaptive": 0.19466
+      },
+      "median": 2386.85,
+      "band50": [
+        2368.6,
+        2411.65
+      ],
+      "band90": [
+        2333.65,
+        2443.65
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 2,
+      "p_profit_adj": 0.3652,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -29.17,
+      "first_run": true
+    },
+    {
+      "day": "2026-11-18",
+      "file": "0922.json",
+      "made": "09:22",
+      "symbol": "SBIN",
+      "group": "panel",
+      "price": 1113.7,
+      "end": 1134.4,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.484,
+        "morn250": 0.5426,
+        "kronos": 0.5784,
+        "adaptive": 0.509
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.26626,
+        "morn250": 0.20921,
+        "kronos": 0.17775,
+        "adaptive": 0.24108
+      },
+      "median": 1113.25,
+      "band50": [
+        1104.65,
+        1122.55
+      ],
+      "band90": [
+        1090.55,
+        1132.7
+      ],
+      "in50": false,
+      "in90": false,
+      "in50_base": false,
+      "in90_base": false,
+      "qty": 4,
+      "p_profit_adj": 0.405,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 70.58,
+      "first_run": true
+    },
+    {
+      "day": "2026-11-18",
+      "file": "0922.json",
+      "made": "09:22",
+      "symbol": "ITC",
+      "group": "panel",
+      "price": 291.75,
+      "end": 297.65,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.404,
+        "morn250": 0.4083,
+        "adaptive": 0.4739
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.35522,
+        "morn250": 0.35011,
+        "adaptive": 0.27678
+      },
+      "median": 291.2,
+      "band50": [
+        289.25,
+        293.05
+      ],
+      "band90": [
+        286.7,
+        296.7
+      ],
+      "in50": false,
+      "in90": false,
+      "in50_base": false,
+      "in90_base": false,
+      "qty": 17,
+      "p_profit_adj": 0.3619,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 86.69,
+      "first_run": true
+    },
+    {
+      "day": "2026-11-18",
+      "file": "0922.json",
+      "made": "09:22",
+      "symbol": "LT",
+      "group": "panel",
+      "price": 4167.0,
+      "end": 4153.7,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.468,
+        "morn250": 0.4825,
+        "adaptive": 0.4929
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.21902,
+        "morn250": 0.23281,
+        "adaptive": 0.24295
+      },
+      "median": 4163.7,
+      "band50": [
+        4141.1,
+        4196.75
+      ],
+      "band90": [
+        4097.3,
+        4247.6
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 1,
+      "p_profit_adj": 0.3809,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -24.59,
+      "first_run": true
+    },
+    {
+      "day": "2026-11-18",
+      "file": "0922.json",
+      "made": "09:22",
+      "symbol": "BHARTIARTL",
+      "group": "panel",
+      "price": 2143.5,
+      "end": 2129.5,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.496,
+        "morn250": 0.5614,
+        "kronos": 0.8529,
+        "adaptive": 0.5349
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.24602,
+        "morn250": 0.31517,
+        "kronos": 0.72744,
+        "adaptive": 0.28612
+      },
+      "median": 2143.45,
+      "band50": [
+        2127.75,
+        2158.75
+      ],
+      "band90": [
+        2107.6,
+        2184.45
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 2,
+      "p_profit_adj": 0.3829,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -39.6,
+      "first_run": true
+    },
+    {
+      "day": "2026-11-18",
+      "file": "0922.json",
+      "made": "09:22",
+      "symbol": "SUNPHARMA",
+      "group": "panel",
+      "price": 1871.0,
+      "end": 1880.9,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.512,
+        "morn250": 0.4844,
+        "kronos": 0.2255,
+        "adaptive": 0.4778
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.23814,
+        "morn250": 0.26584,
+        "kronos": 0.59985,
+        "adaptive": 0.27269
+      },
+      "median": 1871.5,
+      "band50": [
+        1857.25,
+        1885.1
+      ],
+      "band90": [
+        1838.95,
+        1904.85
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 2,
+      "p_profit_adj": 0.3338,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 9.61,
+      "first_run": true
+    },
+    {
+      "day": "2026-11-18",
+      "file": "0922.json",
+      "made": "09:22",
+      "symbol": "SBC",
+      "group": "under",
+      "price": 68.89,
+      "end": 67.9,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4576,
+        "morn250": 0.4359,
+        "adaptive": 0.4855
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.2094,
+        "morn250": 0.19001,
+        "adaptive": 0.23571
+      },
+      "median": 68.8,
+      "band50": [
+        68.35,
+        69.95
+      ],
+      "band90": [
+        67.4,
+        72.45
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 72,
+      "p_profit_adj": 0.4516,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -84.64,
+      "first_run": true
+    },
+    {
+      "day": "2026-11-18",
+      "file": "0922.json",
+      "made": "09:22",
+      "symbol": "MAHABANK",
+      "group": "under",
+      "price": 96.63,
+      "end": 96.2,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4237,
+        "morn250": 0.439,
+        "kronos": 0.0294,
+        "adaptive": 0.4445
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.17952,
+        "morn250": 0.19272,
+        "kronos": 0.00086,
+        "adaptive": 0.19758
+      },
+      "median": 96.2,
+      "band50": [
+        95.45,
+        97.5
+      ],
+      "band90": [
+        94.15,
+        99.65
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 51,
+      "p_profit_adj": 0.4106,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -35.28,
+      "first_run": true
+    },
+    {
+      "day": "2026-11-18",
+      "file": "0922.json",
+      "made": "09:22",
+      "symbol": "ALEMBICLTD",
+      "group": "under",
+      "price": 114.24,
+      "end": 112.64,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4915,
+        "morn250": 0.5135,
+        "kronos": 0.1275,
+        "adaptive": 0.4704
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.24157,
+        "morn250": 0.26368,
+        "kronos": 0.01626,
+        "adaptive": 0.22128
+      },
+      "median": 114.2,
+      "band50": [
+        112.4,
+        115.35
+      ],
+      "band90": [
+        110.95,
+        120.25
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 43,
+      "p_profit_adj": 0.3857,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -82.04,
+      "first_run": true
+    },
+    {
+      "day": "2026-11-18",
+      "file": "0922.json",
+      "made": "09:22",
+      "symbol": "ROTO",
+      "group": "under",
+      "price": 70.93,
+      "end": 74.26,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4576,
+        "morn250": 0.4638,
+        "adaptive": 0.489
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.2942,
+        "morn250": 0.28751,
+        "adaptive": 0.26112
+      },
+      "median": 70.75,
+      "band50": [
+        70.15,
+        71.65
+      ],
+      "band90": [
+        69.0,
+        72.75
+      ],
+      "in50": false,
+      "in90": false,
+      "in50_base": false,
+      "in90_base": false,
+      "qty": 70,
+      "p_profit_adj": 0.4212,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 219.28,
+      "first_run": true
+    },
+    {
+      "day": "2026-11-18",
+      "file": "0922.json",
+      "made": "09:22",
+      "symbol": "BLSE",
+      "group": "under",
+      "price": 149.21,
+      "end": 148.58,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4068,
+        "morn250": 0.4318,
+        "kronos": 0.0882,
+        "adaptive": 0.446
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.16549,
+        "morn250": 0.18645,
+        "kronos": 0.00778,
+        "adaptive": 0.19892
+      },
+      "median": 148.95,
+      "band50": [
+        147.45,
+        150.2
+      ],
+      "band90": [
+        145.2,
+        155.3
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 33,
+      "p_profit_adj": 0.3951,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -34.13,
+      "first_run": true
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1021.json",
+      "made": "10:21",
+      "symbol": "NIFTYBEES",
+      "group": "market",
+      "price": 288.01,
+      "end": 287.78,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.472,
+        "morn250": 0.4432,
+        "kronos": 0.4412,
+        "adaptive": 0.4848
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.22278,
+        "morn250": 0.19643,
+        "kronos": 0.19466,
+        "adaptive": 0.23503
+      },
+      "median": 288.0,
+      "band50": [
+        287.05,
+        288.9
+      ],
+      "band90": [
+        285.2,
+        290.5
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 17,
+      "p_profit_adj": 0.2328,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -17.2,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1021.json",
+      "made": "10:21",
+      "symbol": "BANKBEES",
+      "group": "market",
+      "price": 643.55,
+      "end": 640.91,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.448,
+        "morn250": 0.4146,
+        "adaptive": 0.4814
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.2007,
+        "morn250": 0.17189,
+        "adaptive": 0.23175
+      },
+      "median": 643.3,
+      "band50": [
+        641.05,
+        645.4
+      ],
+      "band90": [
+        636.6,
+        650.9
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 7,
+      "p_profit_adj": 0.2694,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -30.68,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1021.json",
+      "made": "10:21",
+      "symbol": "RELIANCE",
+      "group": "panel",
+      "price": 1363.2,
+      "end": 1364.2,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.444,
+        "morn250": 0.3769,
+        "kronos": 0.3235,
+        "adaptive": 0.4638
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.30914,
+        "morn250": 0.38825,
+        "kronos": 0.45765,
+        "adaptive": 0.28751
+      },
+      "median": 1362.3,
+      "band50": [
+        1352.95,
+        1369.6
+      ],
+      "band90": [
+        1343.15,
+        1385.3
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 3,
+      "p_profit_adj": 0.3158,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -8.11,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1021.json",
+      "made": "10:21",
+      "symbol": "HDFCBANK",
+      "group": "panel",
+      "price": 812.45,
+      "end": 806.45,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.428,
+        "morn250": 0.4274,
+        "kronos": 0.4608,
+        "adaptive": 0.4784
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.18318,
+        "morn250": 0.18267,
+        "kronos": 0.21234,
+        "adaptive": 0.22887
+      },
+      "median": 811.55,
+      "band50": [
+        807.6,
+        816.45
+      ],
+      "band90": [
+        801.0,
+        824.1
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 6,
+      "p_profit_adj": 0.3544,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -49.18,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1021.json",
+      "made": "10:21",
+      "symbol": "ICICIBANK",
+      "group": "panel",
+      "price": 1601.7,
+      "end": 1596.7,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.484,
+        "morn250": 0.4839,
+        "kronos": 0.6569,
+        "adaptive": 0.5085
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.23426,
+        "morn250": 0.23416,
+        "kronos": 0.43152,
+        "adaptive": 0.25857
+      },
+      "median": 1601.05,
+      "band50": [
+        1592.7,
+        1609.75
+      ],
+      "band90": [
+        1579.7,
+        1626.7
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 3,
+      "p_profit_adj": 0.3485,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -28.02,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1021.json",
+      "made": "10:21",
+      "symbol": "INFY",
+      "group": "panel",
+      "price": 1118.2,
+      "end": 1109.0,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.432,
+        "morn250": 0.4286,
+        "kronos": 0.8725,
+        "adaptive": 0.5122
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.18662,
+        "morn250": 0.1837,
+        "kronos": 0.76126,
+        "adaptive": 0.26235
+      },
+      "median": 1116.85,
+      "band50": [
+        1109.25,
+        1123.7
+      ],
+      "band90": [
+        1098.55,
+        1133.45
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 4,
+      "p_profit_adj": 0.4002,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -48.89,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1021.json",
+      "made": "10:21",
+      "symbol": "TCS",
+      "group": "panel",
+      "price": 2391.3,
+      "end": 2385.9,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.436,
+        "morn250": 0.4138,
+        "kronos": 0.2451,
+        "adaptive": 0.4606
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.1901,
+        "morn250": 0.17123,
+        "kronos": 0.06007,
+        "adaptive": 0.21215
+      },
+      "median": 2387.1,
+      "band50": [
+        2371.7,
+        2403.65
+      ],
+      "band90": [
+        2342.45,
+        2422.2
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 2,
+      "p_profit_adj": 0.3286,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -23.77,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1021.json",
+      "made": "10:21",
+      "symbol": "SBIN",
+      "group": "panel",
+      "price": 1110.0,
+      "end": 1134.4,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.432,
+        "morn250": 0.4296,
+        "kronos": 0.6765,
+        "adaptive": 0.4966
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.32262,
+        "morn250": 0.32536,
+        "kronos": 0.10465,
+        "adaptive": 0.25341
+      },
+      "median": 1108.9,
+      "band50": [
+        1101.75,
+        1117.65
+      ],
+      "band90": [
+        1092.95,
+        1127.75
+      ],
+      "in50": false,
+      "in90": false,
+      "in50_base": false,
+      "in90_base": false,
+      "qty": 4,
+      "p_profit_adj": 0.3966,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 85.4,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1021.json",
+      "made": "10:21",
+      "symbol": "ITC",
+      "group": "panel",
+      "price": 292.3,
+      "end": 297.65,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.404,
+        "morn250": 0.4483,
+        "kronos": 0.2843,
+        "adaptive": 0.4633
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.35522,
+        "morn250": 0.30437,
+        "kronos": 0.51223,
+        "adaptive": 0.28805
+      },
+      "median": 291.75,
+      "band50": [
+        290.2,
+        293.35
+      ],
+      "band90": [
+        287.9,
+        296.45
+      ],
+      "in50": false,
+      "in90": false,
+      "in50_base": false,
+      "in90_base": false,
+      "qty": 17,
+      "p_profit_adj": 0.3193,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 77.33,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1021.json",
+      "made": "10:21",
+      "symbol": "LT",
+      "group": "panel",
+      "price": 4170.2,
+      "end": 4153.7,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.5,
+        "morn250": 0.496,
+        "kronos": 0.5196,
+        "adaptive": 0.5011
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.25,
+        "morn250": 0.24602,
+        "kronos": 0.26998,
+        "adaptive": 0.2511
+      },
+      "median": 4170.15,
+      "band50": [
+        4144.85,
+        4194.4
+      ],
+      "band90": [
+        4110.95,
+        4226.55
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 1,
+      "p_profit_adj": 0.3571,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -27.8,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1021.json",
+      "made": "10:21",
+      "symbol": "BHARTIARTL",
+      "group": "panel",
+      "price": 2133.2,
+      "end": 2129.5,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.48,
+        "morn250": 0.4189,
+        "kronos": 0.5,
+        "adaptive": 0.4879
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.2304,
+        "morn250": 0.17548,
+        "kronos": 0.25,
+        "adaptive": 0.23805
+      },
+      "median": 2132.6,
+      "band50": [
+        2120.6,
+        2144.35
+      ],
+      "band90": [
+        2105.05,
+        2158.9
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 2,
+      "p_profit_adj": 0.3559,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -18.97,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1021.json",
+      "made": "10:21",
+      "symbol": "SUNPHARMA",
+      "group": "panel",
+      "price": 1869.5,
+      "end": 1880.9,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.484,
+        "morn250": 0.439,
+        "kronos": 0.2059,
+        "adaptive": 0.4671
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.26626,
+        "morn250": 0.31472,
+        "kronos": 0.63059,
+        "adaptive": 0.28398
+      },
+      "median": 1869.3,
+      "band50": [
+        1859.3,
+        1878.25
+      ],
+      "band90": [
+        1843.25,
+        1895.25
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 2,
+      "p_profit_adj": 0.3111,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 12.62,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1021.json",
+      "made": "10:21",
+      "symbol": "SBC",
+      "group": "under",
+      "price": 68.45,
+      "end": 67.9,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4576,
+        "morn250": 0.45,
+        "kronos": 0.7157,
+        "adaptive": 0.5057
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.2094,
+        "morn250": 0.2025,
+        "kronos": 0.51223,
+        "adaptive": 0.25573
+      },
+      "median": 68.4,
+      "band50": [
+        67.95,
+        69.1
+      ],
+      "band90": [
+        67.35,
+        71.1
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 73,
+      "p_profit_adj": 0.4718,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -53.66,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1021.json",
+      "made": "10:21",
+      "symbol": "MAHABANK",
+      "group": "under",
+      "price": 96.51,
+      "end": 96.2,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.3729,
+        "morn250": 0.4318,
+        "kronos": 0.2059,
+        "adaptive": 0.4507
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.13905,
+        "morn250": 0.18645,
+        "kronos": 0.04239,
+        "adaptive": 0.20313
+      },
+      "median": 96.1,
+      "band50": [
+        95.6,
+        96.8
+      ],
+      "band90": [
+        94.85,
+        98.4
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 51,
+      "p_profit_adj": 0.366,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -29.15,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1021.json",
+      "made": "10:21",
+      "symbol": "ALEMBICLTD",
+      "group": "under",
+      "price": 112.99,
+      "end": 112.64,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4237,
+        "morn250": 0.4737,
+        "adaptive": 0.4851
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.17952,
+        "morn250": 0.22439,
+        "adaptive": 0.23532
+      },
+      "median": 112.75,
+      "band50": [
+        111.45,
+        113.6
+      ],
+      "band90": [
+        110.3,
+        116.35
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 44,
+      "p_profit_adj": 0.4512,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -28.87,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1021.json",
+      "made": "10:21",
+      "symbol": "ROTO",
+      "group": "under",
+      "price": 71.17,
+      "end": 74.26,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4915,
+        "morn250": 0.5135,
+        "kronos": 0.1471,
+        "adaptive": 0.472
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.25857,
+        "morn250": 0.23668,
+        "kronos": 0.72744,
+        "adaptive": 0.27878
+      },
+      "median": 71.1,
+      "band50": [
+        70.7,
+        71.7
+      ],
+      "band90": [
+        70.0,
+        72.8
+      ],
+      "in50": false,
+      "in90": false,
+      "in50_base": false,
+      "in90_base": false,
+      "qty": 70,
+      "p_profit_adj": 0.4042,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 202.46,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1021.json",
+      "made": "10:21",
+      "symbol": "BLSE",
+      "group": "under",
+      "price": 147.93,
+      "end": 148.58,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4068,
+        "morn250": 0.3947,
+        "adaptive": 0.4726
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.35189,
+        "morn250": 0.36639,
+        "adaptive": 0.27815
+      },
+      "median": 147.6,
+      "band50": [
+        146.4,
+        149.3
+      ],
+      "band90": [
+        144.75,
+        151.95
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 33,
+      "p_profit_adj": 0.4726,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 8.17,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1122.json",
+      "made": "11:22",
+      "symbol": "NIFTYBEES",
+      "group": "market",
+      "price": 288.05,
+      "end": 287.78,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.46,
+        "morn250": 0.4407,
+        "kronos": 0.5784,
+        "adaptive": 0.4939
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.2116,
+        "morn250": 0.19422,
+        "kronos": 0.33455,
+        "adaptive": 0.24394
+      },
+      "median": 288.0,
+      "band50": [
+        287.2,
+        288.85
+      ],
+      "band90": [
+        285.75,
+        290.4
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 17,
+      "p_profit_adj": 0.2339,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -17.88,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1122.json",
+      "made": "11:22",
+      "symbol": "BANKBEES",
+      "group": "market",
+      "price": 643.8,
+      "end": 640.91,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.452,
+        "morn250": 0.4294,
+        "kronos": 0.8333,
+        "adaptive": 0.512
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.2043,
+        "morn250": 0.18438,
+        "kronos": 0.69439,
+        "adaptive": 0.26214
+      },
+      "median": 643.65,
+      "band50": [
+        641.7,
+        645.8
+      ],
+      "band90": [
+        637.6,
+        650.8
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 7,
+      "p_profit_adj": 0.3,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -32.43,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1122.json",
+      "made": "11:22",
+      "symbol": "RELIANCE",
+      "group": "panel",
+      "price": 1358.5,
+      "end": 1364.2,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.448,
+        "morn250": 0.461,
+        "kronos": 0.4216,
+        "adaptive": 0.4819
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.3047,
+        "morn250": 0.29052,
+        "kronos": 0.33455,
+        "adaptive": 0.26843
+      },
+      "median": 1357.25,
+      "band50": [
+        1349.6,
+        1364.2
+      ],
+      "band90": [
+        1339.4,
+        1377.8
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 3,
+      "p_profit_adj": 0.3139,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 6.01,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1122.json",
+      "made": "11:22",
+      "symbol": "HDFCBANK",
+      "group": "panel",
+      "price": 812.4,
+      "end": 806.45,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.42,
+        "morn250": 0.378,
+        "kronos": 0.4804,
+        "adaptive": 0.4732
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.1764,
+        "morn250": 0.14288,
+        "kronos": 0.23078,
+        "adaptive": 0.22392
+      },
+      "median": 811.4,
+      "band50": [
+        808.4,
+        816.15
+      ],
+      "band90": [
+        802.75,
+        821.75
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 6,
+      "p_profit_adj": 0.3412,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -48.88,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1122.json",
+      "made": "11:22",
+      "symbol": "ICICIBANK",
+      "group": "panel",
+      "price": 1604.1,
+      "end": 1596.7,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.484,
+        "morn250": 0.5379,
+        "kronos": 0.7941,
+        "adaptive": 0.5258
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.23426,
+        "morn250": 0.28934,
+        "kronos": 0.63059,
+        "adaptive": 0.27647
+      },
+      "median": 1604.05,
+      "band50": [
+        1597.45,
+        1610.7
+      ],
+      "band90": [
+        1584.85,
+        1627.5
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 3,
+      "p_profit_adj": 0.3298,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -35.23,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1122.json",
+      "made": "11:22",
+      "symbol": "INFY",
+      "group": "panel",
+      "price": 1115.7,
+      "end": 1109.0,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.424,
+        "morn250": 0.4103,
+        "kronos": 0.8922,
+        "adaptive": 0.5106
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.17978,
+        "morn250": 0.16835,
+        "kronos": 0.79602,
+        "adaptive": 0.26071
+      },
+      "median": 1114.0,
+      "band50": [
+        1108.95,
+        1120.4
+      ],
+      "band90": [
+        1100.95,
+        1131.65
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 4,
+      "p_profit_adj": 0.3826,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -38.88,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1122.json",
+      "made": "11:22",
+      "symbol": "TCS",
+      "group": "panel",
+      "price": 2393.5,
+      "end": 2385.9,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.412,
+        "morn250": 0.405,
+        "kronos": 0.3824,
+        "adaptive": 0.4673
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.16974,
+        "morn250": 0.16403,
+        "kronos": 0.14623,
+        "adaptive": 0.21837
+      },
+      "median": 2390.35,
+      "band50": [
+        2378.35,
+        2403.45
+      ],
+      "band90": [
+        2354.55,
+        2420.45
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 2,
+      "p_profit_adj": 0.3273,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -28.17,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1122.json",
+      "made": "11:22",
+      "symbol": "SBIN",
+      "group": "panel",
+      "price": 1114.95,
+      "end": 1134.4,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.488,
+        "morn250": 0.504,
+        "kronos": 0.4608,
+        "adaptive": 0.4956
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.26214,
+        "morn250": 0.24602,
+        "kronos": 0.29074,
+        "adaptive": 0.25442
+      },
+      "median": 1114.95,
+      "band50": [
+        1108.65,
+        1121.9
+      ],
+      "band90": [
+        1100.15,
+        1133.25
+      ],
+      "in50": false,
+      "in90": false,
+      "in50_base": false,
+      "in90_base": false,
+      "qty": 4,
+      "p_profit_adj": 0.3396,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 65.58,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1122.json",
+      "made": "11:22",
+      "symbol": "ITC",
+      "group": "panel",
+      "price": 290.8,
+      "end": 297.65,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.42,
+        "morn250": 0.3947,
+        "kronos": 0.2843,
+        "adaptive": 0.4593
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.3364,
+        "morn250": 0.36639,
+        "kronos": 0.51223,
+        "adaptive": 0.29236
+      },
+      "median": 290.5,
+      "band50": [
+        289.15,
+        291.7
+      ],
+      "band90": [
+        287.45,
+        294.4
+      ],
+      "in50": false,
+      "in90": false,
+      "in50_base": false,
+      "in90_base": false,
+      "qty": 17,
+      "p_profit_adj": 0.2833,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 102.86,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1122.json",
+      "made": "11:22",
+      "symbol": "LT",
+      "group": "panel",
+      "price": 4184.2,
+      "end": 4153.7,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.496,
+        "morn250": 0.4553,
+        "kronos": 0.5588,
+        "adaptive": 0.499
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.24602,
+        "morn250": 0.2073,
+        "kronos": 0.31226,
+        "adaptive": 0.249
+      },
+      "median": 4183.9,
+      "band50": [
+        4160.35,
+        4207.85
+      ],
+      "band90": [
+        4131.65,
+        4249.4
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 1,
+      "p_profit_adj": 0.363,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -41.81,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1122.json",
+      "made": "11:22",
+      "symbol": "BHARTIARTL",
+      "group": "panel",
+      "price": 2133.1,
+      "end": 2129.5,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.42,
+        "morn250": 0.3793,
+        "kronos": 0.2451,
+        "adaptive": 0.4544
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.1764,
+        "morn250": 0.14387,
+        "kronos": 0.06007,
+        "adaptive": 0.20648
+      },
+      "median": 2131.2,
+      "band50": [
+        2121.45,
+        2141.9
+      ],
+      "band90": [
+        2107.5,
+        2157.55
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 2,
+      "p_profit_adj": 0.3104,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -18.77,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1122.json",
+      "made": "11:22",
+      "symbol": "SUNPHARMA",
+      "group": "panel",
+      "price": 1880.0,
+      "end": 1880.9,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.476,
+        "morn250": 0.4615,
+        "kronos": 0.6569,
+        "adaptive": 0.5048
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.27458,
+        "morn250": 0.28998,
+        "kronos": 0.11772,
+        "adaptive": 0.24522
+      },
+      "median": 1879.7,
+      "band50": [
+        1871.5,
+        1890.4
+      ],
+      "band90": [
+        1856.5,
+        1902.05
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 2,
+      "p_profit_adj": 0.3648,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -8.41,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1122.json",
+      "made": "11:22",
+      "symbol": "SBC",
+      "group": "under",
+      "price": 68.33,
+      "end": 67.9,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4746,
+        "morn250": 0.45,
+        "kronos": 0.5196,
+        "adaptive": 0.4923
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.22525,
+        "morn250": 0.2025,
+        "kronos": 0.26998,
+        "adaptive": 0.24236
+      },
+      "median": 68.3,
+      "band50": [
+        67.95,
+        68.85
+      ],
+      "band90": [
+        67.3,
+        70.55
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 73,
+      "p_profit_adj": 0.4075,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -44.89,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1122.json",
+      "made": "11:22",
+      "symbol": "MAHABANK",
+      "group": "under",
+      "price": 96.3,
+      "end": 96.2,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4068,
+        "morn250": 0.5,
+        "kronos": 0.4216,
+        "adaptive": 0.4806
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.16549,
+        "morn250": 0.25,
+        "kronos": 0.17775,
+        "adaptive": 0.23098
+      },
+      "median": 96.25,
+      "band50": [
+        95.65,
+        96.8
+      ],
+      "band90": [
+        94.95,
+        97.85
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 51,
+      "p_profit_adj": 0.345,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -18.43,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1122.json",
+      "made": "11:22",
+      "symbol": "ALEMBICLTD",
+      "group": "under",
+      "price": 113.56,
+      "end": 112.64,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4237,
+        "morn250": 0.4872,
+        "adaptive": 0.4868
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.17952,
+        "morn250": 0.23736,
+        "adaptive": 0.23697
+      },
+      "median": 113.35,
+      "band50": [
+        112.6,
+        114.0
+      ],
+      "band90": [
+        111.35,
+        116.45
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 44,
+      "p_profit_adj": 0.3851,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -53.99,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1122.json",
+      "made": "11:22",
+      "symbol": "ROTO",
+      "group": "under",
+      "price": 70.27,
+      "end": 74.26,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4407,
+        "morn250": 0.4524,
+        "adaptive": 0.485
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.31282,
+        "morn250": 0.29987,
+        "adaptive": 0.26522
+      },
+      "median": 70.2,
+      "band50": [
+        69.6,
+        70.65
+      ],
+      "band90": [
+        68.65,
+        71.9
+      ],
+      "in50": false,
+      "in90": false,
+      "in50_base": false,
+      "in90_base": false,
+      "qty": 71,
+      "p_profit_adj": 0.3664,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 269.33,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1122.json",
+      "made": "11:22",
+      "symbol": "BLSE",
+      "group": "under",
+      "price": 147.64,
+      "end": 148.58,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4237,
+        "morn250": 0.4324,
+        "adaptive": 0.4799
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.33212,
+        "morn250": 0.32217,
+        "adaptive": 0.2705
+      },
+      "median": 147.2,
+      "band50": [
+        146.4,
+        148.5
+      ],
+      "band90": [
+        144.4,
+        150.9
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 33,
+      "p_profit_adj": 0.4291,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 17.75,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1221.json",
+      "made": "12:21",
+      "symbol": "NIFTYBEES",
+      "group": "market",
+      "price": 287.76,
+      "end": 287.78,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.464,
+        "morn250": 0.4566,
+        "kronos": 0.5392,
+        "adaptive": 0.4931
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.2873,
+        "morn250": 0.29528,
+        "kronos": 0.21234,
+        "adaptive": 0.25695
+      },
+      "median": 287.7,
+      "band50": [
+        287.0,
+        288.45
+      ],
+      "band90": [
+        285.7,
+        290.0
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 17,
+      "p_profit_adj": 0.2051,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -12.94,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1221.json",
+      "made": "12:21",
+      "symbol": "BANKBEES",
+      "group": "market",
+      "price": 645.21,
+      "end": 640.91,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.452,
+        "morn250": 0.4732,
+        "kronos": 0.6373,
+        "adaptive": 0.5012
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.2043,
+        "morn250": 0.22392,
+        "kronos": 0.40615,
+        "adaptive": 0.2512
+      },
+      "median": 644.95,
+      "band50": [
+        643.45,
+        647.05
+      ],
+      "band90": [
+        639.6,
+        650.8
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 7,
+      "p_profit_adj": 0.2692,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -42.32,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1221.json",
+      "made": "12:21",
+      "symbol": "RELIANCE",
+      "group": "panel",
+      "price": 1358.3,
+      "end": 1364.2,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.436,
+        "morn250": 0.4071,
+        "kronos": 0.402,
+        "adaptive": 0.4725
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.3181,
+        "morn250": 0.35153,
+        "kronos": 0.3576,
+        "adaptive": 0.27826
+      },
+      "median": 1357.5,
+      "band50": [
+        1351.8,
+        1363.25
+      ],
+      "band90": [
+        1342.55,
+        1374.4
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 3,
+      "p_profit_adj": 0.2965,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 6.61,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1221.json",
+      "made": "12:21",
+      "symbol": "HDFCBANK",
+      "group": "panel",
+      "price": 811.05,
+      "end": 806.45,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.444,
+        "morn250": 0.4876,
+        "kronos": 0.6176,
+        "adaptive": 0.5002
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.19714,
+        "morn250": 0.23775,
+        "kronos": 0.38143,
+        "adaptive": 0.2502
+      },
+      "median": 810.55,
+      "band50": [
+        807.7,
+        813.75
+      ],
+      "band90": [
+        802.95,
+        819.6
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 6,
+      "p_profit_adj": 0.3082,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -40.77,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1221.json",
+      "made": "12:21",
+      "symbol": "ICICIBANK",
+      "group": "panel",
+      "price": 1601.1,
+      "end": 1596.7,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.472,
+        "morn250": 0.4857,
+        "kronos": 0.8725,
+        "adaptive": 0.5244
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.22278,
+        "morn250": 0.2359,
+        "kronos": 0.76126,
+        "adaptive": 0.275
+      },
+      "median": 1600.65,
+      "band50": [
+        1594.75,
+        1606.6
+      ],
+      "band90": [
+        1584.7,
+        1619.85
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 3,
+      "p_profit_adj": 0.3044,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -26.22,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1221.json",
+      "made": "12:21",
+      "symbol": "INFY",
+      "group": "panel",
+      "price": 1117.3,
+      "end": 1109.0,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.468,
+        "morn250": 0.478,
+        "kronos": 0.5588,
+        "adaptive": 0.4977
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.21902,
+        "morn250": 0.22848,
+        "kronos": 0.31226,
+        "adaptive": 0.24771
+      },
+      "median": 1116.4,
+      "band50": [
+        1110.45,
+        1122.0
+      ],
+      "band90": [
+        1104.2,
+        1129.6
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 4,
+      "p_profit_adj": 0.3377,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -45.28,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1221.json",
+      "made": "12:21",
+      "symbol": "TCS",
+      "group": "panel",
+      "price": 2396.0,
+      "end": 2385.9,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.436,
+        "morn250": 0.4194,
+        "kronos": 0.2843,
+        "adaptive": 0.4644
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.1901,
+        "morn250": 0.1759,
+        "kronos": 0.08083,
+        "adaptive": 0.21567
+      },
+      "median": 2394.0,
+      "band50": [
+        2382.9,
+        2405.2
+      ],
+      "band90": [
+        2362.75,
+        2416.2
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 2,
+      "p_profit_adj": 0.3084,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -33.18,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1221.json",
+      "made": "12:21",
+      "symbol": "SBIN",
+      "group": "panel",
+      "price": 1116.35,
+      "end": 1134.4,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.496,
+        "morn250": 0.4961,
+        "kronos": 0.5784,
+        "adaptive": 0.5053
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.25402,
+        "morn250": 0.25392,
+        "kronos": 0.17775,
+        "adaptive": 0.24473
+      },
+      "median": 1116.25,
+      "band50": [
+        1111.6,
+        1121.9
+      ],
+      "band90": [
+        1102.75,
+        1132.55
+      ],
+      "in50": false,
+      "in90": false,
+      "in50_base": false,
+      "in90_base": false,
+      "qty": 4,
+      "p_profit_adj": 0.3413,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 59.97,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1221.json",
+      "made": "12:21",
+      "symbol": "ITC",
+      "group": "panel",
+      "price": 290.3,
+      "end": 297.65,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.436,
+        "morn250": 0.4367,
+        "kronos": 0.3039,
+        "adaptive": 0.468
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.3181,
+        "morn250": 0.31731,
+        "kronos": 0.48456,
+        "adaptive": 0.28302
+      },
+      "median": 290.15,
+      "band50": [
+        288.95,
+        291.0
+      ],
+      "band90": [
+        287.2,
+        293.1
+      ],
+      "in50": false,
+      "in90": false,
+      "in50_base": false,
+      "in90_base": false,
+      "qty": 17,
+      "p_profit_adj": 0.224,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 111.37,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1221.json",
+      "made": "12:21",
+      "symbol": "LT",
+      "group": "panel",
+      "price": 4150.7,
+      "end": 4153.7,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.464,
+        "morn250": 0.4681,
+        "kronos": 0.5196,
+        "adaptive": 0.4929
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.2873,
+        "morn250": 0.28292,
+        "kronos": 0.23078,
+        "adaptive": 0.25715
+      },
+      "median": 4149.25,
+      "band50": [
+        4131.45,
+        4167.1
+      ],
+      "band90": [
+        4105.95,
+        4200.6
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 1,
+      "p_profit_adj": 0.3209,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -8.27,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1221.json",
+      "made": "12:21",
+      "symbol": "BHARTIARTL",
+      "group": "panel",
+      "price": 2128.4,
+      "end": 2129.5,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.448,
+        "morn250": 0.44,
+        "kronos": 0.2647,
+        "adaptive": 0.4669
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.3047,
+        "morn250": 0.3136,
+        "kronos": 0.54067,
+        "adaptive": 0.2842
+      },
+      "median": 2127.3,
+      "band50": [
+        2117.8,
+        2136.0
+      ],
+      "band90": [
+        2105.95,
+        2149.6
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 2,
+      "p_profit_adj": 0.2869,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -9.36,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1221.json",
+      "made": "12:21",
+      "symbol": "SUNPHARMA",
+      "group": "panel",
+      "price": 1885.0,
+      "end": 1880.9,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.476,
+        "morn250": 0.4516,
+        "kronos": 0.6961,
+        "adaptive": 0.5068
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.22658,
+        "morn250": 0.20394,
+        "kronos": 0.48456,
+        "adaptive": 0.25685
+      },
+      "median": 1884.6,
+      "band50": [
+        1877.8,
+        1893.15
+      ],
+      "band90": [
+        1865.9,
+        1904.35
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 2,
+      "p_profit_adj": 0.3308,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -18.42,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1221.json",
+      "made": "12:21",
+      "symbol": "SBC",
+      "group": "under",
+      "price": 68.4,
+      "end": 67.9,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.5763,
+        "morn250": 0.5581,
+        "kronos": 0.1275,
+        "adaptive": 0.4874
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.33212,
+        "morn250": 0.31148,
+        "kronos": 0.01626,
+        "adaptive": 0.23756
+      },
+      "median": 68.45,
+      "band50": [
+        68.1,
+        68.85
+      ],
+      "band90": [
+        67.55,
+        70.25
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 73,
+      "p_profit_adj": 0.284,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -50.0,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1221.json",
+      "made": "12:21",
+      "symbol": "MAHABANK",
+      "group": "under",
+      "price": 96.26,
+      "end": 96.2,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4068,
+        "morn250": 0.4545,
+        "kronos": 0.2059,
+        "adaptive": 0.4581
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.16549,
+        "morn250": 0.20657,
+        "kronos": 0.04239,
+        "adaptive": 0.20986
+      },
+      "median": 96.15,
+      "band50": [
+        95.7,
+        96.75
+      ],
+      "band90": [
+        95.05,
+        97.35
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 51,
+      "p_profit_adj": 0.3733,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -16.38,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1221.json",
+      "made": "12:21",
+      "symbol": "ALEMBICLTD",
+      "group": "under",
+      "price": 112.75,
+      "end": 112.64,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.3898,
+        "morn250": 0.4474,
+        "kronos": 0.2451,
+        "adaptive": 0.458
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.15194,
+        "morn250": 0.20017,
+        "kronos": 0.06007,
+        "adaptive": 0.20976
+      },
+      "median": 112.55,
+      "band50": [
+        111.8,
+        113.15
+      ],
+      "band90": [
+        110.8,
+        115.5
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 44,
+      "p_profit_adj": 0.3733,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -18.3,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1221.json",
+      "made": "12:21",
+      "symbol": "ROTO",
+      "group": "under",
+      "price": 69.91,
+      "end": 74.26,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4746,
+        "morn250": 0.5227,
+        "kronos": 0.1667,
+        "adaptive": 0.4722
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.27605,
+        "morn250": 0.22782,
+        "kronos": 0.69439,
+        "adaptive": 0.27857
+      },
+      "median": 69.9,
+      "band50": [
+        69.55,
+        70.25
+      ],
+      "band90": [
+        68.4,
+        71.1
+      ],
+      "in50": false,
+      "in90": false,
+      "in50_base": false,
+      "in90_base": false,
+      "qty": 71,
+      "p_profit_adj": 0.3367,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 294.92,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1221.json",
+      "made": "12:21",
+      "symbol": "BLSE",
+      "group": "under",
+      "price": 147.67,
+      "end": 148.58,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.3898,
+        "morn250": 0.4444,
+        "adaptive": 0.4763
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.37234,
+        "morn250": 0.30869,
+        "adaptive": 0.27426
+      },
+      "median": 147.3,
+      "band50": [
+        146.65,
+        148.35
+      ],
+      "band90": [
+        144.05,
+        150.25
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 33,
+      "p_profit_adj": 0.3746,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 16.76,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1322.json",
+      "made": "13:22",
+      "symbol": "NIFTYBEES",
+      "group": "market",
+      "price": 287.4,
+      "end": 287.78,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.52,
+        "morn250": 0.5174,
+        "kronos": 0.402,
+        "adaptive": 0.4969
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.2304,
+        "morn250": 0.2329,
+        "kronos": 0.3576,
+        "adaptive": 0.25311
+      },
+      "median": 287.45,
+      "band50": [
+        286.95,
+        287.95
+      ],
+      "band90": [
+        285.4,
+        289.0
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 17,
+      "p_profit_adj": 0.1249,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -6.81,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1322.json",
+      "made": "13:22",
+      "symbol": "BANKBEES",
+      "group": "market",
+      "price": 641.99,
+      "end": 640.91,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.52,
+        "morn250": 0.5217,
+        "kronos": 0.5588,
+        "adaptive": 0.51
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.2704,
+        "morn250": 0.27217,
+        "kronos": 0.31226,
+        "adaptive": 0.2601
+      },
+      "median": 642.05,
+      "band50": [
+        640.6,
+        643.35
+      ],
+      "band90": [
+        637.15,
+        646.85
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 7,
+      "p_profit_adj": 0.174,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -19.75,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1322.json",
+      "made": "13:22",
+      "symbol": "RELIANCE",
+      "group": "panel",
+      "price": 1362.6,
+      "end": 1364.2,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.44,
+        "morn250": 0.4161,
+        "kronos": 0.2843,
+        "adaptive": 0.4646
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.3136,
+        "morn250": 0.34094,
+        "kronos": 0.51223,
+        "adaptive": 0.28665
+      },
+      "median": 1362.05,
+      "band50": [
+        1357.4,
+        1366.45
+      ],
+      "band90": [
+        1349.4,
+        1375.0
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 3,
+      "p_profit_adj": 0.2606,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -6.3,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1322.json",
+      "made": "13:22",
+      "symbol": "HDFCBANK",
+      "group": "panel",
+      "price": 809.15,
+      "end": 806.45,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.464,
+        "morn250": 0.512,
+        "kronos": 0.4412,
+        "adaptive": 0.4916
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.2153,
+        "morn250": 0.26214,
+        "kronos": 0.19466,
+        "adaptive": 0.24167
+      },
+      "median": 808.7,
+      "band50": [
+        806.45,
+        811.4
+      ],
+      "band90": [
+        801.1,
+        815.4
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 6,
+      "p_profit_adj": 0.2516,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -29.36,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1322.json",
+      "made": "13:22",
+      "symbol": "ICICIBANK",
+      "group": "panel",
+      "price": 1592.6,
+      "end": 1596.7,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.504,
+        "morn250": 0.4783,
+        "kronos": 0.6961,
+        "adaptive": 0.5138
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.24602,
+        "morn250": 0.27217,
+        "kronos": 0.09236,
+        "adaptive": 0.23639
+      },
+      "median": 1592.7,
+      "band50": [
+        1587.35,
+        1597.0
+      ],
+      "band90": [
+        1578.9,
+        1605.5
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 3,
+      "p_profit_adj": 0.2298,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -0.69,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1322.json",
+      "made": "13:22",
+      "symbol": "INFY",
+      "group": "panel",
+      "price": 1110.7,
+      "end": 1109.0,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.472,
+        "morn250": 0.4731,
+        "kronos": 0.6765,
+        "adaptive": 0.5072
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.22278,
+        "morn250": 0.22382,
+        "kronos": 0.45765,
+        "adaptive": 0.25725
+      },
+      "median": 1110.35,
+      "band50": [
+        1106.5,
+        1115.05
+      ],
+      "band90": [
+        1099.6,
+        1122.5
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 4,
+      "p_profit_adj": 0.3232,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -18.85,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1322.json",
+      "made": "13:22",
+      "symbol": "TCS",
+      "group": "panel",
+      "price": 2390.3,
+      "end": 2385.9,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.5,
+        "morn250": 0.5357,
+        "kronos": 0.3431,
+        "adaptive": 0.4915
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.25,
+        "morn250": 0.28697,
+        "kronos": 0.11772,
+        "adaptive": 0.24157
+      },
+      "median": 2390.35,
+      "band50": [
+        2380.4,
+        2396.75
+      ],
+      "band90": [
+        2364.05,
+        2407.9
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 2,
+      "p_profit_adj": 0.2075,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -21.77,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1322.json",
+      "made": "13:22",
+      "symbol": "SBIN",
+      "group": "panel",
+      "price": 1112.55,
+      "end": 1134.4,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.5,
+        "morn250": 0.5476,
+        "kronos": 0.5196,
+        "adaptive": 0.507
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.25,
+        "morn250": 0.20467,
+        "kronos": 0.23078,
+        "adaptive": 0.24305
+      },
+      "median": 1112.6,
+      "band50": [
+        1108.6,
+        1117.35
+      ],
+      "band90": [
+        1102.0,
+        1125.65
+      ],
+      "in50": false,
+      "in90": false,
+      "in50_base": false,
+      "in90_base": false,
+      "qty": 4,
+      "p_profit_adj": 0.311,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 75.19,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1322.json",
+      "made": "13:22",
+      "symbol": "ITC",
+      "group": "panel",
+      "price": 290.6,
+      "end": 297.65,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.432,
+        "morn250": 0.4258,
+        "kronos": 0.3039,
+        "adaptive": 0.4662
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.32262,
+        "morn250": 0.32971,
+        "kronos": 0.48456,
+        "adaptive": 0.28494
+      },
+      "median": 290.5,
+      "band50": [
+        289.5,
+        291.35
+      ],
+      "band90": [
+        288.05,
+        292.7
+      ],
+      "in50": false,
+      "in90": false,
+      "in50_base": false,
+      "in90_base": false,
+      "qty": 17,
+      "p_profit_adj": 0.2342,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 106.26,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1322.json",
+      "made": "13:22",
+      "symbol": "LT",
+      "group": "panel",
+      "price": 4133.1,
+      "end": 4153.7,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.488,
+        "morn250": 0.5,
+        "kronos": 0.4216,
+        "adaptive": 0.492
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.26214,
+        "morn250": 0.25,
+        "kronos": 0.33455,
+        "adaptive": 0.25806
+      },
+      "median": 4132.85,
+      "band50": [
+        4120.45,
+        4145.65
+      ],
+      "band90": [
+        4091.35,
+        4172.1
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 1,
+      "p_profit_adj": 0.244,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 9.35,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1322.json",
+      "made": "13:22",
+      "symbol": "BHARTIARTL",
+      "group": "panel",
+      "price": 2124.3,
+      "end": 2129.5,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.444,
+        "morn250": 0.4552,
+        "kronos": 0.3235,
+        "adaptive": 0.4728
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.30914,
+        "morn250": 0.29681,
+        "kronos": 0.45765,
+        "adaptive": 0.27794
+      },
+      "median": 2123.25,
+      "band50": [
+        2116.2,
+        2129.8
+      ],
+      "band90": [
+        2107.2,
+        2141.3
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 2,
+      "p_profit_adj": 0.2448,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -1.15,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1322.json",
+      "made": "13:22",
+      "symbol": "SUNPHARMA",
+      "group": "panel",
+      "price": 1867.1,
+      "end": 1880.9,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.472,
+        "morn250": 0.4264,
+        "kronos": 0.4216,
+        "adaptive": 0.4813
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.27878,
+        "morn250": 0.32902,
+        "kronos": 0.33455,
+        "adaptive": 0.26905
+      },
+      "median": 1866.65,
+      "band50": [
+        1861.3,
+        1873.5
+      ],
+      "band90": [
+        1851.9,
+        1880.7
+      ],
+      "in50": false,
+      "in90": false,
+      "in50_base": false,
+      "in90_base": false,
+      "qty": 2,
+      "p_profit_adj": 0.2773,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 17.42,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1322.json",
+      "made": "13:22",
+      "symbol": "SBC",
+      "group": "under",
+      "price": 68.45,
+      "end": 67.9,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4068,
+        "morn250": 0.4872,
+        "kronos": 0.1471,
+        "adaptive": 0.4571
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.16549,
+        "morn250": 0.23736,
+        "kronos": 0.02164,
+        "adaptive": 0.20894
+      },
+      "median": 68.35,
+      "band50": [
+        68.15,
+        68.7
+      ],
+      "band90": [
+        67.65,
+        69.65
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 73,
+      "p_profit_adj": 0.3384,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -53.66,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1322.json",
+      "made": "13:22",
+      "symbol": "MAHABANK",
+      "group": "under",
+      "price": 96.03,
+      "end": 96.2,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4237,
+        "morn250": 0.5116,
+        "kronos": 0.3039,
+        "adaptive": 0.4749
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.33212,
+        "morn250": 0.23853,
+        "kronos": 0.48456,
+        "adaptive": 0.27573
+      },
+      "median": 95.9,
+      "band50": [
+        95.4,
+        96.35
+      ],
+      "band90": [
+        95.05,
+        97.2
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 52,
+      "p_profit_adj": 0.3393,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -4.73,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1322.json",
+      "made": "13:22",
+      "symbol": "ALEMBICLTD",
+      "group": "under",
+      "price": 112.69,
+      "end": 112.64,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4068,
+        "morn250": 0.4634,
+        "adaptive": 0.4812
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.16549,
+        "morn250": 0.21474,
+        "adaptive": 0.23155
+      },
+      "median": 112.55,
+      "band50": [
+        112.1,
+        113.1
+      ],
+      "band90": [
+        111.1,
+        114.05
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 44,
+      "p_profit_adj": 0.3965,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -15.66,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1322.json",
+      "made": "13:22",
+      "symbol": "ROTO",
+      "group": "under",
+      "price": 69.68,
+      "end": 74.26,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4068,
+        "morn250": 0.4348,
+        "adaptive": 0.4777
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.35189,
+        "morn250": 0.31945,
+        "adaptive": 0.2728
+      },
+      "median": 69.6,
+      "band50": [
+        69.35,
+        70.0
+      ],
+      "band90": [
+        68.8,
+        70.9
+      ],
+      "in50": false,
+      "in90": false,
+      "in50_base": false,
+      "in90_base": false,
+      "qty": 71,
+      "p_profit_adj": 0.3421,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 311.27,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1322.json",
+      "made": "13:22",
+      "symbol": "BLSE",
+      "group": "under",
+      "price": 147.23,
+      "end": 148.58,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4407,
+        "morn250": 0.4571,
+        "adaptive": 0.4856
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.31282,
+        "morn250": 0.29474,
+        "adaptive": 0.26461
+      },
+      "median": 147.1,
+      "band50": [
+        146.45,
+        148.1
+      ],
+      "band90": [
+        144.7,
+        149.6
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 33,
+      "p_profit_adj": 0.35,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 31.29,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1422.json",
+      "made": "14:22",
+      "symbol": "NIFTYBEES",
+      "group": "market",
+      "price": 288.23,
+      "end": 287.78,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.524,
+        "morn250": 0.52,
+        "kronos": 0.4216,
+        "adaptive": 0.4994
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.27458,
+        "morn250": 0.2704,
+        "kronos": 0.17775,
+        "adaptive": 0.2494
+      },
+      "median": 288.25,
+      "band50": [
+        287.9,
+        288.6
+      ],
+      "band90": [
+        287.0,
+        289.6
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 17,
+      "p_profit_adj": 0.0834,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -20.94,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1422.json",
+      "made": "14:22",
+      "symbol": "BANKBEES",
+      "group": "market",
+      "price": 642.85,
+      "end": 640.91,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.5,
+        "morn250": 0.5063,
+        "adaptive": 0.5008
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.25,
+        "morn250": 0.25634,
+        "adaptive": 0.2508
+      },
+      "median": 642.85,
+      "band50": [
+        641.9,
+        643.95
+      ],
+      "band90": [
+        639.55,
+        646.35
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 7,
+      "p_profit_adj": 0.1248,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -25.78,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1422.json",
+      "made": "14:22",
+      "symbol": "RELIANCE",
+      "group": "panel",
+      "price": 1365.6,
+      "end": 1364.2,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.452,
+        "morn250": 0.438,
+        "kronos": 0.402,
+        "adaptive": 0.4783
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.2043,
+        "morn250": 0.19184,
+        "kronos": 0.1616,
+        "adaptive": 0.22877
+      },
+      "median": 1365.15,
+      "band50": [
+        1361.85,
+        1369.1
+      ],
+      "band90": [
+        1355.9,
+        1375.0
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 3,
+      "p_profit_adj": 0.2023,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -15.32,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1422.json",
+      "made": "14:22",
+      "symbol": "HDFCBANK",
+      "group": "panel",
+      "price": 810.0,
+      "end": 806.45,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.444,
+        "morn250": 0.4848,
+        "kronos": 0.2647,
+        "adaptive": 0.4715
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.19714,
+        "morn250": 0.23503,
+        "kronos": 0.07007,
+        "adaptive": 0.22231
+      },
+      "median": 809.8,
+      "band50": [
+        807.75,
+        812.0
+      ],
+      "band90": [
+        803.95,
+        815.6
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 6,
+      "p_profit_adj": 0.2075,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -34.46,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1422.json",
+      "made": "14:22",
+      "symbol": "ICICIBANK",
+      "group": "panel",
+      "price": 1601.5,
+      "end": 1596.7,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.476,
+        "morn250": 0.4773,
+        "kronos": 0.5392,
+        "adaptive": 0.4972
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.22658,
+        "morn250": 0.22782,
+        "kronos": 0.29074,
+        "adaptive": 0.24721
+      },
+      "median": 1601.3,
+      "band50": [
+        1597.2,
+        1604.4
+      ],
+      "band90": [
+        1591.2,
+        1610.65
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 3,
+      "p_profit_adj": 0.1612,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -27.42,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1422.json",
+      "made": "14:22",
+      "symbol": "INFY",
+      "group": "panel",
+      "price": 1113.5,
+      "end": 1109.0,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.504,
+        "morn250": 0.5148,
+        "kronos": 0.3627,
+        "adaptive": 0.4912
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.25402,
+        "morn250": 0.26502,
+        "kronos": 0.13155,
+        "adaptive": 0.24128
+      },
+      "median": 1113.65,
+      "band50": [
+        1110.7,
+        1116.7
+      ],
+      "band90": [
+        1105.2,
+        1123.15
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 4,
+      "p_profit_adj": 0.2272,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -30.07,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1422.json",
+      "made": "14:22",
+      "symbol": "TCS",
+      "group": "panel",
+      "price": 2394.8,
+      "end": 2385.9,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.524,
+        "morn250": 0.5192,
+        "kronos": 0.3627,
+        "adaptive": 0.4945
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.27458,
+        "morn250": 0.26957,
+        "kronos": 0.13155,
+        "adaptive": 0.24453
+      },
+      "median": 2395.2,
+      "band50": [
+        2388.15,
+        2401.4
+      ],
+      "band90": [
+        2379.85,
+        2410.9
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 2,
+      "p_profit_adj": 0.1865,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -30.78,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1422.json",
+      "made": "14:22",
+      "symbol": "SBIN",
+      "group": "panel",
+      "price": 1134.2,
+      "end": 1134.4,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.464,
+        "morn250": 0.5149,
+        "kronos": 0.0686,
+        "adaptive": 0.462
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.2873,
+        "morn250": 0.23532,
+        "kronos": 0.86751,
+        "adaptive": 0.28944
+      },
+      "median": 1134.0,
+      "band50": [
+        1130.95,
+        1137.35
+      ],
+      "band90": [
+        1126.85,
+        1143.5
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 4,
+      "p_profit_adj": 0.206,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -11.52,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1422.json",
+      "made": "14:22",
+      "symbol": "ITC",
+      "group": "panel",
+      "price": 295.2,
+      "end": 297.65,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.44,
+        "morn250": 0.4261,
+        "kronos": 0.3431,
+        "adaptive": 0.4705
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.3136,
+        "morn250": 0.32936,
+        "kronos": 0.43152,
+        "adaptive": 0.28037
+      },
+      "median": 295.1,
+      "band50": [
+        294.45,
+        295.7
+      ],
+      "band90": [
+        293.35,
+        296.7
+      ],
+      "in50": false,
+      "in90": false,
+      "in50_base": false,
+      "in90_base": false,
+      "qty": 16,
+      "p_profit_adj": 0.1745,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 26.32,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1422.json",
+      "made": "14:22",
+      "symbol": "LT",
+      "group": "panel",
+      "price": 4143.0,
+      "end": 4153.7,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.512,
+        "morn250": 0.5286,
+        "kronos": 0.5392,
+        "adaptive": 0.5081
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.23814,
+        "morn250": 0.22222,
+        "kronos": 0.21234,
+        "adaptive": 0.24197
+      },
+      "median": 4143.6,
+      "band50": [
+        4134.0,
+        4153.2
+      ],
+      "band90": [
+        4116.0,
+        4176.4
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 1,
+      "p_profit_adj": 0.1881,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -0.56,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1422.json",
+      "made": "14:22",
+      "symbol": "BHARTIARTL",
+      "group": "panel",
+      "price": 2130.1,
+      "end": 2129.5,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.456,
+        "morn250": 0.4702,
+        "kronos": 0.402,
+        "adaptive": 0.4825
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.20794,
+        "morn250": 0.22109,
+        "kronos": 0.1616,
+        "adaptive": 0.23281
+      },
+      "median": 2129.6,
+      "band50": [
+        2124.4,
+        2135.25
+      ],
+      "band90": [
+        2116.2,
+        2143.2
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 2,
+      "p_profit_adj": 0.2065,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -12.76,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1422.json",
+      "made": "14:22",
+      "symbol": "SUNPHARMA",
+      "group": "panel",
+      "price": 1876.3,
+      "end": 1880.9,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.5,
+        "morn250": 0.4921,
+        "kronos": 0.6373,
+        "adaptive": 0.5101
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.25,
+        "morn250": 0.25796,
+        "kronos": 0.13155,
+        "adaptive": 0.24
+      },
+      "median": 1876.35,
+      "band50": [
+        1872.15,
+        1881.85
+      ],
+      "band90": [
+        1864.35,
+        1886.95
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 2,
+      "p_profit_adj": 0.2501,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -1.0,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1422.json",
+      "made": "14:22",
+      "symbol": "SBC",
+      "group": "under",
+      "price": 67.98,
+      "end": 67.9,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.3559,
+        "morn250": 0.425,
+        "kronos": 0.2059,
+        "adaptive": 0.4475
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.12666,
+        "morn250": 0.18062,
+        "kronos": 0.04239,
+        "adaptive": 0.20026
+      },
+      "median": 67.9,
+      "band50": [
+        67.7,
+        68.05
+      ],
+      "band90": [
+        67.4,
+        68.8
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 73,
+      "p_profit_adj": 0.278,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -19.3,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1422.json",
+      "made": "14:22",
+      "symbol": "MAHABANK",
+      "group": "under",
+      "price": 96.2,
+      "end": 96.2,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.5085,
+        "morn250": 0.5135,
+        "kronos": 0.4216,
+        "adaptive": 0.4964
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.25857,
+        "morn250": 0.26368,
+        "kronos": 0.17775,
+        "adaptive": 0.24641
+      },
+      "median": 96.2,
+      "band50": [
+        95.95,
+        96.5
+      ],
+      "band90": [
+        95.55,
+        97.0
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 51,
+      "p_profit_adj": 0.2761,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -13.32,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1422.json",
+      "made": "14:22",
+      "symbol": "ALEMBICLTD",
+      "group": "under",
+      "price": 113.13,
+      "end": 112.64,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4068,
+        "morn250": 0.425,
+        "kronos": 0.1863,
+        "adaptive": 0.4531
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.16549,
+        "morn250": 0.18062,
+        "kronos": 0.03471,
+        "adaptive": 0.2053
+      },
+      "median": 113.05,
+      "band50": [
+        112.65,
+        113.45
+      ],
+      "band90": [
+        111.95,
+        114.55
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 44,
+      "p_profit_adj": 0.3175,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -35.04,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1422.json",
+      "made": "14:22",
+      "symbol": "ROTO",
+      "group": "under",
+      "price": 69.68,
+      "end": 74.26,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.5254,
+        "morn250": 0.5714,
+        "adaptive": 0.5128
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.22525,
+        "morn250": 0.1837,
+        "adaptive": 0.23736
+      },
+      "median": 69.7,
+      "band50": [
+        69.45,
+        69.95
+      ],
+      "band90": [
+        69.15,
+        71.05
+      ],
+      "in50": false,
+      "in90": false,
+      "in50_base": false,
+      "in90_base": false,
+      "qty": 71,
+      "p_profit_adj": 0.2755,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 311.27,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1422.json",
+      "made": "14:22",
+      "symbol": "BLSE",
+      "group": "under",
+      "price": 147.31,
+      "end": 148.58,
+      "up": 1,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.4068,
+        "morn250": 0.4286,
+        "kronos": 0.6373,
+        "adaptive": 0.4898
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.35189,
+        "morn250": 0.3265,
+        "kronos": 0.13155,
+        "adaptive": 0.2603
+      },
+      "median": 147.1,
+      "band50": [
+        146.55,
+        147.85
+      ],
+      "band90": [
+        144.9,
+        149.2
+      ],
+      "in50": false,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 33,
+      "p_profit_adj": 0.3542,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": 28.65,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1520.json",
+      "made": "15:20",
+      "symbol": "ICICIBANK",
+      "group": "panel",
+      "price": 1597.3,
+      "end": 1596.7,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.48,
+        "morn250": 0.5255,
+        "adaptive": 0.5001
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.2304,
+        "morn250": 0.27615,
+        "adaptive": 0.2501
+      },
+      "median": 1597.3,
+      "band50": [
+        1596.25,
+        1598.55
+      ],
+      "band90": [
+        1593.2,
+        1600.45
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": true,
+      "in90_base": true,
+      "qty": 3,
+      "p_profit_adj": 0.0481,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -14.81,
+      "first_run": false
+    },
+    {
+      "day": "2026-11-18",
+      "file": "1520.json",
+      "made": "15:20",
+      "symbol": "TCS",
+      "group": "panel",
+      "price": 2387.7,
+      "end": 2385.9,
+      "up": 0,
+      "p": {
+        "coin": 0.5,
+        "hist250": 0.464,
+        "morn250": 0.4505,
+        "adaptive": 0.4883
+      },
+      "brier": {
+        "coin": 0.25,
+        "hist250": 0.2153,
+        "morn250": 0.20295,
+        "adaptive": 0.23844
+      },
+      "median": 2387.65,
+      "band50": [
+        2385.75,
+        2389.55
+      ],
+      "band90": [
+        2383.0,
+        2392.9
+      ],
+      "in50": true,
+      "in90": true,
+      "in50_base": false,
+      "in90_base": true,
+      "qty": 2,
+      "p_profit_adj": 0.0563,
+      "call": "no buy",
+      "threshold_used": null,
+      "net": -16.56,
+      "first_run": false
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "experiment": "EXP-24",
+  "version": 1,
+  "kind": "adaptive forecast",
+  "day": "2026-11-18",
+  "made_ist": "2026-11-18 15:20:41",
+  "target": "price at 15:15",
+  "state_updated_through": "2026-11-17",
+  "under_list_as_of": "2026-11-17",
+  "kronos_present": false,
+  "predictions": [
+    {
+      "symbol": "ICICIBANK",
+      "group": "panel",
+      "slot": 70,
+      "price": 1597.3,
+      "open": 1602.8,
+      "price_time": "15:10",
+      "p": 0.5001,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.48,
+        "morn250": 0.5255,
+        "kronos": null
+      },
+      "weights_used": {
+        "coin": 0.6645,
+        "hist250": 0.1401,
+        "morn250": 0.1149,
+        "kronos": 0.0804
+      },
+      "m90_used": 1.0857,
+      "m50_used": 1.1748,
+      "median": 1597.3,
+      "band50": [
+        1596.25,
+        1598.55
+      ],
+      "band90": [
+        1593.2,
+        1600.45
+      ],
+      "band50_base": [
+        1596.4,
+        1598.35
+      ],
+      "band90_base": [
+        1593.55,
+        1600.2
+      ],
+      "qty": 3,
+      "p_profit": 0.028,
+      "p_profit_adj": 0.0481,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    },
+    {
+      "symbol": "TCS",
+      "group": "panel",
+      "slot": 70,
+      "price": 2387.7,
+      "open": 2384.6,
+      "price_time": "15:10",
+      "p": 0.4883,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.464,
+        "morn250": 0.4505,
+        "kronos": null
+      },
+      "weights_used": {
+        "coin": 0.6645,
+        "hist250": 0.1401,
+        "morn250": 0.1149,
+        "kronos": 0.0804
+      },
+      "m90_used": 1.0857,
+      "m50_used": 1.1748,
+      "median": 2387.65,
+      "band50": [
+        2385.75,
+        2389.55
+      ],
+      "band90": [
+        2383.0,
+        2392.9
+      ],
+      "band50_base": [
+        2386.05,
+        2389.25
+      ],
+      "band90_base": [
+        2383.35,
+        2392.45
+      ],
+      "qty": 2,
+      "p_profit": 0.032,
+      "p_profit_adj": 0.0563,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    }
+  ],
+  "skipped": [
+    {
+      "symbol": "NIFTYBEES",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "BANKBEES",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "RELIANCE",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "HDFCBANK",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "INFY",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "SBIN",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "ITC",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "LT",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "SBC",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "MAHABANK",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "ALEMBICLTD",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "ROTO",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "BLSE",
+      "why": "too late: the 15:15 price is already known"
+    }
+  ],
+  "sha256": "0bd18490b2f767298d937564bbce79a451b244cac249f825f7a97fba8366f00e"
+}
