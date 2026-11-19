@@ -1,0 +1,127 @@
+{
+  "experiment": "EXP-24",
+  "version": 1,
+  "kind": "adaptive forecast",
+  "day": "2026-11-19",
+  "made_ist": "2026-11-19 15:20:43",
+  "target": "price at 15:15",
+  "state_updated_through": "2026-11-18",
+  "under_list_as_of": "2026-11-18",
+  "kronos_present": false,
+  "predictions": [
+    {
+      "symbol": "HDFCBANK",
+      "group": "panel",
+      "slot": 70,
+      "price": 820.6,
+      "open": 807.1,
+      "price_time": "15:10",
+      "p": 0.481,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.448,
+        "morn250": 0.4242,
+        "kronos": null
+      },
+      "weights_used": {
+        "coin": 0.6717,
+        "hist250": 0.1656,
+        "morn250": 0.1291,
+        "kronos": 0.0337
+      },
+      "m90_used": 1.1062,
+      "m50_used": 1.1673,
+      "median": 820.55,
+      "band50": [
+        820.1,
+        821.2
+      ],
+      "band90": [
+        818.75,
+        822.2
+      ],
+      "band50_base": [
+        820.15,
+        821.1
+      ],
+      "band90_base": [
+        818.95,
+        822.05
+      ],
+      "qty": 6,
+      "p_profit": 0.02,
+      "p_profit_adj": 0.053,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    }
+  ],
+  "skipped": [
+    {
+      "symbol": "NIFTYBEES",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "BANKBEES",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "RELIANCE",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "ICICIBANK",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "INFY",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "TCS",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "SBIN",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "ITC",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "LT",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "SBC",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "MAHABANK",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "ROTO",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "MUFIN",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "CCAVENUE",
+      "why": "too late: the 15:15 price is already known"
+    }
+  ],
+  "sha256": "e01659a62da77b6174bd659fa449d4b3688c13cb1cb25789f6da06101ff64fff"
+}
