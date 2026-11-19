@@ -1,0 +1,922 @@
+{
+  "as_of": "2026-11-19",
+  "cap": null,
+  "positions": 5,
+  "budget": 25000.0,
+  "per_position": 5000.0,
+  "universe": "the 500 most traded shares, any price from Rs 20",
+  "news_errors": [],
+  "funnel_size": 500,
+  "dropped_by_surveillance": [
+    "CUPID",
+    "ATHERENERG",
+    "WELCORP",
+    "TFCILTD",
+    "MTARTECH",
+    "SANSERA",
+    "SKYGOLD",
+    "PAISALO",
+    "SHILPAMED",
+    "AVALON",
+    "E2E",
+    "SHREEJISPG",
+    "RAYMOND",
+    "AGIIL",
+    "MANINDS",
+    "EBGNG",
+    "SHANTIGOLD",
+    "RUBICON",
+    "CYIENTDLM",
+    "SBCL",
+    "GCSL",
+    "SSWL",
+    "WHEELS",
+    "SUPRIYA"
+  ],
+  "kept_patterns": [
+    "high52_breakout"
+  ],
+  "picks": [
+    {
+      "symbol": "ANANDRATHI",
+      "close": 2369.6,
+      "median_value_cr": 56.964223510000004,
+      "change_6m": 0.3205503005366286,
+      "patterns": [
+        [
+          "high52_breakout",
+          3
+        ]
+      ],
+      "composite_pct": 0.9978947368421053,
+      "composite_rank": 2,
+      "composite_of": 475,
+      "stop": 2303.6,
+      "shares": 2,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 132.0,
+      "why": [
+        "high52_breakout 3 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 2 of 475 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Anand Rathi Wealth Ltd.",
+      "industry": "Financial Services",
+      "plain_why": [
+        "Closed at its highest price in a year 3 trading days ago.",
+        "Its price trend scores 2 out of 475 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-27",
+        "2026-12-18"
+      ],
+      "news": [
+        {
+          "time": "2026-11-19 19:27",
+          "source": "scanx.trade",
+          "kind": "headline",
+          "title": "Anand Rathi Wealth acquires ₹45 crore OCDs in group company",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNOTBLbTE1T0VZYi1EcGp3R2UzS0U0UnNsWDRsOS1hYWlVN0FsOWxzN2didkFmek1ZY3p3dnNzVG1panFfaUdHQ2o1WC13T3YweUh0QkJMMFZKWHpydlNMV1AxU0Iwa3pRcjkyVzZKTkV5czVRd3pkUGRBNE5BbjJ2b0NmeDNJWXFSV3dKVEVncmJwX1J5Wm43VUtpYklkbmdQUFh6SGVtWmRZbnRvXzFsU2FB?oc=5",
+          "tags": [
+            "deal"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-19 18:24",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "Acquisition: Anand Rathi Wealth Limited has informed the Exchange about Acquisition of 4,500 Unsecured, Unrated and Unlisted Optionally Convertible Debentures aggregating to Rs. 45.00 Crores.",
+          "link": "https://nsearchives.nseindia.in/corporate/ANANDRATHI_19112026182427_IntimationSD.pdf",
+          "tags": [
+            "deal"
+          ],
+          "tone": 0,
+          "important": true
+        },
+        {
+          "time": "2026-11-19 18:24",
+          "source": "Kalkine India",
+          "kind": "headline",
+          "title": "Anand Rathi Wealth NSE:ANANDRATHI Rs 45 Crore OCD Acquisition",
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQNFV6RGFyTm9TbEZTYl92aG1LQk1obEZfZG9MOXRkVjUwNUQtSVFsSVdTUTM2WTM2ZVNwOGxhem1Jd3pXTnFib19vM1d4THlLOV9mSDZaN3dhczdKUmFGNmNXY3pDRHA2aEFURFEzYjgzN2taN0xmWjNHdVpOV0g4dFJOOEV5SjQwM2NERk1WczVQUGNPTG0wd0RjNkRmalRSYURRSWtPZDBMTXI4NEJUb0kxTFZGVFBNU3pEak1TLWdWUDFIMjI3UW1B?oc=5",
+          "tags": [
+            "deal"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-18 09:37",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Anand Rathi Wealth Share Price Target 2027: Sell Call",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5NaTZpc0xheS1OdEk4VXo4WjBkSDcxdjJ6UFJWNXJzZHZfa2kwOWdxNlROYm5PT3BrZ01COUZVOV9jWFZoWklYbEdaRUxRMk1oLTJJNXZYWl90S0FIMEZDc1lRSmZxajEtc2c?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 8
+    },
+    {
+      "symbol": "LENSKART",
+      "close": 741.65,
+      "median_value_cr": 277.564867295,
+      "change_6m": 0.4877632898696087,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.9663157894736842,
+      "composite_rank": 17,
+      "composite_of": 475,
+      "stop": 692.85,
+      "shares": 6,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 292.8,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 17 of 475 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Lenskart Solutions Ltd.",
+      "industry": "Consumer Services",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 17 out of 475 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-27",
+        "2026-12-18"
+      ],
+      "news": [
+        {
+          "time": "2026-11-17 23:33",
+          "source": "The Economic Times",
+          "kind": "headline",
+          "title": "Lenskart Solutions Investor Analysis | StockIQ",
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQT0o4Y3djbXJHWG02SGZRd2d1YXpYeGF1OFlBRXppMkNvZW5KZmVzOVQxaU0yZVVQSGwwTzJuc1hSenJyaHNMMjNmRWFUZW1IdGdhRGp5Yk5wS1lhNEhIOWg2b2RMRW5FdVQzcDg1cUthS3hoLXV6ck5rV3I5OFI1X2NHUkRwUzFxOU40RThrTDluVVZtR0Vj?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 1
+    },
+    {
+      "symbol": "NAZARA",
+      "close": 425.55,
+      "median_value_cr": 51.21010607,
+      "change_6m": 0.4921107994389904,
+      "patterns": [
+        [
+          "high52_breakout",
+          4
+        ]
+      ],
+      "composite_pct": 0.9536842105263158,
+      "composite_rank": 23,
+      "composite_of": 475,
+      "stop": 397.3,
+      "shares": 11,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 310.75,
+      "why": [
+        "high52_breakout 4 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 23 of 475 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Nazara Technologies Ltd.",
+      "industry": "Media Entertainment & Publication",
+      "plain_why": [
+        "Closed at its highest price in a year 4 trading days ago.",
+        "Its price trend scores 23 out of 475 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-27",
+        "2026-12-18"
+      ],
+      "news": [
+        {
+          "time": "2026-11-19 14:58",
+          "source": "The Economic Times",
+          "kind": "headline",
+          "title": "Nazara Technologies Investor Analysis | StockIQ",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPODBxM1BMdy0wMkFva3F0N1JhdXl2SnVfV0ZrUnh5ak5JemNhZmRUeFJKTzNfNEFaT01jNTBIYjhhWmJMbmlQOXB5QjN2M1VBam52SFdCQko4aGUyYW5BaDNSbjUyNTZDcGFEdlBUMGlxTGtOUnpOUEY5LXl0dEt5YjlSbEVYRkl5UWtTLTljTGFmS3F3UlE?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-16 20:58",
+          "source": "scanx.trade",
+          "kind": "headline",
+          "title": "Nazara Technologies to hold investor meeting with Jupiter Asset Management",
+          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQa0MtR09pT3YwcUpOOU9aNlV0SmV3Q0VHM3NSTU8yZk54Y3FodEFKdlNFMkpQYkM4NXdzWDNORTJoWHp1d0dLVnZUSU5aRGRpc2ZmRE95b2w2RjFtNVRJUkdkVGpxZFVFUXl5UEtSYjVFbkdfQlY4RnNJV281UFRoM0M2N1ZhZm83U1hEdHVHd29HQTZDSUl0NzRJTTdhQXV1VUIwRTFkQzNRSG1Hbkotbk9yM3BMNlNnN01ZSjN2dEk?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-16 20:39",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "Analysts/Institutional Investor Meet/Con. Call Updates: Nazara Technologies Limited informs the Exchange about Schedule of meet.",
+          "link": "https://nsearchives.nseindia.in/corporate/NAZARA_16112026203908_IntimationInvestorMeet.pdf",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-16 20:39",
+          "source": "Kalkine India",
+          "kind": "headline",
+          "title": "Nazara Technologies NAZARA Investor Meet Jupiter Asset Management",
+          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQYUdRWDlBMGNIcHc3XzhYTzg0Z0VEd2xMUXdTMF9hc0t6TktTV2R0VzFjZXRYbXZZOW4wWGFpQXlOdEFFUUVlLXNiOU9JRnBEN29zZGc0RG95cVFqeEx3U3hfZFUzMHlya253Wk1lVzI1Rk9WT194WDRUdGtac2w1VFJzRHg4cVMxUklWODRTbjEzRDVadnRPMXhNSWlvMUtvaUJzYWx1WGpmYTg1OGt6dnBoVDVNRm5YbHQwZ1YyaDJ6MENMZmxVcTRKNFVFWG5ESnZVTw?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 4
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "close": 503.0,
+      "median_value_cr": 593.87765392,
+      "change_6m": 0.3230100908344218,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.9242105263157895,
+      "composite_rank": 37,
+      "composite_of": 475,
+      "stop": 482.40000000000003,
+      "shares": 9,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 185.4,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 37 of 475 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Kotak Mahindra Bank Ltd.",
+      "industry": "Financial Services",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 37 out of 475 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-27",
+        "2026-12-18"
+      ],
+      "news": [
+        {
+          "time": "2026-11-18 19:34",
+          "source": "Kalkine India",
+          "kind": "headline",
+          "title": "Kotak Mahindra Bank (NSE:KOTAKBANK) in Focus as Nifty 50 Eases",
+          "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOSW5FbHRjWlFCcWYwUWlZbUcxX05uQjltanZrdVpiVFdmQU1wQ1FZOEt0UzNPNWsyS0dUUi1HNzZESl9qWnVURlNkdWdBV0RHc1JyaHFkaHlEcGt4a2xOSjhUcFB5a1VtZGEtWlZrQ2F1bXRXdWFkNDVmNTVlb3AzbkJCSTFGVDBVeWtUVjczRURtUkhHdXRvVk1PaUt5QXpEQ2FhX0c0TndrUS0xanZwSVg4OTN3WEJlUWFyNXFHc0puSTFSRk1UYkxtSF9hclFjQi1FYjRoUGpDY2paU2FFTWcyYldTSnhlMDJHdWxucmN2YzZT?oc=5",
+          "tags": [
+            "macro"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-18 16:00",
+          "source": "MarketWatch",
+          "kind": "headline",
+          "title": "Kotak Mahindra Bank slips Wednesday, still outperforms market",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNT3NuYzFXRW1OdjhfRlhSMnBSSHFvdVQzV291NThhTzRZWFBiVHMzY3MtTWNHcTQwWGd4X2ludGY3Z2NsSTdHbWstOWNnblBjVUJXdlNVYTZxVFJVbTVvQlBacFQzcU92WTR2OHB2LS1BdmhRNkM3UEluT21raGtjRFRRVGhNV3REN29IblFMOF9tMV9zcmVjaWthR2E5M0RENWVIMlFWTnpfejc2QXRIS3lfTnV2ZVk?oc=5",
+          "tags": [],
+          "tone": 1,
+          "important": false
+        },
+        {
+          "time": "2026-11-18 14:25",
+          "source": "Upstox",
+          "kind": "headline",
+          "title": "The comeback club: ICICI Bank, Kotak Mahindra Bank, Bajaj Finance and Adani Port recovered up to 50% from their 52-week lows. What changed?",
+          "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxOSjFvQ1VuZ091NUlIN0VUVDJneHJHUkVlNGNiNzVfSGU3SE0wandXWXFqSVI2Q3FCOUctZWthZy1LbjZaX1ZPMjlVYkhGUzZfWWZiQkYtaDJodVVnQzBoaFp3dTNXektFQWwzb3ItNnVxWWo1VVlkZjBHM1dUNlBVR3VqOGpSWmFkQl85ZDNvSC1OTnRaOWdPSXpUNHJraW03TzNTQ3lpZmx1Y2JHb25HOWhLUUtjb0tVc1lLRHZObVFpTVVTM3Z1WGFVanc4Z2tveHZJZ0hsVnUxQWFOTVN3NVk3TG81NWhPMzM2ellSZ3BYZDBDVGdJalNKOU9McnZVdjV4T3Y0eWxaNi1PT0tLbGJWb0NzX3NteUdqcw?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-18 08:07",
+          "source": "Business Today",
+          "kind": "headline",
+          "title": "ICICI Bank, KMB, HDFC Bank, Axis Bank, RBL Bank, Federal Bank, IIB: Bank stocks to buy",
+          "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNdE04dTRTZnM4SV9vR3hLLXZXUlJydW5mVWVORW9vOG1iU1lfd0Zmd0xWeGpCQTV0dGVRNjNWbFZDOFN5ZG9JeHZUd2FhMi0xT0otZ0FTeVVONF9NdnR3R1pFbTdRd0lTM1BrNGU4aFpyMEwyYnhNeERDYllNRU5yWWw3eVpUaTNOdmRJZTFLSVgta2FrMUYyNGhWZnFZWEJLZ2ZoMVplZTl1dUFlTHdORTJKek5lVk1LWWM5dlZrdUExMUctYzI2YXdwajNkeUEyRDZzUDBobXZVNEhfVF9IY9IB5gFBVV95cUxQOUd2d3pXT3F5aFlCLUdJRWRPbFZILVlQMmNoVDdpbDVpcDA0LTJMeENHVW1PX3JGRWNpV3J4aDBrd1l4aEdzXzBJZVB3UjZ0OURTRzFKYVdxSXdUVHBwdVJjcG5FQWFvbFVmSVF6V1llTV85RVdFYTZ2N0EzcVpNQlN2SThCSW5MRk1JcG9qTmlmZU5WWlo5QkVUamVGbjBKTFB6NmRaUmoyX0FhSDhkS0lSclZVLWxSb01Fb3BkZ0ljbXNPVHYyaXhQUENsZlZ3Z1lVMERYX25qcDRTMTNwdVUzSVA4UQ?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 10
+    },
+    {
+      "symbol": "CRAFTSMAN",
+      "close": 11930.0,
+      "median_value_cr": 44.78029645,
+      "change_6m": 0.3981690102410449,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.9221052631578948,
+      "composite_rank": 38,
+      "composite_of": 475,
+      "stop": 10941.800000000001,
+      "shares": 0,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 0.0,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 38 of 475 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Craftsman Automation Ltd.",
+      "industry": "Automobile and Auto Components",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 38 out of 475 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "One share costs Rs 11,930.00, more than the Rs 5,000 set aside per position: it needs a bigger budget slot.",
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-27",
+        "2026-12-18"
+      ],
+      "news": [
+        {
+          "time": "2026-11-19 11:25",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Craftsman Automation Share Price near 52-week high, up 3.51%",
+          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPcUV0U0lqdklZb2pwbE1ySWJvc2U4TUlUeGZXN3h3MDhSbHlXWEJ6bmxVNHVzTnZVSm44ckY1Q1dFVjk4a0hiUnd6Wlc1ZGI1UDFLSm00Skt3ZUljbFctbW9YTE9XcGpzZjc3NEFRU2Fac2oyNWJSQi04UG1Wb2NjaFBIOVBwbnJ3cHFfQXN5UUtROG4tbC1WVGZB?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-17 19:41",
+          "source": "Yahoo Finance Singapore",
+          "kind": "headline",
+          "title": "Missed Craftsman Automation's Run? What Holders Saw",
+          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPTHl6SFZ2MjUwSFlxZTFoTzVBLXlQOWpMYXdKd3VpTncwU0JCN1lIVVBiSXFMRmFCaTV3RGFUaXlqNWNqMmNkV0pIVW5xeWNCbXNVRk1YbmZYNXAwQzhyTHRqdEIya21pYXpFX3BacGE3Y2RncUxaUU9ZbkstTFBPN0FsZThPQl93VW5hRHNfUjRRR0U?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 2
+    },
+    {
+      "symbol": "FLUOROCHEM",
+      "close": 4978.6,
+      "median_value_cr": 49.136453339999996,
+      "change_6m": 0.30163992513204896,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.9094736842105263,
+      "composite_rank": 44,
+      "composite_of": 475,
+      "stop": 4631.650000000001,
+      "shares": 1,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 346.95,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 44 of 475 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Gujarat Fluorochemicals Ltd.",
+      "industry": "Chemicals",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 44 out of 475 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-27",
+        "2026-12-18"
+      ],
+      "news": [
+        {
+          "time": "2026-11-19 16:45",
+          "source": "Global Banking & Finance Review",
+          "kind": "headline",
+          "title": "Gujarat Fluorochemicals rises 3.10% in Thursday's session",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQ3lYN255dExfelVQWTNrSUZfZ3U5MjhISWEtQjRrUHZVbWhtc0V5aXNra1A1YzhiZ1l5WmFuRFBET0VUZVBfNkY2YWZZM3NIc2xnWEdYcmxBNFU2bi1mQzYta1hDRmNLcGVUYmd1UlpHR05yYVZJVDNQUTlVTkV2TW1nbGZLZEFiT3FTb29JR09EUWlBSE9BRHh4TQ?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-19 10:00",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Gujarat Fluorochemicals Share Price Today: price action view",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQSW9OWGZGUzZFRWNNdXBXY2w2LWdIUnlWVWM5Sk5oXzhjREFZZ0pkcURvVjI1cnpRZWNNRGJxMkRMRGM0ZXVGOXhtOHhGdHM2MExkb0Z0cFEwNjRDRWdyUWh2S010cktoSkcwcTA0SThZSDRuWnNqc1dPMUN2dGFyMTNFaHpCdmloZW5qajVwN2pkYlM2bkxWd2ZyVGlPQQ?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 2
+    },
+    {
+      "symbol": "HONASA",
+      "close": 529.65,
+      "median_value_cr": 39.565051975,
+      "change_6m": 0.4783567350582021,
+      "patterns": [
+        [
+          "high52_breakout",
+          2
+        ]
+      ],
+      "composite_pct": 0.8989473684210526,
+      "composite_rank": 49,
+      "composite_of": 475,
+      "stop": 493.6,
+      "shares": 9,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 324.45,
+      "why": [
+        "high52_breakout 2 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 49 of 475 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Honasa Consumer Ltd.",
+      "industry": "Fast Moving Consumer Goods",
+      "plain_why": [
+        "Closed at its highest price in a year 2 trading days ago.",
+        "Its price trend scores 49 out of 475 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-27",
+        "2026-12-18"
+      ],
+      "news": [
+        {
+          "time": "2026-11-19 10:08",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Honasa Consumer Ltd. 52 Week High Streak: Investor Guide",
+          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOOGxfem4tcml3aHplMFpSVTN1MF91emlyUENaZWdmTWk0WXU5el9CcFZ2WFBuQ2RlQmt6NGZFOGdrVnRLNWtsN3VxNEVnSjBqYWlhNlMzUERzdUM2bklJQWo0NnlRQUJRT2dBNXhBbDZCV1Bhbzg5SUxDdmxuRVRscWY4SG5ZZllxZFpJZkdPQlE3dFk?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-19 07:57",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Honasa Consumer Share Price Target 2027: 14.9% Upside and Risks",
+          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9aQ0tQNnBacUJvcHducU9Ld1pCaU5mWWpUaEhJRU9vdnM3X1NmeHVhWGpfRVBrN3pta1lJVDJiLXZ3OFJBOTVpTmhpYlN1UmlOVW0tZEZmTWVqQU9hWDFCdEJ0YTJXUnFNa0RkZ3pFeUszZw?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-18 09:55",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Honasa Consumer Ltd. 52 Week High Streak: What It Means",
+          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPUGRxMTVYak5BTkx6RWJtU1pKSVdNMnFaS1NrZDVtVlJYN3R0YzVQV0JvbGhNWDV4S0JMQjBhSXZ6eXMzRF9qMEo1N2RmWG9ZbFpkTURJTC1oYzFKMGxpaGFoaGZZMGZ0M0ZQZ3AzZkNrUzBEQjlqR2JJWjVTaXRLaWhpNmI1X3I5aGotNg?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-18 08:19",
+          "source": "TradingView",
+          "kind": "headline",
+          "title": "Trade Spotlight: How should you trade Deepak Fertilisers, Adani Energy, Honasa Consumer, International Gemological Institute, Hyundai Motor, and others on November 18?",
+          "link": "https://news.google.com/rss/articles/CBMixgJBVV95cUxPVXlpVjF4QmtMSkdQWjBLQm9NX1BxU2YzTkExOGo5eGRnLXpqbjFEQURHaXpXWEFYcnBXa1lzdThCVzJQRnNjaEdlLWNGMFNHY3VLY1U5VjRJTzAwQ0NTSzlzNTd5NVRTX0JaRk5MYnlINW1qSzRCeVJ1OHdGVjVNbkhZQmpmb2Rkd3dGb3Y4OEI3Yjc0bnJKel9lUndaYnhucjk5M01pa21lU1lqUndVcFlVY3I4bldCeW1XWEtfYUZORkRwZHVLY1EzMG56aW5LazhZYXZhVEpVR1d1Y0RuUl9CaVBDZ01MSGVycnNSN1l5RlJ2NV9FbEpsLTlhMS1NVFhPT0pnX2tXRUoteFcyaTAxV25OcEp6R0phYVFRVjVTR0hzN3JQZXJCWmFZS29mN1NiOXE4ZzdwNWFSaDVlSm1NUU5Gdw?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 8
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "close": 2144.0,
+      "median_value_cr": 1160.16190648,
+      "change_6m": 0.15153169009334522,
+      "patterns": [
+        [
+          "high52_breakout",
+          3
+        ]
+      ],
+      "composite_pct": 0.8757894736842106,
+      "composite_rank": 60,
+      "composite_of": 475,
+      "stop": 2056.4500000000003,
+      "shares": 2,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 175.1,
+      "why": [
+        "high52_breakout 3 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 60 of 475 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Bharti Airtel Ltd.",
+      "industry": "Telecommunication",
+      "plain_why": [
+        "Closed at its highest price in a year 3 trading days ago.",
+        "Its price trend scores 60 out of 475 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-27",
+        "2026-12-18"
+      ],
+      "news": [
+        {
+          "time": "2026-11-19 13:16",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Top 3 Telecom Stocks to Watch in 2027: Bharti Airtel, Tata Comm and Indus Towers",
+          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1jOHNpZXhHUl9rOHp0cFZGc2pZcnlBejR4d1FHZFRqb2xUcGhqaFBwa1d0NlYwMW5sLW9OOGxqUTVwcTBLLUlxYzl3Y0lidzVYX3BZazk4M21va3RNZFR3UVZXVGpGY0E?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-19 12:43",
+          "source": "The Economic Times",
+          "kind": "headline",
+          "title": "Goldman Sachs names 22 ‘high-growth’ stocks; Bharti Airtel, Eternal and HDFC Bank feature in the list",
+          "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNYkZ0c01fdkwyeWtpb2s1NlNrZmF6bzVFVFk1aGJVVHZ6Rng1WVBoUnJxdDgycjJlMHFrVVNkRS0zdk1pVXlaT193WHB2STRRLThZYnJTR0RoT1gxVVBXeGhBX1R3MDlqcEVQRWs2QzdLbDUzb2hlNmpXemtxZEZaQk1VR0g2bmJVYVVWN1luX0V4SHByWmRoODd6dU15d0Q4Z0tESFhaLVhwdFpxQXNaak40NDN4MHdCZUMwT3hGMTItM3pTQThNb2RmZnJ3d1VBYThIVXhxLWFBTTJSdUllcVdJMmVmS3Z3bzFUeGlYTVo2Q3d1SGxJMTZ3MzJnNUZoYUY1MFJXdTE4dw?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-18 18:55",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Bharti Airtel Share Price Prediction for Tomorrow (19 Nov 2026): Stock Slips 0.29% on Light Volume",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbmxsZkZraWRqMzE4czJvN1R5cHN0cUVGRjJncEM3X1Z1VzB5Wm5OUGg3dEE2OXVMeU1qOUZVdjF1SzFOU3c4Mmhpdld4Z014NTVLdkNDLUJCWk0yd2ZqZmJTTmc1cUhpSndoVzNMa3hjX21RNU1wS3I4a01tdWJZeDdaS3psUU1OTm10OEo2aEdCZHVmYXc?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-18 16:03",
+          "source": "MarketWatch",
+          "kind": "headline",
+          "title": "Bharti Airtel slips Wednesday, still outperforms market",
+          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOSVFyRmVIWkNwODI1dGkxVUlFNEtlOVRaLXFHQjZYYnNpVDktbHA2YTlZSXFpTjdSLUk1T1V0aWZsN3B6WUY3OWFEWUctcVBDUU9qRmRkdGFhbnJxQUhVVm9LM2VDb1QwRWl1ZzRDb1J6UnpVR0NOSUN6RmdOeE8wQ1BWX2VZZkRPNnNJYU0zMUM4MWdpX2NXNktVS1dHaHBlb1hGVVhhdjB1SmVuZFZYczB4MzFMZHQ4LUROb2Rldy13aS1NdnBEdjA3YUs?oc=5",
+          "tags": [],
+          "tone": 1,
+          "important": false
+        }
+      ],
+      "news_count": 16
+    },
+    {
+      "symbol": "KARURVYSYA",
+      "close": 384.0,
+      "median_value_cr": 67.98420969,
+      "change_6m": 0.3432368588573178,
+      "patterns": [
+        [
+          "high52_breakout",
+          3
+        ]
+      ],
+      "composite_pct": 0.8673684210526316,
+      "composite_rank": 64,
+      "composite_of": 475,
+      "stop": 356.75,
+      "shares": 13,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 354.25,
+      "why": [
+        "high52_breakout 3 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 64 of 475 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Karur Vysya Bank Ltd.",
+      "industry": "Financial Services",
+      "plain_why": [
+        "Closed at its highest price in a year 3 trading days ago.",
+        "Its price trend scores 64 out of 475 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-27",
+        "2026-12-18"
+      ],
+      "news": [
+        {
+          "time": "2026-11-19 18:22",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "General Updates: Karur Vysya Bank Limited has informed the Exchange about General Updates-Intimation under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 - Revision in Marginal ",
+          "link": "https://nsearchives.nseindia.in/corporate/KARURVYSYA_19112026182138_Intimation_DSC.pdf",
+          "tags": [
+            "regulatory",
+            "IPO"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-19 10:00",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Karur Vysya Bank Share Price Falls Again: Valuation View",
+          "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxORnFraWJWQVh5cXVKaWdEY0gySmhPcUJFVVBtQTNHcDg0dGdOLVBRNVgzeFlBWHZwdk1TVm5CZ2VPT19ELW1kYnA1amd3eVlvMFZreUxQSThhVU5Rbm55aDZsZk9iSm16UWJrZ2pTT0Nwa2lfVDV2VzcyWUZlSUF5MUNUTGR0Zw?oc=5",
+          "tags": [],
+          "tone": -1,
+          "important": false
+        },
+        {
+          "time": "2026-11-17 21:01",
+          "source": "The Economic Times",
+          "kind": "headline",
+          "title": "Karur Vysya Bank Investor Analysis | StockIQ",
+          "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdGNxMzVLVjFNcUpXWEMtNkpPQkdOV0dQWFpWMlUzMmlzN25SaHAxbWJGXzd3ZGJGVTZpMHJSLTZ2eHBnRHB6Q3dmc1I2emF2U2phNllCQVVOMndhTjNvQW5FaFI4RnFhWTlSNnlwRWR1Z0lNTl9icndHdnNOVnp2RlBCbVQ4NnFhRFg0Z2hSRjE3dw?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-17 17:11",
+          "source": "EquityBulls",
+          "kind": "headline",
+          "title": "Karur Vysya Bank to Open Two New Branches in Kalyan and Ahmedabad on November 20 and 23, 2026",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcWlodGNjcDktNkhvaW5hM09rSGVudUdoWTcwSkdmeU5kaVNTTEpjQTJhT1pwcGV3Q0lqQ29rR19hVFpxQVYtVTBrWEpySDk4Q2Q4cmQ1cFlUTzVuRTl6a0RCVWdCaXlwTmV5UkdhUEdjTURpSGhJTWRRaEpnS3UtdV9jcWhhYzc3ZHBubmpR?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 8
+    },
+    {
+      "symbol": "ABDL",
+      "close": 808.2,
+      "median_value_cr": 24.0997287,
+      "change_6m": 0.5182008820213782,
+      "patterns": [
+        [
+          "high52_breakout",
+          3
+        ]
+      ],
+      "composite_pct": 0.8652631578947368,
+      "composite_rank": 65,
+      "composite_of": 475,
+      "stop": 745.5500000000001,
+      "shares": 6,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 375.9,
+      "why": [
+        "high52_breakout 3 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 65 of 475 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Allied Blenders and Distillers Ltd.",
+      "industry": "Fast Moving Consumer Goods",
+      "plain_why": [
+        "Closed at its highest price in a year 3 trading days ago.",
+        "Its price trend scores 65 out of 475 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-11-27",
+        "2026-12-18"
+      ],
+      "news": [
+        {
+          "time": "2026-11-19 18:35",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company: Update on Arbitration Proceedings.",
+          "link": "https://nsearchives.nseindia.in/corporate/ABDINDIA_19112026183541_SE_Intimation_-_Update_on_CSD-_Appeal_sd.pdf",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-18 20:05",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "Analysts/Institutional Investor Meet/Con. Call Updates: Intimation of Schedule of Conference under Regulation 30(6) of the SEBI Listing Regulations",
+          "link": "https://nsearchives.nseindia.in/corporate/ABDINDIA_18112026200527_SE_Intimation_-_BNPP_India_Consumer_Field_Trip_sd.pdf",
+          "tags": [
+            "regulatory",
+            "IPO"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-18 18:50",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "Action(s) taken or orders passed: Intimation of Regulation 30 of the Securities and Exchange Board of India (Listing Obligations and Disclosure Requirements) Regulations, 2015",
+          "link": "https://nsearchives.nseindia.in/corporate/ABDINDIA_18112026185015_SE_Intimation_-__Seizure_sd.pdf",
+          "tags": [
+            "IPO"
+          ],
+          "tone": 0,
+          "important": true
+        },
+        {
+          "time": "2026-11-18 18:50",
+          "source": "Kalkine India",
+          "kind": "headline",
+          "title": "Allied Blenders ABDL DRI Seizure Memo Customs Act 1962",
+          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOY2xhaTd0dTR4WlJrWExsT05zU01za3BONjNNak5XSjhKV3FjYjJVMjUxNWJZTkVnQXdoYmxnam1VLV9UVUtJOEFLWVpXY0tjbHNMMTNiMXZlNXNzOXpXdUs5WGgtVDRCcjN0RVdRRGxDWklYVUw3OXdMSkFPNEF3Rkl3aC14dlBNdWF6aWhFMzF2VmZGZ2FucU9oWURuZ1ZUTTZGVFBuU3BqLXlma19NcjRJX28ybmdHVWEyQWMxUmtrZE5nbG9aQXIwOC1Id0xfNGpUUA?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 5
+    }
+  ],
+  "source": "NSE bhavcopy (end of day), rules from EXP-15/EXP-16",
+  "events_checked": "2026-11-19 20:01:51",
+  "events_error": null,
+  "paper_only": "watch for at least 3 months before using money (HANDOFF 10.6)"
+}
