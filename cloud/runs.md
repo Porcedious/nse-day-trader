@@ -304,3 +304,4 @@ One line per scheduled run, from any runner (GitHub Actions, the Mac, the master
 - 2026-11-20 12:20 IST | github-actions | hourly | sealed forward/2026-11-20/1220.json: 17 forecasts (sha256 67e2c2949de51ad2); no open holdings in cloud/holdings.json; invest-today check: OK TO CONSIDER; not read: GDELT tone not read: api.gdeltproject.org answered HTTP 429
 - 2026-11-20 13:20 IST | github-actions | hourly | sealed forward/2026-11-20/1320.json: 17 forecasts (sha256 00cf6d36face2e03); no open holdings in cloud/holdings.json; invest-today check: OK TO CONSIDER
 - 2026-11-20 14:20 IST | github-actions | hourly | sealed forward/2026-11-20/1420.json: 17 forecasts (sha256 1462edea76097999); no open holdings in cloud/holdings.json; invest-today check: OK TO CONSIDER; not read: GDELT tone not read: api.gdeltproject.org answered HTTP 429
+- 2026-11-20 15:20 IST | github-actions | close | graded 1 day(s): 2026-11-20 102 forecasts
