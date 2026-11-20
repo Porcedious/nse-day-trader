@@ -1,5 +1,5 @@
 {
-  "checked_ist": "2026-11-20 10:20",
+  "checked_ist": "2026-11-20 11:20",
   "verdict": "OK TO CONSIDER",
   "why": "The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today.",
   "trend": {
@@ -10,16 +10,17 @@
   },
   "mood": {
     "rss": {
-      "count": 79,
-      "good": 15,
-      "bad": 12,
+      "count": 87,
+      "good": 19,
+      "bad": 14,
       "themes": {
-        "global_markets": 6,
+        "global_markets": 7,
+        "fii_flows": 5,
         "oil": 4,
-        "fii_flows": 4,
         "earnings": 3,
         "war_geopolitics": 3,
         "regulation": 3,
+        "rupee": 2,
         "credit_default": 1,
         "rbi_rates": 1,
         "inflation": 1,
@@ -27,12 +28,91 @@
       },
       "headlines": [
         {
+          "time": "2026-11-20 11:12",
+          "source": "LiveMint",
+          "title": "₹200 small-cap stock jumps 4%: Public shareholders' stake can shrink from 50.11% to 10.03% after this update. Details",
+          "link": "https://www.livemint.com/market/stock-market-news/rs-200-small-cap-stock-jumps-4-public-shareholders-stake-can-shrink-from-50-11-to-10-03-after-this-update-details-11795152786864.html",
+          "themes": [],
+          "tone": 1
+        },
+        {
+          "time": "2026-11-20 11:03",
+          "source": "Business Standard",
+          "title": "BSE Hospitals index soars 3%; Apollo, Max, Narayana Hrudayalaya surge 5%",
+          "link": "https://www.business-standard.com/markets/news/bse-hospitals-index-soars-3-apollo-max-narayana-hrudayalaya-surge-5-126112000298_1.html",
+          "themes": [],
+          "tone": 2
+        },
+        {
+          "time": "2026-11-20 10:58",
+          "source": "LiveMint",
+          "title": "Apollo Hospitals, Aster or Molbio — which is a better bet as healthcare stocks rally up to 4% despite D-Street weakness?",
+          "link": "https://www.livemint.com/market/stock-market-news/apollo-hospitals-aster-or-molbio-which-is-a-better-bet-as-healthcare-stocks-rally-up-to-4-despite-d-street-weakness-11795149565847.html",
+          "themes": [],
+          "tone": 1
+        },
+        {
+          "time": "2026-11-20 10:49",
+          "source": "ET Markets",
+          "title": "Treasury rally spills over to Indian bonds, debt supply slows move",
+          "link": "https://economictimes.indiatimes.com/markets/bonds/treasury-rally-spills-over-to-indian-bonds-debt-supply-slows-move/articleshow/136014379.cms",
+          "themes": [],
+          "tone": 1
+        },
+        {
+          "time": "2026-11-20 10:38",
+          "source": "ET Markets",
+          "title": "Rupee rises past 93 vs USD as portfolio inflows, bear retreat fuel rally",
+          "link": "https://economictimes.indiatimes.com/markets/forex/rupee-rises-past-93-vs-usd-as-portfolio-inflows-bear-retreat-fuel-rally/articleshow/136014185.cms",
+          "themes": [
+            "rupee",
+            "fii_flows"
+          ],
+          "tone": 1
+        },
+        {
+          "time": "2026-11-20 10:29",
+          "source": "Business Standard",
+          "title": "Nifty Metal drops 3% as firm dollar dents base metals; APL Apollo top loser",
+          "link": "https://www.business-standard.com/markets/news/nifty-metal-drops-3-as-firm-dollar-dents-base-metals-apl-apollo-top-loser-126112000276_1.html",
+          "themes": [],
+          "tone": -1
+        },
+        {
+          "time": "2026-11-20 10:24",
+          "source": "ET Markets",
+          "title": "Rupee strengthens 17 paise to 93.15 against US dollar in early trade",
+          "link": "https://economictimes.indiatimes.com/markets/forex/rupee-strengthens-17-paise-to-93-15-against-us-dollar-in-early-trade/articleshow/136013858.cms",
+          "themes": [
+            "rupee"
+          ],
+          "tone": 0
+        },
+        {
           "time": "2026-11-20 10:19",
           "source": "LiveMint",
           "title": "Infosys, TCS, HCL Tech: Indian IT stocks buck global AI rout trend; Nifty IT jumps 2% - Key reasons | Top shares to buy",
           "link": "https://www.livemint.com/market/stock-market-news/infosys-tcs-hcl-tech-indian-it-stocks-buck-global-ai-rout-trend-nifty-it-jumps-2-key-reasons-top-shares-to-buy-11795103694291.html",
           "themes": [],
           "tone": 1
+        },
+        {
+          "time": "2026-11-20 10:18",
+          "source": "ET Markets",
+          "title": "Anthropic shares close 17% higher on first day of trading amid protest, arrests outside Nasdaq",
+          "link": "https://economictimes.indiatimes.com/markets/stocks/news/anthropic-shares-close-17-higher-on-first-day-of-trading-amid-protest-arrests-outside-nasdaq/videoshow/136013757.cms",
+          "themes": [
+            "global_markets"
+          ],
+          "tone": 0
+        },
+        {
+          "time": "2026-11-20 10:17",
+          "source": "ET Markets",
+          "title": "SELLAS Life Sciences shares plunge 19%: What triggered the sharp sell-off?",
+          "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/sellas-life-sciences-shares-plunge-19-what-triggered-the-sharp-sell-off/slideshow/136013890.cms",
+          "themes": [],
+          "tone": -1
         },
         {
           "time": "2026-11-20 10:04",
@@ -96,12 +176,12 @@
         {
           "time": "2026-11-20 08:57",
           "source": "ET Markets",
-          "title": "Gold Rate Today Live: Gold slides 4%, silver tumbles 5% on MCX as dollar strengthens, Fed rate hike bets rise",
+          "title": "Gold Rate Today Live: Gold plunges Rs 6,000/10g, silver sheds Rs 9,900/kg amid Fed rate hike bets; should you sell?",
           "link": "https://economictimes.indiatimes.com/markets/stocks/live-blog/live-updates-gold-rate-today-20th-november-24k-22k-20k-18-carat-mcx-gold-silver-price-in-delhi-hyderabad-chennai-bengaluru-citywise/liveblog/136011549.cms",
           "themes": [
             "rbi_rates"
           ],
-          "tone": -2
+          "tone": -1
         },
         {
           "time": "2026-11-20 08:46",
@@ -197,7 +277,7 @@
         {
           "time": "2026-11-20 08:08",
           "source": "Business Standard",
-          "title": "Stock Market LIVE: Sensex off lows, Nifty reclaims 25,500; Nifty IT rises 2%",
+          "title": "Stock Market LIVE: Sensex up 100 pts, Nifty above 25,550; Nifty Bank hits fresh high",
           "link": "https://www.business-standard.com/markets/news/stock-market-live-november-20-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-126112000118_1.html",
           "themes": [],
           "tone": 0
@@ -286,86 +366,6 @@
           "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/dollar-near-19-month-peak-as-ai-jitters-sap-risk-appetite/articleshow/136009931.cms",
           "themes": [],
           "tone": 0
-        },
-        {
-          "time": "2026-11-20 07:22",
-          "source": "Business Standard",
-          "title": "Base, precious metals meltdown; dollar dominance holds key: Julius Baer",
-          "link": "https://www.business-standard.com/markets/news/industrial-and-precious-metals-why-dollar-dominance-holds-key-126112000106_1.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-11-20 07:21",
-          "source": "LiveMint",
-          "title": "Anthropic shares soar 21% in blockbuster debut: Can the AI giant justify its $1.8 trillion valuation?",
-          "link": "https://www.livemint.com/market/stock-market-news/anthropic-shares-soar-21-in-blockbuster-debut-can-the-ai-giant-justify-its-1-8-trillion-valuation-11795138481055.html",
-          "themes": [],
-          "tone": 1
-        },
-        {
-          "time": "2026-11-20 07:16",
-          "source": "ET Markets",
-          "title": "Positive Breakout: These 5 stocks cross above their 200 DMAs",
-          "link": "https://economictimes.indiatimes.com/markets/stocks/news/positive-breakout-these-5-stocks-cross-above-their-200-dmas/slideshow/136009858.cms",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-11-20 07:15",
-          "source": "ET Markets",
-          "title": "Gold set for worst week since March as rate-hike expectations grow",
-          "link": "https://economictimes.indiatimes.com/markets/commodities/news/gold-set-for-worst-week-since-march-as-rate-hike-expectations-grow/articleshow/136009768.cms",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-11-20 07:12",
-          "source": "ET Markets",
-          "title": "Stock Market Live Updates: Sensex trades choppy, Nifty above 25,500; IT stocks rally",
-          "link": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-paytm-coal-india-share-price-20-november-2026/liveblog/136009816.cms",
-          "themes": [],
-          "tone": 1
-        },
-        {
-          "time": "2026-11-20 06:43",
-          "source": "LiveMint",
-          "title": "Stock market outlook today,20 Nov:Sensex, Nifty prediction-DJIA, S&amp;P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
-          "link": "https://www.livemint.com/market/stock-market-outlook-today-20-nov-sensex-nifty-prediction-djia-s-p-nasdaq-gift-nifty-kospi-nikkei-taiwan-cues-11795135137736.html",
-          "themes": [
-            "global_markets"
-          ],
-          "tone": 0
-        },
-        {
-          "time": "2026-11-20 06:32",
-          "source": "ET Markets",
-          "title": "Global Market Today: Asian stocks slide as AI fears trigger selloff",
-          "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-today-asian-stocks-slide-as-ai-fears-trigger-selloff/articleshow/136009259.cms",
-          "themes": [
-            "global_markets"
-          ],
-          "tone": -1
-        },
-        {
-          "time": "2026-11-20 06:27",
-          "source": "ET Markets",
-          "title": "Anthropic shares surge 34% in Nasdaq debut, valuation hits $2 trillion",
-          "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/2-trillion-anthropic-soars-34-on-wall-street-debut/articleshow/136009222.cms",
-          "themes": [
-            "global_markets"
-          ],
-          "tone": 1
-        },
-        {
-          "time": "2026-11-20 06:18",
-          "source": "ET Markets",
-          "title": "Anthropic's historic debut to put AI's promise and peril on Wall Street trial",
-          "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/anthropics-historic-debut-to-put-ais-promise-and-peril-on-wall-street-trial/articleshow/136009180.cms",
-          "themes": [
-            "global_markets"
-          ],
-          "tone": 0
         }
       ],
       "errors": []
@@ -394,33 +394,33 @@
     {
       "name": "Nikkei 225",
       "symbol": "^N225",
-      "last": 56582.1914,
+      "last": 56521.8711,
       "prev": 59444.2109,
-      "pct": -4.81,
+      "pct": -4.92,
       "date": "2026-11-20"
     },
     {
       "name": "Hang Seng",
       "symbol": "^HSI",
-      "last": 22451.9102,
+      "last": 22324.3301,
       "prev": 22841.6191,
-      "pct": -1.71,
+      "pct": -2.26,
       "date": "2026-11-20"
     },
     {
       "name": "WTI crude",
       "symbol": "CL=F",
-      "last": 83.02,
+      "last": 82.85,
       "prev": 83.21,
-      "pct": -0.23,
+      "pct": -0.43,
       "date": "2026-11-20"
     },
     {
       "name": "USD/INR",
       "symbol": "USDINR=X",
-      "last": 93.0725,
+      "last": 92.99,
       "prev": 93.4653,
-      "pct": -0.42,
+      "pct": -0.51,
       "date": "2026-11-20"
     }
   ],
