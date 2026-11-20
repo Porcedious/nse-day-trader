@@ -1,17 +1,32 @@
 # Latest status
 
-Updated 2026-11-20 17:18 IST by github-actions (premarket run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-11-20 20:00 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
-## Should I invest today? OK TO CONSIDER
+## Under Rs 150 list for the next session (close of 2026-11-20; research on paper, not buys)
 
-The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today. (checked 2026-11-20 17:18 IST)
+1. **GHCLTEXTIL** Rs 143.57: Closed at its highest price in a year yesterday.
+2. **LEMONTREE** Rs 127.54: Broke out of a 'cup and handle' shape today (a slow rounded dip, a short pause, then a jump).
+3. **MAHABANK** Rs 99.45: Broke out of a 'cup and handle' shape today (a slow rounded dip, a short pause, then a jump).
+4. **HMAAGRO** Rs 33.91: Closed at its highest price in a year today.
+5. **SBC** Rs 68.60: Its price trend scores 1 out of 176 among the cheap shares checked today (steady rise, calmer swings).
+6. **MUFIN** Rs 136.89: Its price trend scores 2 out of 176 among the cheap shares checked today (steady rise, calmer swings).
+7. **SOUTHBANK** Rs 58.62: Its price trend scores 3 out of 176 among the cheap shares checked today (steady rise, calmer swings).
+8. **SAGILITY** Rs 45.25: Its price trend scores 4 out of 176 among the cheap shares checked today (steady rise, calmer swings).
+9. **BLSE** Rs 149.27: Its price trend scores 5 out of 176 among the cheap shares checked today (steady rise, calmer swings).
+10. **GAEL** Rs 145.06: Its price trend scores 6 out of 176 among the cheap shares checked today (steady rise, calmer swings).
 
-- News mood (GDELT, 2026-11-19): tone +0.83, better than 88% of the past 250 days.
-- This morning's headlines: 100 (24 good-sounding, 15 bad-sounding); themes: fii_flows 9, global_markets 6, rupee 5, earnings 4, oil 3.
-- Overnight: S&P 500 -2.0%, Nasdaq -2.2%, Nikkei 225 -5.1%, Hang Seng -1.9%, WTI crude -0.9%, USD/INR -0.8%.
-- News tested (EXP-19): no reliable link to the next day found (but bigger swings).
+## All prices: the 500 most traded shares, any price (close of 2026-11-20; research on paper, not buys)
 
-Not advice: the trend rule is tested (EXP-11), the news part only as far as EXP-19 says.
+1. **ANANDRATHI** Rs 2,375.80: Closed at its highest price in a year 4 trading days ago. Latest news: India's Anand Rathi Wealth invests in property arm
+2. **FEDERALBNK** Rs 373.50: Closed at its highest price in a year today. Latest news: Analysts/Institutional Investor Meet/Con. Call Updates: The Federal Bank Limited has informed the Exchange about Schedule of meet
+3. **LENSKART** Rs 744.35: Closed at its highest price in a year yesterday. Latest news: General Updates: Lenskart Solutions Limited has informed the Exchange about the allotment of equity shares to the eligible employees, upon exercise of vested options granted under Lenskart Employee Stock Option Plan, 202
+4. **CRAFTSMAN** Rs 11,723.00: Closed at its highest price in a year yesterday. Latest news: Broad-Based Technical Strength Lifts Craftsman Automation Ltd to 52-Week High of Rs 12210.95
+5. **HONASA** Rs 525.40: Closed at its highest price in a year 3 trading days ago. Latest news: Honasa Consumer Ltd. 52 Week High Streak: Investor Guide
+6. **KOTAKBANK** Rs 515.80: Closed at its highest price in a year yesterday. Latest news: Kotak Mahindra Bank Ltd rises 2.54% in Friday's session
+7. **BHARTIARTL** Rs 2,161.70: Closed at its highest price in a year today. Latest news: Bharti Airtel - M&M, HDFC Bank, RIL among JioBlackRock Mutual Fund's top 10 stock holdings in October
+8. **FLUOROCHEM** Rs 4,932.70: Closed at its highest price in a year yesterday. Latest news: Gujarat Fluorochemicals Ltd Sees Bullish Momentum Amid Technical Upgrades
+9. **KARURVYSYA** Rs 377.00: Closed at its highest price in a year 4 trading days ago. Latest news: Karur Vysya Bank receives resolution in GST writ petition as interim stay lifted
+10. **INDHOTEL** Rs 912.00: Closed at its highest price in a year today. Latest news: IHCL’s growth is about returns and quality, not just hotel numbers: Puneet Chhatwal
 
 ## What the forecasts have learned
 
