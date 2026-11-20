@@ -1,0 +1,170 @@
+{
+  "experiment": "EXP-24",
+  "version": 1,
+  "kind": "adaptive forecast",
+  "day": "2026-11-20",
+  "made_ist": "2026-11-20 15:20:40",
+  "target": "price at 15:15",
+  "state_updated_through": "2026-11-19",
+  "under_list_as_of": "2026-11-19",
+  "kronos_present": false,
+  "predictions": [
+    {
+      "symbol": "RELIANCE",
+      "group": "panel",
+      "slot": 70,
+      "price": 1381.7,
+      "open": 1365.3,
+      "price_time": "15:10",
+      "p": 0.4949,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.476,
+        "morn250": 0.4766,
+        "kronos": null
+      },
+      "weights_used": {
+        "coin": 0.7597,
+        "hist250": 0.107,
+        "morn250": 0.0996,
+        "kronos": 0.0337
+      },
+      "m90_used": 1.0986,
+      "m50_used": 1.2081,
+      "median": 1381.7,
+      "band50": [
+        1380.7,
+        1382.85
+      ],
+      "band90": [
+        1378.3,
+        1385.05
+      ],
+      "band50_base": [
+        1380.9,
+        1382.65
+      ],
+      "band90_base": [
+        1378.6,
+        1384.75
+      ],
+      "qty": 3,
+      "p_profit": 0.032,
+      "p_profit_adj": 0.0509,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    },
+    {
+      "symbol": "SBIN",
+      "group": "panel",
+      "slot": 70,
+      "price": 1170.2,
+      "open": 1149.8,
+      "price_time": "15:10",
+      "p": 0.4867,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.476,
+        "morn250": 0.3971,
+        "kronos": null
+      },
+      "weights_used": {
+        "coin": 0.7597,
+        "hist250": 0.107,
+        "morn250": 0.0996,
+        "kronos": 0.0337
+      },
+      "m90_used": 1.0986,
+      "m50_used": 1.2081,
+      "median": 1170.15,
+      "band50": [
+        1169.4,
+        1171.05
+      ],
+      "band90": [
+        1167.6,
+        1172.15
+      ],
+      "band50_base": [
+        1169.55,
+        1170.9
+      ],
+      "band90_base": [
+        1167.85,
+        1172.0
+      ],
+      "qty": 4,
+      "p_profit": 0.008,
+      "p_profit_adj": 0.0187,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    }
+  ],
+  "skipped": [
+    {
+      "symbol": "NIFTYBEES",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "BANKBEES",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "HDFCBANK",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "ICICIBANK",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "INFY",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "TCS",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "ITC",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "LT",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "GHCLTEXTIL",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "MAHABANK",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "SBC",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "BLSE",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "MUFIN",
+      "why": "too late: the 15:15 price is already known"
+    }
+  ],
+  "sha256": "3302773e9cc3259eae1a84a54681a91c35fe686d22734fed960b61b4bf1eed01"
+}
