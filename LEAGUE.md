@@ -34,10 +34,10 @@ Lifetime (continuous, never resets):
 
 | Model | Paper capital | P&L | Trades taken | Win rate | Stopped | Split if pooled today |
 |---|---|---|---|---|---|---|
-| Coin (always 50%) | Rs 25,000 | Rs 0 | 0 | - | no | 26% |
-| Same time of day | Rs 20,735 | -Rs 4,265 | 113 | 23% | no | 25% |
-| Same kind of morning | Rs 19,766 | -Rs 5,234 | 179 | 32% | no | 25% |
-| Kronos | Rs 17,933 | -Rs 7,067 | 372 | 38% | no | 24% |
+| Coin (always 50%) | Rs 25,000 | Rs 0 | 0 | - | no | 27% |
+| Same time of day | Rs 19,591 | -Rs 5,409 | 122 | 21% | no | 25% |
+| Same kind of morning | Rs 18,731 | -Rs 6,269 | 190 | 30% | no | 25% |
+| Kronos | Rs 14,029 | -Rs 10,971 | 409 | 36% | no | 23% |
 
 Rounds (4 trading days each, capital and weight reset to equal at every round start; the 6th-or-later round may be short if it is still open):
 
@@ -45,11 +45,11 @@ Rounds (4 trading days each, capital and weight reset to equal at every round st
 |---|---|---|---|---|---|---|
 | 1 | 2026-11-09-2026-11-13 | Coin (always 50%) | Rs 0 | -Rs 2,604 | -Rs 3,531 | -Rs 5,102 |
 | 2 | 2026-11-16-2026-11-19 | Coin (always 50%) | Rs 0 | -Rs 1,631 | -Rs 2,077 | -Rs 2,787 |
-| 3 (open) | 2026-11-20-2026-11-20 | Kronos | Rs 0 | -Rs 30 | +Rs 374 | +Rs 822 |
+| 3 (open) | 2026-11-20-2026-11-23 | Coin (always 50%) | Rs 0 | -Rs 1,174 | -Rs 661 | -Rs 3,082 |
 
-Rounds won so far: Coin (always 50%) 2, Kronos 1, Same time of day 0, Same kind of morning 0
+Rounds won so far: Coin (always 50%) 3, Same time of day 0, Same kind of morning 0, Kronos 0
 
-9 graded trading days: 2026-11-09, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20
+10 graded trading days: 2026-11-09, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-23
 
 ## EXP-24 (adaptive layer) days: its members and the combined forecast
 
@@ -59,18 +59,19 @@ Lifetime (continuous, never resets):
 |---|---|---|---|---|---|---|
 | Coin (always 50%) | Rs 25,000 | Rs 0 | 0 | - | no | 20% |
 | Adaptive layer | Rs 24,739 | -Rs 261 | 9 | 0% | no | 20% |
-| Same time of day (250 days) | Rs 24,639 | -Rs 361 | 4 | 0% | no | 20% |
-| Same morning (250 days) | Rs 24,610 | -Rs 390 | 19 | 32% | no | 20% |
-| Kronos | Rs 24,361 | -Rs 639 | 128 | 43% | no | 20% |
+| Same time of day (250 days) | Rs 24,471 | -Rs 529 | 5 | 0% | no | 20% |
+| Same morning (250 days) | Rs 23,997 | -Rs 1,003 | 23 | 26% | no | 20% |
+| Kronos | Rs 20,856 | -Rs 4,144 | 162 | 37% | no | 19% |
 
 Rounds (4 trading days each, capital and weight reset to equal at every round start; the 6th-or-later round may be short if it is still open):
 
 | Round | Days | Winner | Coin (always 50%) P&L | Same time of day (250 days) P&L | Same morning (250 days) P&L | Kronos P&L | Adaptive layer P&L |
 |---|---|---|---|---|---|---|---|
 | 1 | 2026-11-17-2026-11-20 | Coin (always 50%) | Rs 0 | -Rs 361 | -Rs 390 | -Rs 639 | -Rs 261 |
+| 2 (open) | 2026-11-23-2026-11-23 | Coin (always 50%) | Rs 0 | -Rs 168 | -Rs 614 | -Rs 3,505 | Rs 0 |
 
-Rounds won so far: Coin (always 50%) 1, Same time of day (250 days) 0, Same morning (250 days) 0, Kronos 0, Adaptive layer 0
+Rounds won so far: Coin (always 50%) 2, Same time of day (250 days) 0, Same morning (250 days) 0, Kronos 0, Adaptive layer 0
 
-4 graded trading days: 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20
+5 graded trading days: 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-23
 
 Education and tooling, not financial advice. Most people who day trade lose money.
