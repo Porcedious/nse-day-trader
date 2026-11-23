@@ -1,32 +1,37 @@
 # Latest status
 
-Updated 2026-11-20 20:00 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-11-23 09:20 IST by github-actions (open run). Measurements and rule checks under test, not tips; nothing here places an order.
 
-## Under Rs 150 list for the next session (close of 2026-11-20; research on paper, not buys)
+## Should I invest today? OK TO CONSIDER
 
-1. **GHCLTEXTIL** Rs 143.57: Closed at its highest price in a year yesterday.
-2. **LEMONTREE** Rs 127.54: Broke out of a 'cup and handle' shape today (a slow rounded dip, a short pause, then a jump).
-3. **MAHABANK** Rs 99.45: Broke out of a 'cup and handle' shape today (a slow rounded dip, a short pause, then a jump).
-4. **HMAAGRO** Rs 33.91: Closed at its highest price in a year today.
-5. **SBC** Rs 68.60: Its price trend scores 1 out of 176 among the cheap shares checked today (steady rise, calmer swings).
-6. **MUFIN** Rs 136.89: Its price trend scores 2 out of 176 among the cheap shares checked today (steady rise, calmer swings).
-7. **SOUTHBANK** Rs 58.62: Its price trend scores 3 out of 176 among the cheap shares checked today (steady rise, calmer swings).
-8. **SAGILITY** Rs 45.25: Its price trend scores 4 out of 176 among the cheap shares checked today (steady rise, calmer swings).
-9. **BLSE** Rs 149.27: Its price trend scores 5 out of 176 among the cheap shares checked today (steady rise, calmer swings).
-10. **GAEL** Rs 145.06: Its price trend scores 6 out of 176 among the cheap shares checked today (steady rise, calmer swings).
+The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today. Yesterday's news was among the worst fifth of the past year: expect a bigger swing than usual (on such days NIFTY moved about 30% more, EXP-19b), but not in a set direction. (checked 2026-11-23 09:20 IST)
 
-## All prices: the 500 most traded shares, any price (close of 2026-11-20; research on paper, not buys)
+- News mood (GDELT, 2026-11-22): tone -2.65, better than 2% of the past 250 days **(a bad-news day)**.
+- This morning's headlines: 46 (8 good-sounding, 5 bad-sounding); themes: oil 4, fii_flows 3, global_markets 3, rupee 2, credit_default 1.
+- Overnight: S&P 500 -3.7%, Nasdaq -5.3%, Nikkei 225 -5.1%, Hang Seng -0.7%, WTI crude -0.9%, USD/INR -0.6%.
+- News tested (EXP-19): no reliable link to the next day found (but bigger swings).
 
-1. **ANANDRATHI** Rs 2,375.80: Closed at its highest price in a year 4 trading days ago. Latest news: India's Anand Rathi Wealth invests in property arm
-2. **FEDERALBNK** Rs 373.50: Closed at its highest price in a year today. Latest news: Analysts/Institutional Investor Meet/Con. Call Updates: The Federal Bank Limited has informed the Exchange about Schedule of meet
-3. **LENSKART** Rs 744.35: Closed at its highest price in a year yesterday. Latest news: General Updates: Lenskart Solutions Limited has informed the Exchange about the allotment of equity shares to the eligible employees, upon exercise of vested options granted under Lenskart Employee Stock Option Plan, 202
-4. **CRAFTSMAN** Rs 11,723.00: Closed at its highest price in a year yesterday. Latest news: Broad-Based Technical Strength Lifts Craftsman Automation Ltd to 52-Week High of Rs 12210.95
-5. **HONASA** Rs 525.40: Closed at its highest price in a year 3 trading days ago. Latest news: Honasa Consumer Ltd. 52 Week High Streak: Investor Guide
-6. **KOTAKBANK** Rs 515.80: Closed at its highest price in a year yesterday. Latest news: Kotak Mahindra Bank Ltd rises 2.54% in Friday's session
-7. **BHARTIARTL** Rs 2,161.70: Closed at its highest price in a year today. Latest news: Bharti Airtel - M&M, HDFC Bank, RIL among JioBlackRock Mutual Fund's top 10 stock holdings in October
-8. **FLUOROCHEM** Rs 4,932.70: Closed at its highest price in a year yesterday. Latest news: Gujarat Fluorochemicals Ltd Sees Bullish Momentum Amid Technical Upgrades
-9. **KARURVYSYA** Rs 377.00: Closed at its highest price in a year 4 trading days ago. Latest news: Karur Vysya Bank receives resolution in GST writ petition as interim stay lifted
-10. **INDHOTEL** Rs 912.00: Closed at its highest price in a year today. Latest news: IHCL’s growth is about returns and quality, not just hotel numbers: Puneet Chhatwal
+Not advice: the trend rule is tested (EXP-11), the news part only as far as EXP-19 says.
+
+## Forecasts sealed at 09:20 IST (for the price at 15:15)
+
+- **NIFTYBEES** Rs 294.84 (-0.4% since 09:15): 54% chance above now at 15:15, likely Rs 293.85 to Rs 296.05; Rs 5,000 bought now makes money after charges in 36% of past days (needs Rs 295.69).
+- **BANKBEES** Rs 668.01 (-1.0% since 09:15): 54% chance above now at 15:15, likely Rs 665.80 to Rs 670.15; Rs 5,000 bought now makes money after charges in 29% of past days (needs Rs 669.86).
+- **RELIANCE** Rs 1,384.30 (+0.2% since 09:15): 47% chance above now at 15:15, likely Rs 1,375.85 to Rs 1,395.40; Rs 5,000 bought now makes money after charges in 39% of past days (needs Rs 1,388.10).
+- **HDFCBANK** Rs 846.70 (-1.1% since 09:15): 56% chance above now at 15:15, likely Rs 843.65 to Rs 854.00; Rs 5,000 bought now makes money after charges in 49% of past days (needs Rs 849.05).
+- **ICICIBANK** Rs 1,638.00 (+0.2% since 09:15): 44% chance above now at 15:15, likely Rs 1,624.70 to Rs 1,652.00; Rs 5,000 bought now makes money after charges in 39% of past days (needs Rs 1,642.50).
+- **INFY** Rs 1,113.10 (-0.2% since 09:15): 39% chance above now at 15:15, likely Rs 1,100.45 to Rs 1,119.10; Rs 5,000 bought now makes money after charges in 34% of past days (needs Rs 1,116.15).
+- **TCS** Rs 2,421.90 (+0.1% since 09:15): 36% chance above now at 15:15, likely Rs 2,394.80 to Rs 2,430.60; Rs 5,000 bought now makes money after charges in 25% of past days (needs Rs 2,428.50).
+- **SBIN** Rs 1,170.45 (-0.7% since 09:15): 53% chance above now at 15:15, likely Rs 1,163.20 to Rs 1,179.90; Rs 5,000 bought now makes money after charges in 41% of past days (needs Rs 1,173.65).
+- **ITC** Rs 300.90 (+0.2% since 09:15): 44% chance above now at 15:15, likely Rs 298.40 to Rs 303.75; Rs 5,000 bought now makes money after charges in 36% of past days (needs Rs 301.75).
+- **LT** Rs 4,218.50 (+0.1% since 09:15): 49% chance above now at 15:15, likely Rs 4,187.85 to Rs 4,240.85; Rs 5,000 bought now makes money after charges in 39% of past days (needs Rs 4,230.00).
+- **BHARTIARTL** Rs 2,163.90 (+0.0% since 09:15): 58% chance above now at 15:15, likely Rs 2,155.00 to Rs 2,176.10; Rs 5,000 bought now makes money after charges in 31% of past days (needs Rs 2,169.80).
+- **SUNPHARMA** Rs 1,890.00 (-0.3% since 09:15): 46% chance above now at 15:15, likely Rs 1,876.20 to Rs 1,898.65; Rs 5,000 bought now makes money after charges in 34% of past days (needs Rs 1,895.15).
+- **GHCLTEXTIL** Rs 141.00 (-1.8% since 09:15): 49% chance above now at 15:15, likely Rs 138.80 to Rs 142.90; Rs 5,000 bought now makes money after charges in 46% of past days (needs Rs 141.40).
+- **LEMONTREE** Rs 129.50 (+0.0% since 09:15): 53% chance above now at 15:15, likely Rs 128.25 to Rs 130.75; Rs 5,000 bought now makes money after charges in 42% of past days (needs Rs 129.90).
+- **MAHABANK** Rs 98.48 (-1.4% since 09:15): 44% chance above now at 15:15, likely Rs 97.25 to Rs 99.50; Rs 5,000 bought now makes money after charges in 42% of past days (needs Rs 98.78).
+- **HMAAGRO** Rs 34.30 (+3.9% since 09:15): 49% chance above now at 15:15, likely Rs 33.95 to Rs 34.65; Rs 5,000 bought now makes money after charges in 41% of past days (needs Rs 34.40).
+- **SBC** Rs 68.70 (+0.2% since 09:15): 47% chance above now at 15:15, likely Rs 68.10 to Rs 69.75; Rs 5,000 bought now makes money after charges in 44% of past days (needs Rs 68.90).
 
 ## What the forecasts have learned
 
