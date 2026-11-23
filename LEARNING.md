@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-11-23 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-11-23 18:02 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 294.84 -> Rs 289.45 at 15:15 (said 54% up); at 10:20 Rs 292.40 -> Rs 289.45 at 15:15 (said 49% up); at 11:20 Rs 291.93 -> Rs 289.45 at 15:15 (said 49% up); at 12:20 Rs 291.38 -> Rs 289.45 at 15:15 (said 51% up); at 13:20 Rs 290.59 -> Rs 289.45 at 15:15 (said 61% up); at 14:20 Rs 290.34 -> Rs 289.45 at 15:15 (said 56% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 2 of 5 made money after charges, net Rs 661.46 (GHCLTEXTIL +Rs 100.19; LEMONTREE -Rs 85.83; MAHABANK -Rs 53.81; HMAAGRO +Rs 755.32; SBC -Rs 54.41).
 - Outside the 90% range: ICICIBANK from Rs 1,638.00 at 09:20 to Rs 1,588.10 (90% range Rs 1,618.90-Rs 1,666.95); BANKBEES from Rs 668.01 at 09:20 to Rs 649.36 (90% range Rs 661.80-Rs 677.20); SUNPHARMA from Rs 1,886.80 at 12:20 to Rs 1,855.00 (90% range Rs 1,874.20-Rs 1,900.00).
+- Market reason (noted 2026-11-23 18:02): Sensex fell 1,484 points (1.77%) to 82,435.99 and Nifty 451 points (1.75%) to 25,349.65, reversing an early gain; banks, financials and metals led profit-taking after a sharp rally, with global AI-bubble worries and weak foreign investor mood weighing. (source: https://www.businesstoday.in/markets/stocks/story/bt-closing-bell-sensex-tumbles-1484-points-nifty-slips-below-25350-investors-lose-rs-5-24-lakh-crore-569088-2026-11-23)
 
 ### 2026-11-20 (Friday)
 
