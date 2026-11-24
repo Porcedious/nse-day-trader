@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-11-25 05:09 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-11-25 05:26 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 ## Under Rs 150 list for the next session (close of 2026-11-23; research on paper, not buys)
 
@@ -19,14 +19,14 @@ Updated 2026-11-25 05:09 IST by github-actions (evening run). Measurements and r
 
 1. **FEDERALBNK** Rs 359.80: Closed at its highest price in a year yesterday.
 2. **LALPATHLAB** Rs 2,040.50: Closed at its highest price in a year today.
-3. **LENSKART** Rs 714.50: Closed at its highest price in a year 2 trading days ago. Latest news: Goldman Sachs, Societe Generale buy ₹920-cr stake in Lenskart Solutions
-4. **BHARTIARTL** Rs 2,128.50: Closed at its highest price in a year yesterday. Latest news: Bharti Airtel Leads Kantar India Brands at $43.22 Billion
-5. **CRAFTSMAN** Rs 11,649.00: Closed at its highest price in a year 2 trading days ago. Latest news: Craftsman : Wave 5 Nearing Completion? Time to Protect Profits for NSE:CRAFTSMAN by S_Sangwan
-6. **KOTAKBANK** Rs 502.85: Closed at its highest price in a year 2 trading days ago. Latest news: Kotak Mahindra Bank - HDFC Bank, Reliance Industries among 10 stocks with highest DII holding in Q2. See full list
-7. **INDHOTEL** Rs 906.00: Closed at its highest price in a year yesterday. Latest news: Indian Hotels stock: IHCL signs 78-key SeleQtions hotel in Bodhgaya
-8. **FLUOROCHEM** Rs 4,895.00: Closed at its highest price in a year 2 trading days ago. Latest news: Gujarat Fluorochemicals Stock: Trading, Earnings and Momentum
-9. **HONASA** Rs 539.75: Closed at its highest price in a year today. Latest news: 6 Stocks Hit 52-Week Highs on NSE: Honasa Consumer, DLF, Eicher Motors, Apollo Hospitals and Others in Focus
-10. **COFORGE** Rs 2,142.30: Closed at its highest price in a year today. Latest news: Coforge Stock: Price Action, Valuation and Momentum
+3. **LENSKART** Rs 714.50: Closed at its highest price in a year 2 trading days ago.
+4. **BHARTIARTL** Rs 2,128.50: Closed at its highest price in a year yesterday. Latest news: Action(s) taken or orders passed: Bharti Airtel Limited has informed the Exchange about Action(s) taken or orders passed
+5. **CRAFTSMAN** Rs 11,649.00: Closed at its highest price in a year 2 trading days ago. Latest news: Analysts/Institutional Investor Meet/Con. Call Updates: Craftsman Automation Limited has informed the Exchange about Outcome
+6. **KOTAKBANK** Rs 502.85: Closed at its highest price in a year 2 trading days ago. Latest news: ESOP/ESOS/ESPS: Kotak Mahindra Bank Limited has informed the Exchange regarding allotment of 557122 Equity Shares.
+7. **INDHOTEL** Rs 906.00: Closed at its highest price in a year yesterday.
+8. **FLUOROCHEM** Rs 4,895.00: Closed at its highest price in a year 2 trading days ago. Latest news: Acquisition: Gujarat Fluorochemicals Limited has informed the Exchange about Acquisition
+9. **HONASA** Rs 539.75: Closed at its highest price in a year today.
+10. **COFORGE** Rs 2,142.30: Closed at its highest price in a year today. Latest news: Copy of Newspaper Publication: Coforge Limited has informed the Exchange about Copy of Newspaper Publication
 
 ## What the forecasts have learned
 
