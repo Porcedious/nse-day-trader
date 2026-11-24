@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-11-25 05:05 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-11-25 05:09 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 ## Under Rs 150 list for the next session (close of 2026-11-23; research on paper, not buys)
 
@@ -23,7 +23,7 @@ Updated 2026-11-25 05:05 IST by github-actions (evening run). Measurements and r
 4. **BHARTIARTL** Rs 2,128.50: Closed at its highest price in a year yesterday. Latest news: Bharti Airtel Leads Kantar India Brands at $43.22 Billion
 5. **CRAFTSMAN** Rs 11,649.00: Closed at its highest price in a year 2 trading days ago. Latest news: Craftsman : Wave 5 Nearing Completion? Time to Protect Profits for NSE:CRAFTSMAN by S_Sangwan
 6. **KOTAKBANK** Rs 502.85: Closed at its highest price in a year 2 trading days ago. Latest news: Kotak Mahindra Bank - HDFC Bank, Reliance Industries among 10 stocks with highest DII holding in Q2. See full list
-7. **INDHOTEL** Rs 906.00: Closed at its highest price in a year yesterday.
+7. **INDHOTEL** Rs 906.00: Closed at its highest price in a year yesterday. Latest news: Indian Hotels stock: IHCL signs 78-key SeleQtions hotel in Bodhgaya
 8. **FLUOROCHEM** Rs 4,895.00: Closed at its highest price in a year 2 trading days ago. Latest news: Gujarat Fluorochemicals Stock: Trading, Earnings and Momentum
 9. **HONASA** Rs 539.75: Closed at its highest price in a year today. Latest news: 6 Stocks Hit 52-Week Highs on NSE: Honasa Consumer, DLF, Eicher Motors, Apollo Hospitals and Others in Focus
 10. **COFORGE** Rs 2,142.30: Closed at its highest price in a year today. Latest news: Coforge Stock: Price Action, Valuation and Momentum
