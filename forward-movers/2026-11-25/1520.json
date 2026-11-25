@@ -1,0 +1,161 @@
+{
+  "experiment": "EXP-22b",
+  "version": 2,
+  "kind": "live forecast",
+  "day": "2026-11-25",
+  "made_ist": "2026-11-25 15:20:33",
+  "source": "yahoo",
+  "target": "price at 15:15",
+  "under_list_as_of": null,
+  "models": [
+    "coin",
+    "history",
+    "same_morning"
+  ],
+  "predictions": [
+    {
+      "n": 59,
+      "n_same": 31,
+      "p": {
+        "coin": 0.5,
+        "history": 0.3559,
+        "same_morning": 0.2927
+      },
+      "median": 1125.3,
+      "band50": [
+        1123.95,
+        1126.85
+      ],
+      "band90": [
+        1118.9,
+        1133.4
+      ],
+      "qty": 4,
+      "breakeven": 1129.1,
+      "p_profit": 0.1525,
+      "symbol": "POLICYBZR",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 1126.0,
+      "open": 1155.4,
+      "move_so_far": -0.02545,
+      "data_time": "2026-11-25 15:14:59"
+    },
+    {
+      "n": 59,
+      "n_same": 31,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5932,
+        "same_morning": 0.5122
+      },
+      "median": 268.4,
+      "band50": [
+        267.8,
+        268.85
+      ],
+      "band90": [
+        266.95,
+        269.6
+      ],
+      "qty": 18,
+      "breakeven": 268.9,
+      "p_profit": 0.2542,
+      "symbol": "MANAPPURAM",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 268.15,
+      "open": 272.4,
+      "move_so_far": -0.0156,
+      "data_time": "2026-11-25 15:14:59"
+    },
+    {
+      "n": 59,
+      "n_same": 35,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5593,
+        "same_morning": 0.5556
+      },
+      "median": 185.45,
+      "band50": [
+        185.25,
+        185.65
+      ],
+      "band90": [
+        184.85,
+        186.0
+      ],
+      "qty": 26,
+      "breakeven": 185.94,
+      "p_profit": 0.1356,
+      "symbol": "RVNL",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 185.39,
+      "open": 187.08,
+      "move_so_far": -0.00903,
+      "data_time": "2026-11-25 15:14:59"
+    },
+    {
+      "n": 59,
+      "n_same": 37,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5932,
+        "same_morning": 0.5957
+      },
+      "median": 1083.7,
+      "band50": [
+        1082.4,
+        1085.3
+      ],
+      "band90": [
+        1081.1,
+        1089.2
+      ],
+      "qty": 4,
+      "breakeven": 1086.35,
+      "p_profit": 0.1864,
+      "symbol": "COCHINSHIP",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 1083.4,
+      "open": 1093.1,
+      "move_so_far": -0.00887,
+      "data_time": "2026-11-25 15:14:58"
+    }
+  ],
+  "skipped": [
+    {
+      "symbol": "APLAPOLLO",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "KAYNES",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "TATASTEEL",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "KALYANKJIL",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "MEESHO",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "GROWW",
+      "why": "too late: the 15:15 price is already known"
+    }
+  ],
+  "sha256": "896e63068f5b6413c4a7fe1256b77c8326dc7058efb9cc3d41328ef97c9328da",
+  "movers_as_of": "2026-11-23"
+}
