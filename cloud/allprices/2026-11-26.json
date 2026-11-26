@@ -1,0 +1,926 @@
+{
+  "as_of": "2026-11-26",
+  "cap": null,
+  "positions": 5,
+  "budget": 25000.0,
+  "per_position": 5000.0,
+  "universe": "the 500 most traded shares, any price from Rs 20",
+  "news_errors": [],
+  "funnel_size": 500,
+  "dropped_by_surveillance": [
+    "CUPID",
+    "ATHERENERG",
+    "WELCORP",
+    "TFCILTD",
+    "APLAPOLLO",
+    "MTARTECH",
+    "SKYGOLD",
+    "PAISALO",
+    "AVALON",
+    "SHILPAMED",
+    "E2E",
+    "SHREEJISPG",
+    "RAYMOND",
+    "RUBICON",
+    "EBGNG",
+    "SHANTIGOLD",
+    "AGIIL",
+    "MANINDS",
+    "CYIENTDLM",
+    "SSWL",
+    "GCSL",
+    "SBCL",
+    "STYLEBAAZA"
+  ],
+  "kept_patterns": [
+    "high52_breakout"
+  ],
+  "picks": [
+    {
+      "symbol": "ANANDRATHI",
+      "close": 2410.0,
+      "median_value_cr": 55.833037020000006,
+      "change_6m": 0.35394723526309235,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.9979035639412998,
+      "composite_rank": 2,
+      "composite_of": 477,
+      "stop": 2343.5,
+      "shares": 2,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 133.0,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 2 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Anand Rathi Wealth Ltd.",
+      "industry": "Financial Services",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 2 out of 477 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-03",
+        "2026-12-24"
+      ],
+      "news": [
+        {
+          "time": "2026-11-26 17:21",
+          "source": "Kalkine India",
+          "kind": "headline",
+          "title": "Anand Rathi Wealth Shareholders Approve Objects Clause Change and RPTs",
+          "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPRG1uTnZtdmNIM2NnOVA4dGZCYUJ4NUtTV180VC1ENjc1cEJBelpLbmRtU0FXZVhyQnRrNDJwbGIxM0ZvT2s2R1I4MDZST3RsaHVJVTZGY2EybGpDLWUtUjdXX2JjYUJ4Yzl5WEd4N1R1bGRoeHJCcUVwSE9uckdYV3AtajRta09PVVpQUWdrRW02TU1XR1Izd0d4NE9ZamwtYVI1aWl3eDB6cHE0Qm5XbkVqb0tEdFI0WWtjWGNjb2ttOEFFN2ZSbGFGTGJXNWo2V0l6dGVMQ21UMDJDbDJHaHZmOFZGTWtXT1E5V19mSlppVTQ?oc=5",
+          "tags": [],
+          "tone": 1,
+          "important": false
+        },
+        {
+          "time": "2026-11-25 16:56",
+          "source": "scanx.trade",
+          "kind": "headline",
+          "title": "Anand Rathi Wealth shareholders approve MoA change and ₹1,200 crore RPT",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNVV9ITVp3a1IzWDg3eHFVRUZRUnI4S0dMRmFTUGpLeUJnV1VkZDMxa0xEM3FXVS11OTIzaWNFcUszdnBENEpoeXlnVWtWdDhEOXVCUVptQnk1MEZpZ0dyendERlhfTUxZbmVtakEyVTk5WU01Z1lXS1RIZVlVSFJmRDVKS0hFRzFqN1NxYnFCQjhQODIxYUFoNzBmeURmbXlrZm5wa3BMbE1nN0tKeDN5M1IyMEg1Zw?oc=5",
+          "tags": [],
+          "tone": 1,
+          "important": false
+        },
+        {
+          "time": "2026-11-25 16:35",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "General Updates: Anand Rathi Wealth Limited has informed the Exchange about -Proceedings of Postal Ballot",
+          "link": "https://nsearchives.nseindia.in/corporate/ANANDRATHI_25112026163517_ResolutionSd.pdf",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-25 15:59",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "Amendment to AOA/MOA: Anand Rathi Wealth Limited has informed the Exchange regarding the Amendment to AOA/MOA of the company.",
+          "link": "https://nsearchives.nseindia.in/corporate/ANANDRATHI_25112026155913_AlterationofMOAsd.pdf",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 8
+    },
+    {
+      "symbol": "TECHM",
+      "close": 1854.7,
+      "median_value_cr": 354.97714200999997,
+      "change_6m": 0.31810428928454937,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.9958071278825996,
+      "composite_rank": 3,
+      "composite_of": 477,
+      "stop": 1770.5500000000002,
+      "shares": 2,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 168.3,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 3 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Tech Mahindra Ltd.",
+      "industry": "Information Technology",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 3 out of 477 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-03",
+        "2026-12-24"
+      ],
+      "news": [
+        {
+          "time": "2026-11-26 18:13",
+          "source": "Moneycontrol.com",
+          "kind": "headline",
+          "title": "Tech Mahindra shares in focus as record date for bonus issue nears – Check ratio, key dates",
+          "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPZXdiYjNtdFRsc2hIczBTUU16OWtud1BLVUViOFRnWE8tcnI1Z3FqdkkzYmxCcHVEUnZlajZlNmZwZ1M4bVBhMzc0VUhlT0EtSVdpc2VKbmtrTHpNeGlYQW81MGsyUFROS3prNHhDWndCZTQ3MklBRXhoVGlDUFE0UnROWnJUTkFKMmxkZ19SeDNQeGRjOHZpd1lsdzVacFNWakNrU0oxYk10NjdMTEVnT2VxMV9Pd2FmcFRnS25aLXBINkFkQTYzT0tuaTc2X0RrQnRlc1FKV2hjTUxic09TQXZscXBEZVQ10gHuAUFVX3lxTE1LeWt5WUpyS0p5N3NveGctOHU2TkZ3WWtFZ08zWW5KcGthMFhzSmYycjdpbzAzZFRWWGZwUGpiSWUtWmxnWFJWal9WNHFHNGRWTzBySFg5UW9HcF94RjBVSGRjWVRtM19HMm5DRms3ejRKZ21mYzVqcDdrRTdDbmpkZkVxc1VZUUpubW5LYnh3TExVMWtlNGJwSnZrclJQZlVwMVhBWnRIbTBUX29zYmx3NFRuUjRwUThnUERpWkpXUGlCR3hJS3BXX0o2c21ZdnpyTzQyZDNuZzZmTWhJRFRpc1MwZE1LcWplNEp2U1E?oc=5",
+          "tags": [
+            "corporate action"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-26 16:03",
+          "source": "MarketWatch",
+          "kind": "headline",
+          "title": "Tech Mahindra rises Thursday, underperforms competitors",
+          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOX0lYeXZhc3NnRmprMlR6aUFmZWNwVFI2R3VVaHJIY2x2VEpkLUtKQkxjUVlnemRZU2JHdlBONG1OM0J2X3c4Yy1JcXo5SEtfbFVVLW5aZFprMG54dnhFdGhfVTlDUUFWMXl2WkdTdXluNWRXYWM2ZFJJTzRSS2NUbjRPNWpCNzFiU1g0c1FyY3JUZGlOVUJYb3UxMGtaZ2dkeERhSlJVM0tlWHdfR3dZMjJuSnVnS2RzWHNoTkVVaFFPOHEwQUU0QWNxWkY?oc=5",
+          "tags": [],
+          "tone": -1,
+          "important": false
+        },
+        {
+          "time": "2026-11-26 12:45",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Tech Mahindra Bonus Share: Last Day to Buy and Record Date",
+          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQWlRXTkxRcWFpWFhORWhDR21qZDY2U0dsc1ZtekJCWFRnYzhjNGc2cjNQbEFILXN4eVhjZmVjdkRxblJ5OTFQYy1NYVR6WUpmMThQSXhyS3ZKWHhhQlBBMmwtX0Q2bWVSNk9ZMmNpdDFva0VrN1pQZWpBaTZSZjhsVk45SE1UcjZLWHdZc2FPVDI2dkZJbVQtMlY0VWdZU2pR?oc=5",
+          "tags": [
+            "corporate action"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-26 12:08",
+          "source": "Kotak Neo",
+          "kind": "headline",
+          "title": "Tech Mahindra Bonus Shares 2026: Record Date Set for 30 November, Trading to Begin on 2 December",
+          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNd3VrYmtvMnE2dzQyT0FHejZWRHIyV2JyZlplYmh3cGFaTDRDS3pkYUNRZVQycEI4QkxYQ05NeTg4Rm0wNXRVSWpEb2RtbHZIdUFBdmg0b1JTbkpwRXZ0TG5QNFJBTUpZb0FZSGNfVXYzSGVqQTUwWVFLcXBybUdEdGM1NWpWMHRZZGg3ZDZKN0h4X2dJOEhjazZRZU9pODU0N0RTaGVBUndXZjRGaDVFNE5DN1VPMmQ5ckJXczBRVXIxc1ljbmlPLUZJTlo3UQ?oc=5",
+          "tags": [
+            "corporate action"
+          ],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 12
+    },
+    {
+      "symbol": "LENSKART",
+      "close": 716.8,
+      "median_value_cr": 274.82414444,
+      "change_6m": 0.3758157389635315,
+      "patterns": [
+        [
+          "high52_breakout",
+          4
+        ]
+      ],
+      "composite_pct": 0.9727463312368972,
+      "composite_rank": 14,
+      "composite_of": 477,
+      "stop": 669.0500000000001,
+      "shares": 6,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 286.5,
+      "why": [
+        "high52_breakout 4 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 14 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Lenskart Solutions Ltd.",
+      "industry": "Consumer Services",
+      "plain_why": [
+        "Closed at its highest price in a year 4 trading days ago.",
+        "Its price trend scores 14 out of 477 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-03",
+        "2026-12-24"
+      ],
+      "news": [
+        {
+          "time": "2026-11-26 10:36",
+          "source": "The Economic Times",
+          "kind": "headline",
+          "title": "Lenskart Solutions - Eternal, Adani Enterprises among 10 stocks with highest FII buying in Q2. How many do you have?",
+          "link": "https://news.google.com/rss/articles/CBMikAJBVV95cUxORXB1WE9JMmpIMENIa085TTBNWVprMElDMlFBcjBEMUljeG5FZG9yMzhBOE8zMUc2d3dpUF9aRlQ4WUM5WmREZk1RWjVqV21mNEdudXhXeFBuTUxsa0I0TEVLQV81dU9uOWRiNmhmMEhVcHk1LU8yRWM1SHpYQ1RKaGlRWUx0QU9jR2tKRGNjS3BEbUNkRFZOWXY5MkQxZXRWenNGRHBJaEdCbUg0VmZac25BdjdIT1FvMXQ3c0ZyQTVwWU5qN200LXdpckpYN29GUEJlbjBWUC1CZFV5V1VEZDc0R0ZEVjFNelpGcW8tUzNxbGZQeFZVUDFmZ012V1U4VFZTRnAwM2xuQ2VBdldhVA?oc=5",
+          "tags": [
+            "results",
+            "macro"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-25 10:33",
+          "source": "Mid-Day",
+          "kind": "headline",
+          "title": "Goldman Sachs, Societe Generale buy Rs 920-crore stake in Lenskart Solutions",
+          "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQYmxhUTZDOU03S0syTFN6V0dyWnVwMlVmZVgyR054X0Fxd3NXdVdHUldWLVZ0c1FDV3Z6R0U3emM1RldmMVpUOUNRTXVRcTJaRUN3em5LalVhUUVWbzJCRXdFWjZfbk53TTMwbktKWEVCNG5XcVJ0THFwajFDY0FTQWVQVFZNSEtlOHFGTDFBSk9ReTFOOUVGWVc4Zk1pRUVPak5xaW9HeEprWkI0Sy1rWk8tR1NFanM4SlRZVXM0aXYwRzFVQjRhNy12OWZKUW1ObTNISFphdFloTXM?oc=5",
+          "tags": [
+            "deal"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-25 08:09",
+          "source": "News9live",
+          "kind": "headline",
+          "title": "Stocks to watch: Adani Enterprises, Tata Steel, Lenskart Solutions and more in focus",
+          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQ285N3ZOa3U2YWptdlBmNHVLbjdwYklhTXhzb0Z0Nm5TcDZpUmdYMUxXNktyVE9nZXBqeVVoVThOckJqOThNLVF5aXFPWm9xd2ZPdWpoclAxTW5GRjZPOHViaGJNb2FoVXZuTTdkREMtcFZOemxhRmpzYV9BSU1BcGFWcV9HcDdHS0tHckMteFhhYjNlMEZ0OXNSWWJ0clgtamhPdUxiM19rc1VEcjJWWjZSMm8xN2RaclR3QkQtN1hYVlAtd1c4bWxKa1bSAdIBQVVfeXFMT3Jzekg4UVh5VU1YQ0xSRXoyU09KeE96RmkxS3pjeXNXQlF5anZaM1kxM3RUVExiZUhIZDc4OG1UQlhTRWFOYXpGQzlRRDEzb2FYUUFaMzV2OGdDQldNVDNHejV1OW5fTjdjQUR2b3BmcUY4R3lwVTZ3ZUx2c0ZQYno4X0F6V0tIVTlhamlhS1JFMWRrNC1EVnpnNzNTV0IwWWh6TlhkUE9sdlk5LURETlZRd2RxN1A4VGROQW51VEFua3d5cVl0RnZlZlB2YWZxTWVB?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-24 21:05",
+          "source": "Fortune India",
+          "kind": "headline",
+          "title": "Goldman Sachs, Societe Generale buy ₹920-cr stake in Lenskart Solutions",
+          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZTV3UUs1V3VkV2hSV01ZQnIxOUwtU3YzUm9wemQ4WDgxVnBnTVRma3Vrd25IZDVEYjdOTWc3Wml3Y091QXlTd25EWkpYOWwzeFhMRUE5Wk1GbC15X2VOUXBZSFJPNFcxT1JmTG9BT3FWZVJaLVNkbV81azJfT3N4aWJwbEdudW5kY1V1enhrZjVjSWQzS0h1LWxoYW5UYjRObDNtbzlxanNrcEVmTVpCczBwWVE1RXN5Rmk4MDkzaXhhd0VHeDc3X2szRkPSAcwBQVVfeXFMTWU1d1FLNVd1ZFdoUldNWUJyMTlMLVN2M1JvcHpkOFg4MVZwZ01UZmt1a3duSGQ1RGI3Tk1nN1ppd2NPdUF5U3duRFpKWDlsM3hYTEVBOVpNRmwteV9lTlFwWUhSTzRXMU9SZkxvQU9xVmVSWi1TZG1fNWsyX09zeGlicGxHbnVuZGNVdXp4a2Y1Y0lkM0tIdS1saGFuVGI0TmwzbW85cWpza3BFZk1aQnMwcFlRNUVzeUZpODA5M2l4YXdFR3g3N19rM0ZD?oc=5",
+          "tags": [
+            "deal"
+          ],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 5
+    },
+    {
+      "symbol": "LALPATHLAB",
+      "close": 2037.9,
+      "median_value_cr": 42.978481939999995,
+      "change_6m": 0.26969708016297367,
+      "patterns": [
+        [
+          "high52_breakout",
+          2
+        ]
+      ],
+      "composite_pct": 0.9664570230607966,
+      "composite_rank": 17,
+      "composite_of": 477,
+      "stop": 1909.0,
+      "shares": 2,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 257.8,
+      "why": [
+        "high52_breakout 2 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 17 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Dr. Lal Path Labs Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year 2 trading days ago.",
+        "Its price trend scores 17 out of 477 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-03",
+        "2026-12-24"
+      ],
+      "news": [],
+      "news_count": 0
+    },
+    {
+      "symbol": "FEDERALBNK",
+      "close": 356.85,
+      "median_value_cr": 193.295881635,
+      "change_6m": 0.23942240108202806,
+      "patterns": [
+        [
+          "high52_breakout",
+          3
+        ]
+      ],
+      "composite_pct": 0.9538784067085954,
+      "composite_rank": 23,
+      "composite_of": 477,
+      "stop": 339.05,
+      "shares": 14,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 249.2,
+      "why": [
+        "high52_breakout 3 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 23 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Federal Bank Ltd.",
+      "industry": "Financial Services",
+      "plain_why": [
+        "Closed at its highest price in a year 3 trading days ago.",
+        "Its price trend scores 23 out of 477 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-03",
+        "2026-12-24"
+      ],
+      "news": [
+        {
+          "time": "2026-11-25 18:01",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "General Updates: The Federal Bank Limited has informed the Exchange about Allotment of Equity Shares on exercise of Stock options pursuant to Employee Stock Option Schemes",
+          "link": "https://nsearchives.nseindia.in/corporate/FEDERALBNK_25112026180120_ESOS2010_253_2017_254_ESIS_2023_21SE_S.pdf",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 1
+    },
+    {
+      "symbol": "ANTHEM",
+      "close": 975.5,
+      "median_value_cr": 39.58739071,
+      "change_6m": 0.29165787779428465,
+      "patterns": [
+        [
+          "high52_breakout",
+          1
+        ]
+      ],
+      "composite_pct": 0.949685534591195,
+      "composite_rank": 25,
+      "composite_of": 477,
+      "stop": 922.25,
+      "shares": 5,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 266.25,
+      "why": [
+        "high52_breakout 1 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 25 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Anthem Biosciences Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year yesterday.",
+        "Its price trend scores 25 out of 477 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-03",
+        "2026-12-24"
+      ],
+      "news": [
+        {
+          "time": "2026-11-26 10:29",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Anthem Biosciences Ltd. 52 Week High Streak After Second Day",
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPaURjc2drX3VsOHBrcjBnM24tclN2OXZVejNWa05MSHBzam5oak85cGNtQWZucnRYRXFvVS1LN3pWR2pEbS14Y1FVU3ZweDhETmZ4WUZrTmpZSVEwbGNfZW1uOTAtalBrOUo0SjFwZGk2YXZmVUJtMVFZR3Y5bWh4VGFKV21rbHdDek9MTDFQNXpEV3l4Y3hz?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-25 15:55",
+          "source": "BusinessLine",
+          "kind": "headline",
+          "title": "Broker’s Call: Anthem Biosciences (Buy)",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNM1duaUlYSFpnU2Q4MUZqUHhRZkc3eG1Qcy1VZ2tsd2pQTVZkeGFSNENFWnB4cWJ1Mm1JZEhCczM2VEdiLVRWOWIzRmNnMjBWV0F0UmhaR256RWpkOHJZOVlZM3k3YUYzV25zSFpWMjdxOGlHWjVuTDZZZV9XVmw1NWlERmc5RjgtR0FhNC1CMVgzY2l3VlA3Ui1xZEZEU3FuUEHSAagBQVVfeXFMT0E5emw5Z29qMUVxZXJfb2J4c1BRSlR5YnVHLWp2WUhYVzZpSjVSSW5MZUhLRUZWcGIwV09QUjF6RzJlWm1LRXcybHhVVTRTNnR2eGt2cjdQdEpCSm5Cd0U4cm4zZ1Rxek80TkRPLWZxZGNpa243dFdWSzZIQTZUT0xBZDNrRUttakhUdGZBZUdfc2wzeXZuaHhqUkdLU29HdVFTVEdBaDIx?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-25 14:23",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Anthem Biosciences Share Price Today and Valuation View",
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQdWVaUDBVZXphYU1WTjRHejlxcWhhcXBRTFNkSHhJMmZBOFYwTndTMEVralNmanl6OGlqVmR1N0xONnhiYnBxeUpPYjNQZWU0dXdUNjFfUkd3bXNLNVZJeUdhcDloOW9iTTdYTlVqNEItdVR2WGpkd25sejhvUlhWR1cwTTFEbmpNc2c2dEN4WmtrLXlYN01N?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-24 13:52",
+          "source": "Moneycontrol.com",
+          "kind": "headline",
+          "title": "Buy Anthem Biosciences; target of Rs 1050: Prabhudas Lilladher",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNY0ZvRXgyeEZtVWpad2ZOYTVNUHRiMm1EUW1iRGZ3NEpGQ2FaSXZWckJXOVhJOWVlNmhYY2V6alZTek1BeUtXblUzaGUxTEdxUlF3Smwyb21KQ3NMNnZuZ3BpUEdQbUJNZkZWei05XzE0QTdJLVM0MUM0N3ItTkUwMFNRUXhlUGljcEhnQWtmUjc5MEttVzVvWkxJbUJEQXFsalBldXJMMWdYWThlTTE3U1JGUXBVdFJtdkVYaHowQzBhUdIBxwFBVV95cUxQZGRYMjVxd0FJZ2Qxa3ZnelF2T2pmOUdzZ3MxbEs2ekRJNkxvbVZsdU9XNE1oVWhzMzlST0JiTGtkTTdLM1B5UWhoR3B2cFY1WVRGTlNHWWlDd0ViY2NXcXFZOVJna1pwa2FBejQ3SExNX3F6Z2w3VGFrc0ZfQTFEd3FTN3NTWlV4SVcxWS1SLXdBZWxxYmVJWFRZNlM0Z0tlLVh3QjBWN3FwOWR1ZnhBVkVNTDBPeUJsMm9yTVphcnZJaHctT19B?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 5
+    },
+    {
+      "symbol": "COFORGE",
+      "close": 2000.0,
+      "median_value_cr": 414.4280345,
+      "change_6m": 0.4438629281607298,
+      "patterns": [
+        [
+          "high52_breakout",
+          2
+        ]
+      ],
+      "composite_pct": 0.9412997903563941,
+      "composite_rank": 29,
+      "composite_of": 477,
+      "stop": 1851.3500000000001,
+      "shares": 2,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 297.3,
+      "why": [
+        "high52_breakout 2 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 29 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Coforge Ltd.",
+      "industry": "Information Technology",
+      "plain_why": [
+        "Closed at its highest price in a year 2 trading days ago.",
+        "Its price trend scores 29 out of 477 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-03",
+        "2026-12-24"
+      ],
+      "news": [
+        {
+          "time": "2026-11-26 18:31",
+          "source": "LinkedIn",
+          "kind": "headline",
+          "title": "Coforge shares fall up to 4% in anticipation of a block deal soon: Exclusive - CNBC TV18",
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPRmRBQWZiWkVFT3VYSjJiN2VEWUhMN0F2cHNsanVzajF5QWEzMmc4bWhiZGJ4RkJtaGlzWnFsQlBVWWx4ZFRtdjJfaEI4SWFSaGJ4YXdhLURsTVE1VmJSUWFwMFQ2bVIzOURmLUR3cU1lS2U3cV9Ublp2RkVjTjJwSmZkNk53dHVCbXlzRWUwTmhfNFgyLUlpZzZDRVh1SjBuZVF4M3gtZk5qdHIyWmNlcGwwSUZZUFQwOEE?oc=5",
+          "tags": [
+            "block/bulk"
+          ],
+          "tone": -1,
+          "important": false
+        },
+        {
+          "time": "2026-11-26 17:10",
+          "source": "Moneycontrol.com",
+          "kind": "headline",
+          "title": "Coforge shares fall up to 6% to one-month low on Advent stake sale report; PE firm denies imminent block...",
+          "link": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPQm5OTlZaUHY0V1pIejJCRnpVbkk5SnRaOHdKVHl3b045dTAtb0hxdHdqMmVMMm9BVmFjdl9VMzE0R1FxSDljbGh4c2x5V18tZ3ZhRWZ6SkotdHhacEotb1Ria1lOS0xoamxFMVRHYzBaNFozb2hwbG0ydmRBZlpRLVlLVXZ2dW1BMXA2VUstYmFPc2dQX3BOb3FGdF9TbHJyYi1GVVRKMVBLd3lyWm83TU9VUUNhbThmV2FjZGxiVW9ZNmtXcU80YVExaUMza1N1LXNDbnJTTHNHVHktU3FCTTJpSldIYlhlVW9iU3JGUGI2SWNUUWo5Z21UMXRGQ3I3TUpGS2VnV2tEc0JCNWFTcU51em_SAZQCQVVfeXFMT0JuTk5WWlB2NFdaSHoyQkZ6VW5JOUp0Wjh3SlR5d29OOXUwLW9IcXR3ajJlTDJvQVZhY3ZfVTMxNEdRcUg5Y2xoeHNseVdfLWd2YUVmekpKLXR4WnBKLW9UYmtZTktMaGpsRTFUR2MwWjRaM29ocGxtMnZkQWZaUS1ZS1V2dnVtQTFwNlVLLWJhT3NnUF9wTm9xRnRfU2xycmItRlVUSjFQS3d5clpvN01PVVFDYW04ZldhY2RsYlVvWTZrV3FPNGFRMWlDM2tTdS1zQ25yU0xzR1R5LVNxQk0yaUpXSGJYZVVvYlNyRlBiNkljVFFqOWdtVDF0RkNyN01KRktlZ1drRHNCQjVhU3FOdXpv?oc=5",
+          "tags": [
+            "deal"
+          ],
+          "tone": -1,
+          "important": false
+        },
+        {
+          "time": "2026-11-26 15:19",
+          "source": "Kotak Neo",
+          "kind": "headline",
+          "title": "Coforge Share Price Falls Over 5% Amid Block Deal Concerns on NSE and BSE; Advent May Offload Up to 10% Stake",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPZ2NNbDliSERXTkc5Q2VmTVZialN5dnl0ckc2NUxWM0pSdEJYNFhQSVplV05RQkNkazM3UDRhdFZEbFJQTHdYenZMREtzTUc0WHJlal9UcGQ0b1JtaUN6WGJHNnVVQ0p6ZF9Fd3pJSWwxZWdtMndqQVpPZlY2b0JUM1dpRm50NzJzWTVhOGtfUndMWXhlcEp4U2hGX2tZUTE2UGJQWGxJUmo?oc=5",
+          "tags": [
+            "deal",
+            "block/bulk"
+          ],
+          "tone": -1,
+          "important": false
+        },
+        {
+          "time": "2026-11-26 13:26",
+          "source": "Equitypandit",
+          "kind": "headline",
+          "title": "Coforge Share Price Falls 5% Over Block Deal Fear",
+          "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOR1czR0FEU2U2dEZDS1RTTVBJVHZxc2lsQ3NGTVJIM3FaZnhFWEpmNkg4MnZiU0VzR0NhWnRrUnFqLVJ6SzdMV2g2cWhHRUlvenNVX01nVVo0Y3RJUDlGTmF4Q2ZiQ3VYS3lHR1FXVkFOVm8zcEY5R2NycjZyTm5nNGxiVHc?oc=5",
+          "tags": [
+            "block/bulk"
+          ],
+          "tone": -1,
+          "important": false
+        }
+      ],
+      "news_count": 11
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "close": 2102.5,
+      "median_value_cr": 1174.9840325,
+      "change_6m": 0.14942252943494339,
+      "patterns": [
+        [
+          "high52_breakout",
+          3
+        ]
+      ],
+      "composite_pct": 0.9329140461215932,
+      "composite_rank": 33,
+      "composite_of": 477,
+      "stop": 2018.95,
+      "shares": 2,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 167.1,
+      "why": [
+        "high52_breakout 3 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 33 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Bharti Airtel Ltd.",
+      "industry": "Telecommunication",
+      "plain_why": [
+        "Closed at its highest price in a year 3 trading days ago.",
+        "Its price trend scores 33 out of 477 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-03",
+        "2026-12-24"
+      ],
+      "news": [
+        {
+          "time": "2026-11-26 15:31",
+          "source": "Zee Business",
+          "kind": "headline",
+          "title": "HDFC Bank returns to No. 2 mcap spot after 4 months, pips Bharti Airtel—See list of India's most valuable firms",
+          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPeEx1ZkNjd0xXZmRTZzJRTl9BdnJTTFJkanh0UkZZN0xOOVR6cy11eEVHdEV1eXJkR3VuQ1ctbkp2Wl92RGlaT1dqR1RCQXpKN0ljZ0hJRk9TSlM3N3k0LTlvenJQQ3ZFalk4U1p6YXh3eXZ5aVNRVUliR0NyOFNRYWRMTkNiSzNjTW5kX0hZNlJMNTNGY3hJZm9nRldRZlNkUGNWLWdLcTlwVzBQTEpZM1haelluN1BhX3E2b1gtc1BTZnpDTlZVSzhKNnM?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-26 10:58",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Stocks Under Rs 5000: TCS, L&T, Bharti Airtel, M&M",
+          "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1waWhDODlTNGxUODdrOE1aUWRqYTJZalFhOXEyQlFkM0FBODV2b2lQTGY5NTRVTlpUMlMzZFhXSllDNlRvVVh1RWZmY3JvSV9KdklucVRIZEZCcHlLRFJlRWJFY2w?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-26 08:21",
+          "source": "Livemint",
+          "kind": "headline",
+          "title": "Top stocks to watch today: Bharti Airtel, HDFC Bank, LG Electronics, Lupin, Alembic Pharma, KSB and 7 others in focus",
+          "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNLTNaeFZvUlBBNXRJOGVRRWRtVVJtY1NoLXB5dkNWdTFFaWRveFBnWDRISjhtWHZaeWdIMWhVYk1DMlp1ODI0ZGZQakZRVkJQYjVFYXkwS2tNc3BZN1pjTmx0SFpsUUJpYW9JbjVRdnVpbVpqOE1wUkctTTNmLWFYTm5SUklEbnYxU1RiQUpZd1AtTHdyck4xTkM5U0ljQ2RJbUhfU1B6NE1Vc0o3d0RCSEh2dUhON0pJOEhGaFRkdWoyWUtTNk5mVzg2WDNGVXlSTk1QeW5pZjZWT3ZHRlAtbnhOTE5LQnZ0aVJael84U3ZUelN4LVA3MUp3WjhNZ2RPa213d2I4eVVvM2dnRnfSAZMCQVVfeXFMTVNCdlNFWF81TjMxVVVBN1BOcjh5T3hnVUJEd2JyeE5sTGQ4d21FV0JESXNxbzRfUkZ3NWt2SUxLMGxOcEV4ZDNOa2FCQmVwUXBuZk1mMmF1TjR3OF9JbUdTT29BX3pTX1VXTGxhWlN6NUZDQ0VpTzZBQkFoczFOdzZTSjY4ajdqV3I5QkFVYXVNQ3VEOVgtR2Zfam5IM0tGN0kzYjFqNU5Sb0lOR2VFbzFVZ01ES1NrMlJwVHQ0VHp2ekVaMm9aUXFyal9odVU4TGFsSDlsaHZpLUFfYWZka2hQd2twUTlaVS1PTEttMnBVdzRGd0dpd0pBNmlBNTkycWNKSGoxMFp5dUpOSEhZbzBGUWc?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-26 07:23",
+          "source": "ET Telecom",
+          "kind": "headline",
+          "title": "Assam government, Bharti Airtel sign MoU to set up data centres at Jorhat, Silchar",
+          "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOU2dOTVJHQlhsVHhGbTJaVzZqRHduYnFzVWZuVnBLeXp3Q1J2RkIydFFqMXhxRmJNYUNnVFhJeU9CcWltRFZSWDZyYlNsUFk3UDA0SVVIQ0wwR1hTTXRyVUhlVUJVSnA2bGhJR3FQUzl3QjZGc0hkMXktNm1FaUkxaC1qQXRsclZGc2JpZVdxVW51Vi1tSllrdWYzWVNwSG50ZE4zdUg3Q3JCSHh0NjFmM19VUHZmN1dzeV9PZ1BER0dObFJGNVU2WVFMdUh3V2JKdFRtMFB3MDMwZnJuM29DYWZaM2dXYzk10gHoAUFVX3lxTE5TZ05NUkdCWGxUeEZtMlpXNmpEd25icXNVZm5WcEt5endDUnZGQjJ0UWoxeHFGYk1hQ2dUWEl5T0JxaW1EVlJYNnJiU2xQWTdQMDRJVUhDTDBHWFNNdHJVSGVVQlVKcDZsaElHcVBTOXdCNkZzSGQxeS02bUVpSTFoLWpBdGxyVkZzYmllV3FVbnVWLW1KWWt1ZjNZU3BIbnRkTjN1SDdDckJIeHQ2MWYzX1VQdmY3V3N5X09nUERHR05sUkY1VTZZUUx1SHdXYkp0VG0wUHcwMzBmcm4zb0NhZlozZ1djOTU?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 21
+    },
+    {
+      "symbol": "MANKIND",
+      "close": 2685.0,
+      "median_value_cr": 91.1422092,
+      "change_6m": 0.10932077342587987,
+      "patterns": [
+        [
+          "high52_breakout",
+          1
+        ]
+      ],
+      "composite_pct": 0.9119496855345912,
+      "composite_rank": 43,
+      "composite_of": 477,
+      "stop": 2569.25,
+      "shares": 1,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 115.75,
+      "why": [
+        "high52_breakout 1 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 43 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Mankind Pharma Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year yesterday.",
+        "Its price trend scores 43 out of 477 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-03",
+        "2026-12-24"
+      ],
+      "news": [
+        {
+          "time": "2026-11-26 10:08",
+          "source": "Business Upturn",
+          "kind": "headline",
+          "title": "Pharma sector stocks today, November 26: Divi’s Laboratories gains 4.58%, Torrent Pharma gains 2.77%, Mankind Pharma up 2.67%",
+          "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxORG9Dek9vMWZxX29tUmRXRDdKQjBxcjczamNWdTJ3ejdSNnBueWVSYlMwNkNoOWlqcUQ3bDVxUktpUmUwUVRDdVMtR0pia0dMMFJ5c3ZsZXB5WUxUcGdvTEFWaEdIMEVRUUxmakpod2YwdXNPTTR0anVsYmRvY29RanNBdUE4cmRuelRqMEIyYW5DWEZxZzhFVXhBZi14QVluQzRkcHJyYlV6Z2gydGJkeG9KRVI2VWVLazUybkpVWW9aSzdEbmFkNWpORVA4LTVhaFQ5R210SFJCVkFwelRZTWFXN1hNbGZpUUZ5VmQ3Z3lqVHRsdXFFRFNR?oc=5",
+          "tags": [],
+          "tone": 2,
+          "important": false
+        },
+        {
+          "time": "2026-11-26 09:55",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Mankind Pharma Share Price Hits Fresh 52-Week High Today",
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOOHA5X3BrVjkzTzktenBfbmEwaHBmR2FkWmJobXNTUndkVlFGOU9qazB5clJzQ2dHQ0dHa3oyM2VsNVM5a1o1bW9zSVRlY0U1ZDFsN3hPMGc5ZEpkT0RiZW9kU1FxVkJJYkZBWFhleXhxR0todk1ILTZNTGtDczBOWUVRUndKN0xJTW8w?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-26 09:35",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Mankind Pharma 52 Week High Streak: Fundamentals and sector",
+          "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPLW9KeFNsbEN6TFc5NHRLSGNOekpqeUpTakFmYmxSVVozNkFabE1lOTduWDYwa0c5bFhuVm5uYjBieWwxOFBUVk9Zb1l5REo0NktlNmoybXU2MXVwZ2MwVWlrMlRYU3ZoZUplTUt2WDBRdW1RN3Y3Y29oQWVHS1pEQTZqQnpwS1J4bk5pZVB2d1RYQQ?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-26 07:31",
+          "source": "NDTV Profit",
+          "kind": "headline",
+          "title": "Eight Stocks To Buy Today, November 26: IndiGo, Mankind Pharma, BEL, Acme Solar, And More",
+          "link": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQbTFtOUlqVm5JaVhTVjdsRklvQ0xPQk5TYThhZE1yLTItSzhMSDlUUnhjc0x2TW03QlNBRWMwNkUyV2RwY0ljbmRZQzdMd0dYVTgyaXQ5MVBFTUhvVW5jQzVVUk1ZTW0weTRqSHhqbVpQMXJCVmNONTJGd0dFWFZGSmM0NV9JX1JTN1VENWRJcnk3Zk9nMXRlNEZrZVY5NUlvMnBxdy1OdV9MN0xHRkJTUl9ISmwzMTFoRWtsdll2blFpLUx2MWZCeTllckFibUFHNnFvdERhbXJkRkJ5REdYa0M0OXQxckdZXzhJSWFrWENuZzhRTWhza2M3RkFteGx5dDlrM2ZpVXFQQjgwWElJctIBmAJBVV95cUxNdDlBM2xWUDl6emdTVXJQdHE3NWYybWNZMnR3RVdReGhJNmlNdVQtZi1NRDdoOURqUi03QnVNU1FSdFo0dWhENWI0NUdwMTgtejB1T09sbm14Z3JUSGNYOFRGRS01Q2c3TkhEVW1lZlRLRklkZ1doSXM3bFItMzU5LVBSMV9ncEZPdGZJcmhzNnhEOVBOR1RGdUVuSzJWcGpwMEl2MVgyYWRTdzZxMkNyV0Y3NU04dWVJMjZsTE52VXdTZzdyWk1lN2hSalFXZVV4VzcwUDNyXzlfck1OS3VNVFdxcHZDOWRWR1hYSDY4eWl1Ym9kQlAxa3otNG1Za3h5THIwNWcwU3JZVVNwTlk4aVlxZDhhbUNw?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 5
+    },
+    {
+      "symbol": "CRAFTSMAN",
+      "close": 11860.0,
+      "median_value_cr": 47.5662005,
+      "change_6m": 0.36668843130498185,
+      "patterns": [
+        [
+          "high52_breakout",
+          4
+        ]
+      ],
+      "composite_pct": 0.9056603773584906,
+      "composite_rank": 46,
+      "composite_of": 477,
+      "stop": 10933.5,
+      "shares": 0,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 0.0,
+      "why": [
+        "high52_breakout 4 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 46 of 477 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Craftsman Automation Ltd.",
+      "industry": "Automobile and Auto Components",
+      "plain_why": [
+        "Closed at its highest price in a year 4 trading days ago.",
+        "Its price trend scores 46 out of 477 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "One share costs Rs 11,860.00, more than the Rs 5,000 set aside per position: it needs a bigger budget slot.",
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-03",
+        "2026-12-24"
+      ],
+      "news": [
+        {
+          "time": "2026-11-25 17:43",
+          "source": "Kalkine India",
+          "kind": "headline",
+          "title": "Craftsman Automation Limited (NSE:CRAFTSMAN) Says Phase II of Kothavadi Plant in Coimbatore Inaugurated",
+          "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOSzBwTGdYdm1fQnRSSDhDMTBfdVozNkJuTlNCbXh0SmNIQ2otNi1jdUdhVzJVRmsyVUItMURxcUlYSVJHSlhXazBjYllUVWZSTkd2TmVkNkU4MGIxMWQ3SzhZZUF5dzZmYW5wS1VmazB0dmVBY0NwTmNHWGZSNjEyUzRkckI2OHFLWUNVS0N5aENxck5jcDNZSE1RblZ3Z3Q4aERDdkpkdW5KQ3FoZkFoTjV3cmtIbVNZcVE3UVhJb0lBMlR2bGZfLS1KdVBubGIzNnlxcXBfT0lMRk03RFBF?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-25 13:34",
+          "source": "scanx.trade",
+          "kind": "headline",
+          "title": "Craftsman Automation inaugurates Kothavadi plant Phase II on Nov 25, 2026",
+          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPNXRvV0RqRUFydlRUbTZiZ0RCZ3FQa1NSalBsVVJrYW81eklZNFE0YmVsMWd3MmFkcHhoTmhpS2NuS1BhVW5KOUhWWkF6S2hrOEZmX0NUQWdLU0c4NWp0LXl3WEJrcTBHTG1tRHlyNXpUaTdRbVZUTkJ1VWpuVHZGYjNYUzFZNnkyRTlwM3RYN1NGWU5acXRyelRwdEZHQklzTy1EZk5PX1VXWktETVd5UWVXWG5tOXVnRTNySzBKVXAtN1E?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-25 13:16",
+          "source": "Sahi",
+          "kind": "headline",
+          "title": "Craftsman Automation Expands Manufacturing Capacity At Kothavadi Facility",
+          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPUGR6eTRlWHJIMXFpLTZHU0l5N3M5SmxWVmhUd2VsTWF4RWNXeHdlVFZobFNBcXpnLVFlSmVWQmxkb3FYU25KbjlwTmlxLTFsV0VqYnFvczlGODJESk56cFAtVnpGSnJ4a0hVaXBJVVF1dlhqVGJMdnJFMmRhRlZHbjl4X05XUXZ1ZDNrejJidGgtR2N2MHJkOVlsMzdma0lP?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-11-25 13:12",
+          "source": "scanx.trade",
+          "kind": "headline",
+          "title": "Craftsman Automation schedules investor meetings with Goldman Sachs and in Hong Kong",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQR3RzS3gtZUhoMzU0WFZzdkgxdUN0cVJQRE0zdFJnaGNWdWRZMzhqbE9QVi1nRXdUNjAwZGRxTVhfWEV1SjJLM1hvNENUakIwWFBJS1dqdllyRk84QVJNdkQ1aUg3bkN0dTBjSU1rd3RBR2tFRS10ZTJSdjRYR3ZEZ1lkTWR0bWY2VFBwSHNEaXQxOHZieDkzOC1BS0pZZ3dUd2pNSWl4STVMNTZyUXN5SWFCYzUwMGFESE4tSTNac2ZGdw?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 8
+    }
+  ],
+  "source": "NSE bhavcopy (end of day), rules from EXP-15/EXP-16",
+  "events_checked": "2026-11-26 20:02:45",
+  "events_error": null,
+  "paper_only": "watch for at least 3 months before using money (HANDOFF 10.6)"
+}

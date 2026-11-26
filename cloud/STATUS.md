@@ -1,17 +1,32 @@
 # Latest status
 
-Updated 2026-11-26 18:14 IST by github-actions (premarket run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-11-26 20:01 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
-## Should I invest today? OK TO CONSIDER
+## Under Rs 150 list for the next session (close of 2026-11-26; research on paper, not buys)
 
-The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today. (checked 2026-11-26 18:14 IST)
+1. **IOC** Rs 144.42: Broke out of a 'cup and handle' shape 3 trading days ago (a slow rounded dip, a short pause, then a jump).
+2. **PNB** Rs 147.50: Closed at its highest price in a year 4 trading days ago.
+3. **GHCLTEXTIL** Rs 146.08: Closed at its highest price in a year 4 trading days ago.
+4. **MAHABANK** Rs 94.20: Broke out of a 'cup and handle' shape 3 trading days ago (a slow rounded dip, a short pause, then a jump).
+5. **LEMONTREE** Rs 123.35: Broke out of a 'cup and handle' shape 3 trading days ago (a slow rounded dip, a short pause, then a jump).
+6. **THOMASCOOK** Rs 134.64: Broke out of a 'cup and handle' shape yesterday (a slow rounded dip, a short pause, then a jump).
+7. **BLSE** Rs 145.70: Its price trend scores 1 out of 185 among the cheap shares checked today (steady rise, calmer swings).
+8. **SBC** Rs 68.35: Its price trend scores 2 out of 185 among the cheap shares checked today (steady rise, calmer swings).
+9. **SAGILITY** Rs 46.60: Its price trend scores 3 out of 185 among the cheap shares checked today (steady rise, calmer swings).
+10. **RBA** Rs 87.82: Its price trend scores 4 out of 185 among the cheap shares checked today (steady rise, calmer swings).
 
-- News mood (GDELT, 2026-11-25): tone +0.04, better than 59% of the past 250 days.
-- This morning's headlines: 114 (27 good-sounding, 7 bad-sounding); themes: tariffs_trade 6, oil 4, rupee 3, global_markets 2, earnings 2.
-- Overnight: S&P 500 -0.2%, Nasdaq -0.6%, Nikkei 225 +0.9%, Hang Seng +1.2%, WTI crude +1.1%, USD/INR -0.3%.
-- News tested (EXP-19): no reliable link to the next day found (but bigger swings).
+## All prices: the 500 most traded shares, any price (close of 2026-11-26; research on paper, not buys)
 
-Not advice: the trend rule is tested (EXP-11), the news part only as far as EXP-19 says.
+1. **ANANDRATHI** Rs 2,410.00: Closed at its highest price in a year today. Latest news: Anand Rathi Wealth Shareholders Approve Objects Clause Change and RPTs
+2. **TECHM** Rs 1,854.70: Closed at its highest price in a year today. Latest news: Tech Mahindra shares in focus as record date for bonus issue nears – Check ratio, key dates
+3. **LENSKART** Rs 716.80: Closed at its highest price in a year 4 trading days ago. Latest news: Lenskart Solutions - Eternal, Adani Enterprises among 10 stocks with highest FII buying in Q2. How many do you have?
+4. **LALPATHLAB** Rs 2,037.90: Closed at its highest price in a year 2 trading days ago.
+5. **FEDERALBNK** Rs 356.85: Closed at its highest price in a year 3 trading days ago. Latest news: General Updates: The Federal Bank Limited has informed the Exchange about Allotment of Equity Shares on exercise of Stock options pursuant to Employee Stock Option Schemes
+6. **ANTHEM** Rs 975.50: Closed at its highest price in a year yesterday. Latest news: Anthem Biosciences Ltd. 52 Week High Streak After Second Day
+7. **COFORGE** Rs 2,000.00: Closed at its highest price in a year 2 trading days ago. Latest news: Coforge shares fall up to 4% in anticipation of a block deal soon: Exclusive - CNBC TV18
+8. **BHARTIARTL** Rs 2,102.50: Closed at its highest price in a year 3 trading days ago. Latest news: HDFC Bank returns to No. 2 mcap spot after 4 months, pips Bharti Airtel—See list of India's most valuable firms
+9. **MANKIND** Rs 2,685.00: Closed at its highest price in a year yesterday. Latest news: Pharma sector stocks today, November 26: Divi’s Laboratories gains 4.58%, Torrent Pharma gains 2.77%, Mankind Pharma up 2.67%
+10. **CRAFTSMAN** Rs 11,860.00: Closed at its highest price in a year 4 trading days ago. Latest news: Craftsman Automation Limited (NSE:CRAFTSMAN) Says Phase II of Kothavadi Plant in Coimbatore Inaugurated
 
 ## What the forecasts have learned
 
