@@ -1,0 +1,111 @@
+{
+  "experiment": "EXP-22b",
+  "version": 2,
+  "kind": "live forecast",
+  "day": "2026-11-26",
+  "made_ist": "2026-11-26 15:20:34",
+  "source": "yahoo",
+  "target": "price at 15:15",
+  "under_list_as_of": null,
+  "models": [
+    "coin",
+    "history",
+    "same_morning"
+  ],
+  "predictions": [
+    {
+      "n": 59,
+      "n_same": 31,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5424,
+        "same_morning": 0.561
+      },
+      "median": 12730.65,
+      "band50": [
+        12712.65,
+        12751.8
+      ],
+      "band90": [
+        12663.35,
+        12776.5
+      ],
+      "qty": 1,
+      "breakeven": 12760.6,
+      "p_profit": 0.1525,
+      "symbol": "DIXON",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 12726.0,
+      "open": 13061.0,
+      "move_so_far": -0.02565,
+      "data_time": "2026-11-26 15:14:59"
+    },
+    {
+      "n": 59,
+      "n_same": 34,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5763,
+        "same_morning": 0.6136
+      },
+      "median": 1967.2,
+      "band50": [
+        1964.5,
+        1969.5
+      ],
+      "band90": [
+        1958.5,
+        1976.0
+      ],
+      "qty": 2,
+      "breakeven": 1971.35,
+      "p_profit": 0.1525,
+      "symbol": "COFORGE",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 1966.0,
+      "open": 2090.9,
+      "move_so_far": -0.05974,
+      "data_time": "2026-11-26 15:14:59"
+    }
+  ],
+  "skipped": [
+    {
+      "symbol": "APLAPOLLO",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "MFSL",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "KAYNES",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "POLICYBZR",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "MEESHO",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "WOCKPHARMA",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "ADANIENSOL",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "LTF",
+      "why": "too late: the 15:15 price is already known"
+    }
+  ],
+  "sha256": "f3787c623e2e66d1156cdadb9bde04b8e5d10002a9c3c3438e6ce158ecda9d9a",
+  "movers_as_of": "2026-11-25"
+}
