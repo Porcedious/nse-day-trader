@@ -10,9 +10,9 @@ Lifetime (continuous, never resets):
 
 | Model | Paper capital | P&L | Trades taken | Win rate | Stopped | Split if pooled today |
 |---|---|---|---|---|---|---|
-| Coin (always 50%) | Rs 25,000 | Rs 0 | 0 | - | no | 36% |
-| Same time of day | Rs 15,820 | -Rs 9,180 | 280 | 33% | no | 32% |
-| Same kind of morning | Rs 14,930 | -Rs 10,070 | 420 | 37% | no | 32% |
+| Coin (always 50%) | Rs 25,000 | Rs 0 | 0 | - | no | 37% |
+| Same time of day | Rs 14,920 | -Rs 10,080 | 290 | 32% | no | 32% |
+| Same kind of morning | Rs 13,122 | -Rs 11,878 | 441 | 35% | no | 31% |
 
 Rounds (4 trading days each, capital and weight reset to equal at every round start; the 6th-or-later round may be short if it is still open):
 
@@ -23,11 +23,11 @@ Rounds (4 trading days each, capital and weight reset to equal at every round st
 | 3 | 2026-11-05-2026-11-11 | Coin (always 50%) | Rs 0 | -Rs 2,018 | -Rs 2,325 |
 | 4 | 2026-11-12-2026-11-17 | Coin (always 50%) | Rs 0 | -Rs 1,465 | -Rs 2,934 |
 | 5 | 2026-11-18-2026-11-23 | Coin (always 50%) | Rs 0 | -Rs 1,829 | -Rs 670 |
-| 6 (open) | 2026-11-25-2026-11-26 | Coin (always 50%) | Rs 0 | -Rs 286 | -Rs 791 |
+| 6 (open) | 2026-11-25-2026-11-27 | Coin (always 50%) | Rs 0 | -Rs 1,185 | -Rs 2,599 |
 
 Rounds won so far: Coin (always 50%) 6, Same time of day 0, Same kind of morning 0
 
-22 graded trading days: 2026-10-26, 2026-10-27, 2026-10-28, 2026-10-29, 2026-10-30, 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-09, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-25, 2026-11-26
+23 graded trading days: 2026-10-26, 2026-10-27, 2026-10-28, 2026-10-29, 2026-10-30, 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-09, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-25, 2026-11-26, 2026-11-27
 
 ## EXP-20b days, all four models on the same forecasts
 
