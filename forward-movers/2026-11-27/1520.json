@@ -1,0 +1,136 @@
+{
+  "experiment": "EXP-22b",
+  "version": 2,
+  "kind": "live forecast",
+  "day": "2026-11-27",
+  "made_ist": "2026-11-27 15:20:34",
+  "source": "yahoo",
+  "target": "price at 15:15",
+  "under_list_as_of": null,
+  "models": [
+    "coin",
+    "history",
+    "same_morning"
+  ],
+  "predictions": [
+    {
+      "n": 59,
+      "n_same": 32,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5424,
+        "same_morning": 0.5952
+      },
+      "median": 1265.4,
+      "band50": [
+        1263.8,
+        1267.1
+      ],
+      "band90": [
+        1258.8,
+        1269.9
+      ],
+      "qty": 3,
+      "breakeven": 1268.55,
+      "p_profit": 0.1017,
+      "symbol": "LODHA",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 1265.1,
+      "open": 1265.0,
+      "move_so_far": 8e-05,
+      "data_time": "2026-11-27 15:14:58"
+    },
+    {
+      "n": 59,
+      "n_same": 26,
+      "p": {
+        "coin": 0.5,
+        "history": 0.4407,
+        "same_morning": 0.4722
+      },
+      "median": 3120.3,
+      "band50": [
+        3115.85,
+        3124.75
+      ],
+      "band90": [
+        3107.6,
+        3130.55
+      ],
+      "qty": 1,
+      "breakeven": 3129.4,
+      "p_profit": 0.0847,
+      "symbol": "ENRIN",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 3120.9,
+      "open": 3075.0,
+      "move_so_far": 0.01493,
+      "data_time": "2026-11-27 15:14:59"
+    },
+    {
+      "n": 59,
+      "n_same": 19,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5254,
+        "same_morning": 0.5862
+      },
+      "median": 3748.85,
+      "band50": [
+        3743.25,
+        3752.4
+      ],
+      "band90": [
+        3739.8,
+        3762.6
+      ],
+      "qty": 1,
+      "breakeven": 3758.7,
+      "p_profit": 0.1356,
+      "symbol": "KEI",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 3748.5,
+      "open": 3686.2,
+      "move_so_far": 0.0169,
+      "data_time": "2026-11-27 15:14:56"
+    }
+  ],
+  "skipped": [
+    {
+      "symbol": "WOCKPHARMA",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "MCX",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "COFORGE",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "POLICYBZR",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "IIFL",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "GODREJPROP",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "WELCORP",
+      "why": "too late: the 15:15 price is already known"
+    }
+  ],
+  "sha256": "82efff50f691c9d69a393dbe965bac964a9072c8109b8384d20e86eee9fcba6e",
+  "movers_as_of": "2026-11-26"
+}
