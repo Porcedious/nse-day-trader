@@ -367,3 +367,4 @@ One line per scheduled run, from any runner (GitHub Actions, the Mac, the master
 - 2026-11-27 15:50 IST | github-actions | close | graded 0 day(s): none due
 - 2026-11-27 18:05 IST | github-actions | premarket | invest-today check: OK TO CONSIDER; not read: GDELT tone not read: api.gdeltproject.org answered HTTP 429
 - 2026-11-27 20:00 IST | github-actions | evening | sync: bhav: 2 to fetch, 1 stored, 1 no file (holidays), 0 failed; Under list as of 2026-11-27 (10 picks); All prices as of 2026-11-27 (10 picks)
+- 2026-11-30 09:20 IST | github-actions | open | sealed forward/2026-11-30/0920.json: 17 forecasts (sha256 5f12feddf1a32219); no open holdings in cloud/holdings.json; invest-today check: OK TO CONSIDER; not read: NSE event calendar not read: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud s
