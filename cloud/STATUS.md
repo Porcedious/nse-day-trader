@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-12-01 10:22 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-01 10:43 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 Results calendar not read this run (NSE event calendar not read: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer.): no results warnings below.
 
@@ -27,7 +27,7 @@ Results calendar not read this run (NSE event calendar not read: nseindia.com re
 6. **BHARTIARTL** Rs 2,067.90: Closed at its highest price in a year 4 trading days ago. Latest news: Bharti Airtel Share Price Rise Leaves Focus on Fundamentals
 7. **COFORGE** Rs 2,071.00: Closed at its highest price in a year 3 trading days ago. Latest news: Coforge Share Price News: Intraday Decline and Peer Check
 8. **MANKIND** Rs 2,689.40: Closed at its highest price in a year today. Latest news: Coca-Cola, Mankind Pharma plan to launch men’s wellness drink Nyte Don
-9. **LGEINDIA** Rs 1,770.90: Closed at its highest price in a year 2 trading days ago. Latest news: GS Neotek, LG Electronics to cooperate on AI data center liquid cooling business
+9. **LGEINDIA** Rs 1,770.90: Closed at its highest price in a year 2 trading days ago. Latest news: LG Electronics : to Showcase “Life’s Good. Where Physical AI Moves Life Forward” at CES 2027
 10. **CRAFTSMAN** Rs 12,005.00: Closed at its highest price in a year today. Latest news: HAL, Craftsman Automation and 3 Other Stocks Break Above Key Resistance Levels and Hit 52-Week Highs
 
 ## What the forecasts have learned
