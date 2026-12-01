@@ -380,3 +380,4 @@ One line per scheduled run, from any runner (GitHub Actions, the Mac, the master
 - 2026-12-01 04:55 IST | github-actions | close | graded 0 day(s): none due
 - 2026-12-01 05:08 IST | github-actions | close | graded 0 day(s): none due
 - 2026-12-01 05:26 IST | github-actions | close | graded 0 day(s): none due
+- 2026-12-01 09:20 IST | github-actions | open | sealed forward/2026-12-01/0920.json: 17 forecasts (sha256 2a2b4a1ed81d1c92); no open holdings in cloud/holdings.json; invest-today check: OK TO CONSIDER; not read: NSE event calendar not read: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud s
