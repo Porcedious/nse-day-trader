@@ -4,22 +4,23 @@ Written by `python3 tools/kronoslive.py learn` (do not edit by hand). Measuremen
 
 Kronos (NeoQuasar/Kronos-mini, 50 sample paths, 240 bars of context) forecasts the same shares at the same times as EXP-18: the chance the 15:15 price ends above the price now, its ranges, and a fan of the rest of the day.
 
-14 graded trading days, 1399 forecasts (1398 with all four models on the same row).
+15 graded trading days, 1501 forecasts (1500 with all four models on the same row).
 
 | Model | Brier (lower is better) | Better than the coin per day | t over days | Verdict |
 |---|---|---|---|---|
 | Coin (always 50%) | 0.2500 | - | - | baseline |
-| Same time of day (EXP-18) | 0.2511 | -0.0013 | -0.38 | too early: 14 of 20 trading days graded |
-| Same kind of morning (EXP-18) | 0.2525 | -0.0025 | -0.83 | too early: 14 of 20 trading days graded |
-| Kronos | 0.2757 | -0.0259 | -3.57 | too early: 14 of 20 trading days graded |
+| Same time of day (EXP-18) | 0.2519 | -0.0020 | -0.64 | too early: 15 of 20 trading days graded |
+| Same kind of morning (EXP-18) | 0.2530 | -0.0030 | -1.07 | too early: 15 of 20 trading days graded |
+| Kronos | 0.2704 | -0.0207 | -2.42 | too early: 15 of 20 trading days graded |
 
-Ranges: 35.4% of 15:15 prices inside Kronos's middle half (should be ~50%) and 72.3% inside its 90% range (should be ~90%); EXP-18's 90% range held 82.2% on the same rows.
+Ranges: 34.9% of 15:15 prices inside Kronos's middle half (should be ~50%) and 71.8% inside its 90% range (should be ~90%); EXP-18's 90% range held 82.5% on the same rows.
 
-First run of the day, Rs 5,000 paper buys sold at 15:15 after charges: all 209 -> 84 made money, net -Rs 1,988.09.
-Only where Kronos said 55% or more up: 73 -> 35 made money, net -Rs 27.92.
+First run of the day, Rs 5,000 paper buys sold at 15:15 after charges: all 226 -> 93 made money, net -Rs 1,919.20.
+Only where Kronos said 55% or more up: 83 -> 41 made money, net Rs 105.40.
 
 | Day | Forecasts | Coin | Same time of day | Same morning | Kronos | Kronos inside 90% |
 |---|---|---|---|---|---|---|
+| 2026-12-01 | 102 | 0.2500 | 0.2627 | 0.2605 | 0.1973 | 64% |
 | 2026-11-30 | 99 | 0.2500 | 0.2726 | 0.2568 | 0.2310 | 81% |
 | 2026-11-27 | 101 | 0.2500 | 0.2401 | 0.2459 | 0.2674 | 81% |
 | 2026-11-26 | 100 | 0.2500 | 0.2419 | 0.2382 | 0.2828 | 61% |
