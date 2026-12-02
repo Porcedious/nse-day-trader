@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-12-02 18:38 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-02 20:00 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 Results calendar not read this run (NSE event calendar not read: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer.): no results warnings below.
 
@@ -25,8 +25,8 @@ Results calendar not read this run (NSE event calendar not read: nseindia.com re
 4. **FEDERALBNK** Rs 360.00: Closed at its highest price in a year 4 trading days ago.
 5. **ANTHEM** Rs 984.15: Closed at its highest price in a year 2 trading days ago. Latest news: Broad-Based Technical Strength Lifts Anthem Biosciences Ltd to 52-Week High of Rs 1041
 6. **BHARTIARTL** Rs 2,067.90: Closed at its highest price in a year 4 trading days ago. Latest news: Best telecom stock to buy: Vodafone Idea vs Jio Platforms vs Bharti Airtel — which is a better share? What experts say?
-7. **COFORGE** Rs 2,071.00: Closed at its highest price in a year 3 trading days ago. Latest news: Coforge Limited (NSE:COFORGE) Launches ADLC Platform Powered by Nuuron
-8. **MANKIND** Rs 2,689.40: Closed at its highest price in a year today. Latest news: Six Stocks To Buy: Mankind Pharma, BSE, Tata Elxsi, Bharat Forge, And More
+7. **COFORGE** Rs 2,071.00: Closed at its highest price in a year 3 trading days ago. Latest news: Motilal Oswal Mutual Fund sells 4.14 lakh shares in Coforge
+8. **MANKIND** Rs 2,689.40: Closed at its highest price in a year today. Latest news: Coca-Cola partners with Mankind Pharma to enter India's men's wellness drinks market with Nyte Don
 9. **LGEINDIA** Rs 1,770.90: Closed at its highest price in a year 2 trading days ago. Latest news: LG Electronics India Ltd Technical Momentum Shifts Amid Mixed Market Signals
 10. **CRAFTSMAN** Rs 12,005.00: Closed at its highest price in a year today. Latest news: Craftsman Automation Notifies Exchanges of Investor Meeting Schedule
 
