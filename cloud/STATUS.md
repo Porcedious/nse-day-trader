@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-12-02 18:05 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-02 18:13 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 Results calendar not read this run (NSE event calendar not read: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer.): no results warnings below.
 
@@ -20,12 +20,12 @@ Results calendar not read this run (NSE event calendar not read: nseindia.com re
 ## All prices: the 500 most traded shares, any price (close of 2026-11-27; research on paper, not buys)
 
 1. **ANANDRATHI** Rs 2,412.20: Closed at its highest price in a year yesterday. Latest news: Anand Rathi Wealth Ltd Hits All-Time High of Rs 2,450 as Momentum Builds Across Timeframes
-2. **TECHM** Rs 1,813.90: Closed at its highest price in a year yesterday. Latest news: Nifty IT Index Falls Nearly 3% Despite Global AI Rally; TCS, Infosys and Tech Mahindra Shares Decline
+2. **TECHM** Rs 1,813.90: Closed at its highest price in a year yesterday. Latest news: Market wrap: Trent, Adani Ports SEZ, Tech Mahindra, TCS top gainers and losers on Nifty and Sensex on Thur
 3. **LALPATHLAB** Rs 1,983.30: Closed at its highest price in a year 3 trading days ago.
 4. **FEDERALBNK** Rs 360.00: Closed at its highest price in a year 4 trading days ago.
 5. **ANTHEM** Rs 984.15: Closed at its highest price in a year 2 trading days ago. Latest news: Broad-Based Technical Strength Lifts Anthem Biosciences Ltd to 52-Week High of Rs 1041
 6. **BHARTIARTL** Rs 2,067.90: Closed at its highest price in a year 4 trading days ago. Latest news: Best telecom stock to buy: Vodafone Idea vs Jio Platforms vs Bharti Airtel — which is a better share? What experts say?
-7. **COFORGE** Rs 2,071.00: Closed at its highest price in a year 3 trading days ago. Latest news: Motilal Oswal Mutual Fund sells 4.14 lakh shares in Coforge
+7. **COFORGE** Rs 2,071.00: Closed at its highest price in a year 3 trading days ago. Latest news: Coforge Limited (NSE:COFORGE) Launches ADLC Platform Powered by Nuuron
 8. **MANKIND** Rs 2,689.40: Closed at its highest price in a year today. Latest news: Six Stocks To Buy: Mankind Pharma, BSE, Tata Elxsi, Bharat Forge, And More
 9. **LGEINDIA** Rs 1,770.90: Closed at its highest price in a year 2 trading days ago. Latest news: South Korean Top Investors Buy SK Hynix, Celltrion and LG Electronics in Afternoon
 10. **CRAFTSMAN** Rs 12,005.00: Closed at its highest price in a year today. Latest news: Craftsman Automation Notifies Exchanges of Investor Meeting Schedule
