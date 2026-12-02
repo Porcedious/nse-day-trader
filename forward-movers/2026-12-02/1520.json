@@ -1,0 +1,86 @@
+{
+  "experiment": "EXP-22b",
+  "version": 2,
+  "kind": "live forecast",
+  "day": "2026-12-02",
+  "made_ist": "2026-12-02 15:20:35",
+  "source": "yahoo",
+  "target": "price at 15:15",
+  "under_list_as_of": null,
+  "models": [
+    "coin",
+    "history",
+    "same_morning"
+  ],
+  "predictions": [
+    {
+      "n": 59,
+      "n_same": 28,
+      "p": {
+        "coin": 0.5,
+        "history": 0.6102,
+        "same_morning": 0.6842
+      },
+      "median": 20281.65,
+      "band50": [
+        20258.2,
+        20314.05
+      ],
+      "band90": [
+        20175.55,
+        20373.8
+      ],
+      "qty": 1,
+      "breakeven": 20329.45,
+      "p_profit": 0.1525,
+      "symbol": "SOLARINDS",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 20275.0,
+      "open": 20325.0,
+      "move_so_far": -0.00246,
+      "data_time": "2026-12-02 15:14:58"
+    }
+  ],
+  "skipped": [
+    {
+      "symbol": "RATNAVEER",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "ANGELONE",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "AEGISLOG",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "DATAPATTNS",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "PARAS",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "GRSE",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "CUPID",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "BDL",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "ENRIN",
+      "why": "too late: the 15:15 price is already known"
+    }
+  ],
+  "sha256": "9295ee4c855f34a0c6a464b2e3aacdf4f1b183af0edeeae4d37b1184cd33f95d",
+  "movers_as_of": "2026-11-27"
+}
