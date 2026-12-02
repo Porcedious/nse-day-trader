@@ -1,0 +1,213 @@
+{
+  "experiment": "EXP-24",
+  "version": 1,
+  "kind": "adaptive forecast",
+  "day": "2026-12-02",
+  "made_ist": "2026-12-02 15:20:42",
+  "target": "price at 15:15",
+  "state_updated_through": "2026-12-01",
+  "under_list_as_of": "2026-11-27",
+  "kronos_present": false,
+  "predictions": [
+    {
+      "symbol": "RELIANCE",
+      "group": "panel",
+      "slot": 70,
+      "price": 1344.8,
+      "open": 1363.6,
+      "price_time": "15:10",
+      "p": 0.4908,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.46,
+        "morn250": 0.4685,
+        "kronos": null
+      },
+      "weights_used": {
+        "coin": 0.6807,
+        "hist250": 0.1089,
+        "morn250": 0.129,
+        "kronos": 0.0814
+      },
+      "m90_used": 1.1693,
+      "m50_used": 1.2796,
+      "median": 1344.75,
+      "band50": [
+        1343.7,
+        1346.0
+      ],
+      "band90": [
+        1341.15,
+        1348.3
+      ],
+      "band50_base": [
+        1343.95,
+        1345.75
+      ],
+      "band90_base": [
+        1341.65,
+        1347.75
+      ],
+      "qty": 3,
+      "p_profit": 0.032,
+      "p_profit_adj": 0.0628,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    },
+    {
+      "symbol": "INFY",
+      "group": "panel",
+      "slot": 70,
+      "price": 1154.3,
+      "open": 1169.0,
+      "price_time": "15:10",
+      "p": 0.505,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.524,
+        "morn250": 0.515,
+        "kronos": null
+      },
+      "weights_used": {
+        "coin": 0.6807,
+        "hist250": 0.1089,
+        "morn250": 0.129,
+        "kronos": 0.0814
+      },
+      "m90_used": 1.1693,
+      "m50_used": 1.2796,
+      "median": 1154.4,
+      "band50": [
+        1153.4,
+        1155.75
+      ],
+      "band90": [
+        1151.15,
+        1158.1
+      ],
+      "band50_base": [
+        1153.65,
+        1155.45
+      ],
+      "band90_base": [
+        1151.6,
+        1157.55
+      ],
+      "qty": 4,
+      "p_profit": 0.06,
+      "p_profit_adj": 0.041,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    },
+    {
+      "symbol": "SBIN",
+      "group": "panel",
+      "slot": 70,
+      "price": 1127.9,
+      "open": 1134.3,
+      "price_time": "15:10",
+      "p": 0.5046,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.472,
+        "morn250": 0.5564,
+        "kronos": null
+      },
+      "weights_used": {
+        "coin": 0.6807,
+        "hist250": 0.1089,
+        "morn250": 0.129,
+        "kronos": 0.0814
+      },
+      "m90_used": 1.1693,
+      "m50_used": 1.2796,
+      "median": 1127.85,
+      "band50": [
+        1127.1,
+        1128.75
+      ],
+      "band90": [
+        1125.25,
+        1129.9
+      ],
+      "band50_base": [
+        1127.25,
+        1128.55
+      ],
+      "band90_base": [
+        1125.65,
+        1129.6
+      ],
+      "qty": 4,
+      "p_profit": 0.008,
+      "p_profit_adj": 0.0406,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    }
+  ],
+  "skipped": [
+    {
+      "symbol": "NIFTYBEES",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "BANKBEES",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "HDFCBANK",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "ICICIBANK",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "TCS",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "ITC",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "LT",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "IOC",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "MAHABANK",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "LEMONTREE",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "SBC",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "RBA",
+      "why": "too late: the 15:15 price is already known"
+    }
+  ],
+  "sha256": "5032f4fdd16350a1c82a7d8220ed641b13c9fdaf80641b360a5b226a30a4f8b9"
+}
