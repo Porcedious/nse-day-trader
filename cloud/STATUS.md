@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-12-03 20:00 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-03 22:16 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 Results calendar not read this run (NSE event calendar not read: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer.): no results warnings below.
 
@@ -20,15 +20,15 @@ Results calendar not read this run (NSE event calendar not read: nseindia.com re
 ## All prices: the 500 most traded shares, any price (close of 2026-11-27; research on paper, not buys)
 
 1. **ANANDRATHI** Rs 2,412.20: Closed at its highest price in a year yesterday. Latest news: Broad-Based Technical Strength Lifts Anand Rathi Wealth Ltd to 52-Week High of Rs 2450
-2. **TECHM** Rs 1,813.90: Closed at its highest price in a year yesterday. Latest news: Sensex Today Ends 263 Points Lower | Nifty Below 25,650 | SBI & Tech Mahindra Top Losers
+2. **TECHM** Rs 1,813.90: Closed at its highest price in a year yesterday. Latest news: Tech Mahindra & Google Cloud Expand Partnership for Gemini AI
 3. **LALPATHLAB** Rs 1,983.30: Closed at its highest price in a year 3 trading days ago.
 4. **FEDERALBNK** Rs 360.00: Closed at its highest price in a year 4 trading days ago. Latest news: The Federal Bank Limited (NSE:FEDERALBNK) Allots Shares Under ESOS 2010, ESOS 2017 and ESIS 2023
 5. **ANTHEM** Rs 984.15: Closed at its highest price in a year 2 trading days ago. Latest news: Broad-Based Technical Strength Lifts Anthem Biosciences Ltd to 52-Week High of Rs 1041
 6. **BHARTIARTL** Rs 2,067.90: Closed at its highest price in a year 4 trading days ago. Latest news: Bharti Airtel Share Price Prediction for Tomorrow: Key Levels for 4 Dec 2026
 7. **COFORGE** Rs 2,071.00: Closed at its highest price in a year 3 trading days ago. Latest news: Coforge Limited (NSE:COFORGE) Launches ADLC Platform Powered by Nuuron
-8. **MANKIND** Rs 2,689.40: Closed at its highest price in a year today. Latest news: Coca-Cola partners with Mankind Pharma to enter India's men's wellness drinks market with Nyte Don
+8. **MANKIND** Rs 2,689.40: Closed at its highest price in a year today. Latest news: Broad-Based Technical Strength Lifts Mankind Pharma Ltd to 52-Week High of Rs 2749.5
 9. **LGEINDIA** Rs 1,770.90: Closed at its highest price in a year 2 trading days ago. Latest news: AC stocks: Why Voltas, IFB, Blue Star, LG Electronics, Amber Enterprises shares are rising today
-10. **CRAFTSMAN** Rs 12,005.00: Closed at its highest price in a year today. Latest news: Craftsman Automation Shares Gain 1.27% as Kothavadi Phase II Commences Commercial Operations: Key Investor Takeaways
+10. **CRAFTSMAN** Rs 12,005.00: Closed at its highest price in a year today. Latest news: Broad-Based Technical Strength Lifts Craftsman Automation Ltd to 52-Week High of Rs 12466.15
 
 ## What the forecasts have learned
 
