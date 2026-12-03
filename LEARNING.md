@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-03 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-03 16:37 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 294.35 -> Rs 292.75 at 15:15 (said 56% up); at 10:20 Rs 292.54 -> Rs 292.75 at 15:15 (said 54% up); at 11:20 Rs 293.00 -> Rs 292.75 at 15:15 (said 51% up); at 12:20 Rs 291.70 -> Rs 292.75 at 15:15 (said 49% up); at 13:20 Rs 292.07 -> Rs 292.75 at 15:15 (said 63% up); at 14:20 Rs 292.40 -> Rs 292.75 at 15:15 (said 58% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 0 of 5 made money after charges, net -Rs 306.03 (IOC -Rs 18.70; MAHABANK -Rs 115.39; LEMONTREE -Rs 21.09; SBC -Rs 67.94; RBA -Rs 82.91).
 - Outside the 90% range: BHARTIARTL from Rs 2,015.90 at 12:20 to Rs 2,046.30 (90% range Rs 1,995.65-Rs 2,034.35); BHARTIARTL from Rs 2,024.70 at 13:20 to Rs 2,046.30 (90% range Rs 2,012.45-Rs 2,041.00); SUNPHARMA from Rs 1,886.20 at 12:20 to Rs 1,903.50 (90% range Rs 1,871.75-Rs 1,899.40).
+- Market reason (noted 2026-12-03 16:37): Sensex fell 263 points (0.31%) to 83,367.37 and Nifty 21.5 points (0.08%) to 25,648.50, a third straight loss; banks led declines as investors turned cautious ahead of the RBI policy decision due Dec 4, while pharma held firm. (source: https://www.nationpress.com/business/sensex-slips-263-points-ahead-of-rbi-verdict)
 
 ### 2026-12-02 (Wednesday)
 
