@@ -1,5 +1,5 @@
 {
-  "checked_ist": "2026-12-04 11:05",
+  "checked_ist": "2026-12-04 11:20",
   "verdict": "OK TO CONSIDER",
   "why": "The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today.",
   "trend": {
@@ -10,11 +10,11 @@
   },
   "mood": {
     "rss": {
-      "count": 61,
+      "count": 60,
       "good": 11,
-      "bad": 11,
+      "bad": 10,
       "themes": {
-        "rbi_rates": 13,
+        "rbi_rates": 14,
         "regulation": 3,
         "fii_flows": 2,
         "earnings": 2,
@@ -22,6 +22,16 @@
         "rupee": 1
       },
       "headlines": [
+        {
+          "time": "2026-12-04 11:06",
+          "source": "LiveMint",
+          "title": "How RBI MPC 50 bps rate hike impacted Bank Nifty: 600 points jump | Axis Bank, Kotak Mahindra Bank among top gainers",
+          "link": "https://www.livemint.com/market/stock-market-news/how-rbi-mpc-50-bps-rate-hike-impacted-bank-nifty-600-points-jump-axis-bank-kotak-mahindra-bank-among-top-gainers-11796361743129.html",
+          "themes": [
+            "rbi_rates"
+          ],
+          "tone": 1
+        },
         {
           "time": "2026-12-04 11:03",
           "source": "LiveMint",
@@ -369,14 +379,6 @@
             "rbi_rates"
           ],
           "tone": 0
-        },
-        {
-          "time": "2026-12-04 01:13",
-          "source": "LiveMint",
-          "title": "Port Authority’s $1.1 Billion Muni Deal Attracts Solid Demand",
-          "link": "https://www.livemint.com/market/port-authority-s-1-1-billion-muni-deal-attracts-solid-demand-11796326999668.html",
-          "themes": [],
-          "tone": 0
         }
       ],
       "errors": [
@@ -384,7 +386,10 @@
       ]
     },
     "gdelt": {
-      "error": "GDELT tone not read: api.gdeltproject.org answered HTTP 429"
+      "day_utc": "2026-12-03",
+      "tone": 0.9586,
+      "percentile_250d": 0.9008620689655172,
+      "bad_news_day": false
     }
   },
   "global": [
@@ -407,33 +412,33 @@
     {
       "name": "Nikkei 225",
       "symbol": "^N225",
-      "last": 60150.9102,
+      "last": 59991.4609,
       "prev": 61609.8984,
-      "pct": -2.37,
+      "pct": -2.63,
       "date": "2026-12-04"
     },
     {
       "name": "Hang Seng",
       "symbol": "^HSI",
-      "last": 22309.8496,
+      "last": 22295.9199,
       "prev": 22536.6191,
-      "pct": -1.01,
+      "pct": -1.07,
       "date": "2026-12-04"
     },
     {
       "name": "WTI crude",
       "symbol": "CL=F",
-      "last": 83.52,
+      "last": 83.5,
       "prev": 84.36,
-      "pct": -1.0,
+      "pct": -1.02,
       "date": "2026-12-04"
     },
     {
       "name": "USD/INR",
       "symbol": "USDINR=X",
-      "last": 92.89,
+      "last": 92.9375,
       "prev": 92.9859,
-      "pct": -0.1,
+      "pct": -0.05,
       "date": "2026-12-04"
     }
   ],
