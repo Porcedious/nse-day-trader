@@ -4,22 +4,23 @@ Written by `python3 tools/kronoslive.py learn` (do not edit by hand). Measuremen
 
 Kronos (NeoQuasar/Kronos-mini, 50 sample paths, 240 bars of context) forecasts the same shares at the same times as EXP-18: the chance the 15:15 price ends above the price now, its ranges, and a fan of the rest of the day.
 
-17 graded trading days, 1705 forecasts (1704 with all four models on the same row).
+18 graded trading days, 1807 forecasts (1806 with all four models on the same row).
 
 | Model | Brier (lower is better) | Better than the coin per day | t over days | Verdict |
 |---|---|---|---|---|
 | Coin (always 50%) | 0.2500 | - | - | baseline |
-| Same time of day (EXP-18) | 0.2512 | -0.0013 | -0.45 | too early: 17 of 20 trading days graded |
-| Same kind of morning (EXP-18) | 0.2529 | -0.0030 | -1.1 | too early: 17 of 20 trading days graded |
-| Kronos | 0.2736 | -0.0238 | -3.04 | too early: 17 of 20 trading days graded |
+| Same time of day (EXP-18) | 0.2511 | -0.0011 | -0.42 | too early: 18 of 20 trading days graded |
+| Same kind of morning (EXP-18) | 0.2526 | -0.0027 | -1.04 | too early: 18 of 20 trading days graded |
+| Kronos | 0.2736 | -0.0238 | -3.22 | too early: 18 of 20 trading days graded |
 
-Ranges: 36.2% of 15:15 prices inside Kronos's middle half (should be ~50%) and 73.2% inside its 90% range (should be ~90%); EXP-18's 90% range held 84.2% on the same rows.
+Ranges: 36.9% of 15:15 prices inside Kronos's middle half (should be ~50%) and 73.6% inside its 90% range (should be ~90%); EXP-18's 90% range held 84.5% on the same rows.
 
-First run of the day, Rs 5,000 paper buys sold at 15:15 after charges: all 260 -> 96 made money, net -Rs 3,358.75.
-Only where Kronos said 55% or more up: 102 -> 42 made money, net -Rs 770.83.
+First run of the day, Rs 5,000 paper buys sold at 15:15 after charges: all 277 -> 105 made money, net -Rs 3,079.74.
+Only where Kronos said 55% or more up: 104 -> 44 made money, net -Rs 624.90.
 
 | Day | Forecasts | Coin | Same time of day | Same morning | Kronos | Kronos inside 90% |
 |---|---|---|---|---|---|---|
+| 2026-12-04 | 102 | 0.2500 | 0.2485 | 0.2476 | 0.2739 | 79% |
 | 2026-12-03 | 102 | 0.2500 | 0.2362 | 0.2408 | 0.3018 | 83% |
 | 2026-12-02 | 102 | 0.2500 | 0.2557 | 0.2642 | 0.2920 | 84% |
 | 2026-12-01 | 102 | 0.2500 | 0.2627 | 0.2605 | 0.1973 | 64% |
