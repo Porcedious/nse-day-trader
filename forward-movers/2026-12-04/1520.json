@@ -1,0 +1,111 @@
+{
+  "experiment": "EXP-22b",
+  "version": 2,
+  "kind": "live forecast",
+  "day": "2026-12-04",
+  "made_ist": "2026-12-04 15:20:41",
+  "source": "yahoo",
+  "target": "price at 15:15",
+  "under_list_as_of": null,
+  "models": [
+    "coin",
+    "history",
+    "same_morning"
+  ],
+  "predictions": [
+    {
+      "n": 59,
+      "n_same": 31,
+      "p": {
+        "coin": 0.5,
+        "history": 0.4407,
+        "same_morning": 0.4878
+      },
+      "median": 4398.3,
+      "band50": [
+        4393.35,
+        4407.7
+      ],
+      "band90": [
+        4384.15,
+        4415.9
+      ],
+      "qty": 1,
+      "breakeven": 4411.2,
+      "p_profit": 0.1186,
+      "symbol": "DATAPATTNS",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 4399.2,
+      "open": 4439.6,
+      "move_so_far": -0.0091,
+      "data_time": "2026-12-04 15:14:58"
+    },
+    {
+      "n": 59,
+      "n_same": 28,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5932,
+        "same_morning": 0.6579
+      },
+      "median": 19996.55,
+      "band50": [
+        19965.7,
+        20028.5
+      ],
+      "band90": [
+        19891.95,
+        20087.4
+      ],
+      "qty": 1,
+      "breakeven": 20044.35,
+      "p_profit": 0.1525,
+      "symbol": "SOLARINDS",
+      "group": "movers",
+      "slot": 70,
+      "price_time": "15:10",
+      "price": 19990.0,
+      "open": 20495.0,
+      "move_so_far": -0.02464,
+      "data_time": "2026-12-04 15:14:58"
+    }
+  ],
+  "skipped": [
+    {
+      "symbol": "RATNAVEER",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "ANGELONE",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "AEGISLOG",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "PARAS",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "GRSE",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "CUPID",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "BDL",
+      "why": "too late: the 15:15 price is already known"
+    },
+    {
+      "symbol": "ENRIN",
+      "why": "too late: the 15:15 price is already known"
+    }
+  ],
+  "sha256": "e8fa5590eee19751512cfd07564f98ebd6afebd91ddd01670746a2f3d8104b3f",
+  "movers_as_of": "2026-11-27"
+}
