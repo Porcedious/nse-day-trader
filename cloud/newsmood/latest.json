@@ -1,5 +1,5 @@
 {
-  "checked_ist": "2026-12-04 13:20",
+  "checked_ist": "2026-12-04 14:20",
   "verdict": "OK TO CONSIDER",
   "why": "The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today.",
   "trend": {
@@ -10,11 +10,11 @@
   },
   "mood": {
     "rss": {
-      "count": 59,
+      "count": 57,
       "good": 14,
-      "bad": 7,
+      "bad": 8,
       "themes": {
-        "rbi_rates": 17,
+        "rbi_rates": 16,
         "global_markets": 3,
         "fii_flows": 2,
         "rupee": 2,
@@ -23,9 +23,41 @@
       },
       "headlines": [
         {
+          "time": "2026-12-04 14:01",
+          "source": "LiveMint",
+          "title": "Crypto market cap slips below $2 trillion mark, Bitcoin sinks over 10% to $50,000 level — What investors need to know",
+          "link": "https://www.livemint.com/market/cryptocurrency/crypto-market-cap-slips-below-2-trillion-mark-bitcoin-sinks-over-10-pc-50000-level-investors-know-impact-ai-tech-stocks-11796356279506.html",
+          "themes": [],
+          "tone": -1
+        },
+        {
+          "time": "2026-12-04 13:55",
+          "source": "LiveMint",
+          "title": "iValue Infosolutions shares hit 20% upper circuit, gain 29% in a month: Analyst sees more upside; key level to watch",
+          "link": "https://www.livemint.com/market/stock-market-news/ivalue-infosolutions-shares-hit-20-upper-circuit-gain-29-in-a-month-analyst-sees-more-upside-key-level-to-watch-11796371394710.html",
+          "themes": [],
+          "tone": 1
+        },
+        {
+          "time": "2026-12-04 13:51",
+          "source": "LiveMint",
+          "title": "Stocks to buy: Hindalco, Axis Bank, Nykaa - Kotak Neo suggests 3 shares for short term; check targets, stop losses",
+          "link": "https://www.livemint.com/market/stock-market-news/stocks-to-buy-hindalco-axis-bank-nykaa-kotak-neo-suggests-3-shares-for-short-term-check-targets-stop-losses-11796372096931.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-04 13:23",
+          "source": "LiveMint",
+          "title": "Gold price crash puts pledged jewellery at risk: What Zerodha warns gold loan borrowers about as jewellery auctions rise",
+          "link": "https://www.livemint.com/market/commodities/gold-price-crash-puts-pledged-jewellery-at-risk-what-zerodha-warns-gold-loan-borrowers-about-as-jewellery-auctions-rise-11796368043803.html",
+          "themes": [],
+          "tone": -1
+        },
+        {
           "time": "2026-12-04 13:03",
           "source": "LiveMint",
-          "title": "RBI repo rate hike: TCS, Wipro, HCL Tech to Wipro — IT stocks rise up to 4%; which one to buy? Target prices, stop-loss",
+          "title": "RBI repo rate hike: TCS, Wipro, HCL Tech to TechM — IT stocks rise up to 4%; which one to buy? Target prices, stop-loss",
           "link": "https://www.livemint.com/market/stock-market-news/rbi-repo-rate-hike-tcs-wipro-hcl-tech-to-wipro-it-stocks-rise-up-to-4-which-one-to-buy-target-prices-stoploss-11796366666225.html",
           "themes": [
             "rbi_rates"
@@ -348,40 +380,6 @@
             "global_markets"
           ],
           "tone": 0
-        },
-        {
-          "time": "2026-12-04 07:36",
-          "source": "ET Markets",
-          "title": "Gold little changed ahead of US payrolls data",
-          "link": "https://economictimes.indiatimes.com/markets/commodities/news/gold-little-changed-ahead-of-us-payrolls-data/articleshow/136437703.cms",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-04 07:33",
-          "source": "ET Markets",
-          "title": "Oil inches up after more than 2% drop, investors eye Middle East disruptions",
-          "link": "https://economictimes.indiatimes.com/markets/commodities/news/oil-inches-up-after-more-than-2-drop-investors-eye-middle-east-disruptions/articleshow/136437692.cms",
-          "themes": [],
-          "tone": -1
-        },
-        {
-          "time": "2026-12-04 07:18",
-          "source": "ET Markets",
-          "title": "Stock Market Live Updates: Sensex surges over 400 pts, Nifty above 25,650; RBI hikes repo rate by 50 bps",
-          "link": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-tata-steel-tvs-motor-share-price-04-december-2026/liveblog/136437667.cms",
-          "themes": [
-            "rbi_rates"
-          ],
-          "tone": 1
-        },
-        {
-          "time": "2026-12-04 07:03",
-          "source": "LiveMint",
-          "title": "Crypto crisis deepens as Bitcoin fails to offer refuge, demand for AI stocks as risk asset continues",
-          "link": "https://www.livemint.com/market/cryptocurrency/crypto-crisis-depends-as-bitcoin-fails-to-offer-refuge-demand-for-ai-stocks-as-risk-asset-continues-11796345373191.html",
-          "themes": [],
-          "tone": 0
         }
       ],
       "errors": [
@@ -389,10 +387,7 @@
       ]
     },
     "gdelt": {
-      "day_utc": "2026-12-03",
-      "tone": 0.9586,
-      "percentile_250d": 0.9008620689655172,
-      "bad_news_day": false
+      "error": "GDELT tone not read: api.gdeltproject.org answered HTTP 429"
     }
   },
   "global": [
@@ -423,25 +418,25 @@
     {
       "name": "Hang Seng",
       "symbol": "^HSI",
-      "last": 22262.6992,
+      "last": 22272.5195,
       "prev": 22536.6191,
-      "pct": -1.22,
+      "pct": -1.17,
       "date": "2026-12-04"
     },
     {
       "name": "WTI crude",
       "symbol": "CL=F",
-      "last": 83.72,
+      "last": 83.17,
       "prev": 84.36,
-      "pct": -0.76,
+      "pct": -1.41,
       "date": "2026-12-04"
     },
     {
       "name": "USD/INR",
       "symbol": "USDINR=X",
-      "last": 92.9575,
+      "last": 92.9825,
       "prev": 92.9859,
-      "pct": -0.03,
+      "pct": -0.0,
       "date": "2026-12-04"
     }
   ],
