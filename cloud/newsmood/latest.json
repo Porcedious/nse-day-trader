@@ -1,5 +1,5 @@
 {
-  "checked_ist": "2026-12-07 13:20",
+  "checked_ist": "2026-12-07 14:20",
   "verdict": "OK TO CONSIDER",
   "why": "The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today.",
   "trend": {
@@ -10,8 +10,8 @@
   },
   "mood": {
     "rss": {
-      "count": 53,
-      "good": 11,
+      "count": 55,
+      "good": 13,
       "bad": 3,
       "themes": {
         "rbi_rates": 10,
@@ -24,6 +24,22 @@
         "inflation": 1
       },
       "headlines": [
+        {
+          "time": "2026-12-07 13:40",
+          "source": "LiveMint",
+          "title": "Multibagger stock Cupid touches 52-week high, soars 331% in 2026, gives 21,000% returns in 5 years | Key levels to watch",
+          "link": "https://www.livemint.com/market/stock-market-news/multibagger-stock-cupid-touches-52-week-high-soars-331-in-2026-gives-21-000-returns-in-5-years-key-levels-to-watch-11796626845918.html",
+          "themes": [],
+          "tone": 1
+        },
+        {
+          "time": "2026-12-07 13:21",
+          "source": "LiveMint",
+          "title": "Multibagger stock to buy: Up 220% in 2026! Defence share hits 52-week high on 6% intraday rally; buy, sell or hold?",
+          "link": "https://www.livemint.com/market/stock-market-news/multibagger-stock-to-buy-up-220-in-2026-defence-share-raymond-hits-52-week-high-on-6-intraday-rally-buy-or-sell-11796628313711.html",
+          "themes": [],
+          "tone": 1
+        },
         {
           "time": "2026-12-07 13:09",
           "source": "LiveMint",
@@ -77,6 +93,14 @@
           "tone": 0
         },
         {
+          "time": "2026-12-07 12:33",
+          "source": "ET Markets",
+          "title": "23-hour US stock trading begins: Opportunities and risks for global investors",
+          "link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/23-hour-us-stock-trading-begins-opportunities-and-risks-for-global-investors/slideshow/136519114.cms",
+          "themes": [],
+          "tone": 0
+        },
+        {
           "time": "2026-12-07 12:29",
           "source": "ET Markets",
           "title": "India bonds seen rising as Treasury yields dip on weak US data",
@@ -119,7 +143,7 @@
         {
           "time": "2026-12-07 11:32",
           "source": "LiveMint",
-          "title": "Oyo parent seeks $2.5 billion market valuation in IPO, steep cut from earlier target",
+          "title": "Oyo parent seeks $2.5 billion valuation in IPO, steep cut from earlier target",
           "link": "https://www.livemint.com/market/ipo/oyo-parent-oravel-ipo-price-band-oyo-valuation-11796618239121.html",
           "themes": [],
           "tone": 0
@@ -318,7 +342,7 @@
         {
           "time": "2026-12-07 07:10",
           "source": "ET Markets",
-          "title": "Stock Market Live Updates: Sensex gains over 150 pts, Nifty above 25,750; IT stocks surge",
+          "title": "Stock Market Live Updates: Sensex gains over 100 pts, Nifty above 25,700; IT stocks surge",
           "link": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-adani-enterprises-iocl-share-price-07-december-2026/liveblog/136512124.cms",
           "themes": [],
           "tone": 2
@@ -343,34 +367,6 @@
             "global_markets"
           ],
           "tone": 1
-        },
-        {
-          "time": "2026-12-07 06:15",
-          "source": "LiveMint",
-          "title": "Weak pricing power remains cement sector’s Achilles heel",
-          "link": "https://www.livemint.com/market/mark-to-market/cement-price-hikes-demand-in-india-11796538623074.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-07 06:12",
-          "source": "LiveMint",
-          "title": "Stock recommendations for 7 December from MarketSmith India",
-          "link": "https://www.livemint.com/market/stock-market-news/stock-recommendations-for-7-december-from-marketsmith-india-11796445724304.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-07 06:00",
-          "source": "LiveMint",
-          "title": "FIIs unlikely to deepen underweight stance on India as crude eases, earnings improve: Madhu Nair",
-          "link": "https://www.livemint.com/market/fiis-unlikely-to-deepen-underweight-stance-on-india-as-crude-eases-earnings-improve-madhu-nair-11796533915044.html",
-          "themes": [
-            "oil",
-            "fii_flows",
-            "earnings"
-          ],
-          "tone": 0
         }
       ],
       "errors": [
@@ -378,7 +374,10 @@
       ]
     },
     "gdelt": {
-      "error": "GDELT tone not read: api.gdeltproject.org answered HTTP 429"
+      "day_utc": "2026-12-06",
+      "tone": 0.0,
+      "percentile_250d": 0.521551724137931,
+      "bad_news_day": false
     }
   },
   "global": [
@@ -409,17 +408,17 @@
     {
       "name": "Hang Seng",
       "symbol": "^HSI",
-      "last": 22384.1309,
+      "last": 22351.8594,
       "prev": 22272.5195,
-      "pct": 0.5,
+      "pct": 0.36,
       "date": "2026-12-07"
     },
     {
       "name": "WTI crude",
       "symbol": "CL=F",
-      "last": 84.34,
+      "last": 84.61,
       "prev": 83.15,
-      "pct": 1.43,
+      "pct": 1.76,
       "date": "2026-12-07"
     },
     {
