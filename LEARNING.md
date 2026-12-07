@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-07 15:20 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-07 15:35 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 294.15 -> Rs 295.10 at 15:15 (said 56% up); at 10:20 Rs 293.64 -> Rs 295.10 at 15:15 (said 58% up); at 11:20 Rs 294.36 -> Rs 295.10 at 15:15 (said 51% up); at 12:20 Rs 293.40 -> Rs 295.10 at 15:15 (said 51% up); at 13:20 Rs 293.94 -> Rs 295.10 at 15:15 (said 64% up); at 14:20 Rs 293.82 -> Rs 295.10 at 15:15 (said 59% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 3 of 5 made money after charges, net Rs 284.44 (IOC +Rs 4.34; MAHABANK -Rs 60.78; LEMONTREE -Rs 11.98; SBC +Rs 96.73; RBA +Rs 256.13).
 - Outside the 90% range: RBA from Rs 92.50 at 13:20 to Rs 95.51 (90% range Rs 91.35-Rs 93.80); RBA from Rs 91.88 at 10:20 to Rs 95.51 (90% range Rs 89.10-Rs 93.30); RBA from Rs 92.71 at 12:20 to Rs 95.51 (90% range Rs 90.20-Rs 93.95).
+- Market reason (noted 2026-12-07 15:35): Sensex ended a choppy session 468 points up on late buying and Nifty settled at 25,848, a second straight gain; IT, pharma, metal and consumer durables shares rose, while realty fell the most. (source: https://www.business-standard.com/markets/news/stock-market-live-december-7-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-ipo-today-126120700064_1.html)
 
 ### 2026-12-04 (Friday)
 
