@@ -1,5 +1,5 @@
 {
-  "checked_ist": "2026-12-07 10:20",
+  "checked_ist": "2026-12-07 11:20",
   "verdict": "OK TO CONSIDER",
   "why": "The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today.",
   "trend": {
@@ -14,7 +14,7 @@
       "good": 9,
       "bad": 3,
       "themes": {
-        "rbi_rates": 9,
+        "rbi_rates": 8,
         "global_markets": 6,
         "war_geopolitics": 1,
         "oil": 1,
@@ -23,6 +23,14 @@
         "inflation": 1
       },
       "headlines": [
+        {
+          "time": "2026-12-07 10:49",
+          "source": "LiveMint",
+          "title": "Vedanta Power shares: Down 11% in 6 months! Should you buy this Anil Agarwal-owned stock? Experts' views, target, SL",
+          "link": "https://www.livemint.com/market/stock-market-news/vedanta-power-shares-down-11-in-6-months-should-you-buy-this-anil-agarwal-owned-stock-experts-views-target-sl-11796617707206.html",
+          "themes": [],
+          "tone": 0
+        },
         {
           "time": "2026-12-07 10:17",
           "source": "LiveMint",
@@ -76,7 +84,7 @@
         {
           "time": "2026-12-07 08:46",
           "source": "ET Markets",
-          "title": "Dow Jones Live Updates | US stocks begin 23-hour trading in new era for Wall Street",
+          "title": "US stocks begin 23-hour trading in new era for Wall Street: US Stock Market Live Updates",
           "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/dow-jones-today-live-updates-us-stock-market-nasdaq-sp-500/liveblog/136513746.cms",
           "themes": [
             "global_markets"
@@ -182,7 +190,7 @@
         {
           "time": "2026-12-07 07:10",
           "source": "ET Markets",
-          "title": "Stock Market Live Updates: Sensex gains over 50 pts, Nifty above 25,700; IT stocks surge",
+          "title": "Stock Market Live Updates: Sensex gains over 100 points, Nifty above 25,750; IT stocks surge",
           "link": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-adani-enterprises-iocl-share-price-07-december-2026/liveblog/136512124.cms",
           "themes": [],
           "tone": 2
@@ -359,16 +367,6 @@
           "link": "https://www.livemint.com/market/stock-market-news/top-stocks-to-buy-kkunal-parar-of-choice-broking-recommends-three-shares-for-next-week-target-stop-loss-11796557969947.html",
           "themes": [],
           "tone": 0
-        },
-        {
-          "time": "2026-12-06 17:09",
-          "source": "LiveMint",
-          "title": "Gold price prediction: How Fed rate hike will affect gold rates in India? Impact on yellow metal decoded here",
-          "link": "https://www.livemint.com/market/commodities/gold-price-prediction-how-fed-rate-hike-will-affect-gold-rates-in-india-impact-on-yellow-metal-decoded-here-11796555110164.html",
-          "themes": [
-            "rbi_rates"
-          ],
-          "tone": 0
         }
       ],
       "errors": [
@@ -376,7 +374,10 @@
       ]
     },
     "gdelt": {
-      "error": "GDELT tone not read: api.gdeltproject.org answered HTTP 429"
+      "day_utc": "2026-12-06",
+      "tone": 0.0,
+      "percentile_250d": 0.521551724137931,
+      "bad_news_day": false
     }
   },
   "global": [
@@ -399,33 +400,33 @@
     {
       "name": "Nikkei 225",
       "symbol": "^N225",
-      "last": 59668.6016,
+      "last": 59723.0781,
       "prev": 59944.7305,
-      "pct": -0.46,
+      "pct": -0.37,
       "date": "2026-12-07"
     },
     {
       "name": "Hang Seng",
       "symbol": "^HSI",
-      "last": 22266.7793,
+      "last": 22298.5195,
       "prev": 22272.5195,
-      "pct": -0.03,
+      "pct": 0.12,
       "date": "2026-12-07"
     },
     {
       "name": "WTI crude",
       "symbol": "CL=F",
-      "last": 84.4,
+      "last": 84.33,
       "prev": 83.15,
-      "pct": 1.5,
+      "pct": 1.42,
       "date": "2026-12-07"
     },
     {
       "name": "USD/INR",
       "symbol": "USDINR=X",
-      "last": 92.8125,
+      "last": 92.7325,
       "prev": 92.25,
-      "pct": 0.61,
+      "pct": 0.52,
       "date": "2026-12-07"
     }
   ],
