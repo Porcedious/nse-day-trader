@@ -37,7 +37,8 @@
         "2026-12-02",
         "2026-12-03",
         "2026-12-04",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-08"
       ],
       "models": [
         "coin",
@@ -58,29 +59,29 @@
           "trades_taken": 0,
           "win_rate": null,
           "stopped_on": null,
-          "weight_if_split_today": 0.3697
+          "weight_if_split_today": 0.3739
         },
         {
           "model": "history",
           "plain": "Same time of day",
-          "capital": 14092.73,
-          "pnl": -10907.27,
-          "raw_pnl": -4347.72,
-          "trades_taken": 361,
-          "win_rate": 0.3213,
+          "capital": 13289.61,
+          "pnl": -11710.39,
+          "raw_pnl": -4704.66,
+          "trades_taken": 378,
+          "win_rate": 0.3069,
           "stopped_on": null,
-          "weight_if_split_today": 0.3197
+          "weight_if_split_today": 0.3198
         },
         {
           "model": "same_morning",
           "plain": "Same kind of morning",
-          "capital": 11953.77,
-          "pnl": -13046.23,
-          "raw_pnl": -4830.6,
-          "trades_taken": 551,
-          "win_rate": 0.3521,
+          "capital": 10038.12,
+          "pnl": -14961.88,
+          "raw_pnl": -5682.0,
+          "trades_taken": 586,
+          "win_rate": 0.3345,
           "stopped_on": null,
-          "weight_if_split_today": 0.3107
+          "weight_if_split_today": 0.3063
         }
       ],
       "curve": {
@@ -283,6 +284,13 @@
           },
           {
             "day": "2026-12-07",
+            "capital": 25000.0,
+            "took": 0,
+            "day_net": 0,
+            "benched": false
+          },
+          {
+            "day": "2026-12-08",
             "capital": 25000.0,
             "took": 0,
             "day_net": 0,
@@ -492,6 +500,13 @@
             "took": 15,
             "day_net": 164.41,
             "benched": false
+          },
+          {
+            "day": "2026-12-08",
+            "capital": 13289.61,
+            "took": 17,
+            "day_net": -356.94,
+            "benched": false
           }
         ],
         "same_morning": [
@@ -696,6 +711,13 @@
             "capital": 11953.77,
             "took": 18,
             "day_net": 3.0,
+            "benched": false
+          },
+          {
+            "day": "2026-12-08",
+            "capital": 10038.12,
+            "took": 35,
+            "day_net": -851.4,
             "benched": false
           }
         ]
@@ -1670,32 +1692,11 @@
         {
           "round": 8,
           "days": [
-            "2026-12-07"
+            "2026-12-07",
+            "2026-12-08"
           ],
           "complete": false,
           "table": [
-            {
-              "model": "history",
-              "plain": "Same time of day",
-              "capital": 25164.41,
-              "pnl": 164.41,
-              "raw_pnl": 164.41,
-              "trades_taken": 15,
-              "win_rate": 0.6,
-              "stopped_on": null,
-              "weight_if_split_today": 0.3338
-            },
-            {
-              "model": "same_morning",
-              "plain": "Same kind of morning",
-              "capital": 25003.0,
-              "pnl": 3.0,
-              "raw_pnl": 3.0,
-              "trades_taken": 18,
-              "win_rate": 0.5556,
-              "stopped_on": null,
-              "weight_if_split_today": 0.3331
-            },
             {
               "model": "coin",
               "plain": "Coin (always 50%)",
@@ -1705,13 +1706,42 @@
               "trades_taken": 0,
               "win_rate": null,
               "stopped_on": null,
-              "weight_if_split_today": 0.3331
+              "weight_if_split_today": 0.3371
+            },
+            {
+              "model": "history",
+              "plain": "Same time of day",
+              "capital": 24361.29,
+              "pnl": -638.71,
+              "raw_pnl": -192.53,
+              "trades_taken": 32,
+              "win_rate": 0.2812,
+              "stopped_on": null,
+              "weight_if_split_today": 0.3343
+            },
+            {
+              "model": "same_morning",
+              "plain": "Same kind of morning",
+              "capital": 23087.35,
+              "pnl": -1912.65,
+              "raw_pnl": -848.4,
+              "trades_taken": 53,
+              "win_rate": 0.2264,
+              "stopped_on": null,
+              "weight_if_split_today": 0.3286
             }
           ],
           "curve": {
             "coin": [
               {
                 "day": "2026-12-07",
+                "capital": 25000.0,
+                "took": 0,
+                "day_net": 0,
+                "benched": false
+              },
+              {
+                "day": "2026-12-08",
                 "capital": 25000.0,
                 "took": 0,
                 "day_net": 0,
@@ -1725,6 +1755,13 @@
                 "took": 15,
                 "day_net": 164.41,
                 "benched": false
+              },
+              {
+                "day": "2026-12-08",
+                "capital": 24361.29,
+                "took": 17,
+                "day_net": -356.94,
+                "benched": false
               }
             ],
             "same_morning": [
@@ -1734,15 +1771,22 @@
                 "took": 18,
                 "day_net": 3.0,
                 "benched": false
+              },
+              {
+                "day": "2026-12-08",
+                "capital": 23087.35,
+                "took": 35,
+                "day_net": -851.4,
+                "benched": false
               }
             ]
           },
-          "winner": "history"
+          "winner": "coin"
         }
       ],
       "tally": {
-        "coin": 7,
-        "history": 1,
+        "coin": 8,
+        "history": 0,
         "same_morning": 0
       },
       "current_round": 8
