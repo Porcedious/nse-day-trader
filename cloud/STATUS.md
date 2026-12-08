@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-12-08 09:22 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-08 09:57 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 Results calendar not read this run (NSE event calendar not read: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer.): no results warnings below.
 
@@ -20,14 +20,14 @@ Results calendar not read this run (NSE event calendar not read: nseindia.com re
 ## All prices: the 500 most traded shares, any price (close of 2026-11-27; research on paper, not buys)
 
 1. **ANANDRATHI** Rs 2,412.20: Closed at its highest price in a year yesterday. Latest news: Shilpi Bhatt Takes on Vice President Role at Anand Rathi Wealth
-2. **TECHM** Rs 1,813.90: Closed at its highest price in a year yesterday. Latest news: Tech Mahindra stock rating: Brokerages eye AI-led growth, margin expansion after 20% rally this year
+2. **TECHM** Rs 1,813.90: Closed at its highest price in a year yesterday. Latest news: IT sector stocks today, December 8: Aurionpro Solutions jumps 8.40%; Tata Elxsi falls 3.61%, Tech Mahindra drops 2.52%
 3. **LALPATHLAB** Rs 1,983.30: Closed at its highest price in a year 3 trading days ago.
 4. **FEDERALBNK** Rs 360.00: Closed at its highest price in a year 4 trading days ago.
 5. **ANTHEM** Rs 984.15: Closed at its highest price in a year 2 trading days ago. Latest news: Strong Momentum Meets Stretched Valuations as Anthem Biosciences Ltd Reaches All-Time High
 6. **BHARTIARTL** Rs 2,067.90: Closed at its highest price in a year 4 trading days ago. Latest news: F&O ban list 08 December 2026: Stocks in ban and MWPL watchlist, Bharti Airtel at 934.11%
 7. **COFORGE** Rs 2,071.00: Closed at its highest price in a year 3 trading days ago. Latest news: Coforge Shares Jump Over 5% After Launching ‘Cereleon’ AI-Native Engineering Unit: Key Investor Takeaways
-8. **MANKIND** Rs 2,689.40: Closed at its highest price in a year today. Latest news: Mankind Pharma Limited (MANKIND.NS) Seasonal Returns Chart - Yahoo Finance
-9. **LGEINDIA** Rs 1,770.90: Closed at its highest price in a year 2 trading days ago. Latest news: Top stocks to watch today, December 8: Fortis Healthcare, LG Electronics, Godrej Properties, Dilip Buildcon, TVS Motor, BSE and more
+8. **MANKIND** Rs 2,689.40: Closed at its highest price in a year today. Latest news: Dr Reddy's vs Mankind Pharma Share: P/E, Growth and Q2 Results
+9. **LGEINDIA** Rs 1,770.90: Closed at its highest price in a year 2 trading days ago. Latest news: LG Electronics India Enters Automotive Business, To Begin Telematics Production In 2028
 10. **CRAFTSMAN** Rs 12,005.00: Closed at its highest price in a year today. Latest news: **Craftsman Automation to buy EATA for $16.1 million**
 
 ## What the forecasts have learned
