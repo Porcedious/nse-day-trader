@@ -1,5 +1,5 @@
 {
-  "checked_ist": "2026-12-08 13:20",
+  "checked_ist": "2026-12-08 14:20",
   "verdict": "OK TO CONSIDER",
   "why": "The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today.",
   "trend": {
@@ -10,19 +10,43 @@
   },
   "mood": {
     "rss": {
-      "count": 56,
-      "good": 8,
-      "bad": 7,
+      "count": 54,
+      "good": 9,
+      "bad": 5,
       "themes": {
         "rbi_rates": 8,
         "global_markets": 4,
-        "regulation": 3,
+        "regulation": 2,
         "inflation": 1,
         "fii_flows": 1,
         "earnings": 1,
         "war_geopolitics": 1
       },
       "headlines": [
+        {
+          "time": "2026-12-08 14:12",
+          "source": "LiveMint",
+          "title": "Adani Ports shares: Jefferies sees 18% upside in this Adani Group stock despite 150% 5-year rally; raises target price",
+          "link": "https://www.livemint.com/market/stock-market-news/adani-ports-shares-jefferies-sees-18-upside-in-this-adani-group-stock-despite-150-5-year-rally-raises-target-price-11796716767510.html",
+          "themes": [],
+          "tone": 2
+        },
+        {
+          "time": "2026-12-08 13:53",
+          "source": "LiveMint",
+          "title": "Dividend, stock split, bonus shares-bound stock declares ₹300 crore fundraise, hits upper circuit for 30 days in a row",
+          "link": "https://www.livemint.com/market/stock-market-news/dividend-stock-split-bonus-shares-bound-stock-declares-rs-300-crore-fundraise-hits-upper-circuit-for-30-days-in-a-row-11796715892449.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-08 13:42",
+          "source": "LiveMint",
+          "title": "Stock market trends explained: Why every price movement may not signal a new trend",
+          "link": "https://www.livemint.com/market/stock-market-news/stock-market-trends-explained-why-not-every-price-movement-signals-a-new-trend-11796716191441.html",
+          "themes": [],
+          "tone": 0
+        },
         {
           "time": "2026-12-08 13:15",
           "source": "LiveMint",
@@ -339,30 +363,6 @@
             "rbi_rates"
           ],
           "tone": 0
-        },
-        {
-          "time": "2026-12-08 07:21",
-          "source": "LiveMint",
-          "title": "Aurobindo Pharma, HCL Tech, Acutaas shares: Top 3 stocks to buy on 8 Dec;check expected returns, stop loss, target price",
-          "link": "https://www.livemint.com/market/stock-market-news/aurobindo-pharma-hcl-tech-acutaas-shares-top-3-stocks-to-buy-on-8-dec-check-expected-returns-stop-loss-target-price-11796659886806.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-08 07:05",
-          "source": "ET Markets",
-          "title": "Stock Market Live Updates: Sensex jumps 300 pts, Nifty above 26,000; auto, realty stocks rally",
-          "link": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-lg-electronics-tips-share-price-08-december-2026/liveblog/136545521.cms",
-          "themes": [],
-          "tone": 2
-        },
-        {
-          "time": "2026-12-08 06:43",
-          "source": "LiveMint",
-          "title": "Raja Venkatraman recommends three stocks for 8 December",
-          "link": "https://www.livemint.com/market/stock-market-news/raja-venkatraman-recommends-three-stocks-for-8-december-11796691702965.html",
-          "themes": [],
-          "tone": 0
         }
       ],
       "errors": [
@@ -370,7 +370,7 @@
       ]
     },
     "gdelt": {
-      "error": "GDELT tone not read: api.gdeltproject.org answered HTTP 429"
+      "error": "GDELT has no tone for 20261207 yet"
     }
   },
   "global": [
@@ -401,25 +401,25 @@
     {
       "name": "Hang Seng",
       "symbol": "^HSI",
-      "last": 22570.5898,
+      "last": 22552.7793,
       "prev": 22351.8594,
-      "pct": 0.98,
+      "pct": 0.9,
       "date": "2026-12-08"
     },
     {
       "name": "WTI crude",
       "symbol": "CL=F",
-      "last": 81.52,
+      "last": 81.82,
       "prev": 81.59,
-      "pct": -0.09,
+      "pct": 0.28,
       "date": "2026-12-08"
     },
     {
       "name": "USD/INR",
       "symbol": "USDINR=X",
-      "last": 92.6075,
+      "last": 92.5575,
       "prev": 92.973,
-      "pct": -0.39,
+      "pct": -0.45,
       "date": "2026-12-08"
     }
   ],
