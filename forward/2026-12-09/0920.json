@@ -1,0 +1,512 @@
+{
+  "experiment": "EXP-18",
+  "version": 2,
+  "kind": "live forecast",
+  "day": "2026-12-09",
+  "made_ist": "2026-12-09 09:20:28",
+  "source": "yahoo",
+  "target": "price at 15:15",
+  "under_list_as_of": "2026-11-27",
+  "models": [
+    "coin",
+    "history",
+    "same_morning"
+  ],
+  "predictions": [
+    {
+      "n": 59,
+      "n_same": 29,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5932,
+        "same_morning": 0.4872
+      },
+      "median": 296.8,
+      "band50": [
+        295.15,
+        298.0
+      ],
+      "band90": [
+        292.7,
+        299.8
+      ],
+      "qty": 16,
+      "breakeven": 297.09,
+      "p_profit": 0.4407,
+      "symbol": "NIFTYBEES",
+      "group": "market",
+      "slot": 0,
+      "price_time": "09:20",
+      "price": 296.24,
+      "open": 296.29,
+      "move_so_far": -0.00017,
+      "data_time": "2026-12-09 09:22:07"
+    },
+    {
+      "n": 59,
+      "n_same": 34,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5424,
+        "same_morning": 0.5682
+      },
+      "median": 668.15,
+      "band50": [
+        665.05,
+        670.6
+      ],
+      "band90": [
+        659.9,
+        678.1
+      ],
+      "qty": 7,
+      "breakeven": 669.46,
+      "p_profit": 0.322,
+      "symbol": "BANKBEES",
+      "group": "market",
+      "slot": 0,
+      "price_time": "09:20",
+      "price": 667.61,
+      "open": 666.5,
+      "move_so_far": 0.00167,
+      "data_time": "2026-12-09 09:21:59"
+    },
+    {
+      "n": 59,
+      "n_same": 29,
+      "p": {
+        "coin": 0.5,
+        "history": 0.4746,
+        "same_morning": 0.4615
+      },
+      "median": 1320.35,
+      "band50": [
+        1311.35,
+        1331.45
+      ],
+      "band90": [
+        1293.85,
+        1348.65
+      ],
+      "qty": 3,
+      "breakeven": 1325.0,
+      "p_profit": 0.3559,
+      "symbol": "RELIANCE",
+      "group": "panel",
+      "slot": 0,
+      "price_time": "09:20",
+      "price": 1321.4,
+      "open": 1324.9,
+      "move_so_far": -0.00264,
+      "data_time": "2026-12-09 09:22:07"
+    },
+    {
+      "n": 59,
+      "n_same": 26,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5593,
+        "same_morning": 0.5
+      },
+      "median": 866.7,
+      "band50": [
+        862.9,
+        873.05
+      ],
+      "band90": [
+        853.05,
+        884.65
+      ],
+      "qty": 5,
+      "breakeven": 867.7,
+      "p_profit": 0.4746,
+      "symbol": "HDFCBANK",
+      "group": "panel",
+      "slot": 0,
+      "price_time": "09:20",
+      "price": 865.3,
+      "open": 870.5,
+      "move_so_far": -0.00597,
+      "data_time": "2026-12-09 09:22:07"
+    },
+    {
+      "n": 59,
+      "n_same": 30,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5085,
+        "same_morning": 0.475
+      },
+      "median": 1679.1,
+      "band50": [
+        1663.6,
+        1691.35
+      ],
+      "band90": [
+        1649.6,
+        1706.65
+      ],
+      "qty": 2,
+      "breakeven": 1681.6,
+      "p_profit": 0.4068,
+      "symbol": "ICICIBANK",
+      "group": "panel",
+      "slot": 0,
+      "price_time": "09:20",
+      "price": 1677.0,
+      "open": 1666.5,
+      "move_so_far": 0.0063,
+      "data_time": "2026-12-09 09:22:08"
+    },
+    {
+      "n": 59,
+      "n_same": 28,
+      "p": {
+        "coin": 0.5,
+        "history": 0.4068,
+        "same_morning": 0.3947
+      },
+      "median": 1223.45,
+      "band50": [
+        1215.35,
+        1237.7
+      ],
+      "band90": [
+        1207.75,
+        1257.0
+      ],
+      "qty": 4,
+      "breakeven": 1231.85,
+      "p_profit": 0.3559,
+      "symbol": "INFY",
+      "group": "panel",
+      "slot": 0,
+      "price_time": "09:20",
+      "price": 1228.5,
+      "open": 1237.9,
+      "move_so_far": -0.00759,
+      "data_time": "2026-12-09 09:22:07"
+    },
+    {
+      "n": 59,
+      "n_same": 26,
+      "p": {
+        "coin": 0.5,
+        "history": 0.3898,
+        "same_morning": 0.4167
+      },
+      "median": 2668.15,
+      "band50": [
+        2645.8,
+        2693.55
+      ],
+      "band90": [
+        2614.65,
+        2737.35
+      ],
+      "qty": 1,
+      "breakeven": 2684.3,
+      "p_profit": 0.2712,
+      "symbol": "TCS",
+      "group": "panel",
+      "slot": 0,
+      "price_time": "09:20",
+      "price": 2677.0,
+      "open": 2679.0,
+      "move_so_far": -0.00075,
+      "data_time": "2026-12-09 09:22:08"
+    },
+    {
+      "n": 59,
+      "n_same": 28,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5085,
+        "same_morning": 0.5263
+      },
+      "median": 1132.65,
+      "band50": [
+        1125.3,
+        1142.75
+      ],
+      "band90": [
+        1114.6,
+        1152.15
+      ],
+      "qty": 4,
+      "breakeven": 1135.7,
+      "p_profit": 0.3898,
+      "symbol": "SBIN",
+      "group": "panel",
+      "slot": 0,
+      "price_time": "09:20",
+      "price": 1132.6,
+      "open": 1126.0,
+      "move_so_far": 0.00586,
+      "data_time": "2026-12-09 09:22:02"
+    },
+    {
+      "n": 59,
+      "n_same": 27,
+      "p": {
+        "coin": 0.5,
+        "history": 0.4576,
+        "same_morning": 0.4595
+      },
+      "median": 299.95,
+      "band50": [
+        297.7,
+        303.35
+      ],
+      "band90": [
+        295.5,
+        307.0
+      ],
+      "qty": 16,
+      "breakeven": 301.1,
+      "p_profit": 0.3898,
+      "symbol": "ITC",
+      "group": "panel",
+      "slot": 0,
+      "price_time": "09:20",
+      "price": 300.25,
+      "open": 302.35,
+      "move_so_far": -0.00695,
+      "data_time": "2026-12-09 09:22:09"
+    },
+    {
+      "n": 59,
+      "n_same": 25,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5254,
+        "same_morning": 0.4857
+      },
+      "median": 4192.3,
+      "band50": [
+        4163.25,
+        4212.5
+      ],
+      "band90": [
+        4116.55,
+        4257.3
+      ],
+      "qty": 1,
+      "breakeven": 4201.7,
+      "p_profit": 0.4068,
+      "symbol": "LT",
+      "group": "panel",
+      "slot": 0,
+      "price_time": "09:20",
+      "price": 4190.3,
+      "open": 4176.0,
+      "move_so_far": 0.00342,
+      "data_time": "2026-12-09 09:22:08"
+    },
+    {
+      "n": 59,
+      "n_same": 27,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5254,
+        "same_morning": 0.5405
+      },
+      "median": 2048.25,
+      "band50": [
+        2036.2,
+        2058.25
+      ],
+      "band90": [
+        2014.0,
+        2085.8
+      ],
+      "qty": 2,
+      "breakeven": 2052.8,
+      "p_profit": 0.3051,
+      "symbol": "BHARTIARTL",
+      "group": "panel",
+      "slot": 0,
+      "price_time": "09:20",
+      "price": 2047.2,
+      "open": 2041.3,
+      "move_so_far": 0.00289,
+      "data_time": "2026-12-09 09:22:08"
+    },
+    {
+      "n": 59,
+      "n_same": 32,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5085,
+        "same_morning": 0.5
+      },
+      "median": 1916.4,
+      "band50": [
+        1901.0,
+        1928.25
+      ],
+      "band90": [
+        1886.4,
+        1944.6
+      ],
+      "qty": 2,
+      "breakeven": 1921.55,
+      "p_profit": 0.4068,
+      "symbol": "SUNPHARMA",
+      "group": "panel",
+      "slot": 0,
+      "price_time": "09:20",
+      "price": 1916.3,
+      "open": 1925.1,
+      "move_so_far": -0.00457,
+      "data_time": "2026-12-09 09:22:04"
+    },
+    {
+      "n": 59,
+      "n_same": 34,
+      "p": {
+        "coin": 0.5,
+        "history": 0.4407,
+        "same_morning": 0.4773
+      },
+      "median": 146.85,
+      "band50": [
+        146.3,
+        148.25
+      ],
+      "band90": [
+        144.25,
+        149.4
+      ],
+      "qty": 33,
+      "breakeven": 147.53,
+      "p_profit": 0.3729,
+      "symbol": "IOC",
+      "group": "under",
+      "slot": 0,
+      "price_time": "09:20",
+      "price": 147.08,
+      "open": 147.65,
+      "move_so_far": -0.00386,
+      "data_time": "2026-12-09 09:22:10"
+    },
+    {
+      "n": 59,
+      "n_same": 33,
+      "p": {
+        "coin": 0.5,
+        "history": 0.4576,
+        "same_morning": 0.4884
+      },
+      "median": 102.7,
+      "band50": [
+        101.9,
+        104.15
+      ],
+      "band90": [
+        100.5,
+        106.1
+      ],
+      "qty": 48,
+      "breakeven": 103.45,
+      "p_profit": 0.4407,
+      "symbol": "MAHABANK",
+      "group": "under",
+      "slot": 0,
+      "price_time": "09:20",
+      "price": 103.15,
+      "open": 100.65,
+      "move_so_far": 0.02484,
+      "data_time": "2026-12-09 09:22:10"
+    },
+    {
+      "n": 59,
+      "n_same": 36,
+      "p": {
+        "coin": 0.5,
+        "history": 0.5254,
+        "same_morning": 0.5217
+      },
+      "median": 123.5,
+      "band50": [
+        122.05,
+        124.65
+      ],
+      "band90": [
+        120.6,
+        126.3
+      ],
+      "qty": 40,
+      "breakeven": 123.8,
+      "p_profit": 0.4068,
+      "symbol": "LEMONTREE",
+      "group": "under",
+      "slot": 0,
+      "price_time": "09:20",
+      "price": 123.45,
+      "open": 123.42,
+      "move_so_far": 0.00024,
+      "data_time": "2026-12-09 09:22:08"
+    },
+    {
+      "n": 59,
+      "n_same": 31,
+      "p": {
+        "coin": 0.5,
+        "history": 0.4407,
+        "same_morning": 0.5366
+      },
+      "median": 73.8,
+      "band50": [
+        73.2,
+        74.65
+      ],
+      "band90": [
+        72.4,
+        76.75
+      ],
+      "qty": 67,
+      "breakeven": 74.17,
+      "p_profit": 0.3898,
+      "symbol": "SBC",
+      "group": "under",
+      "slot": 0,
+      "price_time": "09:20",
+      "price": 73.92,
+      "open": 73.62,
+      "move_so_far": 0.00407,
+      "data_time": "2026-12-09 09:21:57"
+    },
+    {
+      "n": 59,
+      "n_same": 24,
+      "p": {
+        "coin": 0.5,
+        "history": 0.4237,
+        "same_morning": 0.4706
+      },
+      "median": 95.35,
+      "band50": [
+        94.5,
+        96.8
+      ],
+      "band90": [
+        92.5,
+        99.35
+      ],
+      "qty": 52,
+      "breakeven": 96.15,
+      "p_profit": 0.3559,
+      "symbol": "RBA",
+      "group": "under",
+      "slot": 0,
+      "price_time": "09:20",
+      "price": 95.85,
+      "open": 94.79,
+      "move_so_far": 0.01118,
+      "data_time": "2026-12-09 09:22:05"
+    }
+  ],
+  "skipped": [],
+  "sha256": "8295260f85575a73287ac9ac96c8c437228dcbd9291b3888f72042e506f8faf2"
+}
