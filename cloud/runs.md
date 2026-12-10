@@ -498,3 +498,4 @@ One line per scheduled run, from any runner (GitHub Actions, the Mac, the master
 - 2026-12-10 14:20 IST | github-actions | hourly | sealed forward/2026-12-10/1420.json: 17 forecasts (sha256 12a9f6752c515a0b); no open holdings in cloud/holdings.json; invest-today check: OK TO CONSIDER; not read: NSE event calendar not read: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud s
 - 2026-12-10 15:20 IST | github-actions | close | graded 1 day(s): 2026-12-10 102 forecasts
 - 2026-12-10 15:50 IST | github-actions | close | graded 0 day(s): none due
+- 2026-12-10 20:00 IST | github-actions | evening | sync: ; Under list as of 2026-11-27 (10 picks); All prices as of 2026-11-27 (10 picks); history sync failed: NDTError: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer.; NSE's file for 2026-12-10 is not s
