@@ -46,3 +46,14 @@ Fewer trades: `max_picks` 5 → 3 and `probe_floor` 0.40 → 0.45 (every trade c
 noise; the reason for the change is the certain cost, not that the replay "proved" it. Floors of 0.50+ never trade.
 Kronos shrink: not needed in the plan. The adaptive layer already gives Kronos about 1% trust (it is the least calibrated
 model), which is a stronger shrink than the 0.24 factor found in the calibration test. Kronos' own p stays as sealed.
+
+## EXP-27 — hold 1–5 days instead of until 15:15 (research/multiday, same 12 shares × 1,212 days)
+
+16 tests (4 signals × holds of 1/2/3/5 days). Most consistent finding: 20-day reversal (recent losers beat recent
+winners), negative IC in dev AND held at every hold length, strongest at 5 days (held IC −0.075, t −4.2; that t is
+inflated by overlapping windows). But it needs a short leg. Buying only the loser quartile (long-only, what a cash
+account can do): edge over the average share +0.13% dev (t ≈ 0), +0.29% held (non-overlapping t 1.7), against a
+delivery round trip that costs more than the 0.26% intraday one (hurdle used: 0.5%). Not enough, so nothing is
+switched on. Worth re-checking as the archive grows; it is the only price-based pattern that kept its sign in both periods.
+Not built, on purpose: a "big-move days only" filter (it predicts size, not direction, so it cannot create an edge) and
+mid-cap shares (needs a new price archive).
