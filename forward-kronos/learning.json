@@ -10,58 +10,58 @@
     "frozen_ist": "2026-11-07 17:55",
     "why": "Registered rule (EXPERIMENTS.md, EXP-20 amendment): lowest past-days Brier among sizes whose live batch fits 25 minutes -> Kronos-mini 0.3034 (small 0.3565, base 0.3477; coin 0.2500). Paths: the most of 20/30/50 within 25 minutes -> 50 (a mini batch takes well under a minute on a T4)."
   },
-  "updated_ist": "2026-12-09 15:50",
-  "days": 21,
-  "forecasts": 2113,
-  "like_for_like": 2112,
-  "ended_above": 0.4903,
+  "updated_ist": "2026-12-10 15:50",
+  "days": 22,
+  "forecasts": 2215,
+  "like_for_like": 2214,
+  "ended_above": 0.4777,
   "models": {
     "history": {
-      "brier": 0.25252,
-      "gain_vs_coin_per_day": -0.00257,
-      "t_over_days": -1.0,
-      "first_half_gain": -0.00158,
-      "second_half_gain": -0.00347,
-      "up_calls": 262,
-      "up_calls_right": 0.534,
-      "down_calls": 646,
-      "down_calls_right": 0.525
+      "brier": 0.25305,
+      "gain_vs_coin_per_day": -0.00309,
+      "t_over_days": -1.24,
+      "first_half_gain": -0.00117,
+      "second_half_gain": -0.00501,
+      "up_calls": 284,
+      "up_calls_right": 0.504,
+      "down_calls": 671,
+      "down_calls_right": 0.529
     },
     "same_morning": {
-      "brier": 0.25465,
-      "gain_vs_coin_per_day": -0.00465,
-      "t_over_days": -1.91,
-      "first_half_gain": -0.0041,
-      "second_half_gain": -0.00515,
-      "up_calls": 421,
-      "up_calls_right": 0.506,
-      "down_calls": 626,
-      "down_calls_right": 0.513
+      "brier": 0.25553,
+      "gain_vs_coin_per_day": -0.00552,
+      "t_over_days": -2.22,
+      "first_half_gain": -0.00401,
+      "second_half_gain": -0.00704,
+      "up_calls": 452,
+      "up_calls_right": 0.487,
+      "down_calls": 648,
+      "down_calls_right": 0.514
     },
     "kronos": {
-      "brier": 0.27742,
-      "gain_vs_coin_per_day": -0.02753,
-      "t_over_days": -4.07,
-      "first_half_gain": -0.03048,
-      "second_half_gain": -0.02485,
-      "up_calls": 838,
-      "up_calls_right": 0.555,
-      "down_calls": 928,
-      "down_calls_right": 0.562
+      "brier": 0.27804,
+      "gain_vs_coin_per_day": -0.02814,
+      "t_over_days": -4.34,
+      "first_half_gain": -0.03016,
+      "second_half_gain": -0.02611,
+      "up_calls": 882,
+      "up_calls_right": 0.537,
+      "down_calls": 966,
+      "down_calls_right": 0.57
     }
   },
   "verdict": {
-    "history": "no edge over the coin (t -1.0 over 21 days)",
-    "same_morning": "no edge over the coin (t -1.91 over 21 days)",
-    "kronos": "no edge over the coin (t -4.07 over 21 days)"
+    "history": "no edge over the coin (t -1.24 over 22 days)",
+    "same_morning": "no edge over the coin (t -2.22 over 22 days)",
+    "kronos": "no edge over the coin (t -4.34 over 22 days)"
   },
   "inside_50": {
-    "kronos": 0.3616,
-    "exp18": 0.4834
+    "kronos": 0.3585,
+    "exp18": 0.4837
   },
   "inside_90": {
-    "kronos": 0.7336,
-    "exp18": 0.8556
+    "kronos": 0.7327,
+    "exp18": 0.8559
   },
   "band_scale_needed": 1.78,
   "calibration": {
@@ -69,127 +69,127 @@
       {
         "from": 0.0,
         "to": 0.35,
-        "n": 598,
-        "said": 0.2185,
-        "came_true": 0.4532
+        "n": 623,
+        "said": 0.2201,
+        "came_true": 0.443
       },
       {
         "from": 0.35,
         "to": 0.45,
-        "n": 330,
-        "said": 0.4047,
-        "came_true": 0.4091
+        "n": 343,
+        "said": 0.4044,
+        "came_true": 0.4052
       },
       {
         "from": 0.45,
         "to": 0.55,
-        "n": 347,
-        "said": 0.5001,
-        "came_true": 0.4755
+        "n": 367,
+        "said": 0.5003,
+        "came_true": 0.4605
       },
       {
         "from": 0.55,
         "to": 0.65,
-        "n": 337,
-        "said": 0.5972,
-        "came_true": 0.5608
+        "n": 355,
+        "said": 0.5971,
+        "came_true": 0.5408
       },
       {
         "from": 0.65,
         "to": 1.0,
-        "n": 501,
-        "said": 0.7534,
-        "came_true": 0.5509
+        "n": 527,
+        "said": 0.7528,
+        "came_true": 0.5351
       }
     ],
     "history": [
       {
         "from": 0.0,
         "to": 0.35,
-        "n": 67,
-        "said": 0.3241,
-        "came_true": 0.5075
+        "n": 68,
+        "said": 0.3236,
+        "came_true": 0.5
       },
       {
         "from": 0.35,
         "to": 0.45,
-        "n": 579,
-        "said": 0.4106,
-        "came_true": 0.4715
+        "n": 603,
+        "said": 0.4107,
+        "came_true": 0.4677
       },
       {
         "from": 0.45,
         "to": 0.55,
-        "n": 1204,
-        "said": 0.4977,
-        "came_true": 0.4892
+        "n": 1259,
+        "said": 0.4979,
+        "came_true": 0.4758
       },
       {
         "from": 0.55,
         "to": 0.65,
-        "n": 242,
-        "said": 0.5826,
-        "came_true": 0.5413
+        "n": 262,
+        "said": 0.5829,
+        "came_true": 0.5115
       },
       {
         "from": 0.65,
         "to": 1.0,
-        "n": 20,
-        "said": 0.6703,
-        "came_true": 0.45
+        "n": 22,
+        "said": 0.671,
+        "came_true": 0.4091
       }
     ]
   },
   "by_hour": [
     {
       "hour": 9,
-      "n": 328,
-      "kronos": 0.3145,
-      "inside_90": 0.6189
+      "n": 345,
+      "kronos": 0.3098,
+      "inside_90": 0.6203
     },
     {
       "hour": 10,
-      "n": 357,
-      "kronos": 0.2745,
-      "inside_90": 0.6723
+      "n": 374,
+      "kronos": 0.276,
+      "inside_90": 0.6738
     },
     {
       "hour": 11,
-      "n": 357,
-      "kronos": 0.2789,
-      "inside_90": 0.7311
+      "n": 374,
+      "kronos": 0.2782,
+      "inside_90": 0.7246
     },
     {
       "hour": 12,
-      "n": 357,
-      "kronos": 0.2609,
-      "inside_90": 0.7227
+      "n": 374,
+      "kronos": 0.2657,
+      "inside_90": 0.7193
     },
     {
       "hour": 13,
-      "n": 357,
-      "kronos": 0.2705,
-      "inside_90": 0.8011
+      "n": 374,
+      "kronos": 0.2735,
+      "inside_90": 0.7995
     },
     {
       "hour": 14,
-      "n": 357,
-      "kronos": 0.2681,
-      "inside_90": 0.8459
+      "n": 374,
+      "kronos": 0.2674,
+      "inside_90": 0.8503
     }
   ],
   "open_buys": {
     "all": {
-      "n": 328,
-      "wins": 126,
-      "net": -2938.26,
-      "invested": 1484309.25
+      "n": 345,
+      "wins": 129,
+      "net": -3669.73,
+      "invested": 1559112.19
     },
     "kronos_said_up": {
-      "n": 123,
-      "wins": 53,
-      "net": -535.59,
-      "invested": 551179.96
+      "n": 128,
+      "wins": 54,
+      "net": -667.93,
+      "invested": 573223.05
     }
   },
   "daily": [
@@ -465,6 +465,19 @@
       "inside_90": 0.7549,
       "exp18_inside_90": 0.951,
       "ended_above": 0.598
+    },
+    {
+      "day": "2026-12-10",
+      "forecasts": 102,
+      "brier": {
+        "coin": 0.25,
+        "history": 0.264,
+        "same_morning": 0.2738,
+        "kronos": 0.2909
+      },
+      "inside_90": 0.7157,
+      "exp18_inside_90": 0.8627,
+      "ended_above": 0.2157
     }
   ]
 }
