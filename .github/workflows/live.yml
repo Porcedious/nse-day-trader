@@ -80,6 +80,10 @@ jobs:
       - name: Adaptive layer (EXP-24; its own folder and commit, EXP-18 untouched)
         if: always()
         run: python3 tools/adaptive.py run
+      - name: Per-share news record (EXP-26b; measurement only, never stops the run)
+        if: always()
+        continue-on-error: true
+        run: python3 tools/stocknews.py collect
       - name: Telegram update (once each morning and evening; does nothing until the two secrets are set)
         if: always()
         env:

@@ -23,6 +23,7 @@ import urllib.parse
 import urllib.request
 
 import _boot  # noqa: F401
+import plan as PLANTOOL
 from ndt import gitsync
 from ndt.clock import now_ist
 from ndt.util import NDTError, write_json
@@ -147,20 +148,59 @@ def record_short(today):
     return ("Records vs a coin: " + ", ".join(bits) + ".") if bits else None
 
 
-def morning_text(today):
+NAMES = {"coin": "coin flip", "hist250": "time-of-day history", "morn250": "morning pattern", "kronos": "Kronos AI"}
+
+
+def _inr(x):
+    return "Rs {:,.0f}".format(abs(x))
+
+
+def _signed(x):
+    return ("+" if x >= 0 else "-") + _inr(x)
+
+
+def _sh(n):
+    return "%d share%s" % (n, "" if n == 1 else "s")
+
+
+def _trust_line(weights):
+    if not weights:
+        return None
+    return "Who I listen to: " + ", ".join("%s %d%%" % (NAMES.get(k, k), round(100 * v)) for k, v in weights.items()) + "."
+
+
+def morning_text(today, write=False):
     preds, made = first_runs(today)
     if not preds:
         return None
-    L = ["NSE %s %s" % (_day(today), made), invest_line(_load("cloud", "newsmood", "latest.json"), today)]
-    call = adaptive_call(today)
-    if not call:                                       # before the adaptive layer exists for this day
-        best = top_picks(preds)
-        top = best[0]["p_profit"] if best else 0
-        call = "Old model's call: %s." % (
-            "NO BUY today, best odds %d%%" % round(100 * top) if top < 0.55 else
-            "odds of 55%% or more on %s" % ", ".join(p["symbol"] for p in best if p["p_profit"] >= 0.55))
-    L += [call, movers_line(_load("cloud", "movers", "today.json"), "today"), record_short(today), "Not advice."]
-    return "\n".join(x for x in L if x)
+    PLANTOOL.DRY = not write                   # only deliver() may seal a plan; builders and tests write nothing
+    doc = PLANTOOL.make(today, _cfg())
+    L = ["NSE %s, %s" % (_day(today), made), invest_line(_load("cloud", "newsmood", "latest.json"), today), ""]
+    if doc is None:                                    # adaptive layer missing for this day: the old short call
+        call = adaptive_call(today) or "No call today."
+        L += [call]
+    else:
+        info, picks = doc["info"], doc["picks"]
+        L.append("PRACTICE PLAN (paper money, account %s):" % _inr(doc["account_before"]))
+        if not picks:
+            best = ("%s %d%%" % (info["best_symbol"], round(100 * info["best_chance"]))) if info.get("best_symbol") else "none"
+            L.append("NO BUY today. Best chance of a profit after charges: %s. A trade needs 40%% or more to be worth testing, 50%% to be a real buy." % best)
+        else:
+            if info["tier"] == "BUY":
+                L.append("BUYS (each passed my profit-chance bar):")
+            else:
+                L.append("No share passed my 50%% bar (best %d%%). These are small TEST buys so the model gets real trade feedback:" % round(100 * info["best_chance"]))
+            for i, p in enumerate(picks, 1):
+                L.append("%d. %s: buy %s at Rs %s = %s | profit chance %d%% (%s trust) | %d of 3 models lean up | sell 3:15 PM" % (
+                    i, p["symbol"], _sh(p["units"]), _r(p["price"]), _inr(p["amount"]), round(100 * p["chance"]),
+                    p["label"].lower(), p["leaning_up_of_3"]))
+            used = sum(p["amount"] for p in picks)
+            L.append("Total %s of %s (%d%%). More shares go to the picks with the higher chance; the total is small because I mostly trust the coin flip (%d%%)." % (
+                _inr(used), _inr(doc["account_before"]), round(100 * used / doc["account_before"]), round(100 * info["coin_weight"])))
+        L.append(_trust_line(doc.get("weights")))
+    L += ["", movers_line(_load("cloud", "movers", "today.json"), "today"), "",
+          "How to read: profit chance = my estimate that the trade makes money AFTER about 0.26% charges. Under 50% means it more likely loses. 'Coin flip' = guessing 50/50. Paper money only. Not advice."]
+    return "\n".join(x for x in L if x is not None)
 
 
 def _gain(rows, model):
@@ -172,57 +212,60 @@ def _fmt_gain(g):
     return "n/a" if g is None else "%+.3f" % g
 
 
-def league_line():
-    doc = _load("research", "league", "result.json")
-    if not doc:
+def _cfg():
+    try:
+        from ndt.util import load_config
+        return load_config()
+    except Exception:
         return None
-    caps = []
-    for key, model in (("exp18", "history"), ("kronos", "kronos"), ("adaptive", "adaptive")):
-        v = (doc.get("views") or {}).get(key)
-        row = next((r for r in (v or {}).get("table", []) if r["model"] == model), None)
-        if row:
-            caps.append("%s Rs %s" % (PLAIN[model], "{:,.0f}".format(row["capital"])))
-    return ("League (paper, start Rs 25,000, losses count 2.25x): Coin Rs 25,000 | " + " | ".join(caps)) if caps else None
 
 
-def improving_line():
-    A_ = _load("forward-adaptive", "learning.json") or {}
-    if not A_.get("coverage"):
-        return None
-    c, k = A_["coverage"], A_.get("calls") or {}
-    bits = ["ranges: adaptive held %d%% of 90%% (fixed width %d%%)" % (round(100 * c["in90"]), round(100 * c["in90_base"]))]
-    if k.get("nobuy_n"):
-        bits.append("its NO BUY days avoided Rs %s of paper losses" % _r(-k["nobuy_net"]) if k["nobuy_net"] < 0 else
-                    "its NO BUY days missed Rs %s of paper gains" % _r(k["nobuy_net"]))
-    return "Improving: " + "; ".join(bits) + "."
-
-
-def evening_text(today):
-    L = ["NSE %s close" % _day(today)]
+def evening_text(today, write=False):
+    L = ["NSE %s, market closed" % _day(today), ""]
+    PLANTOOL.DRY = not write
+    res = PLANTOOL.grade(today, _cfg())
+    if res and res["rows"]:
+        L.append("YOUR PRACTICE TRADES TODAY:")
+        for r in res["rows"]:
+            if r.get("net") is None:
+                L.append("- %s: %s bought at Rs %s, result not graded yet" % (r["symbol"], _sh(r["units"]), _r(r["price"])))
+                continue
+            L.append("- %s: %s, bought Rs %s, sold Rs %s -> %s after charges (%s)" % (
+                r["symbol"], _sh(r["units"]), _r(r["price"]), _r(r["end"]), _signed(r["net"]), "WIN" if r["net"] > 0 else "LOSS"))
+        wins = sum(1 for r in res["rows"] if (r.get("net") or 0) > 0)
+        L.append("Day total: %s (%d of %d won). Practice account now %s." % (_signed(res["net"]), wins, len(res["rows"]), _inr(res["balance"])))
+    elif res is not None or PLANTOOL.read_json(PLANTOOL.plan_path(today), "plan", required=False):
+        L.append("No practice trades today (nothing reached the bar), so I risked nothing.")
     rows = [r for r in graded_first_runs(today) if r.get("net") is not None]
+    ad = (_load("forward-adaptive", today, "grade.json") or {}).get("rows", [])
+    first_ad = [r for r in ad if r.get("first_run")]
+    L.append("")
     if rows:
-        L.append("9:20 paper buys (%d, Rs 5,000 each): %d won, net Rs %+.0f." % (
-            len(rows), sum(1 for r in rows if r["net"] > 0), sum(r["net"] for r in rows)))
-    else:
-        L.append("Today's forecasts are not graded yet.")
+        L.append("Benchmark: if I had blindly bought all %d shares at 9:20 (Rs 5,000 each), %d would have won, net %s. That is the 'buy everything' test, not my picks." % (
+            len(rows), sum(1 for r in rows if r["net"] > 0), _signed(sum(r["net"] for r in rows))))
+    if first_ad:
+        taken = {r["symbol"] for r in (res or {}).get("rows", [])}
+        nb = [r for r in first_ad if r["call"] != "buy" and r["symbol"] not in taken]
+        saved = sum(r["net"] for r in nb)
+        L.append("The other %d shares I skipped would have netted %s at Rs 5,000 each, so skipping %s %s." % (
+            len(nb), _signed(saved), "saved" if saved < 0 else "cost me", _inr(saved)))
     old = (_load("forward", today, "grade.json") or {}).get("rows", [])
     kr = (_load("forward-kronos", today, "grade.json") or {}).get("rows", [])
-    ad = (_load("forward-adaptive", today, "grade.json") or {}).get("rows", [])
     if old or kr or ad:
-        L.append("Today vs a coin (+ is better): Old %s | Kronos %s | Adaptive %s." % (
+        L.append("Prediction score today (+ beats a coin flip, - loses to it): old model %s | Kronos %s | adaptive %s." % (
             _fmt_gain(_gain(old, "history")), _fmt_gain(_gain(kr, "kronos")), _fmt_gain(_gain(ad, "adaptive"))))
-    first_ad = [r for r in ad if r.get("first_run")]
-    if first_ad:
-        buys = [r for r in first_ad if r["call"] == "buy"]
-        L.append("Adaptive said BUY on %d (net Rs %+.0f), NO BUY on %d (they would have netted Rs %+.0f)." % (
-            len(buys), sum(r["net"] for r in buys), len(first_ad) - len(buys),
-            sum(r["net"] for r in first_ad if r["call"] != "buy")))
+    A_ = _load("forward-adaptive", "learning.json") or {}
+    g = (A_.get("adaptive_vs_coin") or {}).get("gain_per_day")
+    if A_.get("days") and g is not None:
+        L.append("Learning check after %s days: adaptive is %s a coin flip (%+.4f a day; it needs about +0.002 to count as a real edge)." % (
+            A_["days"], "slightly ahead of" if g > 0 else "level with or just behind", g))
+    c = A_.get("coverage")
+    if c:
+        L.append("Price ranges are honest: my '90%% range' held %d%% of the time (fixed-width ranges: %d%%)." % (round(100 * c["in90"]), round(100 * c["in90_base"])))
     st = _load("forward-adaptive", "state.json")
-    trust = ("Trust now: " + ", ".join("%s %d%%" % (PLAIN.get(m, m), round(100 * w))
-                                       for m, w in st["weights"].items())) if st else None
-    L += [league_line(), improving_line(), trust, movers_line(_load("cloud", "movers", "today.json"), "tomorrow"),
-          "Not advice."]
-    return "\n".join(x for x in L if x)
+    L += [_trust_line(st["weights"]) if st else None, "", movers_line(_load("cloud", "movers", "today.json"), "tomorrow"), "",
+          "Why so cautious: charges cost about 0.26% per trade, and no model has yet predicted 15 to 60 minute moves better than a coin flip. Paper money only. Not advice."]
+    return "\n".join(x for x in L if x is not None)
 
 
 def send(text):
@@ -252,14 +295,15 @@ def deliver(kind, today, force=False):
     if sent.get(kind) == today and not force:
         _say("%s message for %s was already sent" % (kind, today))
         return 0
-    text = morning_text(today) if kind == "morning" else evening_text(today)
+    text = morning_text(today, write=True) if kind == "morning" else evening_text(today, write=True)
     if not text:
         _say("no %s message: today's first forecasts are not sealed yet" % kind)
         return 0
     if send(text):
         sent[kind] = today
         write_json(SENT, sent)
-        gitsync.commit([SENT], "Telegram %s message sent %s" % (kind, today))
+        extra = [os.path.join(ROOT, "forward-plan")] if os.path.isdir(os.path.join(ROOT, "forward-plan")) else []
+        gitsync.commit([SENT] + extra, "Telegram %s message sent %s" % (kind, today))
         _say("sent the %s message" % kind)
     return 0
 
