@@ -38,9 +38,9 @@ Lifetime (continuous, never resets):
 | Model | Paper capital | P&L | Trades taken | Win rate | Stopped | Split if pooled today |
 |---|---|---|---|---|---|---|
 | Coin (always 50%) | Rs 25,000 | Rs 0 | 0 | - | no | 29% |
-| Same time of day | Rs 16,282 | -Rs 8,718 | 262 | 25% | no | 25% |
-| Same kind of morning | Rs 12,503 | -Rs 12,497 | 421 | 28% | no | 24% |
-| Kronos | Rs 5,422 | -Rs 19,578 | 838 | 37% | no | 22% |
+| Same time of day | Rs 15,139 | -Rs 9,861 | 284 | 23% | no | 25% |
+| Same kind of morning | Rs 10,776 | -Rs 14,224 | 452 | 27% | no | 24% |
+| Kronos | Rs 2,887 | -Rs 22,113 | 882 | 35% | no | 22% |
 
 Rounds (4 trading days each, capital and weight reset to equal at every round start; the 6th-or-later round may be short if it is still open):
 
@@ -51,11 +51,11 @@ Rounds (4 trading days each, capital and weight reset to equal at every round st
 | 3 | 2026-11-20-2026-11-26 | Coin (always 50%) | Rs 0 | -Rs 1,488 | -Rs 1,418 | -Rs 5,359 |
 | 4 | 2026-11-27-2026-12-02 | Coin (always 50%) | Rs 0 | -Rs 1,344 | -Rs 2,132 | -Rs 2,649 |
 | 5 | 2026-12-03-2026-12-08 | Coin (always 50%) | Rs 0 | -Rs 1,304 | -Rs 3,004 | -Rs 3,700 |
-| 6 (open) | 2026-12-09-2026-12-09 | Kronos | Rs 0 | -Rs 347 | -Rs 336 | +Rs 19 |
+| 6 (open) | 2026-12-09-2026-12-10 | Coin (always 50%) | Rs 0 | -Rs 1,490 | -Rs 2,063 | -Rs 2,516 |
 
-Rounds won so far: Coin (always 50%) 5, Kronos 1, Same time of day 0, Same kind of morning 0
+Rounds won so far: Coin (always 50%) 6, Same time of day 0, Same kind of morning 0, Kronos 0
 
-21 graded trading days: 2026-11-09, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-07, 2026-12-08, 2026-12-09
+22 graded trading days: 2026-11-09, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10
 
 ## EXP-24 (adaptive layer) days: its members and the combined forecast
 
@@ -65,9 +65,9 @@ Lifetime (continuous, never resets):
 |---|---|---|---|---|---|---|
 | Coin (always 50%) | Rs 25,000 | Rs 0 | 0 | - | no | 21% |
 | Adaptive layer | Rs 24,739 | -Rs 261 | 9 | 0% | no | 21% |
-| Same time of day (250 days) | Rs 24,119 | -Rs 881 | 23 | 26% | no | 21% |
-| Same morning (250 days) | Rs 21,795 | -Rs 3,205 | 82 | 23% | no | 20% |
-| Kronos | Rs 14,053 | -Rs 10,947 | 532 | 39% | no | 18% |
+| Same time of day (250 days) | Rs 23,901 | -Rs 1,099 | 27 | 22% | no | 21% |
+| Same morning (250 days) | Rs 21,073 | -Rs 3,927 | 92 | 22% | no | 20% |
+| Kronos | Rs 11,914 | -Rs 13,086 | 568 | 37% | no | 18% |
 
 Rounds (4 trading days each, capital and weight reset to equal at every round start; the 6th-or-later round may be short if it is still open):
 
@@ -77,9 +77,10 @@ Rounds (4 trading days each, capital and weight reset to equal at every round st
 | 2 | 2026-11-23-2026-11-27 | Coin (always 50%) | Rs 0 | -Rs 399 | -Rs 1,332 | -Rs 7,124 | Rs 0 |
 | 3 | 2026-11-30-2026-12-03 | Coin (always 50%) | Rs 0 | -Rs 171 | -Rs 575 | -Rs 1,580 | Rs 0 |
 | 4 | 2026-12-04-2026-12-09 | Same time of day (250 days) | Rs 0 | +Rs 51 | -Rs 907 | -Rs 1,603 | Rs 0 |
+| 5 (open) | 2026-12-10-2026-12-10 | Coin (always 50%) | Rs 0 | -Rs 218 | -Rs 722 | -Rs 2,139 | Rs 0 |
 
-Rounds won so far: Coin (always 50%) 3, Same time of day (250 days) 1, Same morning (250 days) 0, Kronos 0, Adaptive layer 0
+Rounds won so far: Coin (always 50%) 4, Same time of day (250 days) 1, Same morning (250 days) 0, Kronos 0, Adaptive layer 0
 
-16 graded trading days: 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-07, 2026-12-08, 2026-12-09
+17 graded trading days: 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10
 
 Education and tooling, not financial advice. Most people who day trade lose money.
