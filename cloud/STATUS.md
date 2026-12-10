@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-12-10 10:40 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-10 10:48 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 Results calendar not read this run (NSE event calendar not read: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer.): no results warnings below.
 
@@ -25,7 +25,7 @@ Results calendar not read this run (NSE event calendar not read: nseindia.com re
 4. **FEDERALBNK** Rs 360.00: Closed at its highest price in a year 4 trading days ago.
 5. **ANTHEM** Rs 984.15: Closed at its highest price in a year 2 trading days ago. Latest news: Anthem Biosciences promoter Keerthi Trust sells 0.89% stake; group total 2.66%
 6. **BHARTIARTL** Rs 2,067.90: Closed at its highest price in a year 4 trading days ago. Latest news: Bharti Airtel plans 45MW data centre capacity across Assam and Tripura
-7. **COFORGE** Rs 2,071.00: Closed at its highest price in a year 3 trading days ago. Latest news: Coforge stock rating: Brokerages bullish, eye AI demand, margin expansion to drive growth; check target...
+7. **COFORGE** Rs 2,071.00: Closed at its highest price in a year 3 trading days ago. Latest news: Coforge Limited Q2 profit rises 13.77% sequentially
 8. **MANKIND** Rs 2,689.40: Closed at its highest price in a year today. Latest news: Mankind Pharma gets Rs 2.05-crore GST penalty for FY21, plans to appeal
 9. **LGEINDIA** Rs 1,770.90: Closed at its highest price in a year 2 trading days ago. Latest news: Maymust Signs MOU with LG Electronics to Collaborate on Integrated Liquid-Cooling Solutions for AI Data Centers
 10. **CRAFTSMAN** Rs 12,005.00: Closed at its highest price in a year today. Latest news: Craftsman Automation Share Price Near 52-Week High, Key Data
