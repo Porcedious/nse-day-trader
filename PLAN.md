@@ -38,3 +38,11 @@ pre-09:15 headlines per share to `cloud/stocknews/<day>.json` (tone, kind: resul
 Past headlines cannot be fetched by date, so this record is the only way to test news. `python3 tools/stocknews.py test`
 reports good/bad/no-news groups; no claim until 60 good-news and 60 bad-news share-days, then "linked" needs the same
 sign in both halves and |t| ≥ 2. Market-level news (EXP-19/19b) already says how big a day may be, not which way.
+
+## EXP-25b — fewer trades (idea 3) and Kronos shrink (idea 4)
+
+Fewer trades: `max_picks` 5 → 3 and `probe_floor` 0.40 → 0.45 (every trade costs about Rs 13 for sure). Replay over the
+15 graded days: old rule 69 trades, Rs 25,000 → 24,699; new rule 26 trades, → 24,843. A 15-day difference is inside
+noise; the reason for the change is the certain cost, not that the replay "proved" it. Floors of 0.50+ never trade.
+Kronos shrink: not needed in the plan. The adaptive layer already gives Kronos about 1% trust (it is the least calibrated
+model), which is a stronger shrink than the 0.24 factor found in the calibration test. Kronos' own p stays as sealed.

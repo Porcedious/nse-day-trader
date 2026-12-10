@@ -14,7 +14,7 @@ def pred(sym, p, price=100.0, call="no buy", group="panel"):
 
 class Sizing(unittest.TestCase):
     def test_more_confidence_gets_more_shares_and_totals_stay_in_budget(self):
-        preds = [pred("A", 0.48), pred("B", 0.42), pred("C", 0.40)]
+        preds = [pred("A", 0.52), pred("B", 0.47), pred("C", 0.46)]
         picks, info = sizing.size_picks(preds, 0.8, 25000)
         by = {p["symbol"]: p for p in picks}
         self.assertGreater(by["A"]["units"], by["B"]["units"])

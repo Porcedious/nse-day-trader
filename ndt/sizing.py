@@ -22,8 +22,8 @@ PLAN = {
     "slope": 0.90,             # extra fraction per unit of trust in real models
     "max_deploy": 0.50,        # never more than half the account in one day
     "max_one": 0.20,           # never more than a fifth of the account in one share
-    "max_picks": 5,
-    "probe_floor": 0.40,       # below this chance of profit: no trade at all
+    "max_picks": 3,           # fewer trades: every trade costs about Rs 13 for sure
+    "probe_floor": 0.45,       # below this chance of profit: no trade at all (was 0.40)
     "conviction_zero": 0.30,   # chance at which a pick would get zero weight
     "min_order": 1000.0,
     "min_price": 50.0,
