@@ -51,7 +51,7 @@ class Messages(unittest.TestCase):
         self.assertTrue(days)
         for d in days:                                # days with odds above and below 50% both occur
             m, e = TG.morning_text(d), TG.evening_text(d)
-            self.assertTrue("PRACTICE PLAN" in m or "No call" in m or "Adaptive call" in m)
+            self.assertTrue("GOOD MORNING" in m or "No call" in m or "Adaptive call" in m)
             self.assertTrue(e)
             self.assertLess(len(m), 3000)             # plain-language and detailed, well under Telegram's 4,096
             self.assertLess(len(e), 3500)

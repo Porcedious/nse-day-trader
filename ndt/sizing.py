@@ -75,7 +75,16 @@ def size_picks(preds, coin_weight, account, cfg=None):
         m = p.get("members") or {}
         lean = sum(1 for k in ("hist250", "morn250", "kronos") if (m.get(k) or 0.5) > 0.5)
         picks.append({"symbol": p["symbol"], "group": p.get("group"), "price": p["price"], "units": units,
-                      "amount": round(units * p["price"], 2), "chance": round(p["p_profit_adj"], 4),
+                      "amount": round(units * p["price"], 2), "predicted": p.get("median"), "chance": round(p["p_profit_adj"], 4),
                       "label": label(p["p_profit_adj"]), "tier": tier, "leaning_up_of_3": lean,
                       "share_of_deploy": round(w / tot, 4)})
     return picks, info
+
+
+def watch_list(preds, exclude, n=3, cfg=None):
+    """The n shares the layer likes best (by chance of profit) that were NOT bought, for the plain-English message."""
+    s = settings(cfg)
+    rows = [p for p in preds if p.get("price") and p.get("p_profit_adj") is not None and p["price"] >= s["min_price"]
+            and p.get("group") != "market" and p["symbol"] not in set(exclude)]
+    rows.sort(key=lambda p: -p["p_profit_adj"])
+    return [{"symbol": p["symbol"], "price": p["price"], "predicted": p.get("median"), "chance": round(p["p_profit_adj"], 4)} for p in rows[:n]]

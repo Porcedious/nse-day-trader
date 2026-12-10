@@ -169,38 +169,52 @@ def _trust_line(weights):
     return "Who I listen to: " + ", ".join("%s %d%%" % (NAMES.get(k, k), round(100 * v)) for k, v in weights.items()) + "."
 
 
+def _conf(c):
+    return "high" if c >= 0.55 else "medium" if c >= 0.45 else "low"
+
+
+def _guess(x, price=None):
+    if not x:
+        return "n/a"
+    t = "Rs " + _r(x)
+    if price:
+        d = 100 * (x / price - 1)
+        t += " (%s %.1f%%)" % ("up" if d >= 0 else "down", abs(d))
+    return t
+
+
 def morning_text(today, write=False):
+    """Plain-English morning message: which shares, how many, the model's price guess. No jargon."""
     preds, made = first_runs(today)
     if not preds:
         return None
     PLANTOOL.DRY = not write                   # only deliver() may seal a plan; builders and tests write nothing
     doc = PLANTOOL.make(today, _cfg())
-    L = ["NSE %s, %s" % (_day(today), made), invest_line(_load("cloud", "newsmood", "latest.json"), today), ""]
-    if doc is None:                                    # adaptive layer missing for this day: the old short call
-        call = adaptive_call(today) or "No call today."
-        L += [call]
+    L = ["GOOD MORNING - %s, 9:20 AM" % _day(today), "PRACTICE ONLY: pretend money, nothing is really bought.", ""]
+    if doc is None:
+        L.append("No predictions are ready today.")
+        return "\n".join(L)
+    picks, watch = doc["picks"], doc.get("watch") or []
+    if picks:
+        L.append("BEST-LOOKING SHARES TODAY (best odds the model found):")
+        for i, p in enumerate(picks, 1):
+            L += ["%d) %s" % (i, p["symbol"]),
+                  "   Price now: Rs %s" % _r(p["price"]),
+                  "   Model's guess for 3:15 PM: %s" % _guess(p.get("predicted"), p["price"]),
+                  "   Chance of profit: %d%% (%s confidence)" % (round(100 * p["chance"]), _conf(p["chance"])),
+                  "   I buy: %s = %s" % (_sh(p["units"]), _inr(p["amount"])), ""]
+        used = sum(p["amount"] for p in picks)
+        L.append("TOTAL TO INVEST: %s (of %s)" % (_inr(used), _inr(doc["account_before"])))
+        L.append("More confident = more shares. I sell everything at 3:15 PM.")
     else:
-        info, picks = doc["info"], doc["picks"]
-        L.append("PRACTICE PLAN (paper money, account %s):" % _inr(doc["account_before"]))
-        if not picks:
-            best = ("%s %d%%" % (info["best_symbol"], round(100 * info["best_chance"]))) if info.get("best_symbol") else "none"
-            L.append("NO BUY today. Best chance of a profit after charges: %s. A trade needs 40%% or more to be worth testing, 50%% to be a real buy." % best)
-        else:
-            if info["tier"] == "BUY":
-                L.append("BUYS (each passed my profit-chance bar):")
-            else:
-                L.append("No share passed my 50%% bar (best %d%%). These are small TEST buys so the model gets real trade feedback:" % round(100 * info["best_chance"]))
-            for i, p in enumerate(picks, 1):
-                L.append("%d. %s: buy %s at Rs %s = %s | profit chance %d%% (%s trust) | %d of 3 models lean up | sell 3:15 PM" % (
-                    i, p["symbol"], _sh(p["units"]), _r(p["price"]), _inr(p["amount"]), round(100 * p["chance"]),
-                    p["label"].lower(), p["leaning_up_of_3"]))
-            used = sum(p["amount"] for p in picks)
-            L.append("Total %s of %s (%d%%). More shares go to the picks with the higher chance; the total is small because I mostly trust the coin flip (%d%%)." % (
-                _inr(used), _inr(doc["account_before"]), round(100 * used / doc["account_before"]), round(100 * info["coin_weight"])))
-        L.append(_trust_line(doc.get("weights")))
-    L += ["", movers_line(_load("cloud", "movers", "today.json"), "today"), "",
-          "How to read: profit chance = my estimate that the trade makes money AFTER about 0.26% charges. Under 50% means it more likely loses. 'Coin flip' = guessing 50/50. Paper money only. Not advice."]
-    return "\n".join(x for x in L if x is not None)
+        L.append("NOTHING IS STRONG ENOUGH TO BUY TODAY.")
+        L.append("I invest Rs 0 (a chance of profit under 45% is not worth the charges).")
+    if watch:
+        L += ["", "BEST OF THE REST (not bought):"]
+        for w in watch:
+            L.append("- %s: now Rs %s, guess Rs %s, chance %d%%" % (w["symbol"], _r(w["price"]), _r(w["predicted"]) if w.get("predicted") else "n/a", round(100 * w["chance"])))
+    L += ["", "Honest note: the model is only slightly better than guessing. A chance under 50% means it loses more often than it wins. Results come tonight."]
+    return "\n".join(L)
 
 
 def _gain(rows, model):
@@ -221,51 +235,41 @@ def _cfg():
 
 
 def evening_text(today, write=False):
-    L = ["NSE %s, market closed" % _day(today), ""]
+    """Plain-English evening message: per share invested, model guess vs actual price, profit or loss, and the total."""
     PLANTOOL.DRY = not write
     res = PLANTOOL.grade(today, _cfg())
-    if res and res["rows"]:
-        L.append("YOUR PRACTICE TRADES TODAY:")
-        for r in res["rows"]:
+    L = ["EVENING RESULT - %s" % _day(today), "PRACTICE ONLY: pretend money.", ""]
+    if res is None:
+        L.append("No results yet today.")
+        return "\n".join(L)
+    rows = res["rows"]
+    if not rows:
+        L += ["I bought nothing today, so I risked Rs 0 and lost Rs 0.", ""]
+    else:
+        inv = 0.0
+        for r in rows:
+            inv += r["amount"]
+            L.append(r["symbol"])
+            L.append("  Invested: %s (%s at Rs %s)" % (_inr(r["amount"]), _sh(r["units"]), _r(r["price"])))
+            L.append("  Model's guess: %s" % _guess(r.get("predicted"), r["price"]))
             if r.get("net") is None:
-                L.append("- %s: %s bought at Rs %s, result not graded yet" % (r["symbol"], _sh(r["units"]), _r(r["price"])))
+                L += ["  Actual: not available yet", ""]
                 continue
-            L.append("- %s: %s, bought Rs %s, sold Rs %s -> %s after charges (%s)" % (
-                r["symbol"], _sh(r["units"]), _r(r["price"]), _r(r["end"]), _signed(r["net"]), "WIN" if r["net"] > 0 else "LOSS"))
-        wins = sum(1 for r in res["rows"] if (r.get("net") or 0) > 0)
-        L.append("Day total: %s (%d of %d won). Practice account now %s." % (_signed(res["net"]), wins, len(res["rows"]), _inr(res["balance"])))
-    elif res is not None or PLANTOOL.read_json(PLANTOOL.plan_path(today), "plan", required=False):
-        L.append("No practice trades today (nothing reached the bar), so I risked nothing.")
-    rows = [r for r in graded_first_runs(today) if r.get("net") is not None]
-    ad = (_load("forward-adaptive", today, "grade.json") or {}).get("rows", [])
-    first_ad = [r for r in ad if r.get("first_run")]
-    L.append("")
-    if rows:
-        L.append("Benchmark: if I had blindly bought all %d shares at 9:20 (Rs 5,000 each), %d would have won, net %s. That is the 'buy everything' test, not my picks." % (
-            len(rows), sum(1 for r in rows if r["net"] > 0), _signed(sum(r["net"] for r in rows))))
-    if first_ad:
-        taken = {r["symbol"] for r in (res or {}).get("rows", [])}
-        nb = [r for r in first_ad if r["call"] != "buy" and r["symbol"] not in taken]
-        saved = sum(r["net"] for r in nb)
-        L.append("The other %d shares I skipped would have netted %s at Rs 5,000 each, so skipping %s %s." % (
-            len(nb), _signed(saved), "saved" if saved < 0 else "cost me", _inr(saved)))
-    old = (_load("forward", today, "grade.json") or {}).get("rows", [])
-    kr = (_load("forward-kronos", today, "grade.json") or {}).get("rows", [])
-    if old or kr or ad:
-        L.append("Prediction score today (+ beats a coin flip, - loses to it): old model %s | Kronos %s | adaptive %s." % (
-            _fmt_gain(_gain(old, "history")), _fmt_gain(_gain(kr, "kronos")), _fmt_gain(_gain(ad, "adaptive"))))
-    A_ = _load("forward-adaptive", "learning.json") or {}
-    g = (A_.get("adaptive_vs_coin") or {}).get("gain_per_day")
-    if A_.get("days") and g is not None:
-        L.append("Learning check after %s days: adaptive is %s a coin flip (%+.4f a day; it needs about +0.002 to count as a real edge)." % (
-            A_["days"], "slightly ahead of" if g > 0 else "level with or just behind", g))
-    c = A_.get("coverage")
-    if c:
-        L.append("Price ranges are honest: my '90%% range' held %d%% of the time (fixed-width ranges: %d%%)." % (round(100 * c["in90"]), round(100 * c["in90_base"])))
-    st = _load("forward-adaptive", "state.json")
-    L += [_trust_line(st["weights"]) if st else None, "", movers_line(_load("cloud", "movers", "today.json"), "tomorrow"), "",
-          "Why so cautious: charges cost about 0.26% per trade, and no model has yet predicted 15 to 60 minute moves better than a coin flip. Paper money only. Not advice."]
-    return "\n".join(x for x in L if x is not None)
+            L.append("  Actual price at 3:15 PM: Rs %s" % _r(r["end"]))
+            L.append("  Result: %s %s (after %s charges)" % (_signed(r["net"]), "PROFIT" if r["net"] > 0 else "LOSS", _inr(r["charges"])))
+            L.append("")
+        wins = sum(1 for r in rows if (r.get("net") or 0) > 0)
+        L += ["TOTAL", "  Invested: %s" % _inr(inv),
+              "  Profit or loss: %s" % _signed(res["net"]),
+              "  Shares that made money: %d of %d" % (wins, len(rows)),
+              "  Practice account now: %s" % _inr(res["balance"]), ""]
+    watch = [w for w in (res.get("watch") or []) if w.get("end")]
+    if watch:
+        L.append("THE NOT-BOUGHT PICKS (for learning, no money used):")
+        for w in watch:
+            L.append("- %s: guess Rs %s, actual Rs %s (%s)" % (w["symbol"], _r(w["predicted"]) if w.get("predicted") else "n/a", _r(w["end"]), "went up" if w["end"] > w["price"] else "went down"))
+    L += ["", "Charges (about 0.26% per trade) eat most small gains. Paper money only. Not advice."]
+    return "\n".join(L)
 
 
 def send(text):

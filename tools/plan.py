@@ -70,7 +70,8 @@ def make(day, cfg=None):
     picks, info = sizing.size_picks(src["predictions"], coin, st["balance"], cfg)
     doc = {"experiment": "EXP-25", "kind": "paper plan", "day": day, "made_ist": now_ist().strftime("%Y-%m-%d %H:%M:%S"),
            "source": "forward-adaptive/%s first file (made %s)" % (day, src.get("made_ist")), "account_before": st["balance"],
-           "weights": wts, "info": info, "picks": picks, "sell_at": "15:15"}
+           "weights": wts, "info": info, "picks": picks,
+           "watch": sizing.watch_list(src["predictions"], [x["symbol"] for x in picks], 3, cfg), "sell_at": "15:15"}
     doc["sha256"] = _seal(doc)
     if not DRY:
         write_json(path, doc)
@@ -95,6 +96,7 @@ def grade(day, cfg=None):
         total += net
     graded = [o for o in out if o.get("net") is not None]
     res = {"day": day, "rows": out, "net": round(total, 2), "all_graded": len(graded) == len(out)}
+    res["watch"] = [dict(w, end=(ends.get(w["symbol"]) or {}).get("end")) for w in (doc.get("watch") or [])]
     st = account_state(cfg)
     if res["all_graded"] and day not in st["days"] and not DRY:
         st["days"][day] = {"net": res["net"], "trades": len(out), "wins": sum(1 for o in out if o["net"] > 0)}
