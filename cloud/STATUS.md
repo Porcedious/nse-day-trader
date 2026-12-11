@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-12-11 12:44 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-11 12:50 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 Results calendar not read this run (NSE event calendar not read: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer.): no results warnings below.
 
@@ -26,7 +26,7 @@ Results calendar not read this run (NSE event calendar not read: nseindia.com re
 5. **ANTHEM** Rs 984.15: Closed at its highest price in a year 2 trading days ago. Latest news: Anthem Biosciences Ltd Downgraded to Hold Amid Mixed Technical and Valuation Signals
 6. **BHARTIARTL** Rs 2,067.90: Closed at its highest price in a year 4 trading days ago. Latest news: BHARTIARTL Share Price Today - Bharti Airtel on NSE/BSE
 7. **COFORGE** Rs 2,071.00: Closed at its highest price in a year 3 trading days ago. Latest news: Coforge stock targets 17% FY28 operating margin on AI gains
-8. **MANKIND** Rs 2,689.40: Closed at its highest price in a year today. Latest news: Alkem Laboratories vs Mankind Pharma Share: P/E, ROE and Q2
+8. **MANKIND** Rs 2,689.40: Closed at its highest price in a year today. Latest news: Mankind Pharma Faces Rs. 2.05 Crore GST Penalty
 9. **LGEINDIA** Rs 1,770.90: Closed at its highest price in a year 2 trading days ago. Latest news: Court sentences LG Electronics contractor employee to 8 years for stabbing
 10. **CRAFTSMAN** Rs 12,005.00: Closed at its highest price in a year today. Latest news: What Craftsman Automation Holders Bought Into Before An 80% Run
 
