@@ -1,8 +1,8 @@
 {
   "experiment": "EXP-22b",
-  "updated_ist": "2026-12-10 15:20",
-  "days": 21,
-  "forecasts": 1298,
+  "updated_ist": "2026-12-11 15:20",
+  "days": 22,
+  "forecasts": 1358,
   "review_at_days": 20,
   "models": {
     "coin": {
@@ -18,84 +18,84 @@
       "verdict": "baseline"
     },
     "history": {
-      "brier": 0.25036,
-      "gain_vs_coin_per_day": -0.00044,
-      "t_over_days": -0.11,
-      "first_half_gain": 0.00588,
-      "second_half_gain": -0.0062,
-      "up_calls": 148,
-      "up_calls_right": 0.5,
-      "down_calls": 581,
-      "down_calls_right": 0.559,
-      "verdict": "no edge over the coin (t -0.11 over 21 days)"
+      "brier": 0.25179,
+      "gain_vs_coin_per_day": -0.00191,
+      "t_over_days": -0.45,
+      "first_half_gain": 0.00608,
+      "second_half_gain": -0.00989,
+      "up_calls": 153,
+      "up_calls_right": 0.497,
+      "down_calls": 608,
+      "down_calls_right": 0.548,
+      "verdict": "no edge over the coin (t -0.45 over 22 days)"
     },
     "same_morning": {
-      "brier": 0.25247,
-      "gain_vs_coin_per_day": -0.00257,
-      "t_over_days": -0.59,
-      "first_half_gain": 0.00435,
-      "second_half_gain": -0.00886,
-      "up_calls": 200,
-      "up_calls_right": 0.465,
-      "down_calls": 538,
-      "down_calls_right": 0.559,
-      "verdict": "no edge over the coin (t -0.59 over 21 days)"
+      "brier": 0.25363,
+      "gain_vs_coin_per_day": -0.00376,
+      "t_over_days": -0.87,
+      "first_half_gain": 0.00507,
+      "second_half_gain": -0.0126,
+      "up_calls": 211,
+      "up_calls_right": 0.474,
+      "down_calls": 565,
+      "down_calls_right": 0.545,
+      "verdict": "no edge over the coin (t -0.87 over 22 days)"
     }
   },
   "bands": {
     "in50": 0.482,
-    "in90": 0.898,
-    "scale_needed_for_90": 1.01,
+    "in90": 0.902,
+    "scale_needed_for_90": 0.99,
     "verdict": "honest"
   },
   "by_hour": {
     "9": {
-      "n": 210,
+      "n": 220,
       "coin": 0.25,
-      "history": 0.2508,
-      "same_morning": 0.2578,
-      "in90": 0.895,
-      "share_up": 0.395
+      "history": 0.2529,
+      "same_morning": 0.26,
+      "in90": 0.9,
+      "share_up": 0.405
     },
     "10": {
-      "n": 210,
+      "n": 220,
       "coin": 0.25,
-      "history": 0.2457,
-      "same_morning": 0.2518,
-      "in90": 0.886,
-      "share_up": 0.386
+      "history": 0.247,
+      "same_morning": 0.2521,
+      "in90": 0.891,
+      "share_up": 0.405
     },
     "11": {
-      "n": 210,
+      "n": 220,
       "coin": 0.25,
-      "history": 0.2399,
-      "same_morning": 0.2465,
-      "in90": 0.89,
-      "share_up": 0.443
+      "history": 0.2425,
+      "same_morning": 0.248,
+      "in90": 0.895,
+      "share_up": 0.459
     },
     "12": {
-      "n": 210,
+      "n": 220,
       "coin": 0.25,
-      "history": 0.2479,
-      "same_morning": 0.2478,
-      "in90": 0.871,
-      "share_up": 0.486
+      "history": 0.2502,
+      "same_morning": 0.2499,
+      "in90": 0.877,
+      "share_up": 0.495
     },
     "13": {
-      "n": 210,
+      "n": 220,
       "coin": 0.25,
-      "history": 0.255,
-      "same_morning": 0.2522,
-      "in90": 0.914,
-      "share_up": 0.519
+      "history": 0.2562,
+      "same_morning": 0.2537,
+      "in90": 0.918,
+      "share_up": 0.518
     },
     "14": {
-      "n": 210,
+      "n": 220,
       "coin": 0.25,
-      "history": 0.2597,
-      "same_morning": 0.2591,
-      "in90": 0.91,
-      "share_up": 0.495
+      "history": 0.2591,
+      "same_morning": 0.2585,
+      "in90": 0.914,
+      "share_up": 0.491
     },
     "15": {
       "n": 38,
@@ -108,42 +108,42 @@
   },
   "by_group": {
     "movers": {
-      "n": 1298,
+      "n": 1358,
       "coin": 0.25,
-      "history": 0.2504,
-      "same_morning": 0.2525,
-      "in90": 0.898,
-      "share_up": 0.448
+      "history": 0.2518,
+      "same_morning": 0.2536,
+      "in90": 0.902,
+      "share_up": 0.457
     }
   },
   "calibration": [
     {
       "from": 0.0,
       "to": 0.35,
-      "n": 63,
+      "n": 65,
       "said": 0.326,
-      "happened": 0.429
+      "happened": 0.446
     },
     {
       "from": 0.35,
       "to": 0.45,
-      "n": 518,
+      "n": 543,
       "said": 0.405,
-      "happened": 0.442
+      "happened": 0.453
     },
     {
       "from": 0.45,
       "to": 0.55,
-      "n": 569,
+      "n": 597,
       "said": 0.494,
-      "happened": 0.443
+      "happened": 0.451
     },
     {
       "from": 0.55,
       "to": 0.65,
-      "n": 143,
-      "said": 0.579,
-      "happened": 0.49
+      "n": 148,
+      "said": 0.58,
+      "happened": 0.486
     },
     {
       "from": 0.65,
@@ -154,6 +154,119 @@
     }
   ],
   "days_log": [
+    {
+      "day": "2026-12-11",
+      "forecasts": 60,
+      "files": 6,
+      "share_up": 0.633,
+      "brier": {
+        "coin": 0.25,
+        "history": 0.2827,
+        "same_morning": 0.2788
+      },
+      "in50": 0.483,
+      "in90": 1.0,
+      "nifty": [],
+      "misses": [],
+      "open_run": {
+        "made": "09:20",
+        "by_group": {},
+        "rows": [
+          {
+            "symbol": "RATNAVEER",
+            "group": "movers",
+            "price": 475.65,
+            "end": 475.0,
+            "qty": 10,
+            "net": -19.4,
+            "p_profit": 0.4407
+          },
+          {
+            "symbol": "ANGELONE",
+            "group": "movers",
+            "price": 380.6,
+            "end": 386.65,
+            "qty": 13,
+            "net": 65.1,
+            "p_profit": 0.4576
+          },
+          {
+            "symbol": "AEGISLOG",
+            "group": "movers",
+            "price": 1399.9,
+            "end": 1397.2,
+            "qty": 3,
+            "net": -19.49,
+            "p_profit": 0.4068
+          },
+          {
+            "symbol": "DATAPATTNS",
+            "group": "movers",
+            "price": 4568.6,
+            "end": 4691.2,
+            "qty": 1,
+            "net": 110.02,
+            "p_profit": 0.3559
+          },
+          {
+            "symbol": "PARAS",
+            "group": "movers",
+            "price": 1497.5,
+            "end": 1530.0,
+            "qty": 3,
+            "net": 85.16,
+            "p_profit": 0.3729
+          },
+          {
+            "symbol": "GRSE",
+            "group": "movers",
+            "price": 2204.9,
+            "end": 2224.2,
+            "qty": 2,
+            "net": 26.57,
+            "p_profit": 0.339
+          },
+          {
+            "symbol": "CUPID",
+            "group": "movers",
+            "price": 472.75,
+            "end": 467.0,
+            "qty": 10,
+            "net": -70.25,
+            "p_profit": 0.5254
+          },
+          {
+            "symbol": "BDL",
+            "group": "movers",
+            "price": 1124.4,
+            "end": 1142.4,
+            "qty": 4,
+            "net": 59.68,
+            "p_profit": 0.339
+          },
+          {
+            "symbol": "SOLARINDS",
+            "group": "movers",
+            "price": 19925.0,
+            "end": 19925.0,
+            "qty": 1,
+            "net": -54.09,
+            "p_profit": 0.4237
+          },
+          {
+            "symbol": "ENRIN",
+            "group": "movers",
+            "price": 3344.7,
+            "end": 3399.4,
+            "qty": 1,
+            "net": 45.54,
+            "p_profit": 0.4407
+          }
+        ]
+      },
+      "refused_edited": [],
+      "notes": []
+    },
     {
       "day": "2026-12-10",
       "forecasts": 60,
@@ -3097,11 +3210,11 @@
       "notes": []
     }
   ],
-  "share_up": 0.448,
+  "share_up": 0.457,
   "profit": {
-    "forecasts": 1298,
-    "made_profit": 0.324,
-    "said": 0.342,
+    "forecasts": 1358,
+    "made_profit": 0.331,
+    "said": 0.343,
     "calibration": [
       {
         "from": 0.0,
@@ -3113,23 +3226,23 @@
       {
         "from": 0.2,
         "to": 0.35,
-        "n": 626,
+        "n": 654,
         "said": 0.287,
-        "happened": 0.323
+        "happened": 0.33
       },
       {
         "from": 0.35,
         "to": 0.5,
-        "n": 613,
-        "said": 0.405,
-        "happened": 0.336
+        "n": 644,
+        "said": 0.404,
+        "happened": 0.342
       },
       {
         "from": 0.5,
         "to": 0.65,
-        "n": 22,
+        "n": 23,
         "said": 0.525,
-        "happened": 0.364
+        "happened": 0.348
       }
     ],
     "open_run": {}
