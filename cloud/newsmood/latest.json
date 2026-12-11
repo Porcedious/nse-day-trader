@@ -1,7 +1,7 @@
 {
-  "checked_ist": "2026-12-10 23:55",
+  "checked_ist": "2026-12-11 09:20",
   "verdict": "OK TO CONSIDER",
-  "why": "The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today.",
+  "why": "The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today. Yesterday's news was among the worst fifth of the past year: expect a bigger swing than usual (on such days NIFTY moved about 30% more, EXP-19b), but not in a set direction.",
   "trend": {
     "state": "IN",
     "detail": "NIFTYBEES above its 10-month average (month-end closes). (saved by the evening run of 2026-11-27)",
@@ -10,19 +10,310 @@
   },
   "mood": {
     "rss": {
-      "count": 105,
-      "good": 22,
-      "bad": 15,
+      "count": 64,
+      "good": 1,
+      "bad": 10,
       "themes": {
-        "rbi_rates": 21,
-        "regulation": 5,
-        "fii_flows": 4,
-        "rupee": 4,
-        "global_markets": 2,
-        "earnings": 2,
-        "oil": 1
+        "rbi_rates": 8,
+        "global_markets": 4,
+        "regulation": 4,
+        "inflation": 2,
+        "oil": 1,
+        "war_geopolitics": 1,
+        "fii_flows": 1,
+        "rupee": 1
       },
       "headlines": [
+        {
+          "time": "2026-12-11 09:06",
+          "source": "LiveMint",
+          "title": "Gold, silver rates today India, 11 December: Test for MCX prices as soft inflation fails to ease US Fed rate hike buzz",
+          "link": "https://www.livemint.com/market/stock-market-news/gold-silver-rates-today-india-11-december-test-for-mcx-prices-as-soft-inflation-fails-to-ease-us-fed-rate-hike-buzz-11796956795916.html",
+          "themes": [
+            "rbi_rates",
+            "inflation"
+          ],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 08:59",
+          "source": "Business Standard",
+          "title": "Advent-backed Svatantra Microfin sets ₹104-110 price band for ₹2,115 cr IPO",
+          "link": "https://www.business-standard.com/markets/ipo/advent-backed-svatantra-microfin-sets-104-110-price-band-for-2-115-cr-ipo-126121100108_1.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 08:49",
+          "source": "LiveMint",
+          "title": "Nvidia stock selloff deepens, falls 5% as Nasdaq drops 3%: Micron, AMD, Nebius drop up to 10%; why are AI stocks down?",
+          "link": "https://www.livemint.com/market/stock-market-news/nvidia-stock-selloff-deepens-falls-5-as-nasdaq-drops-3-micron-amd-nebius-drop-up-to-10-why-are-ai-stocks-down-11796958086270.html",
+          "themes": [
+            "global_markets"
+          ],
+          "tone": -3
+        },
+        {
+          "time": "2026-12-11 08:47",
+          "source": "LiveMint",
+          "title": "SAIL OFS for retail investors opens today, should you subscribe? Experts answer",
+          "link": "https://www.livemint.com/market/stock-market-news/sail-ofs-for-retail-investors-opens-today-should-you-subscribe-experts-answer-11796958546738.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 08:35",
+          "source": "ET Markets",
+          "title": "Negative breakout: These 5 stocks closed below their 200-DMAs",
+          "link": "https://economictimes.indiatimes.com/markets/stocks/news/negative-breakout-these-5-stocks-close-below-their-200-day-moving-averages/slideshow/136641422.cms",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 08:19",
+          "source": "LiveMint",
+          "title": "Hindware Home Innovation demerger, amalgamation: Record date today, are you eligible? Trading suspended - here's why",
+          "link": "https://www.livemint.com/market/stock-market-news/hindware-home-innovation-demerger-amalgamation-record-date-today-are-you-eligible-trading-suspended-heres-why-11796956924751.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 08:17",
+          "source": "Business Standard",
+          "title": "Stock Market LIVE: GIFT Nifty slumps 100 pts; Asia markets slide as selloff in tech shares deepens",
+          "link": "https://www.business-standard.com/markets/news/stock-market-live-december-11-nse-bse-sensex-today-nifty50-gift-nifty-rupee-today-126121100095_1.html",
+          "themes": [],
+          "tone": -2
+        },
+        {
+          "time": "2026-12-11 08:03",
+          "source": "LiveMint",
+          "title": "Top stocks to watch today: Adani Green, Aditya Birla Capital, AU Small Finance Bank, Meesho, and 10 others in focus",
+          "link": "https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-adani-green-aditya-birla-capital-au-small-finance-bank-meesho-and-10-others-in-focus-11796954939274.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 08:01",
+          "source": "Business Standard",
+          "title": "Oil prices fall after US House vote to curb Iran war, Netanyahu ouster",
+          "link": "https://www.business-standard.com/markets/commodities/oil-prices-fall-after-us-house-vote-to-curb-iran-war-netanyahu-ouster-126121100092_1.html",
+          "themes": [
+            "oil",
+            "war_geopolitics"
+          ],
+          "tone": -1
+        },
+        {
+          "time": "2026-12-11 08:00",
+          "source": "ET Markets",
+          "title": "Gold heads for weekly drop as Fed signals more rate hikes",
+          "link": "https://economictimes.indiatimes.com/markets/commodities/news/gold-heads-for-weekly-drop-as-fed-signals-more-rate-hikes/articleshow/136640780.cms",
+          "themes": [
+            "rbi_rates"
+          ],
+          "tone": -1
+        },
+        {
+          "time": "2026-12-11 08:00",
+          "source": "LiveMint",
+          "title": "K-shaped recovery continues; urban-rural consumption gap may widen: Upasana Chachra of Morgan Stanley",
+          "link": "https://www.livemint.com/market/mark-to-market/kshaped-recovery-continues-urban-rural-consumption-gap-may-widen-says-upasana-chachra-of-morgan-stanley-11796895214413.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 08:00",
+          "source": "Business Standard",
+          "title": "Oyo parent PRISM allots ₹1,507 cr shares to anchor investors ahead of IPO",
+          "link": "https://www.business-standard.com/markets/ipo/oyo-parent-prism-allots-1-507-cr-shares-to-anchor-investors-ahead-of-ipo-126121100017_1.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 07:41",
+          "source": "Business Standard",
+          "title": "Tech charts, derivatives data hint at bearish bias for Nifty: Analysts",
+          "link": "https://www.business-standard.com/markets/news/tech-charts-derivatives-data-hint-at-bearish-bias-for-nifty-analysts-126121100090_1.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 07:28",
+          "source": "Business Standard",
+          "title": "Stocks to watch: SAIL, Adani Green, DCB Bank, AU SFB, Gland Pharma, Ola",
+          "link": "https://www.business-standard.com/markets/news/stocks-to-watch-sail-adani-green-dcb-bank-au-sfb-gland-pharma-ola-126121001502_1.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 07:26",
+          "source": "Business Standard",
+          "title": "OYO IPO hits D-Street: Should you bid for ₹3,350-cr offer? Analysts answer",
+          "link": "https://www.business-standard.com/markets/news/oyo-ipo-hits-d-street-should-you-bid-for-3-350-cr-offer-analysts-answer-126121000664_1.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 07:22",
+          "source": "Business Standard",
+          "title": "Is the worst over for gold, bitcoin? Chris Wood of Jefferies answers",
+          "link": "https://www.business-standard.com/markets/news/is-the-worst-over-for-gold-bitcoin-chris-wood-of-jefferies-answers-126121100089_1.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 07:17",
+          "source": "ET Markets",
+          "title": "Sensex Today | Nifty 50 | Stock Market Live Updates: GIFT Nifty signals a gap-down start; Asian shares trade lower",
+          "link": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-tata-group-adani-green-share-price-11-december-2026/liveblog/136640386.cms",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 07:06",
+          "source": "LiveMint",
+          "title": "The bond market is on the brink of sending a scary economic signal",
+          "link": "https://www.livemint.com/market/bonds/the-bond-market-is-on-the-brink-of-sending-a-scary-economic-signal-11796952754253.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 07:05",
+          "source": "ET Markets",
+          "title": "King dollar reigns as AI trade turns sour",
+          "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/king-dollar-reigns-as-ai-trade-turns-sour/articleshow/136640124.cms",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 06:58",
+          "source": "LiveMint",
+          "title": "Laurus Labs, Bank of India shares: Top 2 stocks to buy on 11 Dec; check expected returns, stop loss, target price",
+          "link": "https://www.livemint.com/market/stock-market-news/laurus-labs-bank-of-india-shares-top-2-stocks-to-buy-on-11-dec-check-expected-returns-stop-loss-target-price-11796951586429.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 06:50",
+          "source": "LiveMint",
+          "title": "Tata Elxsi stock: what will drive its performance over the next five years?",
+          "link": "https://www.livemint.com/market/stock-market-news/tata-elxsi-share-price-stock-analysis-11796904277385.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 06:39",
+          "source": "LiveMint",
+          "title": "Stock market outlook today, 11 Dec:Sensex, Nifty prediction-DJIA, S&amp;P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
+          "link": "https://www.livemint.com/market/stock-market-news/stock-market-outlook-today-11-dec-sensex-nifty-prediction-djia-s-p-nasdaq-gift-nifty-kospi-nikkei-taiwan-cue-11796949395038.html",
+          "themes": [
+            "global_markets"
+          ],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 06:36",
+          "source": "LiveMint",
+          "title": "Raja Venkatraman recommends three stocks for 11 December",
+          "link": "https://www.livemint.com/market/stock-market-news/raja-venkatraman-recommends-three-stocks-for-11-december-11796950466263.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 06:11",
+          "source": "ET Markets",
+          "title": "Global Market Today: Asian stocks slide as AI jitters sink tech firms",
+          "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-today-asian-stocks-slide-as-ai-jitters-sink-tech-firms/articleshow/136639469.cms",
+          "themes": [
+            "global_markets"
+          ],
+          "tone": -2
+        },
+        {
+          "time": "2026-12-11 06:00",
+          "source": "LiveMint",
+          "title": "Stock recommendations for 11 December from MarketSmith India",
+          "link": "https://www.livemint.com/market/stock-market-news/stock-recommendations-for-11-december-from-marketsmith-india-11796905370440.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 05:57",
+          "source": "LiveMint",
+          "title": "Deutsche Asset Management Fund Hunts Overlooked AI Trade Names",
+          "link": "https://www.livemint.com/market/deutsche-asset-management-fund-hunts-overlooked-ai-trade-names-11796948835431.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 05:28",
+          "source": "LiveMint",
+          "title": "Gold Holds Decline as Stubborn US Inflation Fuels Rate-Hike Bets",
+          "link": "https://www.livemint.com/market/gold-holds-decline-as-stubborn-us-inflation-fuels-rate-hike-bets-11796947129856.html",
+          "themes": [
+            "inflation"
+          ],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 05:23",
+          "source": "LiveMint",
+          "title": "Man’s Atherton Steps Up Japan AI Bets as Fear Drives Others Out",
+          "link": "https://www.livemint.com/market/mans-atherton-steps-up-japan-ai-bets-as-fear-drives-others-out-11796946820595.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 04:18",
+          "source": "LiveMint",
+          "title": "Time Person of the Year Fake Cover Sparks Mamdani-Betting Mania",
+          "link": "https://www.livemint.com/market/time-person-of-the-year-fake-cover-sparks-mamdani-betting-mania-11796942882535.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 02:56",
+          "source": "LiveMint",
+          "title": "Bitcoin’s Rebound Stalls as AI Funding Fears Hit Risk Appetite",
+          "link": "https://www.livemint.com/market/bitcoins-rebound-stalls-as-ai-funding-fears-hit-risk-appetite-11796937997743.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 02:29",
+          "source": "LiveMint",
+          "title": "Higher rate expectations boost US dollar",
+          "link": "https://www.livemint.com/market/higher-rate-expectations-boost-us-dollar-11796936377872.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 02:17",
+          "source": "LiveMint",
+          "title": "Oil Drifts as Investors Shift Focus to Macroeconomic Signals",
+          "link": "https://www.livemint.com/market/oil-drifts-as-investors-shift-focus-to-macroeconomic-signals-11796935641055.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 01:35",
+          "source": "LiveMint",
+          "title": "Soybeans gain on export demand, corn tumbles as USDA cuts US export view",
+          "link": "https://www.livemint.com/market/soybeans-gain-on-export-demand-corn-tumbles-as-usda-cuts-us-export-view-11796933113942.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 00:53",
+          "source": "LiveMint",
+          "title": "Wall Street WhatsApp Retention Rules to Get SEC Overhaul",
+          "link": "https://www.livemint.com/market/wall-street-whatsapp-retention-rules-to-get-sec-overhaul-11796930634542.html",
+          "themes": [
+            "global_markets"
+          ],
+          "tone": 0
+        },
         {
           "time": "2026-12-10 23:06",
           "source": "ET Markets",
@@ -76,359 +367,65 @@
           "link": "https://www.livemint.com/market/stock-market-news/best-tata-group-stock-to-buy-ahead-of-tata-sons-ipo-listing-plan-submission-deadline-on-december-11-experts-views-11796915039559.html",
           "themes": [],
           "tone": 0
-        },
-        {
-          "time": "2026-12-10 21:06",
-          "source": "ET Markets",
-          "title": "Julius Baer appoints Aditya Mishra as designated CEO effective March 1, 2027",
-          "link": "https://economictimes.indiatimes.com/markets/companies/julius-baer-appoints-aditya-mishra-as-designated-ceo-effective-march-1-2027/articleshow/136629502.cms",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 21:03",
-          "source": "ET Markets",
-          "title": "Sequoia Capital, Peak XV sell $249 million worth of Groww shares in block deals",
-          "link": "https://economictimes.indiatimes.com/markets/stocks/news/sequoia-capital-peak-xv-sell-249-million-worth-of-groww-shares-in-block-deals/articleshow/136629383.cms",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 20:56",
-          "source": "ET Markets",
-          "title": "Sebi proposes new ESG rating framework; seeks to lower entry barriers",
-          "link": "https://economictimes.indiatimes.com/markets/stocks/news/sebi-proposes-new-esg-rating-framework-seeks-to-lower-entry-barriers/articleshow/136629114.cms",
-          "themes": [
-            "regulation"
-          ],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 20:51",
-          "source": "LiveMint",
-          "title": "Sebi plans standalone rules for ESG rating providers, eases eligibility norms",
-          "link": "https://www.livemint.com/market/sebi-plans-standalone-rules-for-esg-rating-providers-eases-eligibility-norms-11796910821469.html",
-          "themes": [
-            "regulation"
-          ],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 20:05",
-          "source": "LiveMint",
-          "title": "Zee Entertainment shares in focus tom after Zee5's big Magnite deal: What investors should know; check stock returns",
-          "link": "https://www.livemint.com/market/stock-market-news/zee-entertainment-shares-in-focus-tom-after-zee5s-big-magnite-deal-what-investors-should-know-check-stock-returns-11796911526247.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 19:23",
-          "source": "LiveMint",
-          "title": "Why Reliance Industries shares plunged 3%? ₹64,800 crore wiped out in a day! What’s next for RIL shareholders?",
-          "link": "https://www.livemint.com/market/stock-market-news/why-reliance-industries-shares-plunged-3-64-800-crore-wiped-out-in-a-day-what-s-next-for-ril-shareholders-11796908211121.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 19:04",
-          "source": "ET Markets",
-          "title": "Rs 300 lakh crore wealth and a PSU comeback: Motilal Oswal Wealth Creation study sees market shifting again",
-          "link": "https://economictimes.indiatimes.com/markets/stocks/news/rs-300-lakh-crore-wealth-and-a-psu-comeback-motilal-oswal-wealth-creation-study-sees-market-shifting-again/articleshow/136625723.cms",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 18:58",
-          "source": "LiveMint",
-          "title": "Nifty prediction for tomorrow: Experts warn of more profit-booking; RSI below 60. Check support, resistance levels",
-          "link": "https://www.livemint.com/market/stock-market-news/nifty-prediction-for-tomorrow-experts-warn-of-more-profit-booking-rsi-below-60-check-support-resistance-levels-11796908591465.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 18:49",
-          "source": "ET Markets",
-          "title": "S&amp;P 500 tumbles 2%, Dow drops 1,200 points in a near wipeout on Wall St: Stock Market Live Updates",
-          "link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/stock-market-live-updates-dow-jones-nasdaq-sp-500-meta-adobe-tesla-nvidia-fed-rate-warsh-hike-treasury-yield-news-10th-december-2026/liveblog/136625923.cms",
-          "themes": [],
-          "tone": -2
-        },
-        {
-          "time": "2026-12-10 18:40",
-          "source": "Business Standard",
-          "title": "IT selloff, Reliance decline drag Nifty nearly 1% lower after Fed rate hike",
-          "link": "https://www.business-standard.com/markets/news/it-selloff-reliance-decline-drag-nifty-nearly-1-lower-after-fed-rate-hike-126121001053_1.html",
-          "themes": [
-            "rbi_rates"
-          ],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 18:22",
-          "source": "LiveMint",
-          "title": "Stock market outlook: Nifty's next big target is 29,000! Know why Kotak Neo's Shrikant Chouhan sees 15% returns in 2027",
-          "link": "https://www.livemint.com/market/stock-market-news/stock-market-outlook-niftys-next-big-target-is-29-000-know-why-kotak-neos-shrikant-chouhan-sees-15-returns-in-2027-11796905646907.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 18:03",
-          "source": "Business Standard",
-          "title": "Sebi proposes easing ESG rating norms, allowing entry of global players",
-          "link": "https://www.business-standard.com/markets/news/sebi-proposes-easing-esg-rating-norms-allowing-entry-of-global-players-126121001035_1.html",
-          "themes": [
-            "regulation"
-          ],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 17:58",
-          "source": "ET Markets",
-          "title": "Ashiana Housing inks pact to build senior living homes with Rs 1k cr revenue potential in Bengaluru",
-          "link": "https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/ashiana-housing-inks-pact-to-build-senior-living-homes-with-rs-1k-cr-revenue-potential-in-bengaluru/articleshow/136623813.cms",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 17:58",
-          "source": "Business Standard",
-          "title": "Equity MF inflows fall 79% to 42-month low as redemptions hit record high",
-          "link": "https://www.business-standard.com/markets/mutual-fund/equity-mf-inflows-fall-79-to-42-month-low-as-redemptions-hit-record-high-126121001030_1.html",
-          "themes": [
-            "fii_flows"
-          ],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 17:56",
-          "source": "ET Markets",
-          "title": "Simpliwork rents 3.5 lakh sq ft office space from Tata Realty",
-          "link": "https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/simpliwork-rents-3-5-lakh-sq-ft-office-space-from-tata-realty/articleshow/136623743.cms",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 17:48",
-          "source": "ET Markets",
-          "title": "Indian bonds inch lower ahead of new 10-year note supply",
-          "link": "https://economictimes.indiatimes.com/markets/bonds/indian-bonds-inch-lower-ahead-of-new-10-year-note-supply/articleshow/136623480.cms",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 17:34",
-          "source": "LiveMint",
-          "title": "Mphasis shares fall 3% on Blackstone stake sale reports | Check details, stock returns",
-          "link": "https://www.livemint.com/market/stock-market-news/mphasis-shares-fall-3-on-blackstone-stake-sale-reports-check-details-stock-returns-11796903064299.html",
-          "themes": [],
-          "tone": -1
-        },
-        {
-          "time": "2026-12-10 17:33",
-          "source": "ET Markets",
-          "title": "Inox Wind among 6 stocks hitting 52-week low; slipped up to 24% in a month",
-          "link": "https://economictimes.indiatimes.com/markets/stocks/news/inox-wind-among-6-stocks-hitting-52-week-low-slipped-up-to-24-in-a-month/slideshow/136623282.cms",
-          "themes": [],
-          "tone": -1
-        },
-        {
-          "time": "2026-12-10 16:40",
-          "source": "LiveMint",
-          "title": "Gold price forecast: Can bullion rally to ₹1.36 lakh/10g after US Fed rate hike? FXEmpire identifies 3 upside targets",
-          "link": "https://www.livemint.com/market/commodities/gold-price-forecast-can-bullion-rally-to-rs-1-36-lakh-10g-after-us-fed-rate-hike-fxempire-identifies-3-upside-targets-11796899274060.html",
-          "themes": [
-            "rbi_rates"
-          ],
-          "tone": 1
-        },
-        {
-          "time": "2026-12-10 16:33",
-          "source": "LiveMint",
-          "title": "Bonus, stock split-bound Bosch shares retrace after hitting a new peak ahead of record date; should you buy?",
-          "link": "https://www.livemint.com/market/stock-market-news/bonus-stock-split-bound-bosch-shares-retrace-after-hitting-a-new-peak-ahead-of-record-date-should-you-buy-11796899752613.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 16:21",
-          "source": "Business Standard",
-          "title": "IndusInd Bank probe: SAT rejects Khurana's plea for wider document access",
-          "link": "https://www.business-standard.com/markets/news/indusind-bank-probe-sat-rejects-khurana-s-plea-for-wider-document-access-126121000820_1.html",
-          "themes": [],
-          "tone": -1
-        },
-        {
-          "time": "2026-12-10 16:17",
-          "source": "LiveMint",
-          "title": "KEC International shares rise 8% despite 57% fall in 2026 so far | What should investors do? Target, stop-loss",
-          "link": "https://www.livemint.com/market/stock-market-news/kec-international-shares-rise-8-despite-57-fall-in-2026-so-far-what-should-investors-do-target-stoploss-11796896170391.html",
-          "themes": [],
-          "tone": -1
-        },
-        {
-          "time": "2026-12-10 15:53",
-          "source": "ET Markets",
-          "title": "State-run lender's strong dollar bids drag rupee, fuel RBI intervention speculation",
-          "link": "https://economictimes.indiatimes.com/markets/forex/state-run-lenders-strong-dollar-bids-drag-rupee-fuel-rbi-intervention-speculation/articleshow/136618822.cms",
-          "themes": [
-            "rbi_rates",
-            "rupee"
-          ],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 15:33",
-          "source": "ET Markets",
-          "title": "Eurozone bond yields edge lower after US Treasury yields decline",
-          "link": "https://economictimes.indiatimes.com/markets/stocks/news/eurozone-bond-yields-edge-lower-after-us-treasury-yields-decline/articleshow/136618400.cms",
-          "themes": [
-            "rbi_rates"
-          ],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 15:10",
-          "source": "Business Standard",
-          "title": "Global industry bodies back Sebi's plan to scrap FPI disclosure norms",
-          "link": "https://www.business-standard.com/markets/news/sebi-fpi-additional-disclosure-framework-removal-global-industry-bodies-fia-aamg-126121000692_1.html",
-          "themes": [
-            "fii_flows",
-            "regulation"
-          ],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 15:08",
-          "source": "LiveMint",
-          "title": "US markets today: Why Dow Jones slipped despite Nasdaq and S&amp;P 500 end in green after US Fed rate hike? Explained",
-          "link": "https://www.livemint.com/market/stock-market-news/us-markets-today-why-dow-jones-slipped-despite-nasdaq-and-s-p-500-ends-in-green-after-us-fed-rate-hike-explained-11796893403835.html",
-          "themes": [
-            "rbi_rates",
-            "global_markets"
-          ],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 14:57",
-          "source": "Business Standard",
-          "title": "Reliance slips 3%, trades lower for third day; down 8% thus far in December",
-          "link": "https://www.business-standard.com/markets/news/reliance-slips-3-trades-lower-for-third-day-down-8-thus-far-in-december-126121000642_1.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 14:55",
-          "source": "LiveMint",
-          "title": "Elite entry! NSE enters ₹6 lakh crore m-cap club; 9th most valuable company now - Top 10 list; up 38% from IPO price",
-          "link": "https://www.livemint.com/market/stock-market-news/elite-entry-nse-enters-rs-6-lakh-crore-m-cap-club-9th-most-valuable-company-now-top-10-list-up-38-from-ipo-price-11796894070475.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 14:42",
-          "source": "LiveMint",
-          "title": "Gold price prediction 2027: 10% downside or 20% rally for MCX gold rate as US Fed signals 50 bps rate hike in 2027?",
-          "link": "https://www.livemint.com/market/stock-market-news/gold-price-prediction-2027-10-downside-or-20-rally-for-mcx-gold-rate-as-us-fed-signals-50-bps-rate-hikes-in-2027-11796891039000.html",
-          "themes": [
-            "rbi_rates"
-          ],
-          "tone": 1
-        },
-        {
-          "time": "2026-12-10 14:33",
-          "source": "Business Standard",
-          "title": "SpiceJet shares suspended from BSE trading: What it means for shareholders",
-          "link": "https://www.business-standard.com/markets/news/spicejet-shares-trading-bse-suspended-shareholders-financial-crisis-flights-126121000596_1.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 14:22",
-          "source": "Business Standard",
-          "title": "HEG share price rallies 5%, hits new high in weak market",
-          "link": "https://www.business-standard.com/markets/news/heg-share-price-rallies-5-hits-new-high-in-weak-market-126121000575_1.html",
-          "themes": [],
-          "tone": 1
-        },
-        {
-          "time": "2026-12-10 14:21",
-          "source": "LiveMint",
-          "title": "India IPO market set for third straight record year, bankers see stronger 2027",
-          "link": "https://www.livemint.com/market/ipo/india-ipo-market-record-fundraising-outlook-11796880400622.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 14:20",
-          "source": "ET Markets",
-          "title": "Kitex, Gokaldas Exports, Trident among textile stocks that gained up to 33% in one month. Do you own any?",
-          "link": "https://economictimes.indiatimes.com/markets/stocks/news/kitex-gokaldas-exports-trident-among-textile-stocks-that-gained-up-to-33-in-one-month-do-you-own-any/slideshow/136617159.cms",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-10 14:12",
-          "source": "LiveMint",
-          "title": "Small-cap stock under ₹100: Textile stock jumps 15% despite 38% fall in 2026 | What's behind the rally? Check returns",
-          "link": "https://www.livemint.com/market/stock-market-news/smallcap-stock-under-100-textile-stock-jumps-15-despite-38-fall-in-2026-whats-behind-the-rally-check-returns-11796890107874.html",
-          "themes": [],
-          "tone": 1
         }
       ],
       "errors": []
     },
     "gdelt": {
-      "error": "GDELT tone not read: api.gdeltproject.org answered HTTP 429"
+      "day_utc": "2026-12-10",
+      "tone": -2.4691,
+      "percentile_250d": 0.02586206896551724,
+      "bad_news_day": true
     }
   },
   "global": [
     {
       "name": "S&P 500",
       "symbol": "^GSPC",
-      "last": 7072.1802,
+      "last": 7046.5698,
       "prev": 7258.0698,
-      "pct": -2.56,
+      "pct": -2.91,
       "date": "2026-12-10"
     },
     {
       "name": "Nasdaq",
       "symbol": "^IXIC",
-      "last": 23422.8867,
+      "last": 23334.3398,
       "prev": 24063.3809,
-      "pct": -2.66,
+      "pct": -3.03,
       "date": "2026-12-10"
     },
     {
       "name": "Nikkei 225",
       "symbol": "^N225",
-      "last": 59354.9883,
-      "prev": 60012.3281,
-      "pct": -1.1,
-      "date": "2026-12-09"
+      "last": 57977.5586,
+      "prev": 59814.0391,
+      "pct": -3.07,
+      "date": "2026-12-11"
     },
     {
       "name": "Hang Seng",
       "symbol": "^HSI",
-      "last": 22443.2891,
-      "prev": 22552.7793,
-      "pct": -0.49,
-      "date": "2026-12-09"
+      "last": 22165.0098,
+      "prev": 22424.4297,
+      "pct": -1.16,
+      "date": "2026-12-11"
     },
     {
       "name": "WTI crude",
       "symbol": "CL=F",
-      "last": 81.87,
-      "prev": 82.01,
-      "pct": -0.17,
-      "date": "2026-12-10"
+      "last": 80.11,
+      "prev": 81.91,
+      "pct": -2.2,
+      "date": "2026-12-11"
     },
     {
       "name": "USD/INR",
       "symbol": "USDINR=X",
-      "last": 92.657,
-      "prev": 92.5423,
-      "pct": 0.12,
-      "date": "2026-12-10"
+      "last": 92.7025,
+      "prev": 92.4976,
+      "pct": 0.22,
+      "date": "2026-12-11"
     }
   ],
   "flows": [],
