@@ -4,6 +4,7 @@ One report per market day, newest first, kept for good. Scores: 0.25 is what a c
 
 | Day | Ended higher | Same time of day | Same kind of morning | Inside 90% range | First-run Under buys | Market |
 |---|---|---|---|---|---|---|
+| [2026-12-11](2026-12-11.md) | 72% | 0.2631 | 0.2521 | 83% | 2 of 5, -Rs 6.70 | - |
 | [2026-12-10](2026-12-10.md) | 21% | 0.2668 | 0.2756 | 86% | 1 of 5, -Rs 244.24 | - |
 | [2026-12-09](2026-12-09.md) | 59% | 0.2631 | 0.2643 | 95% | 4 of 5, +Rs 208.60 | - |
 | [2026-12-08](2026-12-08.md) | 26% | 0.2503 | 0.2668 | 90% | 1 of 5, -Rs 187.47 | - |
