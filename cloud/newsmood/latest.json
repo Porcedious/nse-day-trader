@@ -1,7 +1,7 @@
 {
-  "checked_ist": "2026-12-11 11:20",
+  "checked_ist": "2026-12-11 12:20",
   "verdict": "OK TO CONSIDER",
-  "why": "The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today. Yesterday's news was among the worst fifth of the past year: expect a bigger swing than usual (on such days NIFTY moved about 30% more, EXP-19b), but not in a set direction.",
+  "why": "The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today.",
   "trend": {
     "state": "IN",
     "detail": "NIFTYBEES above its 10-month average (month-end closes). (saved by the evening run of 2026-11-27)",
@@ -10,19 +10,103 @@
   },
   "mood": {
     "rss": {
-      "count": 79,
-      "good": 5,
+      "count": 81,
+      "good": 10,
       "bad": 11,
       "themes": {
+        "rbi_rates": 6,
         "global_markets": 5,
-        "rbi_rates": 5,
-        "regulation": 4,
-        "inflation": 2,
+        "inflation": 3,
+        "regulation": 3,
+        "rupee": 1,
         "oil": 1,
-        "war_geopolitics": 1,
-        "fii_flows": 1
+        "war_geopolitics": 1
       },
       "headlines": [
+        {
+          "time": "2026-12-11 12:10",
+          "source": "LiveMint",
+          "title": "IPO Listings Today: TMC Transformers vs Integris Medtech vs Travelstack Tech - Check gains, discount vs share price band",
+          "link": "https://www.livemint.com/market/stock-market-news/tmc-transformers-d-tmc-transformers-vs-integris-medtech-vs-travelstack-tech-check-gains-discount-vs-share-price-band-11796964671196.html",
+          "themes": [],
+          "tone": 1
+        },
+        {
+          "time": "2026-12-11 12:07",
+          "source": "LiveMint",
+          "title": "Coforge wants AI to rewrite its growth story. Can it deliver?",
+          "link": "https://www.livemint.com/market/mark-to-market/coforge-wants-ai-to-rewrite-its-growth-story-can-it-deliver-11796966171951.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 11:53",
+          "source": "ET Markets",
+          "title": "Indian rupee, stocks brave rough day for Asia on AI financing worries",
+          "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/indian-rupee-stocks-brave-rough-day-for-asia-on-ai-financing-worries/articleshow/136645192.cms",
+          "themes": [
+            "rupee"
+          ],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 11:51",
+          "source": "ET Markets",
+          "title": "India bonds ride Treasury rally before new 10-year sale",
+          "link": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-ride-treasury-rally-before-new-10-year-sale/articleshow/136645142.cms",
+          "themes": [],
+          "tone": 1
+        },
+        {
+          "time": "2026-12-11 11:50",
+          "source": "LiveMint",
+          "title": "Small-cap stock HPL Electric &amp; Power share price soars 38% in 4 days, rallies 13% today - Can it sustain the rally?",
+          "link": "https://www.livemint.com/market/stock-market-news/smallcap-stock-hpl-electric-power-share-price-soars-38-in-4-days-rallies-13-today-can-it-sustain-the-rally-11796968996361.html",
+          "themes": [],
+          "tone": 3
+        },
+        {
+          "time": "2026-12-11 11:46",
+          "source": "LiveMint",
+          "title": "IndiGo shares close to 52-week high despite SpiceJet crisis; is airbus expansion behind this rally? Target, stop-loss",
+          "link": "https://www.livemint.com/market/stock-market-news/indigo-shares-close-to-52-week-high-despite-spicejet-crisis-is-airbus-expansion-behind-this-rally-target-stoploss-11796968442457.html",
+          "themes": [],
+          "tone": 1
+        },
+        {
+          "time": "2026-12-11 11:44",
+          "source": "Business Standard",
+          "title": "Shilpa Medicare shares up 4% after arm inks pact with Fujifilm and Itochu",
+          "link": "https://www.business-standard.com/markets/news/shilpa-medicare-shares-up-4-after-arm-inks-pact-with-fujifilm-and-itochu-126121100348_1.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 11:33",
+          "source": "ET Markets",
+          "title": "Nvidia's big money story: $1 for Jensen Huang, $20 million for Kress",
+          "link": "https://economictimes.indiatimes.com/markets/stocks/nvidias-big-money-story-1-for-jensen-huang-20-million-for-kress/videoshow/136644793.cms",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 11:30",
+          "source": "LiveMint",
+          "title": "Can Star Health’s underwriting discipline, proprietary distribution back its ₹36,000 crore FY30 premium aspiration?",
+          "link": "https://www.livemint.com/market/mark-to-market/can-star-health-s-underwriting-discipline-proprietary-distribution-back-its-rs-36-000-crore-fy30-premium-aspiration-11796965661150.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 11:27",
+          "source": "Business Standard",
+          "title": "Gold, silver slide sharply on fears of further US interest rate hikes",
+          "link": "https://www.business-standard.com/markets/commodities/gold-silver-slide-sharply-on-fears-of-further-us-interest-rate-hikes-126121100331_1.html",
+          "themes": [
+            "rbi_rates"
+          ],
+          "tone": -1
+        },
         {
           "time": "2026-12-11 11:13",
           "source": "LiveMint",
@@ -40,6 +124,22 @@
           "tone": 1
         },
         {
+          "time": "2026-12-11 11:13",
+          "source": "Business Standard",
+          "title": "Pricey Indian stocks vulnerable to higher rates: Spark Capital's Rama Rao",
+          "link": "https://www.business-standard.com/markets/interviews/pricey-indian-stocks-vulnerable-to-higher-rates-spark-capital-s-rama-rao-126121100200_1.html",
+          "themes": [],
+          "tone": 0
+        },
+        {
+          "time": "2026-12-11 11:10",
+          "source": "Business Standard",
+          "title": "Auto stocks outperform; Eicher Motors hits new high; TaMo PV, M&M gain 2%",
+          "link": "https://www.business-standard.com/markets/news/auto-stocks-outperform-eicher-motors-hits-new-tata-motors-pv-m-m-gain-2-126121100281_1.html",
+          "themes": [],
+          "tone": 2
+        },
+        {
           "time": "2026-12-11 11:06",
           "source": "LiveMint",
           "title": "Titan, Kalyan Jewellers, PC Jeweller to Lalithaa: Jewellery stocks dip up to 5% as gold, silver rate crash; buy or wait?",
@@ -48,9 +148,19 @@
           "tone": -1
         },
         {
+          "time": "2026-12-11 11:06",
+          "source": "Business Standard",
+          "title": "Asian stocks tumble as US inflation data, AI concerns trigger selloff",
+          "link": "https://www.business-standard.com/markets/news/asian-stocks-tumble-as-us-inflation-data-ai-concerns-trigger-selloff-126121100282_1.html",
+          "themes": [
+            "inflation"
+          ],
+          "tone": -1
+        },
+        {
           "time": "2026-12-11 11:03",
           "source": "LiveMint",
-          "title": "Bitcoin price today fails to hold rebound, slips to $46,000 levels amid fears over AI—Here's what experts say on outlook",
+          "title": "Bitcoin price today fails to hold rebound, slips to $46,000 levels amid AI fears — Here's what experts say on outlook",
           "link": "https://www.livemint.com/market/cryptocurrency/bitcoin-price-today-fails-to-hold-rebound-slips-to-46-000-levels-amid-fears-over-ai-heres-what-experts-say-on-outlook-11796960320506.html",
           "themes": [],
           "tone": 0
@@ -245,124 +355,12 @@
           "link": "https://www.livemint.com/market/stock-market-news/hindware-home-innovation-demerger-amalgamation-record-date-today-are-you-eligible-trading-suspended-heres-why-11796956924751.html",
           "themes": [],
           "tone": 0
-        },
-        {
-          "time": "2026-12-11 08:17",
-          "source": "Business Standard",
-          "title": "Stock Market LIVE: Sensex stuck in range, down 200 pts; Nifty around 25,650; Nifty PSU Bank down 1%",
-          "link": "https://www.business-standard.com/markets/news/stock-market-live-december-11-nse-bse-sensex-today-nifty50-gift-nifty-rupee-today-126121100095_1.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-11 08:03",
-          "source": "LiveMint",
-          "title": "Top stocks to watch today: Adani Green, Aditya Birla Capital, AU Small Finance Bank, Meesho, and 10 others in focus",
-          "link": "https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-adani-green-aditya-birla-capital-au-small-finance-bank-meesho-and-10-others-in-focus-11796954939274.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-11 08:01",
-          "source": "Business Standard",
-          "title": "Oil prices fall after US House vote to curb Iran war, Netanyahu ouster",
-          "link": "https://www.business-standard.com/markets/commodities/oil-prices-fall-after-us-house-vote-to-curb-iran-war-netanyahu-ouster-126121100092_1.html",
-          "themes": [
-            "oil",
-            "war_geopolitics"
-          ],
-          "tone": -1
-        },
-        {
-          "time": "2026-12-11 08:00",
-          "source": "ET Markets",
-          "title": "Gold heads for weekly drop as Fed signals more rate hikes",
-          "link": "https://economictimes.indiatimes.com/markets/commodities/news/gold-heads-for-weekly-drop-as-fed-signals-more-rate-hikes/articleshow/136640780.cms",
-          "themes": [
-            "rbi_rates"
-          ],
-          "tone": -1
-        },
-        {
-          "time": "2026-12-11 08:00",
-          "source": "LiveMint",
-          "title": "K-shaped recovery continues; urban-rural consumption gap may widen: Upasana Chachra of Morgan Stanley",
-          "link": "https://www.livemint.com/market/mark-to-market/kshaped-recovery-continues-urban-rural-consumption-gap-may-widen-says-upasana-chachra-of-morgan-stanley-11796895214413.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-11 08:00",
-          "source": "Business Standard",
-          "title": "Oyo parent PRISM allots ₹1,507 cr shares to anchor investors ahead of IPO",
-          "link": "https://www.business-standard.com/markets/ipo/oyo-parent-prism-allots-1-507-cr-shares-to-anchor-investors-ahead-of-ipo-126121100017_1.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-11 07:41",
-          "source": "Business Standard",
-          "title": "Tech charts, derivatives data hint at bearish bias for Nifty: Analysts",
-          "link": "https://www.business-standard.com/markets/news/tech-charts-derivatives-data-hint-at-bearish-bias-for-nifty-analysts-126121100090_1.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-11 07:28",
-          "source": "Business Standard",
-          "title": "Stocks to watch: SAIL, Adani Green, DCB Bank, AU SFB, Gland Pharma, Ola",
-          "link": "https://www.business-standard.com/markets/news/stocks-to-watch-sail-adani-green-dcb-bank-au-sfb-gland-pharma-ola-126121001502_1.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-11 07:26",
-          "source": "Business Standard",
-          "title": "OYO IPO hits D-Street: Should you bid for ₹3,350-cr offer? Analysts answer",
-          "link": "https://www.business-standard.com/markets/news/oyo-ipo-hits-d-street-should-you-bid-for-3-350-cr-offer-analysts-answer-126121000664_1.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-11 07:22",
-          "source": "Business Standard",
-          "title": "Is the worst over for gold, bitcoin? Chris Wood of Jefferies answers",
-          "link": "https://www.business-standard.com/markets/news/is-the-worst-over-for-gold-bitcoin-chris-wood-of-jefferies-answers-126121100089_1.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-11 07:17",
-          "source": "ET Markets",
-          "title": "Stock Market Live Updates: Sensex falls 100 points, Nifty below 25,700; India VIX rises 3%",
-          "link": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-tata-group-adani-green-share-price-11-december-2026/liveblog/136640386.cms",
-          "themes": [],
-          "tone": -1
-        },
-        {
-          "time": "2026-12-11 07:06",
-          "source": "LiveMint",
-          "title": "The bond market is on the brink of sending a scary economic signal",
-          "link": "https://www.livemint.com/market/bonds/the-bond-market-is-on-the-brink-of-sending-a-scary-economic-signal-11796952754253.html",
-          "themes": [],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-11 07:05",
-          "source": "ET Markets",
-          "title": "King dollar reigns as AI trade turns sour",
-          "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/king-dollar-reigns-as-ai-trade-turns-sour/articleshow/136640124.cms",
-          "themes": [],
-          "tone": 0
         }
       ],
       "errors": []
     },
     "gdelt": {
-      "day_utc": "2026-12-10",
-      "tone": -2.4691,
-      "percentile_250d": 0.02586206896551724,
-      "bad_news_day": true
+      "error": "GDELT tone not read: api.gdeltproject.org answered HTTP 429"
     }
   },
   "global": [
@@ -385,15 +383,15 @@
     {
       "name": "Nikkei 225",
       "symbol": "^N225",
-      "last": 57807.3398,
+      "last": 57564.6094,
       "prev": 59814.0391,
-      "pct": -3.35,
+      "pct": -3.76,
       "date": "2026-12-11"
     },
     {
       "name": "Hang Seng",
       "symbol": "^HSI",
-      "last": 22225.7891,
+      "last": 22225.6602,
       "prev": 22424.4297,
       "pct": -0.89,
       "date": "2026-12-11"
@@ -401,17 +399,17 @@
     {
       "name": "WTI crude",
       "symbol": "CL=F",
-      "last": 79.52,
+      "last": 79.21,
       "prev": 81.91,
-      "pct": -2.92,
+      "pct": -3.3,
       "date": "2026-12-11"
     },
     {
       "name": "USD/INR",
       "symbol": "USDINR=X",
-      "last": 92.63,
+      "last": 92.717,
       "prev": 92.4976,
-      "pct": 0.14,
+      "pct": 0.24,
       "date": "2026-12-11"
     }
   ],
