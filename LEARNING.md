@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-14 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-14 16:38 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 296.10 -> Rs 294.93 at 15:15 (said 59% up); at 10:20 Rs 296.07 -> Rs 294.93 at 15:15 (said 59% up); at 11:20 Rs 295.33 -> Rs 294.93 at 15:15 (said 54% up); at 12:20 Rs 294.49 -> Rs 294.93 at 15:15 (said 53% up); at 13:20 Rs 294.85 -> Rs 294.93 at 15:15 (said 68% up); at 14:20 Rs 294.65 -> Rs 294.93 at 15:15 (said 63% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 1 of 5 made money after charges, net Rs 64.26 (IOC -Rs 72.19; MAHABANK -Rs 45.70; LEMONTREE -Rs 81.08; SBC +Rs 281.89; RBA -Rs 18.66).
 - Outside the 90% range: SBC from Rs 77.58 at 12:20 to Rs 80.64 (90% range Rs 76.60-Rs 78.90); SBC from Rs 76.74 at 11:20 to Rs 80.64 (90% range Rs 75.50-Rs 78.45); SBC from Rs 76.73 at 10:20 to Rs 80.64 (90% range Rs 75.55-Rs 78.50).
+- Market reason (noted 2026-12-14 16:38): Sensex settled flat at 84,602.55 (-3) and Nifty at 25,931.50 (+10) after a narrow session, having been lower near the close; FMCG and PSU bank indices fell most, realty and pharma rose. A PL Capital analyst cited profit booking after the recent rally. (source: https://www.business-standard.com/markets/news/stock-market-live-december-14-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-oyo-ipo-today-126121400075_1.html)
 
 ### 2026-12-11 (Friday)
 
