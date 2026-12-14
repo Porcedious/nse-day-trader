@@ -1,34 +1,36 @@
 # Latest status
 
-Updated 2026-12-11 20:00 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-14 09:20 IST by github-actions (open run). Measurements and rule checks under test, not tips; nothing here places an order.
 
-Results calendar not read this run (NSE event calendar not read: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer.): no results warnings below.
+## Should I invest today? OK TO CONSIDER
 
-## Under Rs 150 list for the next session (close of 2026-11-27; research on paper, not buys)
+The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today. (checked 2026-12-14 09:20 IST)
 
-1. **IOC** Rs 144.21: Broke out of a 'cup and handle' shape 4 trading days ago (a slow rounded dip, a short pause, then a jump).
-2. **MAHABANK** Rs 95.73: Broke out of a 'cup and handle' shape 4 trading days ago (a slow rounded dip, a short pause, then a jump).
-3. **LEMONTREE** Rs 123.56: Broke out of a 'cup and handle' shape 4 trading days ago (a slow rounded dip, a short pause, then a jump).
-4. **SBC** Rs 68.10: Its price trend scores 1 out of 179 among the cheap shares checked today (steady rise, calmer swings).
-5. **RBA** Rs 88.29: Its price trend scores 2 out of 179 among the cheap shares checked today (steady rise, calmer swings).
-6. **NHPC** Rs 75.65: Its price trend scores 3 out of 179 among the cheap shares checked today (steady rise, calmer swings).
-7. **SAGILITY** Rs 46.61: Its price trend scores 4 out of 179 among the cheap shares checked today (steady rise, calmer swings).
-8. **MUFIN** Rs 133.38: Its price trend scores 5 out of 179 among the cheap shares checked today (steady rise, calmer swings).
-9. **SOUTHBANK** Rs 58.12: Its price trend scores 6 out of 179 among the cheap shares checked today (steady rise, calmer swings).
-10. **IRISDOREME** Rs 56.52: Its price trend scores 7 out of 179 among the cheap shares checked today (steady rise, calmer swings).
+- This morning's headlines: 48 (7 good-sounding, 1 bad-sounding); themes: global_markets 6, rbi_rates 4, oil 3, war_geopolitics 2, inflation 2.
+- Overnight: S&P 500 +0.3%, Nasdaq +1.1%, Nikkei 225 +1.9%, Hang Seng +0.3%, WTI crude +0.8%, USD/INR -0.5%.
+- News tested (EXP-19): no reliable link to the next day found (but bigger swings).
 
-## All prices: the 500 most traded shares, any price (close of 2026-11-27; research on paper, not buys)
+Not advice: the trend rule is tested (EXP-11), the news part only as far as EXP-19 says.
 
-1. **ANANDRATHI** Rs 2,412.20: Closed at its highest price in a year yesterday. Latest news: Shilpi Bhatt Takes on Vice President Role at Anand Rathi Wealth
-2. **TECHM** Rs 1,813.90: Closed at its highest price in a year yesterday. Latest news: Tech Mahindra rises Friday, outperforms competitors
-3. **LALPATHLAB** Rs 1,983.30: Closed at its highest price in a year 3 trading days ago.
-4. **FEDERALBNK** Rs 360.00: Closed at its highest price in a year 4 trading days ago.
-5. **ANTHEM** Rs 984.15: Closed at its highest price in a year 2 trading days ago. Latest news: Anthem Biosciences Ltd Downgraded to Hold Amid Mixed Technical and Valuation Signals
-6. **BHARTIARTL** Rs 2,067.90: Closed at its highest price in a year 4 trading days ago. Latest news: Trade Idea of The Day - Bharti Airtel Ltd Target Rs. 50 - Religare Broking Ltd
-7. **COFORGE** Rs 2,071.00: Closed at its highest price in a year 3 trading days ago. Latest news: Infosys vs Coforge Share: P/E, ROE, Dividend and Q2 FY27
-8. **MANKIND** Rs 2,689.40: Closed at its highest price in a year today. Latest news: Mankind Pharma gets ₹21.47 lakh GST penalty order for FY23 discrepancies
-9. **LGEINDIA** Rs 1,770.90: Closed at its highest price in a year 2 trading days ago. Latest news: LG Electronics Applies Autonomous Manufacturing AI to Appliance Sheet Metal
-10. **CRAFTSMAN** Rs 12,005.00: Closed at its highest price in a year today. Latest news: Technical analysts recommend Vijaya Diagnostic, Craftsman Automation and Infosys; advise sell on CG Power
+## Forecasts sealed at 09:20 IST (for the price at 15:15)
+
+- **NIFTYBEES** Rs 296.10 (-0.4% since 09:15): 59% chance above now at 15:15, likely Rs 295.00 to Rs 297.90; Rs 5,000 bought now makes money after charges in 44% of past days (needs Rs 296.95).
+- **BANKBEES** Rs 667.89 (-0.3% since 09:15): 54% chance above now at 15:15, likely Rs 665.30 to Rs 670.90; Rs 5,000 bought now makes money after charges in 32% of past days (needs Rs 669.74).
+- **RELIANCE** Rs 1,281.50 (-0.4% since 09:15): 49% chance above now at 15:15, likely Rs 1,272.35 to Rs 1,291.25; Rs 5,000 bought now makes money after charges in 37% of past days (needs Rs 1,285.00).
+- **HDFCBANK** Rs 872.35 (-0.3% since 09:15): 56% chance above now at 15:15, likely Rs 869.95 to Rs 880.15; Rs 5,000 bought now makes money after charges in 46% of past days (needs Rs 874.75).
+- **ICICIBANK** Rs 1,673.70 (-0.3% since 09:15): 51% chance above now at 15:15, likely Rs 1,659.75 to Rs 1,688.05; Rs 5,000 bought now makes money after charges in 41% of past days (needs Rs 1,678.30).
+- **INFY** Rs 1,193.00 (-0.2% since 09:15): 46% chance above now at 15:15, likely Rs 1,181.40 to Rs 1,202.80; Rs 5,000 bought now makes money after charges in 39% of past days (needs Rs 1,196.25).
+- **TCS** Rs 2,626.10 (+0.6% since 09:15): 44% chance above now at 15:15, likely Rs 2,599.65 to Rs 2,651.70; Rs 5,000 bought now makes money after charges in 31% of past days (needs Rs 2,633.25).
+- **SBIN** Rs 1,124.10 (-1.0% since 09:15): 51% chance above now at 15:15, likely Rs 1,116.90 to Rs 1,134.15; Rs 5,000 bought now makes money after charges in 41% of past days (needs Rs 1,127.20).
+- **ITC** Rs 303.45 (-0.7% since 09:15): 49% chance above now at 15:15, likely Rs 301.00 to Rs 306.80; Rs 5,000 bought now makes money after charges in 42% of past days (needs Rs 304.30).
+- **LT** Rs 4,177.90 (+0.1% since 09:15): 51% chance above now at 15:15, likely Rs 4,150.95 to Rs 4,200.05; Rs 5,000 bought now makes money after charges in 39% of past days (needs Rs 4,189.30).
+- **BHARTIARTL** Rs 2,000.70 (-0.9% since 09:15): 51% chance above now at 15:15, likely Rs 1,986.50 to Rs 2,011.50; Rs 5,000 bought now makes money after charges in 31% of past days (needs Rs 2,006.15).
+- **SUNPHARMA** Rs 1,984.60 (+1.4% since 09:15): 53% chance above now at 15:15, likely Rs 1,969.00 to Rs 1,997.15; Rs 5,000 bought now makes money after charges in 44% of past days (needs Rs 1,990.00).
+- **IOC** Rs 147.41 (-0.9% since 09:15): 44% chance above now at 15:15, likely Rs 146.65 to Rs 148.60; Rs 5,000 bought now makes money after charges in 37% of past days (needs Rs 147.86).
+- **MAHABANK** Rs 104.39 (-2.6% since 09:15): 49% chance above now at 15:15, likely Rs 103.25 to Rs 105.50; Rs 5,000 bought now makes money after charges in 46% of past days (needs Rs 104.69).
+- **LEMONTREE** Rs 125.80 (+0.4% since 09:15): 51% chance above now at 15:15, likely Rs 124.45 to Rs 127.05; Rs 5,000 bought now makes money after charges in 39% of past days (needs Rs 126.15).
+- **SBC** Rs 76.09 (+0.1% since 09:15): 47% chance above now at 15:15, likely Rs 75.45 to Rs 76.90; Rs 5,000 bought now makes money after charges in 42% of past days (needs Rs 76.34). **[!] Board meeting due Wed 16 Dec** (NSE calendar: prices can jump or fall sharply)
+- **RBA** Rs 97.96 (+2.1% since 09:15): 42% chance above now at 15:15, likely Rs 96.75 to Rs 98.95; Rs 5,000 bought now makes money after charges in 36% of past days (needs Rs 98.26).
 
 ## What the forecasts have learned
 
@@ -36,7 +38,5 @@ Learning so far (33 days, 3364 forecasts): Brier coin 0.2500, same time of day 0
 
 Full record: [LEARNING.md](../LEARNING.md). Every run: [runs.md](runs.md).
 
-- note: history sync failed: NDTError: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer.
-- note: NSE's file for 2026-12-11 is not stored yet (newest 2026-11-27): the list stays on that close; the next evening run catches up
 
 Education and tooling, not financial advice. Most people who day trade lose money.
