@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-11 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-14 15:20 IST.
 
 ## How any agent continues this
 
@@ -20,63 +20,71 @@ A Brier score measures a chance forecast: 0 is perfect, 0.25 is what always sayi
 
 ## Scoreboard
 
-33 graded trading days, 3364 forecasts; 52.9% of the 15:15 prices ended above the price at forecast time.
+34 graded trading days, 3466 forecasts; 52.9% of the 15:15 prices ended above the price at forecast time.
 
 | Model | Brier (lower is better) | Better than the coin per day | t over days | Calls "up" right | Calls "down" right | Verdict |
 |---|---|---|---|---|---|---|
 | Coin (always 50%) | 0.2500 | - | - | - | - | baseline |
-| Same time of day, last 60 sessions | 0.2564 | -0.0065 | -2.84 | 54% of 442 | 48% of 1096 | no edge over the coin (t -2.84 over 33 days) |
-| Same kind of morning | 0.2559 | -0.0059 | -2.95 | 55% of 668 | 46% of 1043 | no edge over the coin (t -2.95 over 33 days) |
+| Same time of day, last 60 sessions | 0.2561 | -0.0062 | -2.79 | 54% of 464 | 48% of 1118 | no edge over the coin (t -2.79 over 34 days) |
+| Same kind of morning | 0.2556 | -0.0056 | -2.88 | 55% of 686 | 47% of 1074 | no edge over the coin (t -2.88 over 34 days) |
 
-Ranges: 44.3% of 15:15 prices landed inside the middle-half range (should be about 50%) and 83.4% inside the 90% range (should be about 90%). To hold 90%, the 90% ranges would have needed to be 1.25x as wide (1.0 = right; measurement only). Verdict: not honest.
+Ranges: 44.8% of 15:15 prices landed inside the middle-half range (should be about 50%) and 83.7% inside the 90% range (should be about 90%). To hold 90%, the 90% ranges would have needed to be 1.24x as wide (1.0 = right; measurement only). Verdict: not honest.
 
 ### By hour of the forecast
 
 | Hour | Forecasts | Coin | Same time of day | Same kind of morning | Inside 90% range | Ended above |
 |---|---|---|---|---|---|---|
-| 9:00 | 543 | 0.2500 | 0.2597 | 0.2582 | 84.9% | 53.8% |
-| 10:00 | 561 | 0.2500 | 0.2597 | 0.2581 | 81.5% | 51.9% |
-| 11:00 | 561 | 0.2500 | 0.2583 | 0.2580 | 82.0% | 49.9% |
-| 12:00 | 561 | 0.2500 | 0.2574 | 0.2573 | 80.7% | 52.2% |
-| 13:00 | 561 | 0.2500 | 0.2540 | 0.2540 | 84.0% | 56.5% |
-| 14:00 | 560 | 0.2500 | 0.2478 | 0.2497 | 87.5% | 53.4% |
+| 9:00 | 560 | 0.2500 | 0.2592 | 0.2573 | 85.2% | 53.0% |
+| 10:00 | 578 | 0.2500 | 0.2589 | 0.2574 | 81.8% | 51.2% |
+| 11:00 | 578 | 0.2500 | 0.2579 | 0.2573 | 82.4% | 49.7% |
+| 12:00 | 578 | 0.2500 | 0.2575 | 0.2577 | 81.1% | 52.4% |
+| 13:00 | 578 | 0.2500 | 0.2540 | 0.2539 | 84.3% | 56.6% |
+| 14:00 | 577 | 0.2500 | 0.2480 | 0.2501 | 87.9% | 54.2% |
 | 15:00 | 17 | 0.2500 | 0.2996 | 0.2532 | 76.5% | 52.9% |
 
 ### By group
 
 | Group | Forecasts | Coin | Same time of day | Same kind of morning | Inside 90% range | Ended above |
 |---|---|---|---|---|---|---|
-| market | 396 | 0.2500 | 0.2558 | 0.2560 | 76.5% | 61.4% |
-| panel | 1980 | 0.2500 | 0.2575 | 0.2570 | 82.4% | 54.3% |
-| under | 988 | 0.2500 | 0.2544 | 0.2535 | 88.2% | 46.9% |
+| market | 408 | 0.2500 | 0.2554 | 0.2546 | 77.2% | 61.3% |
+| panel | 2040 | 0.2500 | 0.2570 | 0.2569 | 82.9% | 54.3% |
+| under | 1018 | 0.2500 | 0.2545 | 0.2535 | 88.0% | 46.7% |
 
 ### Would the shares have made money the same day?
 
 Paper check, not a trade: at the day's FIRST run (just after the open), buy whole shares for about Rs 5,000 of each, sell at the 15:15 price, after Upstox's intraday charges (slippage not included).
 
-- Under-list shares: 72 of 164 buys made money (44%); net -Rs 783.70 on Rs 8,12,144.68 bought in all.
-- Large companies: 139 of 330 buys made money (42%); net -Rs 1,723.33 on Rs 14,08,835.05 bought in all.
-- Market ETFs: 33 of 66 buys made money (50%); net -Rs 54.56 on Rs 3,11,622.50 bought in all.
-- Over every forecast (all hours): the forecasts gave 30.0% on average for a profit after charges; 36.3% made one.
+- Under-list shares: 73 of 169 buys made money (43%); net -Rs 719.44 on Rs 8,36,763.55 bought in all.
+- Large companies: 139 of 340 buys made money (41%); net -Rs 1,948.82 on Rs 14,49,286.90 bought in all.
+- Market ETFs: 33 of 68 buys made money (49%); net -Rs 119.28 on Rs 3,21,035.33 bought in all.
+- Over every forecast (all hours): the forecasts gave 30.0% on average for a profit after charges; 35.8% made one.
 
 | Profit chance said | Forecasts | Average said | Actually made money |
 |---|---|---|---|
-| 0% to 20% | 354 | 14.4% | 33.9% |
-| 20% to 35% | 1995 | 27.9% | 35.4% |
-| 35% to 50% | 1004 | 39.3% | 38.7% |
+| 0% to 20% | 359 | 14.4% | 33.7% |
+| 20% to 35% | 2050 | 27.9% | 34.9% |
+| 35% to 50% | 1046 | 39.4% | 38.2% |
 | 50% to 65% | 11 | 52.2% | 45.5% |
 
 ### Does "x% chance" come true x% of the time? (same-time-of-day model)
 
 | Chance said | Forecasts | Average said | Actually ended above |
 |---|---|---|---|
-| 0% to 35% | 119 | 32.1% | 53.8% |
-| 35% to 45% | 977 | 41.0% | 51.5% |
-| 45% to 55% | 1826 | 49.7% | 53.5% |
-| 55% to 65% | 415 | 58.5% | 54.7% |
-| 65% to 100% | 27 | 67.5% | 40.7% |
+| 0% to 35% | 121 | 32.0% | 53.7% |
+| 35% to 45% | 997 | 41.0% | 51.4% |
+| 45% to 55% | 1884 | 49.7% | 53.2% |
+| 55% to 65% | 434 | 58.5% | 55.3% |
+| 65% to 100% | 30 | 67.5% | 40.0% |
 
 ## Day log (newest first)
+
+### 2026-12-14 (Monday)
+
+- 102 forecasts from 6 sealed runs; 50.0% ended above the price at forecast time.
+- Brier: coin 0.2500, same time of day 0.2478, same kind of morning 0.2468. Inside ranges: middle half 61.8%, 90% 95.1%.
+- NIFTYBEES: at 09:20 Rs 296.10 -> Rs 294.93 at 15:15 (said 59% up); at 10:20 Rs 296.07 -> Rs 294.93 at 15:15 (said 59% up); at 11:20 Rs 295.33 -> Rs 294.93 at 15:15 (said 54% up); at 12:20 Rs 294.49 -> Rs 294.93 at 15:15 (said 53% up); at 13:20 Rs 294.85 -> Rs 294.93 at 15:15 (said 68% up); at 14:20 Rs 294.65 -> Rs 294.93 at 15:15 (said 63% up).
+- Under-list shares bought at the 09:20 run and sold at 15:15: 1 of 5 made money after charges, net Rs 64.26 (IOC -Rs 72.19; MAHABANK -Rs 45.70; LEMONTREE -Rs 81.08; SBC +Rs 281.89; RBA -Rs 18.66).
+- Outside the 90% range: SBC from Rs 77.58 at 12:20 to Rs 80.64 (90% range Rs 76.60-Rs 78.90); SBC from Rs 76.74 at 11:20 to Rs 80.64 (90% range Rs 75.50-Rs 78.45); SBC from Rs 76.73 at 10:20 to Rs 80.64 (90% range Rs 75.55-Rs 78.50).
 
 ### 2026-12-11 (Friday)
 
