@@ -1,6 +1,32 @@
 # Latest status
 
-Updated 2026-12-15 15:50 IST by github-actions (close run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-15 17:06 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+
+## Under Rs 150 list for the next session (close of 2026-12-15; research on paper, not buys)
+
+1. **SBC** Rs 81.45: Closed at its highest price in a year 4 trading days ago. **[!] Board meeting on Wed 16 Dec (NSE event calendar: Fund Raising). News from it can move the price.**
+2. **SALSTEEL** Rs 101.33: Broke out of a 'cup and handle' shape today (a slow rounded dip, a short pause, then a jump).
+3. **ONEPOINT** Rs 94.46: Broke out of a 'cup and handle' shape yesterday (a slow rounded dip, a short pause, then a jump).
+4. **MAHABANK** Rs 104.26: Closed at its highest price in a year 2 trading days ago.
+5. **ROTO** Rs 80.20: Broke out of a 'cup and handle' shape yesterday (a slow rounded dip, a short pause, then a jump).
+6. **ESAFSFB** Rs 40.22: Its price trend scores 1 out of 192 among the cheap shares checked today (steady rise, calmer swings).
+7. **SOUTHBANK** Rs 56.40: Its price trend scores 2 out of 192 among the cheap shares checked today (steady rise, calmer swings).
+8. **NIVABUPA** Rs 73.32: Its price trend scores 3 out of 192 among the cheap shares checked today (steady rise, calmer swings).
+9. **MUFIN** Rs 130.14: Its price trend scores 4 out of 192 among the cheap shares checked today (steady rise, calmer swings).
+10. **BEPL** Rs 107.44: Its price trend scores 5 out of 192 among the cheap shares checked today (steady rise, calmer swings).
+
+## All prices: the 500 most traded shares, any price (close of 2026-12-15; research on paper, not buys)
+
+1. **LALPATHLAB** Rs 2,042.40: Closed at its highest price in a year 4 trading days ago. Latest news: Shareholders meeting: Dr. Lal Path Labs Ltd. has submitted the Exchange a copy Srutinizers report of Postal Ballot. Further, the company has informed the Exchange regarding voting results.
+2. **AUROPHARMA** Rs 1,917.10: Closed at its highest price in a year today. Latest news: Aurobindo Pharma vs Biocon Share: P/E, ROE and Q2 FY27 Profit Growth
+3. **ZYDUSLIFE** Rs 1,264.50: Closed at its highest price in a year today. Latest news: Zydus Lifesciences Eyes a $1.5 Billion Drug Market: Why Is It Buying a Drug That Isn't Even Ready Yet?
+4. **MARICO** Rs 955.00: Closed at its highest price in a year today. Latest news: Press Release: Please find attached a press release by Marico Limited, titled "Marico Limited Strengthens its Clean Energy Transition: Achieves 77.3% Renewable Energy Share; Jalgaon and Perundurai Facilities Declared Car
+5. **THELEELA** Rs 756.85: Closed at its highest price in a year 3 trading days ago.
+6. **DIVISLAB** Rs 12,920.00: Closed at its highest price in a year yesterday.
+7. **MANKIND** Rs 2,822.10: Closed at its highest price in a year yesterday. Latest news: Mankind Pharma Limited (NSE:MANKIND) Releases Excess NCD Security, Cover at 108%
+8. **CIPLA** Rs 1,523.00: Closed at its highest price in a year today. Latest news: Cipla stock: Company weighs South Africa plant closure
+9. **SUNPHARMA** Rs 2,042.60: Closed at its highest price in a year today. Latest news: Sun Pharmaceutical Industries Limited (SUNPHARMA.NS) Stock Price, News, Quote & History
+10. **FLUOROCHEM** Rs 5,565.20: Closed at its highest price in a year 2 trading days ago.
 
 ## What the forecasts have learned
 
