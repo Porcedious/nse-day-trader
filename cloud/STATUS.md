@@ -1,32 +1,17 @@
 # Latest status
 
-Updated 2026-12-15 20:00 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-16 04:48 IST by github-actions (premarket run). Measurements and rule checks under test, not tips; nothing here places an order.
 
-## Under Rs 150 list for the next session (close of 2026-12-15; research on paper, not buys)
+## Should I invest today? OK TO CONSIDER
 
-1. **SBC** Rs 81.45: Closed at its highest price in a year 4 trading days ago. **[!] Board meeting on Wed 16 Dec (NSE event calendar: Fund Raising). News from it can move the price.**
-2. **SALSTEEL** Rs 101.33: Broke out of a 'cup and handle' shape today (a slow rounded dip, a short pause, then a jump).
-3. **ONEPOINT** Rs 94.46: Broke out of a 'cup and handle' shape yesterday (a slow rounded dip, a short pause, then a jump).
-4. **MAHABANK** Rs 104.26: Closed at its highest price in a year 2 trading days ago.
-5. **ROTO** Rs 80.20: Broke out of a 'cup and handle' shape yesterday (a slow rounded dip, a short pause, then a jump).
-6. **ESAFSFB** Rs 40.22: Its price trend scores 1 out of 192 among the cheap shares checked today (steady rise, calmer swings).
-7. **SOUTHBANK** Rs 56.40: Its price trend scores 2 out of 192 among the cheap shares checked today (steady rise, calmer swings).
-8. **NIVABUPA** Rs 73.32: Its price trend scores 3 out of 192 among the cheap shares checked today (steady rise, calmer swings).
-9. **MUFIN** Rs 130.14: Its price trend scores 4 out of 192 among the cheap shares checked today (steady rise, calmer swings).
-10. **BEPL** Rs 107.44: Its price trend scores 5 out of 192 among the cheap shares checked today (steady rise, calmer swings).
+The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today. (checked 2026-12-16 04:48 IST)
 
-## All prices: the 500 most traded shares, any price (close of 2026-12-15; research on paper, not buys)
+- News mood (GDELT, 2026-12-14): tone +0.00, better than 49% of the past 250 days.
+- This morning's headlines: 55 (16 good-sounding, 3 bad-sounding); themes: rbi_rates 4, tariffs_trade 4, oil 2, inflation 2, earnings 2.
+- Overnight: S&P 500 -1.3%, Nasdaq -0.9%, Nikkei 225 +1.9%, Hang Seng +0.5%, WTI crude -1.8%, USD/INR -0.4%.
+- News tested (EXP-19): no reliable link to the next day found (but bigger swings).
 
-1. **LALPATHLAB** Rs 2,042.40: Closed at its highest price in a year 4 trading days ago.
-2. **AUROPHARMA** Rs 1,917.10: Closed at its highest price in a year today. Latest news: What Aurobindo Pharma Doubters Missed
-3. **ZYDUSLIFE** Rs 1,264.50: Closed at its highest price in a year today. Latest news: Zydus Lifesciences Bets on Unfinished Drug to Tap $1.5 Billion Market
-4. **MARICO** Rs 955.00: Closed at its highest price in a year today. Latest news: Marico schedules Q1FY27 earnings call for August 4
-5. **THELEELA** Rs 756.85: Closed at its highest price in a year 3 trading days ago.
-6. **DIVISLAB** Rs 12,920.00: Closed at its highest price in a year yesterday.
-7. **MANKIND** Rs 2,822.10: Closed at its highest price in a year yesterday. Latest news: Mankind Pharma Limited (NSE:MANKIND) Releases Excess NCD Security, Cover at 108%
-8. **CIPLA** Rs 1,523.00: Closed at its highest price in a year today. Latest news: Cipla stock: Company weighs South Africa plant closure
-9. **SUNPHARMA** Rs 2,042.60: Closed at its highest price in a year today. Latest news: Sun Pharmaceutical Industries Limited (SUNPHARMA.NS) Stock Price, News, Quote & History
-10. **FLUOROCHEM** Rs 5,565.20: Closed at its highest price in a year 2 trading days ago.
+Not advice: the trend rule is tested (EXP-11), the news part only as far as EXP-19 says.
 
 ## What the forecasts have learned
 
@@ -34,6 +19,5 @@ Learning so far (35 days, 3568 forecasts): Brier coin 0.2500, same time of day 0
 
 Full record: [LEARNING.md](../LEARNING.md). Every run: [runs.md](runs.md).
 
-- note: history sync failed: NDTError: nsearchives.nseindia.com: nsearchives.nseindia.com answered HTTP 403 for symbolchange.csv
 
 Education and tooling, not financial advice. Most people who day trade lose money.
