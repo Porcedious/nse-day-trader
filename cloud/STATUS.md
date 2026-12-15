@@ -1,14 +1,14 @@
 # Latest status
 
-Updated 2026-12-15 17:13 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-15 17:34 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 ## Under Rs 150 list for the next session (close of 2026-12-15; research on paper, not buys)
 
 1. **SBC** Rs 81.45: Closed at its highest price in a year 4 trading days ago. **[!] Board meeting on Wed 16 Dec (NSE event calendar: Fund Raising). News from it can move the price.**
-2. **SALSTEEL** Rs 101.33: Closed at its highest price in a year today.
+2. **SALSTEEL** Rs 101.33: Broke out of a 'cup and handle' shape today (a slow rounded dip, a short pause, then a jump).
 3. **ONEPOINT** Rs 94.46: Broke out of a 'cup and handle' shape yesterday (a slow rounded dip, a short pause, then a jump).
 4. **MAHABANK** Rs 104.26: Closed at its highest price in a year 2 trading days ago.
-5. **ROTO** Rs 80.20: Closed at its highest price in a year yesterday.
+5. **ROTO** Rs 80.20: Broke out of a 'cup and handle' shape yesterday (a slow rounded dip, a short pause, then a jump).
 6. **ESAFSFB** Rs 40.22: Its price trend scores 1 out of 192 among the cheap shares checked today (steady rise, calmer swings).
 7. **SOUTHBANK** Rs 56.40: Its price trend scores 2 out of 192 among the cheap shares checked today (steady rise, calmer swings).
 8. **NIVABUPA** Rs 73.32: Its price trend scores 3 out of 192 among the cheap shares checked today (steady rise, calmer swings).
