@@ -11,8 +11,8 @@ Lifetime (continuous, never resets):
 | Model | Paper capital | P&L | Trades taken | Win rate | Stopped | Split if pooled today |
 |---|---|---|---|---|---|---|
 | Coin (always 50%) | Rs 25,000 | Rs 0 | 0 | - | no | 38% |
-| Same time of day | Rs 11,348 | -Rs 13,652 | 464 | 29% | no | 32% |
-| Same kind of morning | Rs 8,546 | -Rs 16,454 | 686 | 33% | no | 30% |
+| Same time of day | Rs 10,355 | -Rs 14,645 | 491 | 29% | no | 32% |
+| Same kind of morning | Rs 7,241 | -Rs 17,759 | 714 | 33% | no | 30% |
 
 Rounds (4 trading days each, capital and weight reset to equal at every round start; the 6th-or-later round may be short if it is still open):
 
@@ -26,11 +26,11 @@ Rounds (4 trading days each, capital and weight reset to equal at every round st
 | 6 | 2026-11-25-2026-11-30 | Coin (always 50%) | Rs 0 | -Rs 1,247 | -Rs 2,706 |
 | 7 | 2026-12-01-2026-12-04 | Coin (always 50%) | Rs 0 | -Rs 930 | -Rs 1,064 |
 | 8 | 2026-12-07-2026-12-10 | Coin (always 50%) | Rs 0 | -Rs 2,104 | -Rs 3,957 |
-| 9 (open) | 2026-12-11-2026-12-14 | Same kind of morning | Rs 0 | -Rs 477 | +Rs 552 |
+| 9 (open) | 2026-12-11-2026-12-15 | Coin (always 50%) | Rs 0 | -Rs 1,469 | -Rs 753 |
 
-Rounds won so far: Coin (always 50%) 8, Same kind of morning 1, Same time of day 0
+Rounds won so far: Coin (always 50%) 9, Same time of day 0, Same kind of morning 0
 
-34 graded trading days: 2026-10-26, 2026-10-27, 2026-10-28, 2026-10-29, 2026-10-30, 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-09, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14
+35 graded trading days: 2026-10-26, 2026-10-27, 2026-10-28, 2026-10-29, 2026-10-30, 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-09, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15
 
 ## EXP-20b days, all four models on the same forecasts
 

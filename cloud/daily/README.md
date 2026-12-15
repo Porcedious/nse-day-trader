@@ -4,6 +4,7 @@ One report per market day, newest first, kept for good. Scores: 0.25 is what a c
 
 | Day | Ended higher | Same time of day | Same kind of morning | Inside 90% range | First-run Under buys | Market |
 |---|---|---|---|---|---|---|
+| [2026-12-15](2026-12-15.md) | 38% | 0.2596 | 0.2582 | 85% | 1 of 5, -Rs 251.56 | - |
 | [2026-12-14](2026-12-14.md) | 50% | 0.2478 | 0.2468 | 95% | 1 of 5, +Rs 64.26 | Sensex settled flat at 84,602.55 (-3) and Nifty at 25,931.50 (+10) after a narrow session,... |
 | [2026-12-11](2026-12-11.md) | 72% | 0.2631 | 0.2521 | 83% | 2 of 5, -Rs 6.70 | - |
 | [2026-12-10](2026-12-10.md) | 21% | 0.2668 | 0.2756 | 86% | 1 of 5, -Rs 244.24 | - |
