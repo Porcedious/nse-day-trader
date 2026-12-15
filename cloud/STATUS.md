@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-12-15 17:34 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-15 20:00 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 ## Under Rs 150 list for the next session (close of 2026-12-15; research on paper, not buys)
 
@@ -17,10 +17,10 @@ Updated 2026-12-15 17:34 IST by github-actions (evening run). Measurements and r
 
 ## All prices: the 500 most traded shares, any price (close of 2026-12-15; research on paper, not buys)
 
-1. **LALPATHLAB** Rs 2,042.40: Closed at its highest price in a year 4 trading days ago. Latest news: Shareholders meeting: Dr. Lal Path Labs Ltd. has submitted the Exchange a copy Srutinizers report of Postal Ballot. Further, the company has informed the Exchange regarding voting results.
-2. **AUROPHARMA** Rs 1,917.10: Closed at its highest price in a year today. Latest news: Aurobindo Pharma vs Biocon Share: P/E, ROE and Q2 FY27 Profit Growth
-3. **ZYDUSLIFE** Rs 1,264.50: Closed at its highest price in a year today. Latest news: Zydus Lifesciences Eyes a $1.5 Billion Drug Market: Why Is It Buying a Drug That Isn't Even Ready Yet?
-4. **MARICO** Rs 955.00: Closed at its highest price in a year today. Latest news: Press Release: Please find attached a press release by Marico Limited, titled "Marico Limited Strengthens its Clean Energy Transition: Achieves 77.3% Renewable Energy Share; Jalgaon and Perundurai Facilities Declared Car
+1. **LALPATHLAB** Rs 2,042.40: Closed at its highest price in a year 4 trading days ago.
+2. **AUROPHARMA** Rs 1,917.10: Closed at its highest price in a year today. Latest news: What Aurobindo Pharma Doubters Missed
+3. **ZYDUSLIFE** Rs 1,264.50: Closed at its highest price in a year today. Latest news: Zydus Lifesciences Bets on Unfinished Drug to Tap $1.5 Billion Market
+4. **MARICO** Rs 955.00: Closed at its highest price in a year today. Latest news: Marico schedules Q1FY27 earnings call for August 4
 5. **THELEELA** Rs 756.85: Closed at its highest price in a year 3 trading days ago.
 6. **DIVISLAB** Rs 12,920.00: Closed at its highest price in a year yesterday.
 7. **MANKIND** Rs 2,822.10: Closed at its highest price in a year yesterday. Latest news: Mankind Pharma Limited (NSE:MANKIND) Releases Excess NCD Security, Cover at 108%
@@ -34,5 +34,6 @@ Learning so far (35 days, 3568 forecasts): Brier coin 0.2500, same time of day 0
 
 Full record: [LEARNING.md](../LEARNING.md). Every run: [runs.md](runs.md).
 
+- note: history sync failed: NDTError: nsearchives.nseindia.com: nsearchives.nseindia.com answered HTTP 403 for symbolchange.csv
 
 Education and tooling, not financial advice. Most people who day trade lose money.
