@@ -556,3 +556,4 @@ One line per scheduled run, from any runner (GitHub Actions, the Mac, the master
 - 2026-12-16 14:20 IST | github-actions | hourly | sealed forward/2026-12-16/1420.json: 17 forecasts (sha256 664efce23faa6685); no open holdings in cloud/holdings.json; invest-today check: OK TO CONSIDER; not read: Business Standard RSS: Business Standard RSS is not valid XML: not well-formed (invalid token): line 155, column 53; GDELT tone not read
 - 2026-12-16 15:20 IST | github-actions | close | graded 1 day(s): 2026-12-16 102 forecasts
 - 2026-12-16 15:50 IST | github-actions | close | graded 0 day(s): none due
+- 2026-12-16 20:00 IST | github-actions | premarket | invest-today check: OK TO CONSIDER; not read: Business Standard RSS: Business Standard RSS is not valid XML: not well-formed (invalid token): line 256, column 53; GDELT tone not read: api.gdeltproject.org answered HTTP 429
