@@ -1,5 +1,5 @@
 {
-  "checked_ist": "2026-12-16 13:20",
+  "checked_ist": "2026-12-16 14:20",
   "verdict": "OK TO CONSIDER",
   "why": "The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today.",
   "trend": {
@@ -10,19 +10,34 @@
   },
   "mood": {
     "rss": {
-      "count": 56,
+      "count": 55,
       "good": 3,
       "bad": 12,
       "themes": {
         "global_markets": 5,
-        "rbi_rates": 5,
+        "rbi_rates": 4,
         "regulation": 2,
-        "inflation": 2,
         "rupee": 1,
         "tariffs_trade": 1,
-        "oil": 1
+        "inflation": 1
       },
       "headlines": [
+        {
+          "time": "2026-12-16 13:31",
+          "source": "LiveMint",
+          "title": "IPO Listings Today: Veritas Finance vs InCred Holdings - Check gains, discount vs share price band | Buy, sell or hold?",
+          "link": "https://www.livemint.com/market/stock-market-news/ipo-listings-today-veritas-finance-vs-incred-holdings-check-gains-discount-vs-share-price-band-buy-sell-or-hold-11797406869125.html",
+          "themes": [],
+          "tone": 1
+        },
+        {
+          "time": "2026-12-16 13:30",
+          "source": "LiveMint",
+          "title": "Ananya Birla's Svatantra Microfin IPO: Price band ₹104 to ₹110; should you apply or avoid? Check review",
+          "link": "https://www.livemint.com/market/ipo/ananya-birlas-svatantra-microfin-ipo-price-band-rs-104-to-rs-110-should-you-apply-or-avoid-check-review-11797407459561.html",
+          "themes": [],
+          "tone": 0
+        },
         {
           "time": "2026-12-16 13:11",
           "source": "LiveMint",
@@ -338,35 +353,14 @@
           "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/dollar-holds-ground-as-traders-brace-for-more-rate-rises/articleshow/136775599.cms",
           "themes": [],
           "tone": 0
-        },
-        {
-          "time": "2026-12-16 07:32",
-          "source": "ET Markets",
-          "title": "Gold eases on prospects of further Fed rate hikes",
-          "link": "https://economictimes.indiatimes.com/markets/commodities/news/gold-slips-on-fed-rate-hike-bets/articleshow/136775366.cms",
-          "themes": [
-            "rbi_rates"
-          ],
-          "tone": 0
-        },
-        {
-          "time": "2026-12-16 07:29",
-          "source": "LiveMint",
-          "title": "Top stocks to watch today: HDFC Bank, Groww, Maruti Suzuki shares in focus on Wednesday, December 16 | Full list here",
-          "link": "https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-hdfc-bank-groww-maruti-suzuki-shares-in-focus-on-wednesday-december-16-full-list-here-11797384943801.html",
-          "themes": [],
-          "tone": 0
         }
       ],
       "errors": [
-        "Business Standard RSS: Business Standard RSS is not valid XML: not well-formed (invalid token): line 98, column 53"
+        "Business Standard RSS: Business Standard RSS is not valid XML: not well-formed (invalid token): line 155, column 53"
       ]
     },
     "gdelt": {
-      "day_utc": "2026-12-15",
-      "tone": 1.4601,
-      "percentile_250d": 0.9696969696969697,
-      "bad_news_day": false
+      "error": "GDELT tone not read: api.gdeltproject.org answered HTTP 429"
     }
   },
   "global": [
@@ -397,25 +391,25 @@
     {
       "name": "Hang Seng",
       "symbol": "^HSI",
-      "last": 21965.0391,
+      "last": 21956.8105,
       "prev": 22332.3691,
-      "pct": -1.64,
+      "pct": -1.68,
       "date": "2026-12-16"
     },
     {
       "name": "WTI crude",
       "symbol": "CL=F",
-      "last": 76.5,
+      "last": 76.61,
       "prev": 76.08,
-      "pct": 0.55,
+      "pct": 0.7,
       "date": "2026-12-16"
     },
     {
       "name": "USD/INR",
       "symbol": "USDINR=X",
-      "last": 91.95,
+      "last": 92.08,
       "prev": 92.1829,
-      "pct": -0.25,
+      "pct": -0.11,
       "date": "2026-12-16"
     }
   ],
