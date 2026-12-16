@@ -1,0 +1,786 @@
+{
+  "as_of": "2026-12-16",
+  "cap": null,
+  "positions": 5,
+  "budget": 25000.0,
+  "per_position": 5000.0,
+  "universe": "the 500 most traded shares, any price from Rs 20",
+  "news_errors": [],
+  "funnel_size": 500,
+  "dropped_by_surveillance": [
+    "CUPID",
+    "ATHERENERG",
+    "HFCL",
+    "WELCORP",
+    "TFCILTD",
+    "RATNAVEER",
+    "MTARTECH",
+    "SKYGOLD",
+    "SHILPAMED",
+    "PAISALO",
+    "AVALON",
+    "E2E",
+    "EBGNG",
+    "RUBICON",
+    "GREAVESCOT",
+    "SHANTIGOLD",
+    "MANINDS",
+    "CYIENTDLM",
+    "NEOGEN",
+    "GCSL",
+    "SSWL",
+    "SGMART",
+    "SBCL",
+    "FILATEX",
+    "SUDEEPPHRM"
+  ],
+  "kept_patterns": [
+    "high52_breakout"
+  ],
+  "picks": [
+    {
+      "symbol": "AUROPHARMA",
+      "close": 1882.0,
+      "median_value_cr": 155.48817162,
+      "change_6m": 0.3281268495471501,
+      "patterns": [
+        [
+          "high52_breakout",
+          1
+        ]
+      ],
+      "composite_pct": 0.9830866807610994,
+      "composite_rank": 9,
+      "composite_of": 473,
+      "stop": 1796.8000000000002,
+      "shares": 2,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 170.4,
+      "why": [
+        "high52_breakout 1 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 9 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Aurobindo Pharma Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year yesterday.",
+        "Its price trend scores 9 out of 473 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-23",
+        "2027-01-14"
+      ],
+      "news": [
+        {
+          "time": "2026-12-15 16:28",
+          "source": "Yahoo! Finance Canada",
+          "kind": "headline",
+          "title": "Aurobindo Pharma Limited (AUROPHARMA.NS) Stock Price, News, Quote & History",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9QOThCWno3YUNOUlFwTHBmLTNMMTc1SFhGcG41SEV4VDU2UmE3eWxWaVhuNUxTRmUxVEg2Q1pKUDhTNVNKSWFPd3ZLQnktb3ZhMnpHbjlKekdwdGNybFE?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-15 15:37",
+          "source": "Yahoo Finance",
+          "kind": "headline",
+          "title": "What Aurobindo Pharma Doubters Missed",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNaUY4WU53WWtkWUI4eHBfNDlXV2FJbEFiSklkVmxwSElHUGY3SW9SZFNmdEVSOGgzVW9EX1lkZHVhYUFvREVDTEVyOXRIVGlIeloxWXZkOTFoSTZ0M1FGa0lFMXZJRkVKdVh4OEVYR3lfZjZoeFl5MWMzZ1lWeE5VQlBRZEVtOWcxZjlVMTZsbzczVEpPcVhycA?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-14 16:26",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Aurobindo Pharma vs Biocon Share: P/E, ROE and Q2 FY27 Profit Growth",
+          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE54ZkFwUzVld0l2LUQ5Y05SenFmeTFvSjRGQjBVMUpCNk5VZW9jOWFSZlBfelZlb1FKSHdrRXRKend4aUJ5c0hiYWw3U0J6QmpEYVd3V2gwUjRBcFB5cVdqcUtLejNHdUZMUzQyYUQ3WklucHh5eFow?oc=5",
+          "tags": [
+            "results"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-14 08:54",
+          "source": "Kotak Neo",
+          "kind": "headline",
+          "title": "Stocks to Watch Today December 14: Sun Pharma, Vedanta, Maruti Suzuki, JSW Energy, HDFC Life, Aurobindo Pharma, Prestige Estates and More",
+          "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxOWEdHU3hMMG92dExxNzZOM29lWG9FZi0zT2tIM05fdHFzejg5Y1dGWHo3OGVQcnZiZkhOQVVvMHFGUm1LYnJYcWFvOWMtYTZkOFJyVHVoQXNGQU82bF9hcFBmTFpxVGwxd3ZiWVVaOUZVV0JhRHZpdHRDYWlGUnBBb1NadjQxNmJ4UElFbXc5VjNXQTI0VVR3MDBBX2Y5QktfSWRXZjc4NUJMZkk1QUtwSDlfc1h6U0FydUFGeV80ckkwN3J1S0NEUFdyTFZ1U2FYbFVqS2U2REZpems0ZXc4VjJvaTFjUHV1VlZiUmRDbnJyeFhSWU9reW1UWTJRYUtLVFk4?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 6
+    },
+    {
+      "symbol": "KPRMILL",
+      "close": 1241.8,
+      "median_value_cr": 28.730788519999997,
+      "change_6m": 0.19293411086689805,
+      "patterns": [
+        [
+          "high52_breakout",
+          2
+        ]
+      ],
+      "composite_pct": 0.9788583509513742,
+      "composite_rank": 11,
+      "composite_of": 473,
+      "stop": 1162.7,
+      "shares": 4,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 316.4,
+      "why": [
+        "high52_breakout 2 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 11 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "K.P.R. Mill Ltd.",
+      "industry": "Textiles",
+      "plain_why": [
+        "Closed at its highest price in a year 2 trading days ago.",
+        "Its price trend scores 11 out of 473 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-23",
+        "2027-01-14"
+      ],
+      "news": [
+        {
+          "time": "2026-12-14 16:57",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "Analysts/Institutional Investor Meet/Con. Call Updates: K.P.R. Mill Limited has informed the Exchange about Schedule of meet on 17.12.2026",
+          "link": "https://nsearchives.nseindia.in/corporate/KPRMILL_14122026165702_InvestorMeet.pdf",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 1
+    },
+    {
+      "symbol": "ZYDUSLIFE",
+      "close": 1253.2,
+      "median_value_cr": 140.09503085999998,
+      "change_6m": 0.18176575110636817,
+      "patterns": [
+        [
+          "high52_breakout",
+          1
+        ]
+      ],
+      "composite_pct": 0.9767441860465116,
+      "composite_rank": 12,
+      "composite_of": 473,
+      "stop": 1196.0,
+      "shares": 3,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 171.6,
+      "why": [
+        "high52_breakout 1 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 12 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Zydus Lifesciences Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year yesterday.",
+        "Its price trend scores 12 out of 473 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-23",
+        "2027-01-14"
+      ],
+      "news": [
+        {
+          "time": "2026-12-16 11:09",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "Reply to Clarification- Financial results: The Exchange had sought clarification from Zydus Lifesciences Limited for the quarter ended 30-Sep-2026 with respect to Regulation 33 of the SEBI (Listing Obligations and Disclo",
+          "link": "https://nsearchives.nseindia.in/corporate/Cadilahc_15122026175047_Clarificationletter.pdf",
+          "tags": [
+            "results",
+            "regulatory",
+            "IPO"
+          ],
+          "tone": 0,
+          "important": true
+        },
+        {
+          "time": "2026-12-16 11:09",
+          "source": "Kalkine India",
+          "kind": "headline",
+          "title": "Zydus Lifesciences ZYDUSLIFE PAT Mismatch XBRL Clarification",
+          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPMFJ1ZDMwazNNVU9yOVNFdHNVc1pmMVRDVFJxajdIODUzUWRpb0RpeXZKNEo0QzRDcVBfYjhpNC1PNzMzajVwTDMzZjl1dVFBd3pzaS0tRFBxU1gyYXZCbDgtT1BLYUtJRW41b0RFc1U4R1VuUjZRbUJ1SXhhXzhjOTVTeFd5UVpYanNiMWxLM2FnS1hkMnJKUXYyZkh3dXlJc0xzNmhNMFB4b0xMSVNvMl94cnNRV1FRdERLcFFXN3VxYTdrR3VJ?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-15 17:52",
+          "source": "FlipItMoney",
+          "kind": "headline",
+          "title": "Zydus Lifesciences Bets on Unfinished Drug to Tap $1.5 Billion Market",
+          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPVTFKWGo2MGMxVU5Za1hJM1plQ0UzekE2NGVESndyMFRjY3dRNVNoencwVi1HcjFxVFhvZTVTUGhBbGtpMGNnQm9TUmJ2MTAyR0h0NnhaZ2VXbEh0cVBiTWZmVXZUT0FfSUNHY09VOEhIQ1dEbXVRQmxzaWtCNDN1OWFDaHAwUTUxUHo5ZnA2VFF0OTNxQlM0d3FR?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-15 17:00",
+          "source": "Trade Brains",
+          "kind": "headline",
+          "title": "Zydus Lifesciences Eyes a $1.5 Billion Drug Market: Why Is It Buying a Drug That Isn't Even Ready Yet?",
+          "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPdE4tREpESkhKV0l6U2s1cnlrRmdCMHJSZXpvcjNwMGFCRl9PM3A3c2pObWRjRmh3clFkbzlqblFCQW43TXZsSl9DekdSMnRvOEw0N2F1aS1oTVNFa21xVTNacHFlbjRSVkF0VTdpMURyb1l5Und4a3VRUE1IWl9jSzV4SXpuNl9rcUdpS2J6ZW5nd0VoVWZFZHRreTFLWHdVb0htOGd2YWFvd09oek9FV0RMSFNLZmpDT3c3bURicVNkdTc3Y3RVTXJfaU1hcmQ0eGZZ?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 6
+    },
+    {
+      "symbol": "PVRINOX",
+      "close": 1721.9,
+      "median_value_cr": 61.945612739999994,
+      "change_6m": 0.792338919537837,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.9746300211416491,
+      "composite_rank": 13,
+      "composite_of": 473,
+      "stop": 1607.6000000000001,
+      "shares": 2,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 228.6,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 13 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "PVR INOX Ltd.",
+      "industry": "Media Entertainment & Publication",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 13 out of 473 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-23",
+        "2027-01-14"
+      ],
+      "news": [
+        {
+          "time": "2026-12-15 17:13",
+          "source": "Indian Television Dot Com",
+          "kind": "headline",
+          "title": "PVR INOX turns ‘Dunesday’ into a fan spectacle with themed cinema experiences",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNUmVadzNQMDNzZGtpcnVTNDVEWGVFOU1iMEp4Mm9hNWNGaFRscERMTWhldjFacHB5RTdDQnllcHdnTC1wUGwyRGJad18tUS1pSVpuTFAtdGpzR0VBdC0xVEFhb1V5Y1N5MUgxVEJXRUJVZm1GYTBfdWRPcDFOSnBPeG5oSHlsaEdhd0RHalZ4WVNfcTk4QWVPV1RTYzlDS3Z1NXdqWDE1M0Q0d0Z1dC1odUNn?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 1
+    },
+    {
+      "symbol": "MARICO",
+      "close": 950.1,
+      "median_value_cr": 144.45745961,
+      "change_6m": 0.18564571917115158,
+      "patterns": [
+        [
+          "high52_breakout",
+          1
+        ]
+      ],
+      "composite_pct": 0.9725158562367865,
+      "composite_rank": 14,
+      "composite_of": 473,
+      "stop": 914.6500000000001,
+      "shares": 5,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 177.25,
+      "why": [
+        "high52_breakout 1 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 14 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Marico Ltd.",
+      "industry": "Fast Moving Consumer Goods",
+      "plain_why": [
+        "Closed at its highest price in a year yesterday.",
+        "Its price trend scores 14 out of 473 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-23",
+        "2027-01-14"
+      ],
+      "news": [
+        {
+          "time": "2026-12-15 21:01",
+          "source": "scanx.trade",
+          "kind": "headline",
+          "title": "MARICO Share Price Today - Marico on NSE/BSE",
+          "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5MRXFydzViLWEzZG5YVGo0MGZpcS12a2UxSjcwb2tPLW14R1dCRFREVFI4Z1pOTXNzRGJCWWhKWlMwQXVBd3NSRXprbk1HLVk?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-15 08:04",
+          "source": "scanx.trade",
+          "kind": "headline",
+          "title": "Marico Q2FY27 Results: Operating profit up in the mid-twenties, co likely to beat guidance",
+          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQTVFrbkNHUk15Z19XNld5OXc1VU9uVGhETFFtSmowNG5BNG5MWHp6akFqZFR2VlRIUnFua2JKOS04TTd6QTA2VmVfc2QzWWZERWpXUzU5SXI3WFNVUE9CX0ZGZmRBaWE5eEhpWjBvUDIzeEZhYzdCZE40cW1CNmVrZ0RaYU1lZTVPQmdHa01ZS3l1MDl1RDY3S2IyNVRzUktnUTJ3enA1eUV3cWs5cDRKMWotWlNVT3J1dTByX2ln?oc=5",
+          "tags": [
+            "results"
+          ],
+          "tone": 2,
+          "important": false
+        },
+        {
+          "time": "2026-12-14 12:31",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "Press Release: Please find attached a press release by Marico Limited, titled \"Marico Limited Strengthens its Clean Energy Transition: Achieves 77.3% Renewable Energy Share; Jalgaon and Perundurai Facilities Declared Car",
+          "link": "https://nsearchives.nseindia.in/corporate/marico_14122026123018_SEint.pdf",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 3
+    },
+    {
+      "symbol": "TORNTPHARM",
+      "close": 5184.5,
+      "median_value_cr": 163.31492185,
+      "change_6m": 0.16694426937967033,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.9682875264270613,
+      "composite_rank": 16,
+      "composite_of": 473,
+      "stop": 4963.900000000001,
+      "shares": 0,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 0.0,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 16 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Torrent Pharmaceuticals Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 16 out of 473 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "One share costs Rs 5,184.50, more than the Rs 5,000 set aside per position: it needs a bigger budget slot.",
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-23",
+        "2027-01-14"
+      ],
+      "news": [
+        {
+          "time": "2026-12-16 10:53",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Torrent Pharmaceuticals (TORNTPHARM) Share Price Hits Fresh 52-Week High",
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNeU5UelBzTVZwLUJscWQ0OWRZY1owaDZQd3hVaFdnQlE5YktMTUFjUXU3SHBjTF9Qc2J2N2xMTVNZUkM3S3FPRGR1ekpGVlJsYzgtb1ZzV3dXbzlWTndMa3QzUTYwSHNTbXNCSHdsN2lrLUdxNEUzekFuR3B5WXh2anc0bWNSZnUydG1RRDE2MFh5NkdYLVBV?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 1
+    },
+    {
+      "symbol": "THELEELA",
+      "close": 768.75,
+      "median_value_cr": 22.576578684999998,
+      "change_6m": 0.6865949978060553,
+      "patterns": [
+        [
+          "high52_breakout",
+          4
+        ]
+      ],
+      "composite_pct": 0.9513742071881607,
+      "composite_rank": 24,
+      "composite_of": 473,
+      "stop": 721.35,
+      "shares": 6,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 284.4,
+      "why": [
+        "high52_breakout 4 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 24 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Leela Palaces Hotels & Resorts Ltd.",
+      "industry": "Consumer Services",
+      "plain_why": [
+        "Closed at its highest price in a year 4 trading days ago.",
+        "Its price trend scores 24 out of 473 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-23",
+        "2027-01-14"
+      ],
+      "news": [],
+      "news_count": 0
+    },
+    {
+      "symbol": "MANKIND",
+      "close": 2806.0,
+      "median_value_cr": 95.79449714,
+      "change_6m": 0.18692102702931357,
+      "patterns": [
+        [
+          "high52_breakout",
+          2
+        ]
+      ],
+      "composite_pct": 0.9260042283298098,
+      "composite_rank": 36,
+      "composite_of": 473,
+      "stop": 2701.2000000000003,
+      "shares": 1,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 104.8,
+      "why": [
+        "high52_breakout 2 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 36 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Mankind Pharma Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year 2 trading days ago.",
+        "Its price trend scores 36 out of 473 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-23",
+        "2027-01-14"
+      ],
+      "news": [
+        {
+          "time": "2026-12-16 02:25",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Mankind Pharma 52 Week High Streak in Healthcare Sector",
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPUWl6S3hjTjdibFFpUkkxUm9qTDVsWEt3WFQtRVBBM3duQzNHb1MxT3pjSkJuMmtUNUdwTDdmYV9tMUhmNEtuQTJSZVBWTnRPSlVWM1BqMDQ3YlZsSkh1LVkzd3VCYmtsQkstcGJPRDhJcHhwdE1vWGMtUm5ubDZhZGgxZnVZYUV3STNZ?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-15 11:22",
+          "source": "Kalkine India",
+          "kind": "headline",
+          "title": "Mankind Pharma Limited (NSE:MANKIND) Releases Excess NCD Security, Cover at 108%",
+          "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPRDlaa2VMU2N3MHZUcTdtb0lVclBMOGJLbFFHZTBGXzJUQnNlRlN3SlZ5Q0loQ1pXbjY5QkVQajg3ZkhscFRfdXV3MExVcVJZZm1CZDE3dzlOQVZCUUV1MGVxYW1XRUhPQnB4S0JGQjFLR08xMWFDdzJ3ZHA3ZGdJNG9MME9GYTctSlgzcTdYTi1SR3gzY0M5UWdpNUxqZDBtTW85NWx6NzFzZEJNQkJEWGctTW80NjQ5ckxaR1RKeGluc1UxU3ZpeFl5bW1oQW1mdm10OFJkcW54UmpjMXdBR3JnQ0lkRGZRYTFfcmhvdHhpYVBLWUZmY1ZZbWFuUi1KY0pDTFl1M1NOU3NsZ1E?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-15 03:52",
+          "source": "TipRanks",
+          "kind": "headline",
+          "title": "Mankind Pharma Reports Release of Excess NCD Security",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPci0wWjIzdjNoaHVYODMxc1JpeDMxWU5XQUpabENfc0VzN2djM2RFNHN4dGQ0eE94WHI1VEFNZ3JJWnAwRWFNRW9jNHN5V2Z6YUxha243Z2ZaYzFmR193UFZZRi0wTFloTk5Zb1ZDbjNKYU14akR1V2tQX09zdzlEeDl5LVBLc0hGNmk1TTROOEw1STRaRjJZMmluZ0txd3R4U3VYRmtRTWg?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-14 22:42",
+          "source": "scanx.trade",
+          "kind": "headline",
+          "title": "Mankind Pharma releases excess securities post Series 2 NCD redemption",
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxORjlJdTNkMEFZdFAwTk1WZDFTX0JOQk1sVDhyMXFOMUNYbURtVkdpX2VRbDZqQjc3SlFnUFYxbjROcDlPQW9VMnJvcmVvdU5kZnVyM0FRMmVZdnFwU25xMFdWQURwRE5ROUdOXzR4b1JVY2gyQmtPRWkxVGFORFFNeElEMl9kY2NmWFQxRkRPVzQzUGdoMkVQZnVPeFQ1UXFfb09kWERRRWZqZFNKUGhLMlNtenVUNzNrb01wQkNuRmZ4NUJXWFE?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 6
+    },
+    {
+      "symbol": "CIPLA",
+      "close": 1508.4,
+      "median_value_cr": 163.51369509,
+      "change_6m": 0.11667160201362159,
+      "patterns": [
+        [
+          "high52_breakout",
+          1
+        ]
+      ],
+      "composite_pct": 0.919661733615222,
+      "composite_rank": 39,
+      "composite_of": 473,
+      "stop": 1444.65,
+      "shares": 3,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 191.25,
+      "why": [
+        "high52_breakout 1 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 39 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Cipla Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year yesterday.",
+        "Its price trend scores 39 out of 473 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-23",
+        "2027-01-14"
+      ],
+      "news": [
+        {
+          "time": "2026-12-15 08:04",
+          "source": "AD HOC NEWS",
+          "kind": "headline",
+          "title": "Cipla stock: Company weighs South Africa plant closure",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdU5rcm9ZN25xRVdZdmxLUnVBYkNKeWd6emNGOWtLa2lpUVphOE5BMXBlM2pET1R0RWk2UUdQLU5DMFFhXzZuemdkLXQ5dFlWNjNDb2dMYkxGQm5vc0ZMdm1kNkY5NVBfTHM0ZWlKd3ZPRF9Nc1QzVE9JQW16eVJ6Ymk2MG96WUtEczNfWGxIR016YVlDQVZYSHpYWXRaX01NNm4zUXFzSS1hZVNWeW5TWTNR?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-14 09:36",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Cipla Ltd. (CIPLA) 52 Week High Streak: Second Straight Session Near Peak",
+          "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQMGczZVdOYkk0dmdKa1Z6VUdQWW1QSldpekt1d0RPMEhYQmNpalRlQlpadTNkdUVzblhDblJvMGw5M0R4X1NUeXdkLUY2TXJWcXJuWEpMc1NpLW9odVVIUldya1dwcTJpTXczblNTczBwSTV3Y01PMUdNX1gwTVpmdnVDLXpEZw?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 2
+    },
+    {
+      "symbol": "DIVISLAB",
+      "close": 12602.0,
+      "median_value_cr": 468.8586324,
+      "change_6m": 0.8989970751570913,
+      "patterns": [
+        [
+          "high52_breakout",
+          2
+        ]
+      ],
+      "composite_pct": 0.9133192389006343,
+      "composite_rank": 42,
+      "composite_of": 473,
+      "stop": 11996.7,
+      "shares": 0,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 0.0,
+      "why": [
+        "high52_breakout 2 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 42 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "up 90% in 6 months: late-stage runs reverse hard",
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Divi's Laboratories Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year 2 trading days ago.",
+        "Its price trend scores 42 out of 473 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "One share costs Rs 12,602.00, more than the Rs 5,000 set aside per position: it needs a bigger budget slot.",
+        "Already up 90% in 6 months: shares that ran this far often fall back hard.",
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2026-12-23",
+        "2027-01-14"
+      ],
+      "news": [],
+      "news_count": 0
+    }
+  ],
+  "source": "NSE bhavcopy (end of day), rules from EXP-15/EXP-16",
+  "events_checked": "2026-12-16 20:04:12",
+  "events_error": null,
+  "paper_only": "watch for at least 3 months before using money (HANDOFF 10.6)"
+}
