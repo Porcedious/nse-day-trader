@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-12-16 12:36 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-16 12:42 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 ## Under Rs 150 list for the next session (close of 2026-12-15; research on paper, not buys)
 
@@ -26,7 +26,7 @@ Updated 2026-12-16 12:36 IST by github-actions (evening run). Measurements and r
 7. **MANKIND** Rs 2,822.10: Closed at its highest price in a year yesterday. Latest news: Mankind Pharma Limited (NSE:MANKIND) Releases Excess NCD Security, Cover at 108%
 8. **CIPLA** Rs 1,523.00: Closed at its highest price in a year today. Latest news: Cipla stock: Company weighs South Africa plant closure
 9. **SUNPHARMA** Rs 2,042.60: Closed at its highest price in a year today. Latest news: Golden Cross Confirmed: Do Sun Pharmaceutical Industries Ltd's Other Technical Indicators Agree?
-10. **FLUOROCHEM** Rs 5,565.20: Closed at its highest price in a year 2 trading days ago. Latest news: Gujarat Fluorochemicals Q1FY27 profit rises 20%, chemicals margin expands
+10. **FLUOROCHEM** Rs 5,565.20: Closed at its highest price in a year 2 trading days ago.
 
 ## What the forecasts have learned
 
