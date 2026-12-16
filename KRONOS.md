@@ -4,22 +4,23 @@ Written by `python3 tools/kronoslive.py learn` (do not edit by hand). Measuremen
 
 Kronos (NeoQuasar/Kronos-mini, 50 sample paths, 240 bars of context) forecasts the same shares at the same times as EXP-18: the chance the 15:15 price ends above the price now, its ranges, and a fan of the rest of the day.
 
-25 graded trading days, 2520 forecasts (2519 with all four models on the same row).
+26 graded trading days, 2620 forecasts (2619 with all four models on the same row).
 
 | Model | Brier (lower is better) | Better than the coin per day | t over days | Verdict |
 |---|---|---|---|---|
 | Coin (always 50%) | 0.2500 | - | - | baseline |
-| Same time of day (EXP-18) | 0.2535 | -0.0035 | -1.57 | no edge over the coin (t -1.57 over 25 days) |
-| Same kind of morning (EXP-18) | 0.2552 | -0.0052 | -2.34 | no edge over the coin (t -2.34 over 25 days) |
-| Kronos | 0.2758 | -0.0259 | -4.3 | no edge over the coin (t -4.3 over 25 days) |
+| Same time of day (EXP-18) | 0.2531 | -0.0031 | -1.42 | no edge over the coin (t -1.42 over 26 days) |
+| Same kind of morning (EXP-18) | 0.2549 | -0.0049 | -2.31 | no edge over the coin (t -2.31 over 26 days) |
+| Kronos | 0.2769 | -0.0270 | -4.58 | no edge over the coin (t -4.58 over 26 days) |
 
-Ranges: 36.0% of 15:15 prices inside Kronos's middle half (should be ~50%) and 73.1% inside its 90% range (should be ~90%); EXP-18's 90% range held 85.9% on the same rows.
+Ranges: 35.8% of 15:15 prices inside Kronos's middle half (should be ~50%) and 73.0% inside its 90% range (should be ~90%); EXP-18's 90% range held 85.6% on the same rows.
 
-First run of the day, Rs 5,000 paper buys sold at 15:15 after charges: all 395 -> 145 made money, net -Rs 4,339.26.
-Only where Kronos said 55% or more up: 145 -> 62 made money, net -Rs 564.89.
+First run of the day, Rs 5,000 paper buys sold at 15:15 after charges: all 410 -> 148 made money, net -Rs 5,364.91.
+Only where Kronos said 55% or more up: 153 -> 65 made money, net -Rs 864.43.
 
 | Day | Forecasts | Coin | Same time of day | Same morning | Kronos | Kronos inside 90% |
 |---|---|---|---|---|---|---|
+| 2026-12-16 | 100 | 0.2500 | 0.2432 | 0.2488 | 0.3041 | 72% |
 | 2026-12-15 | 102 | 0.2500 | 0.2596 | 0.2582 | 0.2506 | 77% |
 | 2026-12-14 | 101 | 0.2500 | 0.2476 | 0.2474 | 0.2376 | 85% |
 | 2026-12-11 | 102 | 0.2500 | 0.2631 | 0.2521 | 0.2911 | 52% |
