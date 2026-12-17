@@ -1,13 +1,13 @@
 # Latest status
 
-Updated 2026-12-18 00:54 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-18 01:17 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 ## Under Rs 150 list for the next session (close of 2026-12-17; research on paper, not buys)
 
-1. **SALSTEEL** Rs 92.80: Broke out of a 'cup and handle' shape 2 trading days ago (a slow rounded dip, a short pause, then a jump).
+1. **SALSTEEL** Rs 92.80: Closed at its highest price in a year 2 trading days ago.
 2. **ONEPOINT** Rs 93.79: Broke out of a 'cup and handle' shape 3 trading days ago (a slow rounded dip, a short pause, then a jump).
 3. **MAHABANK** Rs 93.56: Closed at its highest price in a year 4 trading days ago.
-4. **ROTO** Rs 79.34: Broke out of a 'cup and handle' shape 3 trading days ago (a slow rounded dip, a short pause, then a jump).
+4. **ROTO** Rs 79.34: Closed at its highest price in a year 3 trading days ago.
 5. **ESAFSFB** Rs 40.91: Its price trend scores 1 out of 196 among the cheap shares checked today (steady rise, calmer swings).
 6. **SOUTHBANK** Rs 55.22: Its price trend scores 2 out of 196 among the cheap shares checked today (steady rise, calmer swings).
 7. **PNB** Rs 143.86: Its price trend scores 3 out of 196 among the cheap shares checked today (steady rise, calmer swings).
