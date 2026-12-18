@@ -47,6 +47,30 @@ noise; the reason for the change is the certain cost, not that the replay "prove
 Kronos shrink: not needed in the plan. The adaptive layer already gives Kronos about 1% trust (it is the least calibrated
 model), which is a stronger shrink than the 0.24 factor found in the calibration test. Kronos' own p stays as sealed.
 
+## EXP-25c — the agent's mistakes, fixed (18 Dec 2026)
+
+Found from the 15-17 Dec messages: the plan bought shares whose own price guess was flat or DOWN (1 of 5 won), kept picking
+the same few thin PSU shares, and counted fills at the screen price. Changes (all in `ndt/sizing.py` + `tools/plan.py`):
+- Buy rule: guess above today's price by more than 0.3% (`min_edge`; charges are about 0.26%) AND chance >= 45%. Otherwise
+  Rs 0 invested and the message says "NO TRADE TODAY" with the closest share. Guess and chance must now agree.
+- No repeats: a share picked 2 days in a row is skipped unless chance >= 55% and guess >= 0.6% above the price.
+- Liquidity: median daily traded value >= Rs 5 crore (from cloud/under100/today.json; the funnel's own floor is Rs 2 cr).
+- Slippage: paper fills 0.07% worse on each side (`slippage_pct`), applied from 18 Dec; earlier days keep their numbers.
+- Random control: 3 dice-picked shares, same money each, sealed in plan.json ("control") and graded each evening. The model
+  has to beat these to claim any skill. Direction hit rate (guess up/down vs the actual move) is counted over every graded day.
+- Daily-loss guard: `max_daily_loss_inr` from config.json (1500) now scales the plan so a -3% day on every pick costs at most that.
+- Weekly Telegram summary (Friday evening, or `python3 tools/telegram.py weekly`): week and total profit, win rate, model vs
+  dice, direction hit rate, verdict ("too early" until about 20 days).
+- `test_headlines_archive` fixed: it used a hard-coded date but the code looks 26 hours back from the real clock.
+
+Result of the replay (`python3 tools/plan.py whatif`): ZERO trades on all 19 graded days. Over 344 forecasts the model's
+price guess was never more than +0.23% above the price (p95 +0.04%), so "guess beats charges" never happens; of the 37
+forecasts with chance >= 45% only 2 had a guess above the price at all. Direction hit rate is 49% (167/344), a coin flip.
+So the median is practically "price stays put" and the chance comes from a different part of the model. The honest reading:
+the model has no tradeable edge today. The plan will say NO TRADE until that changes; the not-bought picks and the dice
+picks are still graded every night, so the evidence keeps building. To trade anyway for learning, set
+`"plan": {"min_edge": 0.0}` in config.json (that restores flat-guess trades; expect it to lose about the charges).
+
 ## EXP-27 — hold 1–5 days instead of until 15:15 (research/multiday, same 12 shares × 1,212 days)
 
 16 tests (4 signals × holds of 1/2/3/5 days). Most consistent finding: 20-day reversal (recent losers beat recent

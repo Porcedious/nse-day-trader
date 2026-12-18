@@ -7,8 +7,9 @@ import helpers  # noqa: F401,E402  (paths, offline)
 from ndt import sizing  # noqa: E402
 
 
-def pred(sym, p, price=100.0, call="no buy", group="panel"):
-    return {"symbol": sym, "price": price, "p_profit_adj": p, "call": call, "group": group,
+def pred(sym, p, price=100.0, call="no buy", group="panel", up=0.01):
+    """up = the model's own price guess as a fraction above the price (0.01 = guess 1% up)."""
+    return {"symbol": sym, "price": price, "p_profit_adj": p, "call": call, "group": group, "median": round(price * (1 + up), 2),
             "members": {"hist250": 0.55, "morn250": 0.45, "kronos": 0.6}}
 
 
@@ -40,6 +41,51 @@ class Sizing(unittest.TestCase):
     def test_tiny_orders_are_dropped_and_units_are_whole_shares(self):
         picks, _ = sizing.size_picks([pred("A", 0.48, price=9000.0)], 0.8, 25000)
         self.assertTrue(all(isinstance(p["units"], int) and p["units"] >= 1 for p in picks))
+
+    def test_guess_down_or_flat_or_under_charges_means_no_buy(self):
+        for up in (-0.003, 0.0, 0.002):                         # down, flat, up but less than the ~0.26% charges
+            picks, info = sizing.size_picks([pred("A", 0.60, up=up)], 0.8, 25000)
+            self.assertEqual(picks, [], up)
+            self.assertIn("A", info["skipped"])
+        picks, _ = sizing.size_picks([pred("A", 0.60, up=0.004)], 0.8, 25000)         # up 0.4%: clears the charges
+        self.assertEqual([p["symbol"] for p in picks], ["A"])
+
+    def test_a_good_guess_with_a_low_chance_is_also_no_buy(self):
+        picks, _ = sizing.size_picks([pred("A", 0.40, up=0.01)], 0.8, 25000)
+        self.assertEqual(picks, [])
+
+    def test_same_share_is_skipped_after_two_days_in_a_row_unless_clearly_stronger(self):
+        weak = [pred("A", 0.48, up=0.004), pred("B", 0.47, up=0.004)]
+        picks, _ = sizing.size_picks(weak, 0.8, 25000, streaks={"A": 2})
+        self.assertEqual([p["symbol"] for p in picks], ["B"])
+        strong = [pred("A", 0.58, up=0.01)]
+        picks, _ = sizing.size_picks(strong, 0.8, 25000, streaks={"A": 3, "C": 1})
+        self.assertEqual([p["symbol"] for p in picks], ["A"])
+
+    def test_thin_shares_are_skipped_when_the_list_says_so(self):
+        picks, info = sizing.size_picks([pred("A", 0.50), pred("B", 0.50)], 0.8, 25000, liquidity={"A": 2.0, "B": 9.0})
+        self.assertEqual([p["symbol"] for p in picks], ["B"])
+        self.assertEqual(info["skipped"]["A"], "too thinly traded")
+
+    def test_loss_guard_scales_the_plan_down(self):
+        cfg = {"max_daily_loss_inr": 100}
+        picks, info = sizing.size_picks([pred("A", 0.60, price=50.0)], 0.0, 25000, cfg)
+        self.assertLessEqual(sum(p["amount"] for p in picks) * 0.03, 100 + 50 * 0.03)
+        self.assertIn("loss_guard", info)
+
+    def test_random_control_is_repeatable_and_skips_market_etfs(self):
+        preds = [pred(c, 0.4) for c in "ABCDEFGH"] + [pred("ETF", 0.4, group="market")]
+        a = sizing.random_control(preds, 3, "2026-12-18")
+        b = sizing.random_control(preds, 3, "2026-12-18")
+        self.assertEqual([p["symbol"] for p in a], [p["symbol"] for p in b])
+        self.assertEqual(len(a), 3)
+        self.assertNotIn("ETF", [p["symbol"] for p in a])
+
+    def test_run_lengths_counts_days_in_a_row_back_from_yesterday(self):
+        import plan
+        self.assertEqual(plan.run_lengths([{"A", "B"}, {"A"}, {"A", "C"}]), {"A": 3, "C": 1})
+        self.assertEqual(plan.run_lengths([{"A"}, {"B"}, {"A"}]), {"A": 1})
+        self.assertEqual(plan.run_lengths([]), {})
 
 
 if __name__ == "__main__":

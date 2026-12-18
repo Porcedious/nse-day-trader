@@ -207,8 +207,13 @@ def morning_text(today, write=False):
         L.append("TOTAL TO INVEST: %s (of %s)" % (_inr(used), _inr(doc["account_before"])))
         L.append("More confident = more shares. I sell everything at 3:15 PM.")
     else:
-        L.append("NOTHING IS STRONG ENOUGH TO BUY TODAY.")
-        L.append("I invest Rs 0 (a chance of profit under 45% is not worth the charges).")
+        L.append("NO TRADE TODAY. I invest Rs 0.")
+        L.append("Rule: I only buy when the model's own price guess is above today's price by more than the charges "
+                 "(about 0.3%) AND the chance of profit is 45% or more.")
+        best = (doc.get("info") or {}).get("best_symbol")
+        bp = next((x for x in preds if x["symbol"] == best), None)
+        if bp and bp.get("median"):
+            L.append("Closest was %s: guess %s, chance %d%%. Not enough." % (best, _guess(bp["median"], bp["price"]), round(100 * (bp.get("p_profit_adj") or 0))))
     if watch:
         L += ["", "BEST OF THE REST (not bought):"]
         for w in watch:
@@ -268,7 +273,40 @@ def evening_text(today, write=False):
         L.append("THE NOT-BOUGHT PICKS (for learning, no money used):")
         for w in watch:
             L.append("- %s: guess Rs %s, actual Rs %s (%s)" % (w["symbol"], _r(w["predicted"]) if w.get("predicted") else "n/a", _r(w["end"]), "went up" if w["end"] > w["price"] else "went down"))
+    ctl = res.get("control") or {}
+    if ctl.get("rows"):
+        L += ["", "RANDOM-PICK TEST (3 shares picked by dice, same money each):",
+              "  Dice picks: %s -> %s" % (", ".join(c["symbol"] for c in ctl["rows"]), _signed(ctl["net"])),
+              "  Model's picks: %s" % _signed(res["net"]),
+              "  If the model cannot beat the dice over many days, it has no skill."]
     L += ["", "Charges (about 0.26% per trade) eat most small gains. Paper money only. Not advice."]
+    return "\n".join(L)
+
+
+def weekly_text(today):
+    """Plain-English summary of every graded paper day so far: money, win rate, model vs dice, direction hits, verdict."""
+    rec = PLANTOOL.record(_cfg())
+    days = rec["days"]
+    if not days:
+        return None
+    wk = [d for d in days if d["day"] > (datetime.date.fromisoformat(today) - datetime.timedelta(days=7)).isoformat()]
+    L = ["WEEKLY SUMMARY - week to %s" % _day(today), "PRACTICE ONLY: pretend money.", ""]
+    w_net, w_ctl = sum(d["net"] for d in wk), sum(d["control"] or 0 for d in wk)
+    L += ["THIS WEEK (%d trading days)" % len(wk), "  Profit or loss: %s" % _signed(w_net),
+          "  Days with no trade: %d" % sum(1 for d in wk if d["trades"] == 0),
+          "  Dice picks over the same days: %s" % _signed(w_ctl), ""]
+    L += ["SINCE THE START (%d days)" % len(days), "  Profit or loss: %s" % _signed(rec["model"]),
+          "  Trades that made money: %d of %d" % (rec["wins"], rec["trades"]),
+          "  Dice picks: %s" % _signed(rec["control"])]
+    if rec["dir_n"]:
+        L.append("  Price guess pointed the right way: %d of %d (%d%%; coin flip is 50%%)" % (rec["dir_hits"], rec["dir_n"], round(100 * rec["dir_hits"] / rec["dir_n"])))
+    if len(days) < 20:
+        verdict = "TOO EARLY to judge (need about 20 days with trades; have %d days)." % len(days)
+    elif rec["model"] > rec["control"] and rec["dir_n"] and rec["dir_hits"] / rec["dir_n"] > 0.52:
+        verdict = "MODEL IS AHEAD of the dice and its guesses lean right. Keep going, still paper only."
+    else:
+        verdict = "NO SKILL SHOWN: the model is not clearly beating the dice. Do not use real money."
+    L += ["", "VERDICT: " + verdict, "Paper money only. Not advice."]
     return "\n".join(L)
 
 
@@ -294,6 +332,19 @@ def send(text):
     return True
 
 
+def deliver_weekly(today, force=False):
+    sent = _load("cloud", "telegram.json") or {}
+    if sent.get("weekly") == today and not force:
+        return 0
+    text = weekly_text(today)
+    if text and send(text):
+        sent["weekly"] = today
+        write_json(SENT, sent)
+        gitsync.commit([SENT], "Telegram weekly summary sent %s" % today)
+        _say("sent the weekly summary")
+    return 0
+
+
 def deliver(kind, today, force=False):
     sent = _load("cloud", "telegram.json") or {}
     if sent.get(kind) == today and not force:
@@ -309,12 +360,14 @@ def deliver(kind, today, force=False):
         extra = [os.path.join(ROOT, "forward-plan")] if os.path.isdir(os.path.join(ROOT, "forward-plan")) else []
         gitsync.commit([SENT] + extra, "Telegram %s message sent %s" % (kind, today))
         _say("sent the %s message" % kind)
+        if kind == "evening" and datetime.date.fromisoformat(today).weekday() == 4:     # Friday: add the weekly summary
+            deliver_weekly(today)
     return 0
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("what", choices=("auto", "morning", "evening", "note", "preview"))
+    ap.add_argument("what", choices=("auto", "morning", "evening", "weekly", "note", "preview"))
     ap.add_argument("--day", help="YYYY-MM-DD (default today, IST)")
     a = ap.parse_args()
     now = now_ist()
@@ -324,6 +377,8 @@ def main():
             _say(morning_text(today) or "(no morning message: no forecasts for %s)" % today)
             _say("\n" + "-" * 30 + "\n")
             _say(evening_text(today))
+            _say("\n" + "-" * 30 + "\n")
+            _say(weekly_text(today) or "(no weekly summary yet)")
             return 0
         if a.what == "auto":
             gitsync.pull()                                   # Kronos (Modal) commits its 09:20 file separately
@@ -342,6 +397,8 @@ def main():
             send(text)
             _say("sent the note (%d characters)" % len(text))
             return 0
+        if a.what == "weekly":
+            return deliver_weekly(today, force=True)
         return deliver(a.what, today, force=True)
     except NDTError as e:
         _say("error:", e)
