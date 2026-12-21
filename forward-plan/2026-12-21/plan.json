@@ -1,0 +1,78 @@
+{
+  "experiment": "EXP-25b",
+  "kind": "paper plan",
+  "day": "2026-12-21",
+  "made_ist": "2026-12-21 09:21:28",
+  "source": "forward-adaptive/2026-12-21 first file (made 2026-12-21 09:21:04)",
+  "account_before": 25041.32,
+  "weights": {
+    "coin": 0.7658,
+    "hist250": 0.1301,
+    "morn250": 0.0981,
+    "kronos": 0.0059
+  },
+  "info": {
+    "tier": "TEST",
+    "deploy_rupees": 7782.34,
+    "deploy_fraction": 0.3108,
+    "coin_weight": 0.7658,
+    "best_symbol": "ARFIN",
+    "best_chance": 0.4816,
+    "skipped": {
+      "RELIANCE": "chance below 45%",
+      "HDFCBANK": "chance below 45%",
+      "ICICIBANK": "chance below 45%",
+      "INFY": "chance below 45%",
+      "TCS": "chance below 45%",
+      "SBIN": "chance below 45%",
+      "ITC": "chance below 45%",
+      "LT": "chance below 45%",
+      "BHARTIARTL": "chance below 45%",
+      "SUNPHARMA": "chance below 45%",
+      "SALSTEEL": "chance below 45%",
+      "ONEPOINT": "chance below 45%",
+      "ROTO": "chance below 45%",
+      "ARFIN": "model's own guess is not above the price by enough (charges ~0.26%)"
+    }
+  },
+  "picks": [],
+  "control": [
+    {
+      "symbol": "LT",
+      "price": 4339.5,
+      "units": 1
+    },
+    {
+      "symbol": "ICICIBANK",
+      "price": 1628.9,
+      "units": 1
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "price": 2174.5,
+      "units": 1
+    }
+  ],
+  "watch": [
+    {
+      "symbol": "ARFIN",
+      "price": 123.0,
+      "predicted": 123.25,
+      "chance": 0.4816
+    },
+    {
+      "symbol": "SALSTEEL",
+      "price": 89.72,
+      "predicted": 89.35,
+      "chance": 0.4258
+    },
+    {
+      "symbol": "ROTO",
+      "price": 77.77,
+      "predicted": 77.6,
+      "chance": 0.4151
+    }
+  ],
+  "sell_at": "15:15",
+  "sha256": "24a6f301fb81ead94b2c2736ce6069e621851e89bce562707e0c28f4593c00a5"
+}
