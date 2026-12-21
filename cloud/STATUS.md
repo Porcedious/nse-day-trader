@@ -1,10 +1,10 @@
 # Latest status
 
-Updated 2026-12-22 03:41 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-22 03:46 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 ## Under Rs 150 list for the next session (close of 2026-12-21; research on paper, not buys)
 
-1. **SALSTEEL** Rs 89.23: Closed at its highest price in a year 4 trading days ago.
+1. **SALSTEEL** Rs 89.23: Broke out of a 'cup and handle' shape 4 trading days ago (a slow rounded dip, a short pause, then a jump).
 2. **ARFIN** Rs 123.56: Closed at its highest price in a year yesterday.
 3. **ESAFSFB** Rs 39.16: Its price trend scores 1 out of 196 among the cheap shares checked today (steady rise, calmer swings).
 4. **SOUTHBANK** Rs 50.94: Its price trend scores 2 out of 196 among the cheap shares checked today (steady rise, calmer swings).
