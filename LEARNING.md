@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-21 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-21 18:01 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 292.54 -> Rs 291.80 at 15:15 (said 58% up); at 10:20 Rs 292.00 -> Rs 291.80 at 15:15 (said 59% up); at 11:20 Rs 292.33 -> Rs 291.80 at 15:15 (said 54% up); at 12:20 Rs 291.87 -> Rs 291.80 at 15:15 (said 54% up); at 13:20 Rs 292.10 -> Rs 291.80 at 15:15 (said 68% up); at 14:20 Rs 291.90 -> Rs 291.80 at 15:15 (said 63% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 2 of 5 made money after charges, net -Rs 60.37 (SALSTEEL -Rs 37.56; ONEPOINT -Rs 18.30; ROTO +Rs 53.59; ARFIN +Rs 27.78; ESAFSFB -Rs 85.88).
 - Outside the 90% range: ONEPOINT from Rs 97.75 at 11:20 to Rs 94.00 (90% range Rs 95.90-Rs 101.40); ONEPOINT from Rs 97.06 at 10:20 to Rs 94.00 (90% range Rs 95.25-Rs 100.80); ESAFSFB from Rs 39.81 at 13:20 to Rs 39.16 (90% range Rs 39.35-Rs 40.80).
+- Market reason (noted 2026-12-21 18:01): Sensex fell about 377 points (0.45%) to 83,277.82 and Nifty about 166 points (0.65%) to 25,562.55; rising oil prices on Middle East tensions and a 4.3% slide in PSU bank stocks led the fall, with midcaps and smallcaps also lower. (source: https://www.kotakneo.com/news/market-news/closing-bell-21-december-2026-domestic-and-global-headwinds-pull-down-bse-sensex-and-nifty-50-in-todays-trade/)
 
 ### 2026-12-18 (Friday)
 
