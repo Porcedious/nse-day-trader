@@ -1,0 +1,77 @@
+{
+  "experiment": "EXP-25b",
+  "kind": "paper plan",
+  "day": "2026-12-22",
+  "made_ist": "2026-12-22 09:21:41",
+  "source": "forward-adaptive/2026-12-22 first file (made 2026-12-22 09:21:35)",
+  "account_before": 25041.32,
+  "weights": {
+    "coin": 0.7089,
+    "hist250": 0.1564,
+    "morn250": 0.1251,
+    "kronos": 0.0096
+  },
+  "info": {
+    "tier": "TEST",
+    "deploy_rupees": 9064.71,
+    "deploy_fraction": 0.362,
+    "coin_weight": 0.7089,
+    "best_symbol": "ARFIN",
+    "best_chance": 0.4862,
+    "skipped": {
+      "RELIANCE": "chance below 45%",
+      "HDFCBANK": "chance below 45%",
+      "ICICIBANK": "chance below 45%",
+      "INFY": "chance below 45%",
+      "TCS": "chance below 45%",
+      "SBIN": "chance below 45%",
+      "ITC": "chance below 45%",
+      "LT": "chance below 45%",
+      "BHARTIARTL": "chance below 45%",
+      "SUNPHARMA": "chance below 45%",
+      "SALSTEEL": "chance below 45%",
+      "ARFIN": "model's own guess is not above the price by enough (charges ~0.26%)",
+      "PNB": "chance below 45%"
+    }
+  },
+  "picks": [],
+  "control": [
+    {
+      "symbol": "TCS",
+      "price": 2508.3,
+      "units": 1
+    },
+    {
+      "symbol": "SBIN",
+      "price": 1080.9,
+      "units": 2
+    },
+    {
+      "symbol": "LT",
+      "price": 4297.0,
+      "units": 1
+    }
+  ],
+  "watch": [
+    {
+      "symbol": "ARFIN",
+      "price": 122.95,
+      "predicted": 123.2,
+      "chance": 0.4862
+    },
+    {
+      "symbol": "SALSTEEL",
+      "price": 88.8,
+      "predicted": 88.35,
+      "chance": 0.4202
+    },
+    {
+      "symbol": "INFY",
+      "price": 1115.0,
+      "predicted": 1112.1,
+      "chance": 0.4045
+    }
+  ],
+  "sell_at": "15:15",
+  "sha256": "af76a9f3f45b465aeaa7c84cc4938d1d14c306c4739d9dc95cf943acb6451ac4"
+}
