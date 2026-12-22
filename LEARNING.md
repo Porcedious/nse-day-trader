@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-22 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-22 18:35 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 291.26 -> Rs 290.56 at 15:15 (said 56% up); at 10:20 Rs 290.44 -> Rs 290.56 at 15:15 (said 58% up); at 11:20 Rs 290.21 -> Rs 290.56 at 15:15 (said 53% up); at 12:20 Rs 289.55 -> Rs 290.56 at 15:15 (said 54% up); at 13:20 Rs 288.99 -> Rs 290.56 at 15:15 (said 68% up); at 14:20 Rs 289.62 -> Rs 290.56 at 15:15 (said 63% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 1 of 5 made money after charges, net -Rs 757.05 (SALSTEEL -Rs 175.66; ARFIN -Rs 240.22; ESAFSFB -Rs 127.61; SOUTHBANK -Rs 230.24; PNB +Rs 16.68).
 - Outside the 90% range: PNB from Rs 139.14 at 14:20 to Rs 141.64 (90% range Rs 138.05-Rs 140.30); BANKBEES from Rs 646.34 at 14:20 to Rs 650.40 (90% range Rs 643.75-Rs 648.60); PNB from Rs 138.28 at 12:20 to Rs 141.64 (90% range Rs 136.30-Rs 140.15).
+- Market reason (noted 2026-12-22 18:35): Sensex fell about 471 points (0.57%) to 82,806.55 and Nifty about 116 points (0.45%) to 25,446.30, a second straight loss; Brent crude near $91.65, a weak rupee and a US 10-year yield near 5% weighed, with Bharti Airtel and financials dragging and smallcaps down 1.15%. (source: https://univest.in/blogs/sensex-today-22-december-2026-sensex-nifty-close-lower-airtel-financials-drag)
 
 ### 2026-12-21 (Monday)
 
