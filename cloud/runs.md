@@ -625,3 +625,4 @@ One line per scheduled run, from any runner (GitHub Actions, the Mac, the master
 - 2026-12-22 23:09 IST | github-actions | close | graded 0 day(s): none due
 - 2026-12-22 23:22 IST | github-actions | close | graded 0 day(s): none due
 - 2026-12-23 01:59 IST | github-actions | evening | sync: bhav: 1 to fetch, 0 stored, 1 no file (holidays), 0 failed; Under list as of 2026-12-22 (10 picks); All prices as of 2026-12-22 (10 picks); NSE's file for 2026-12-23 is not stored yet (newest 2026-12-22): the list stays on that close; the next evening run catches up
+- 2026-12-23 02:05 IST | github-actions | evening | sync: bhav: 1 to fetch, 0 stored, 1 no file (holidays), 0 failed; Under list as of 2026-12-22 (10 picks); All prices as of 2026-12-22 (10 picks); NSE's file for 2026-12-23 is not stored yet (newest 2026-12-22): the list stays on that close; the next evening run catches up

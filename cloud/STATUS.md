@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-12-23 01:59 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-23 02:05 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 ## Under Rs 150 list for the next session (close of 2026-12-22; research on paper, not buys)
 
@@ -23,7 +23,7 @@ Updated 2026-12-23 01:59 IST by github-actions (evening run). Measurements and r
 4. **APOLLOHOSP** Rs 9,611.50: Closed at its highest price in a year 2 trading days ago. Latest news: Trading Window: Apollo Hospitals Enterprise Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015
 5. **MARICO** Rs 948.45: Closed at its highest price in a year 3 trading days ago. Latest news: Marico Limited Market Cap – BSE:MARICO
 6. **TORNTPHARM** Rs 5,105.00: Closed at its highest price in a year 2 trading days ago. Latest news: Updates: Torrent Pharmaceuticals Limited has informed the Exchange regarding 'Redemption of Commercial Papers'.
-7. **SHREEJISPG** Rs 908.90: Closed at its highest price in a year 2 trading days ago. Latest news: Shreeji Shipping Global shareholders approve equity share sub-division
+7. **SHREEJISPG** Rs 908.90: Closed at its highest price in a year 2 trading days ago.
 8. **NYKAA** Rs 382.00: Closed at its highest price in a year 2 trading days ago.
 9. **DIVISLAB** Rs 12,924.00: Closed at its highest price in a year today.
 10. **KPRMILL** Rs 1,224.30: Closed at its highest price in a year 3 trading days ago.
