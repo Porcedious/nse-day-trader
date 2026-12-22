@@ -5,7 +5,18 @@
   "budget": 25000.0,
   "per_position": 5000.0,
   "universe": "the 500 most traded shares, any price from Rs 20",
-  "news_errors": [],
+  "news_errors": [
+    "NSE filings for ANANDRATHI: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer.",
+    "NSE filings for AUROPHARMA: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer.",
+    "NSE filings for PVRINOX: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer.",
+    "NSE filings for APOLLOHOSP: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer.",
+    "NSE filings for MARICO: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer.",
+    "NSE filings for TORNTPHARM: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer.",
+    "NSE filings for SHREEJISPG: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer.",
+    "NSE filings for NYKAA: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer.",
+    "NSE filings for DIVISLAB: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer.",
+    "NSE filings for KPRMILL: nseindia.com refused the session (www.nseindia.com answered HTTP 403). NSE blocks some networks and cloud servers; run this on your own computer."
+  ],
   "funnel_size": 500,
   "dropped_by_surveillance": [
     "CUPID",
@@ -272,16 +283,6 @@
           "important": false
         },
         {
-          "time": "2026-12-22 17:53",
-          "source": "NSE filing",
-          "kind": "filing",
-          "title": "ESOP/ESOS/ESPS: PVR INOX Limited has informed the exchange regarding allotment of 9,666 equity shares pursuant to the exercise of vested stock options under the PVR ESOP Scheme, 2022 by eligible employees.",
-          "link": "https://nsearchives.nseindia.in/corporate/PVRINOX_22122026175303_PVRINOXESOPAllotment22122026.pdf",
-          "tags": [],
-          "tone": 0,
-          "important": false
-        },
-        {
           "time": "2026-12-22 17:39",
           "source": "Indian Television Dot Com",
           "kind": "headline",
@@ -290,9 +291,19 @@
           "tags": [],
           "tone": 0,
           "important": false
+        },
+        {
+          "time": "2026-12-22 14:02",
+          "source": "Kalkine India",
+          "kind": "headline",
+          "title": "PVR INOX Limited (NSE:PVRINOX) Opens Five-Screen Cinema in Sector 65, Gurugram, Its 15th in the City",
+          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOS3BDd1FtdjJ3TG9ZVDJhT0RxZ0hJaHJKNDl2bk5mR09BdnJ4Skh2bnVvTmV4RFNJQzh1ZlZKX0lzS2hpQVo4ZUsxMUJ0Wm5DekczbGFPUjZPc1RMckhqdjRGcmlpTGlXbDJMeTJMVDl6LV9MbFRnQlktQ0tJdUxRZFNjSExkbjJnVVBNZkhzWl9ENXlQblBac1hDX0xRWTgwSDZwX2RjWmlKaHNEd0poTmgyOVY1SU5PV2F4dmxyN09YdDU5ZERxOGVnRVZKM2txUUQ4cA?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
         }
       ],
-      "news_count": 28
+      "news_count": 25
     },
     {
       "symbol": "APOLLOHOSP",
@@ -347,18 +358,6 @@
       "news": [
         {
           "time": "2026-12-22 15:55",
-          "source": "NSE filing",
-          "kind": "filing",
-          "title": "Trading Window: Apollo Hospitals Enterprise Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
-          "link": "https://nsearchives.nseindia.in/corporate/APOLLOHOSP_22122026155506_SE_let_TC.pdf",
-          "tags": [
-            "regulatory"
-          ],
-          "tone": 0,
-          "important": false
-        },
-        {
-          "time": "2026-12-22 15:55",
           "source": "Kalkine India",
           "kind": "headline",
           "title": "Apollo Hospitals APOLLOHOSP Trading Window Closure Jan 2027",
@@ -368,7 +367,7 @@
           "important": false
         }
       ],
-      "news_count": 2
+      "news_count": 1
     },
     {
       "symbol": "MARICO",
@@ -518,16 +517,6 @@
       "news": [
         {
           "time": "2026-12-22 18:29",
-          "source": "NSE filing",
-          "kind": "filing",
-          "title": "Updates: Torrent Pharmaceuticals Limited has informed the Exchange regarding 'Redemption of Commercial Papers'.",
-          "link": "https://nsearchives.nseindia.in/corporate/TORNTPHARM_22122026182913_reg30.pdf",
-          "tags": [],
-          "tone": 0,
-          "important": false
-        },
-        {
-          "time": "2026-12-22 18:29",
           "source": "Kalkine India",
           "kind": "headline",
           "title": "Torrent Pharmaceuticals TORNTPHARM CP Redemption Dec 2026",
@@ -547,7 +536,7 @@
           "important": false
         }
       ],
-      "news_count": 3
+      "news_count": 2
     },
     {
       "symbol": "SHREEJISPG",
@@ -600,8 +589,19 @@
         "2026-12-30",
         "2027-01-20"
       ],
-      "news": [],
-      "news_count": 0
+      "news": [
+        {
+          "time": "2026-12-20 03:40",
+          "source": "scanx.trade",
+          "kind": "headline",
+          "title": "Shreeji Shipping Global shareholders approve equity share sub-division",
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPSkFZLXZ6UWZQU29fSkVIOFV5T0hZbDhjSm11VUNEWkVRLU5UY3Vra2pHZTgtekdOeVVhZUJudWs3ckFiems4V3FabS1ZLUloVFRzOUs4U1pJaWQzNG9WbHVCR0lNX0loajM5djB3QlJvdDlrNFE4dTlvSmYwV3kzU1dXTnB3WU15a1doMWxDTm96cjNPUjBiUW9YNjh3aVprS0pmb2pYaG9FcmtiVWFYZndvQjV5M1FZOW44S3NCMDBuWDhHeVE?oc=5",
+          "tags": [],
+          "tone": 1,
+          "important": false
+        }
+      ],
+      "news_count": 1
     },
     {
       "symbol": "NYKAA",
