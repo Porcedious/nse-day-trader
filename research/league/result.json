@@ -48,7 +48,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ],
       "models": [
         "coin",
@@ -69,29 +70,29 @@
           "trades_taken": 0,
           "win_rate": null,
           "stopped_on": null,
-          "weight_if_split_today": 0.3921
+          "weight_if_split_today": 0.3968
         },
         {
           "model": "history",
           "plain": "Same time of day",
-          "capital": 7906.75,
-          "pnl": -17093.25,
-          "raw_pnl": -7047.94,
-          "trades_taken": 616,
-          "win_rate": 0.2955,
+          "capital": 6336.54,
+          "pnl": -18663.46,
+          "raw_pnl": -7745.81,
+          "trades_taken": 642,
+          "win_rate": 0.2928,
           "stopped_on": null,
-          "weight_if_split_today": 0.3122
+          "weight_if_split_today": 0.3093
         },
         {
           "model": "same_morning",
           "plain": "Same kind of morning",
-          "capital": 3825.71,
-          "pnl": -21174.29,
-          "raw_pnl": -8136.54,
-          "trades_taken": 831,
-          "win_rate": 0.3261,
+          "capital": 2495.8,
+          "pnl": -22504.2,
+          "raw_pnl": -8727.61,
+          "trades_taken": 854,
+          "win_rate": 0.3232,
           "stopped_on": null,
-          "weight_if_split_today": 0.2957
+          "weight_if_split_today": 0.2939
         }
       ],
       "curve": {
@@ -371,6 +372,13 @@
           },
           {
             "day": "2026-12-22",
+            "capital": 25000.0,
+            "took": 0,
+            "day_net": 0,
+            "benched": false
+          },
+          {
+            "day": "2026-12-23",
             "capital": 25000.0,
             "took": 0,
             "day_net": 0,
@@ -657,6 +665,13 @@
             "took": 26,
             "day_net": -158.01,
             "benched": false
+          },
+          {
+            "day": "2026-12-23",
+            "capital": 6336.54,
+            "took": 26,
+            "day_net": -697.87,
+            "benched": false
           }
         ],
         "same_morning": [
@@ -938,6 +953,13 @@
             "capital": 3825.71,
             "took": 19,
             "day_net": -222.86,
+            "benched": false
+          },
+          {
+            "day": "2026-12-23",
+            "capital": 2495.8,
+            "took": 23,
+            "day_net": -591.07,
             "benched": false
           }
         ]
@@ -2322,14 +2344,86 @@
             ]
           },
           "winner": "coin"
+        },
+        {
+          "round": 11,
+          "days": [
+            "2026-12-23"
+          ],
+          "complete": false,
+          "table": [
+            {
+              "model": "coin",
+              "plain": "Coin (always 50%)",
+              "capital": 25000.0,
+              "pnl": 0.0,
+              "raw_pnl": 0.0,
+              "trades_taken": 0,
+              "win_rate": null,
+              "stopped_on": null,
+              "weight_if_split_today": 0.3376
+            },
+            {
+              "model": "same_morning",
+              "plain": "Same kind of morning",
+              "capital": 23670.09,
+              "pnl": -1329.91,
+              "raw_pnl": -591.07,
+              "trades_taken": 23,
+              "win_rate": 0.2174,
+              "stopped_on": null,
+              "weight_if_split_today": 0.3317
+            },
+            {
+              "model": "history",
+              "plain": "Same time of day",
+              "capital": 23429.79,
+              "pnl": -1570.21,
+              "raw_pnl": -697.87,
+              "trades_taken": 26,
+              "win_rate": 0.2308,
+              "stopped_on": null,
+              "weight_if_split_today": 0.3306
+            }
+          ],
+          "curve": {
+            "coin": [
+              {
+                "day": "2026-12-23",
+                "capital": 25000.0,
+                "took": 0,
+                "day_net": 0,
+                "benched": false
+              }
+            ],
+            "history": [
+              {
+                "day": "2026-12-23",
+                "capital": 23429.79,
+                "took": 26,
+                "day_net": -697.87,
+                "benched": false
+              }
+            ],
+            "same_morning": [
+              {
+                "day": "2026-12-23",
+                "capital": 23670.09,
+                "took": 23,
+                "day_net": -591.07,
+                "benched": false
+              }
+            ]
+          },
+          "winner": "coin"
         }
       ],
       "tally": {
-        "coin": 10,
+        "coin": 11,
         "history": 0,
         "same_morning": 0
       },
-      "current_round": 10
+      "current_round": 11
     },
     "kronos": {
       "folder": "forward-kronos",
