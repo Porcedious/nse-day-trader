@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-12-24 01:45 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-24 02:15 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 ## Under Rs 150 list for the next session (close of 2026-12-23; research on paper, not buys)
 
@@ -19,12 +19,12 @@ Updated 2026-12-24 01:45 IST by github-actions (evening run). Measurements and r
 
 1. **ANANDRATHI** Rs 2,502.00: Closed at its highest price in a year 4 trading days ago. Latest news: Trading Window: Anand Rathi Wealth Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015
 2. **AUROPHARMA** Rs 1,938.00: Closed at its highest price in a year 3 trading days ago. Latest news: Aurobindo Pharma Buys 70% Stake In US Supplements Firm
-3. **APOLLOHOSP** Rs 9,484.50: Closed at its highest price in a year 3 trading days ago. Latest news: Apollo Hospitals Enterprise Limited (APOLLOHOSP.NS) Stock Price, News, Quote & History
+3. **APOLLOHOSP** Rs 9,484.50: Closed at its highest price in a year 3 trading days ago. Latest news: Trading Window: Apollo Hospitals Enterprise Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015
 4. **TORNTPHARM** Rs 5,142.50: Closed at its highest price in a year 3 trading days ago. Latest news: Torrent Pharmaceuticals Ltd. 52 Week High Streak Explained
 5. **SHREEJISPG** Rs 911.25: Closed at its highest price in a year 3 trading days ago. Latest news: Shreeji Shipping Global Limited Market Cap – NSE:SHREEJISPG
 6. **MARICO** Rs 961.15: Closed at its highest price in a year 4 trading days ago. Latest news: Marico stock completes 51% Bonorizon stake acquisition
 7. **KPRMILL** Rs 1,247.60: Closed at its highest price in a year 4 trading days ago.
-8. **NYKAA** Rs 377.75: Closed at its highest price in a year 3 trading days ago.
+8. **NYKAA** Rs 377.75: Closed at its highest price in a year 3 trading days ago. Latest news: FSN E-Commerce Ventures Ltd. Market Cap – BSE:NYKAA
 9. **DIVISLAB** Rs 12,887.00: Closed at its highest price in a year yesterday.
 10. **MANKIND** Rs 2,840.00: Closed at its highest price in a year today. Latest news: Pharma Stocks 2027: Why Piramal Pharma & Mankind Pharma Look Promising
 
