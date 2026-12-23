@@ -1,0 +1,77 @@
+{
+  "experiment": "EXP-25b",
+  "kind": "paper plan",
+  "day": "2026-12-23",
+  "made_ist": "2026-12-23 09:23:01",
+  "source": "forward-adaptive/2026-12-23 first file (made 2026-12-23 09:22:38)",
+  "account_before": 25041.32,
+  "weights": {
+    "coin": 0.7469,
+    "hist250": 0.1349,
+    "morn250": 0.1025,
+    "kronos": 0.0157
+  },
+  "info": {
+    "tier": "TEST",
+    "deploy_rupees": 8208.29,
+    "deploy_fraction": 0.3278,
+    "coin_weight": 0.7469,
+    "best_symbol": "ARFIN",
+    "best_chance": 0.4758,
+    "skipped": {
+      "RELIANCE": "chance below 45%",
+      "HDFCBANK": "chance below 45%",
+      "ICICIBANK": "chance below 45%",
+      "INFY": "chance below 45%",
+      "TCS": "chance below 45%",
+      "SBIN": "chance below 45%",
+      "ITC": "chance below 45%",
+      "LT": "chance below 45%",
+      "BHARTIARTL": "chance below 45%",
+      "SUNPHARMA": "chance below 45%",
+      "ARFIN": "model's own guess is not above the price by enough (charges ~0.26%)",
+      "PNB": "chance below 45%",
+      "BEPL": "chance below 45%"
+    }
+  },
+  "picks": [],
+  "control": [
+    {
+      "symbol": "ARFIN",
+      "price": 117.85,
+      "units": 23
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "price": 1985.2,
+      "units": 1
+    },
+    {
+      "symbol": "TCS",
+      "price": 2518.7,
+      "units": 1
+    }
+  ],
+  "watch": [
+    {
+      "symbol": "ARFIN",
+      "price": 117.85,
+      "predicted": 118.1,
+      "chance": 0.4758
+    },
+    {
+      "symbol": "BEPL",
+      "price": 99.66,
+      "predicted": 99.3,
+      "chance": 0.4251
+    },
+    {
+      "symbol": "INFY",
+      "price": 1110.4,
+      "predicted": 1107.25,
+      "chance": 0.4033
+    }
+  ],
+  "sell_at": "15:15",
+  "sha256": "0c8e92274732ac9d318b10241540dcfba4cb28380bcb6a52990b35c3977c1b07"
+}
