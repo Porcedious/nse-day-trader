@@ -653,3 +653,4 @@ One line per scheduled run, from any runner (GitHub Actions, the Mac, the master
 - 2026-12-24 15:20 IST | github-actions | close | graded 1 day(s): 2026-12-24 101 forecasts
 - 2026-12-24 15:50 IST | github-actions | close | graded 0 day(s): none due
 - 2026-12-24 16:03 IST | github-actions | premarket | invest-today check: OK TO CONSIDER
+- 2026-12-24 17:51 IST | mac | live note | 2026-12-24: Sensex fell about 780 points (nearly 1%) and Nifty 245.60 (0.96%) to 25,280.40; inflation worries, high US bond yields,

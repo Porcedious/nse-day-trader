@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-24 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-24 17:51 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 290.21 -> Rs 288.40 at 15:15 (said 56% up); at 10:20 Rs 289.32 -> Rs 288.40 at 15:15 (said 59% up); at 11:20 Rs 289.37 -> Rs 288.40 at 15:15 (said 54% up); at 12:20 Rs 289.16 -> Rs 288.40 at 15:15 (said 56% up); at 13:20 Rs 289.25 -> Rs 288.40 at 15:15 (said 68% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 3 of 5 made money after charges, net Rs 345.72 (ONEPOINT -Rs 48.98; MANAKCOAT +Rs 296.82; ARFIN -Rs 0.72; SOUTHBANK +Rs 3.47; ESAFSFB +Rs 95.13).
 - Outside the 90% range: ITC from Rs 298.15 at 13:20 to Rs 295.75 (90% range Rs 296.55-Rs 303.35); ITC from Rs 301.70 at 09:20 to Rs 295.75 (90% range Rs 296.95-Rs 309.20); ITC from Rs 299.40 at 11:20 to Rs 295.75 (90% range Rs 296.40-Rs 305.25).
+- Market reason (noted 2026-12-24 17:51): Sensex fell about 780 points (nearly 1%) and Nifty 245.60 (0.96%) to 25,280.40; inflation worries, high US bond yields, crude swings and IT and FMCG losses of over 2% each drove broad selling. (source: https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-live-updates-24th-december-2026/article71849509.ece)
 
 ### 2026-12-23 (Wednesday)
 
