@@ -1,0 +1,814 @@
+{
+  "experiment": "EXP-24",
+  "version": 1,
+  "kind": "adaptive forecast",
+  "day": "2026-12-24",
+  "made_ist": "2026-12-24 12:22:44",
+  "target": "price at 15:15",
+  "state_updated_through": "2026-12-23",
+  "under_list_as_of": "2026-12-23",
+  "kronos_present": true,
+  "predictions": [
+    {
+      "symbol": "NIFTYBEES",
+      "group": "market",
+      "slot": 36,
+      "price": 289.16,
+      "open": 290.36,
+      "price_time": "12:20",
+      "p": 0.4964,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.48,
+        "morn250": 0.4824,
+        "kronos": 0.5392
+      },
+      "weights_used": {
+        "coin": 0.7916,
+        "hist250": 0.1152,
+        "morn250": 0.0871,
+        "kronos": 0.0061
+      },
+      "m90_used": 1.0168,
+      "m50_used": 1.041,
+      "median": 289.15,
+      "band50": [
+        288.45,
+        289.85
+      ],
+      "band90": [
+        287.25,
+        291.2
+      ],
+      "band50_base": [
+        288.5,
+        289.8
+      ],
+      "band90_base": [
+        287.3,
+        291.15
+      ],
+      "qty": 17,
+      "p_profit": 0.216,
+      "p_profit_adj": 0.2324,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    },
+    {
+      "symbol": "BANKBEES",
+      "group": "market",
+      "slot": 36,
+      "price": 652.53,
+      "open": 651.02,
+      "price_time": "12:20",
+      "p": 0.496,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.472,
+        "morn250": 0.4911,
+        "kronos": null
+      },
+      "weights_used": {
+        "coin": 0.7916,
+        "hist250": 0.1152,
+        "morn250": 0.0871,
+        "kronos": 0.0061
+      },
+      "m90_used": 1.0168,
+      "m50_used": 1.041,
+      "median": 652.35,
+      "band50": [
+        650.85,
+        654.25
+      ],
+      "band90": [
+        647.05,
+        658.9
+      ],
+      "band50_base": [
+        650.9,
+        654.2
+      ],
+      "band90_base": [
+        647.15,
+        658.75
+      ],
+      "qty": 7,
+      "p_profit": 0.244,
+      "p_profit_adj": 0.268,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    },
+    {
+      "symbol": "RELIANCE",
+      "group": "panel",
+      "slot": 36,
+      "price": 1227.1,
+      "open": 1231.1,
+      "price_time": "12:20",
+      "p": 0.4863,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.436,
+        "morn250": 0.4122,
+        "kronos": 0.7157
+      },
+      "weights_used": {
+        "coin": 0.7916,
+        "hist250": 0.1152,
+        "morn250": 0.0871,
+        "kronos": 0.0061
+      },
+      "m90_used": 1.0716,
+      "m50_used": 1.0198,
+      "median": 1226.25,
+      "band50": [
+        1221.75,
+        1231.3
+      ],
+      "band90": [
+        1212.9,
+        1242.0
+      ],
+      "band50_base": [
+        1221.85,
+        1231.2
+      ],
+      "band90_base": [
+        1213.8,
+        1240.95
+      ],
+      "qty": 4,
+      "p_profit": 0.28,
+      "p_profit_adj": 0.3303,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    },
+    {
+      "symbol": "HDFCBANK",
+      "group": "panel",
+      "slot": 36,
+      "price": 859.3,
+      "open": 864.4,
+      "price_time": "12:20",
+      "p": 0.4995,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.476,
+        "morn250": 0.5203,
+        "kronos": 0.5784
+      },
+      "weights_used": {
+        "coin": 0.7916,
+        "hist250": 0.1152,
+        "morn250": 0.0871,
+        "kronos": 0.0061
+      },
+      "m90_used": 1.0716,
+      "m50_used": 1.0198,
+      "median": 859.05,
+      "band50": [
+        856.1,
+        862.1
+      ],
+      "band90": [
+        850.05,
+        868.3
+      ],
+      "band50_base": [
+        856.15,
+        862.05
+      ],
+      "band90_base": [
+        850.65,
+        867.65
+      ],
+      "qty": 5,
+      "p_profit": 0.284,
+      "p_profit_adj": 0.3075,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    },
+    {
+      "symbol": "ICICIBANK",
+      "group": "panel",
+      "slot": 36,
+      "price": 1629.0,
+      "open": 1628.9,
+      "price_time": "12:20",
+      "p": 0.4955,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.476,
+        "morn250": 0.458,
+        "kronos": 0.8137
+      },
+      "weights_used": {
+        "coin": 0.7916,
+        "hist250": 0.1152,
+        "morn250": 0.0871,
+        "kronos": 0.0061
+      },
+      "m90_used": 1.0716,
+      "m50_used": 1.0198,
+      "median": 1628.4,
+      "band50": [
+        1622.85,
+        1634.05
+      ],
+      "band90": [
+        1612.45,
+        1647.85
+      ],
+      "band50_base": [
+        1622.95,
+        1633.9
+      ],
+      "band90_base": [
+        1613.5,
+        1646.55
+      ],
+      "qty": 3,
+      "p_profit": 0.264,
+      "p_profit_adj": 0.2835,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    },
+    {
+      "symbol": "INFY",
+      "group": "panel",
+      "slot": 36,
+      "price": 1085.8,
+      "open": 1105.0,
+      "price_time": "12:20",
+      "p": 0.4944,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.456,
+        "morn250": 0.463,
+        "kronos": 0.9314
+      },
+      "weights_used": {
+        "coin": 0.7916,
+        "hist250": 0.1152,
+        "morn250": 0.0871,
+        "kronos": 0.0061
+      },
+      "m90_used": 1.0716,
+      "m50_used": 1.0198,
+      "median": 1084.85,
+      "band50": [
+        1079.9,
+        1090.15
+      ],
+      "band90": [
+        1072.85,
+        1099.6
+      ],
+      "band50_base": [
+        1080.0,
+        1090.0
+      ],
+      "band90_base": [
+        1073.65,
+        1098.6
+      ],
+      "qty": 4,
+      "p_profit": 0.324,
+      "p_profit_adj": 0.3624,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    },
+    {
+      "symbol": "TCS",
+      "group": "panel",
+      "slot": 36,
+      "price": 2473.9,
+      "open": 2489.5,
+      "price_time": "12:20",
+      "p": 0.4922,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.444,
+        "morn250": 0.4653,
+        "kronos": 0.7745
+      },
+      "weights_used": {
+        "coin": 0.7916,
+        "hist250": 0.1152,
+        "morn250": 0.0871,
+        "kronos": 0.0061
+      },
+      "m90_used": 1.0716,
+      "m50_used": 1.0198,
+      "median": 2471.85,
+      "band50": [
+        2461.65,
+        2482.75
+      ],
+      "band90": [
+        2438.95,
+        2495.65
+      ],
+      "band50_base": [
+        2461.85,
+        2482.55
+      ],
+      "band90_base": [
+        2441.15,
+        2494.05
+      ],
+      "qty": 2,
+      "p_profit": 0.304,
+      "p_profit_adj": 0.3522,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    },
+    {
+      "symbol": "SBIN",
+      "group": "panel",
+      "slot": 36,
+      "price": 1089.4,
+      "open": 1086.8,
+      "price_time": "12:20",
+      "p": 0.5031,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.5,
+        "morn250": 0.5078,
+        "kronos": 0.8922
+      },
+      "weights_used": {
+        "coin": 0.7916,
+        "hist250": 0.1152,
+        "morn250": 0.0871,
+        "kronos": 0.0061
+      },
+      "m90_used": 1.0716,
+      "m50_used": 1.0198,
+      "median": 1089.45,
+      "band50": [
+        1084.75,
+        1094.95
+      ],
+      "band90": [
+        1076.15,
+        1105.95
+      ],
+      "band50_base": [
+        1084.85,
+        1094.85
+      ],
+      "band90_base": [
+        1077.05,
+        1104.85
+      ],
+      "qty": 4,
+      "p_profit": 0.356,
+      "p_profit_adj": 0.3591,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    },
+    {
+      "symbol": "ITC",
+      "group": "panel",
+      "slot": 36,
+      "price": 298.2,
+      "open": 303.75,
+      "price_time": "12:20",
+      "p": 0.4907,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.452,
+        "morn250": 0.4472,
+        "kronos": 0.6373
+      },
+      "weights_used": {
+        "coin": 0.7916,
+        "hist250": 0.1152,
+        "morn250": 0.0871,
+        "kronos": 0.0061
+      },
+      "m90_used": 1.0716,
+      "m50_used": 1.0198,
+      "median": 298.05,
+      "band50": [
+        297.05,
+        298.9
+      ],
+      "band90": [
+        295.05,
+        301.4
+      ],
+      "band50_base": [
+        297.1,
+        298.9
+      ],
+      "band90_base": [
+        295.25,
+        301.15
+      ],
+      "qty": 16,
+      "p_profit": 0.232,
+      "p_profit_adj": 0.2707,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    },
+    {
+      "symbol": "LT",
+      "group": "panel",
+      "slot": 36,
+      "price": 4233.4,
+      "open": 4275.0,
+      "price_time": "12:20",
+      "p": 0.4932,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.472,
+        "morn250": 0.4722,
+        "kronos": 0.3039
+      },
+      "weights_used": {
+        "coin": 0.7916,
+        "hist250": 0.1152,
+        "morn250": 0.0871,
+        "kronos": 0.0061
+      },
+      "m90_used": 1.0716,
+      "m50_used": 1.0198,
+      "median": 4231.75,
+      "band50": [
+        4216.15,
+        4247.65
+      ],
+      "band90": [
+        4186.9,
+        4283.6
+      ],
+      "band50_base": [
+        4216.45,
+        4247.3
+      ],
+      "band90_base": [
+        4189.9,
+        4280.1
+      ],
+      "qty": 1,
+      "p_profit": 0.284,
+      "p_profit_adj": 0.3052,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "group": "panel",
+      "slot": 36,
+      "price": 1933.2,
+      "open": 1981.3,
+      "price_time": "12:20",
+      "p": 0.4887,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.448,
+        "morn250": 0.4387,
+        "kronos": 0.5
+      },
+      "weights_used": {
+        "coin": 0.7916,
+        "hist250": 0.1152,
+        "morn250": 0.0871,
+        "kronos": 0.0061
+      },
+      "m90_used": 1.0716,
+      "m50_used": 1.0198,
+      "median": 1932.1,
+      "band50": [
+        1924.25,
+        1938.9
+      ],
+      "band90": [
+        1912.4,
+        1952.3
+      ],
+      "band50_base": [
+        1924.4,
+        1938.8
+      ],
+      "band90_base": [
+        1913.7,
+        1950.95
+      ],
+      "qty": 2,
+      "p_profit": 0.256,
+      "p_profit_adj": 0.2967,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "group": "panel",
+      "slot": 36,
+      "price": 2140.4,
+      "open": 2154.7,
+      "price_time": "12:20",
+      "p": 0.4967,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.468,
+        "morn250": 0.4965,
+        "kronos": 0.6176
+      },
+      "weights_used": {
+        "coin": 0.7916,
+        "hist250": 0.1152,
+        "morn250": 0.0871,
+        "kronos": 0.0061
+      },
+      "m90_used": 1.0716,
+      "m50_used": 1.0198,
+      "median": 2139.7,
+      "band50": [
+        2132.85,
+        2148.4
+      ],
+      "band90": [
+        2119.0,
+        2163.85
+      ],
+      "band50_base": [
+        2133.0,
+        2148.25
+      ],
+      "band90_base": [
+        2120.4,
+        2162.25
+      ],
+      "qty": 2,
+      "p_profit": 0.304,
+      "p_profit_adj": 0.3327,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 250,
+      "short_history": false
+    },
+    {
+      "symbol": "ONEPOINT",
+      "group": "under",
+      "slot": 36,
+      "price": 96.61,
+      "open": 96.63,
+      "price_time": "12:20",
+      "p": 0.5242,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.6102,
+        "morn250": 0.6047,
+        "kronos": 0.8922
+      },
+      "weights_used": {
+        "coin": 0.7916,
+        "hist250": 0.1152,
+        "morn250": 0.0871,
+        "kronos": 0.0061
+      },
+      "m90_used": 1.1054,
+      "m50_used": 0.9584,
+      "median": 96.95,
+      "band50": [
+        96.3,
+        97.6
+      ],
+      "band90": [
+        95.25,
+        100.55
+      ],
+      "band50_base": [
+        96.25,
+        97.6
+      ],
+      "band90_base": [
+        95.45,
+        100.2
+      ],
+      "qty": 51,
+      "p_profit": 0.5424,
+      "p_profit_adj": 0.4564,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 59,
+      "short_history": true
+    },
+    {
+      "symbol": "MANAKCOAT",
+      "group": "under",
+      "slot": 36,
+      "price": 139.31,
+      "open": 135.86,
+      "price_time": "12:20",
+      "p": 0.496,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.4576,
+        "morn250": 0.5161,
+        "kronos": 0.4216
+      },
+      "weights_used": {
+        "coin": 0.7916,
+        "hist250": 0.1152,
+        "morn250": 0.0871,
+        "kronos": 0.0061
+      },
+      "m90_used": 1.1054,
+      "m50_used": 0.9584,
+      "median": 139.25,
+      "band50": [
+        138.45,
+        140.5
+      ],
+      "band90": [
+        136.65,
+        145.15
+      ],
+      "band50_base": [
+        138.45,
+        140.55
+      ],
+      "band90_base": [
+        136.9,
+        144.6
+      ],
+      "qty": 35,
+      "p_profit": 0.4407,
+      "p_profit_adj": 0.4791,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 59,
+      "short_history": true
+    },
+    {
+      "symbol": "ARFIN",
+      "group": "under",
+      "slot": 36,
+      "price": 114.56,
+      "open": 117.51,
+      "price_time": "12:20",
+      "p": 0.505,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.5254,
+        "morn250": 0.5238,
+        "kronos": null
+      },
+      "weights_used": {
+        "coin": 0.7916,
+        "hist250": 0.1152,
+        "morn250": 0.0871,
+        "kronos": 0.0061
+      },
+      "m90_used": 1.1054,
+      "m50_used": 0.9584,
+      "median": 114.7,
+      "band50": [
+        113.65,
+        115.7
+      ],
+      "band90": [
+        111.85,
+        116.8
+      ],
+      "band50_base": [
+        113.6,
+        115.75
+      ],
+      "band90_base": [
+        112.1,
+        116.6
+      ],
+      "qty": 43,
+      "p_profit": 0.4576,
+      "p_profit_adj": 0.4372,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 59,
+      "short_history": true
+    },
+    {
+      "symbol": "SOUTHBANK",
+      "group": "under",
+      "slot": 36,
+      "price": 47.18,
+      "open": 46.79,
+      "price_time": "12:20",
+      "p": 0.5093,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.5254,
+        "morn250": 0.5758,
+        "kronos": 0.4608
+      },
+      "weights_used": {
+        "coin": 0.7916,
+        "hist250": 0.1152,
+        "morn250": 0.0871,
+        "kronos": 0.0061
+      },
+      "m90_used": 1.1054,
+      "m50_used": 0.9584,
+      "median": 47.2,
+      "band50": [
+        46.9,
+        47.45
+      ],
+      "band90": [
+        46.4,
+        48.35
+      ],
+      "band50_base": [
+        46.85,
+        47.45
+      ],
+      "band90_base": [
+        46.5,
+        48.2
+      ],
+      "qty": 105,
+      "p_profit": 0.4068,
+      "p_profit_adj": 0.3906,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 59,
+      "short_history": true
+    },
+    {
+      "symbol": "ESAFSFB",
+      "group": "under",
+      "slot": 36,
+      "price": 38.8,
+      "open": 39.5,
+      "price_time": "12:20",
+      "p": 0.501,
+      "members": {
+        "coin": 0.5,
+        "hist250": 0.5085,
+        "morn250": 0.5,
+        "kronos": null
+      },
+      "weights_used": {
+        "coin": 0.7916,
+        "hist250": 0.1152,
+        "morn250": 0.0871,
+        "kronos": 0.0061
+      },
+      "m90_used": 1.1054,
+      "m50_used": 0.9584,
+      "median": 38.8,
+      "band50": [
+        38.65,
+        39.1
+      ],
+      "band90": [
+        37.95,
+        40.15
+      ],
+      "band50_base": [
+        38.65,
+        39.1
+      ],
+      "band90_base": [
+        38.05,
+        40.0
+      ],
+      "qty": 128,
+      "p_profit": 0.4068,
+      "p_profit_adj": 0.3993,
+      "threshold_used": null,
+      "call": "no buy",
+      "n": 59,
+      "short_history": true
+    }
+  ],
+  "skipped": [],
+  "sha256": "2cfa8eb788752a49d48f415b1f616363d460d8b402e3f6065f6541bf524ee5aa"
+}
