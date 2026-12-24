@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-23 23:15 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-24 13:40 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 290.25 -> Rs 290.40 at 15:15 (said 56% up); at 10:20 Rs 289.66 -> Rs 290.40 at 15:15 (said 59% up); at 11:20 Rs 289.55 -> Rs 290.40 at 15:15 (said 54% up); at 12:20 Rs 289.44 -> Rs 290.40 at 15:15 (said 56% up); at 13:20 Rs 290.45 -> Rs 290.40 at 15:15 (said 69% up); at 14:20 Rs 290.99 -> Rs 290.40 at 15:15 (said 63% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 2 of 5 made money after charges, net -Rs 34.86 (ARFIN -Rs 87.25; ESAFSFB +Rs 121.51; SOUTHBANK -Rs 105.90; PNB -Rs 15.60; BEPL +Rs 52.38).
 - Outside the 90% range: ITC from Rs 305.10 at 14:20 to Rs 302.60 (90% range Rs 303.80-Rs 307.25); ARFIN from Rs 118.92 at 13:20 to Rs 116.09 (90% range Rs 117.30-Rs 121.10); ARFIN from Rs 118.53 at 14:20 to Rs 116.09 (90% range Rs 117.10-Rs 121.05).
+- Market reason (noted 2026-12-24 13:40): Sensex rose 133.77 points (0.16%) to 82,965.33 and Nifty 60.80 (0.24%) to 25,526 after a volatile day, ending two falls; banks, autos and FMCG supported the market, IT stocks fell and crude oil dropped over 3%. (source: https://www.kotakneo.com/news/market-news/closing-bell-23-december-2026-sensex-snaps-two-day-losing-streak-gains-134-points-nifty-above-25500/)
 
 ### 2026-12-22 (Tuesday)
 
