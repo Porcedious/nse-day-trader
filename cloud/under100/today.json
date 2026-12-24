@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "cap": 150.0,
   "positions": 5,
   "budget": 25000.0,
   "per_position": 5000.0,
   "universe": "Rs 20-150 funnel",
   "news_errors": null,
-  "funnel_size": 207,
+  "funnel_size": 209,
   "dropped_by_surveillance": [
     "PAISALO",
     "FILATEX",
@@ -23,25 +23,25 @@
   "picks": [
     {
       "symbol": "ONEPOINT",
-      "close": 96.01,
-      "median_value_cr": 10.996184456,
-      "change_6m": 0.6547742157876595,
+      "close": 94.9,
+      "median_value_cr": 11.16004328,
+      "change_6m": 0.6390328151986184,
       "patterns": [
         [
           "high52_breakout",
-          0
+          1
         ]
       ],
-      "composite_pct": 0.64,
-      "composite_rank": 73,
-      "composite_of": 200,
-      "stop": 87.7,
+      "composite_pct": 0.6237623762376238,
+      "composite_rank": 77,
+      "composite_of": 202,
+      "stop": 86.5,
       "shares": 52,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 432.12,
+      "risk_to_stop_rs": 436.8,
       "why": [
-        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 45% of the time over 60 sessions, worst -75%)",
-        "composite score ranks 73 of 200 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "high52_breakout 1 session(s) ago (EXP-15 kept; since 2019 beat the funnel 45% of the time over 60 sessions, worst -75%)",
+        "composite score ranks 77 of 202 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "a stop is not guaranteed: gaps and circuit locks can skip it"
@@ -49,8 +49,8 @@
       "name": "One Point One Solutions Limited",
       "industry": null,
       "plain_why": [
-        "Closed at its highest price in a year today.",
-        "Its price trend scores 73 out of 200 among the cheap shares checked today (steady rise, calmer swings)."
+        "Closed at its highest price in a year yesterday.",
+        "Its price trend scores 77 out of 202 among the cheap shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "pattern",
@@ -67,81 +67,31 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2026-12-31",
-        "2027-01-21"
+        "2027-01-01",
+        "2027-01-22"
       ]
     },
     {
-      "symbol": "MANAKCOAT",
-      "close": 134.34,
-      "median_value_cr": 6.4348325850000005,
-      "change_6m": 0.25731084424226314,
+      "symbol": "ARFIN",
+      "close": 116.65,
+      "median_value_cr": 15.846789441,
+      "change_6m": 0.30056027980696265,
       "patterns": [
         [
           "high52_breakout",
           4
         ]
       ],
-      "composite_pct": 0.61,
-      "composite_rank": 79,
-      "composite_of": 200,
-      "stop": 120.9,
-      "shares": 37,
-      "per_position": 5000.0,
-      "risk_to_stop_rs": 497.28,
-      "why": [
-        "high52_breakout 4 session(s) ago (EXP-15 kept; since 2019 beat the funnel 45% of the time over 60 sessions, worst -75%)",
-        "composite score ranks 79 of 200 funnel shares (unproven on cheap shares: EXP-16 failed)"
-      ],
-      "risks": [
-        "a stop is not guaranteed: gaps and circuit locks can skip it"
-      ],
-      "name": "Manaksia Coated Metals & Industries Limited",
-      "industry": null,
-      "plain_why": [
-        "Closed at its highest price in a year 4 trading days ago.",
-        "Its price trend scores 79 out of 200 among the cheap shares checked today (steady rise, calmer swings)."
-      ],
-      "record": {
-        "kind": "pattern",
-        "what": "Cheap shares (Rs 20-150) that hit a new 1-year high, 2019 to 2026, held about 3 months",
-        "count": 2023,
-        "made_money": 0.583292140385566,
-        "typical": 0.049090909090909074,
-        "bad_case": -0.19428226293537343,
-        "worst": -0.7508999280057596,
-        "best": 1.9785123966942146
-      },
-      "events": [],
-      "plain_risks": [
-        "A stop-loss is not guaranteed: the price can open far below it."
-      ],
-      "check_dates": [
-        "2026-12-31",
-        "2027-01-21"
-      ]
-    },
-    {
-      "symbol": "ARFIN",
-      "close": 116.93,
-      "median_value_cr": 15.846789441,
-      "change_6m": 0.2572069875119507,
-      "patterns": [
-        [
-          "high52_breakout",
-          3
-        ]
-      ],
-      "composite_pct": 0.585,
-      "composite_rank": 84,
-      "composite_of": 200,
-      "stop": 107.2,
+      "composite_pct": 0.5841584158415842,
+      "composite_rank": 85,
+      "composite_of": 202,
+      "stop": 106.2,
       "shares": 42,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 408.66,
+      "risk_to_stop_rs": 438.9,
       "why": [
-        "high52_breakout 3 session(s) ago (EXP-15 kept; since 2019 beat the funnel 45% of the time over 60 sessions, worst -75%)",
-        "composite score ranks 84 of 200 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "high52_breakout 4 session(s) ago (EXP-15 kept; since 2019 beat the funnel 45% of the time over 60 sessions, worst -75%)",
+        "composite score ranks 85 of 202 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "a stop is not guaranteed: gaps and circuit locks can skip it"
@@ -149,8 +99,8 @@
       "name": "Arfin India Limited",
       "industry": null,
       "plain_why": [
-        "Closed at its highest price in a year 3 trading days ago.",
-        "Its price trend scores 84 out of 200 among the cheap shares checked today (steady rise, calmer swings)."
+        "Closed at its highest price in a year 4 trading days ago.",
+        "Its price trend scores 85 out of 202 among the cheap shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "pattern",
@@ -167,25 +117,25 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2026-12-31",
-        "2027-01-21"
+        "2027-01-01",
+        "2027-01-22"
       ]
     },
     {
       "symbol": "SOUTHBANK",
-      "close": 46.87,
-      "median_value_cr": 60.016796874,
-      "change_6m": 0.03568522854018896,
+      "close": 46.94,
+      "median_value_cr": 60.86668738099999,
+      "change_6m": 0.0438560486239592,
       "patterns": [],
       "composite_pct": 1.0,
       "composite_rank": 1,
-      "composite_of": 200,
-      "stop": 42.85,
+      "composite_of": 202,
+      "stop": 43.0,
       "shares": 106,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 426.12,
+      "risk_to_stop_rs": 417.64,
       "why": [
-        "composite score ranks 1 of 200 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "composite score ranks 1 of 202 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "under Rs 50: swings harder, operator risk",
@@ -194,7 +144,7 @@
       "name": "South Indian Bank Ltd.",
       "industry": "Financial Services",
       "plain_why": [
-        "Its price trend scores 1 out of 200 among the cheap shares checked today (steady rise, calmer swings)."
+        "Its price trend scores 1 out of 202 among the cheap shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "score",
@@ -210,35 +160,33 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2026-12-31",
-        "2027-01-21"
+        "2027-01-01",
+        "2027-01-22"
       ]
     },
     {
-      "symbol": "ESAFSFB",
-      "close": 39.23,
-      "median_value_cr": 2.766346943,
-      "change_6m": 0.19348950410708854,
+      "symbol": "IDFCFIRSTB",
+      "close": 80.13,
+      "median_value_cr": 131.12308427,
+      "change_6m": 0.014458464150022055,
       "patterns": [],
-      "composite_pct": 0.995,
+      "composite_pct": 0.995049504950495,
       "composite_rank": 2,
-      "composite_of": 200,
-      "stop": 35.7,
-      "shares": 127,
+      "composite_of": 202,
+      "stop": 75.45,
+      "shares": 62,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 448.31,
+      "risk_to_stop_rs": 290.16,
       "why": [
-        "composite score ranks 2 of 200 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "composite score ranks 2 of 202 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
-        "under Rs 50: swings harder, operator risk",
-        "thin trading (Rs 2.8 cr a day)",
         "a stop is not guaranteed: gaps and circuit locks can skip it"
       ],
-      "name": "ESAF Small Finance Bank Limited",
-      "industry": null,
+      "name": "IDFC First Bank Ltd.",
+      "industry": "Financial Services",
       "plain_why": [
-        "Its price trend scores 2 out of 200 among the cheap shares checked today (steady rise, calmer swings)."
+        "Its price trend scores 2 out of 202 among the cheap shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "score",
@@ -250,79 +198,36 @@
       },
       "events": [],
       "plain_risks": [
-        "Very cheap share: its price jumps around more, and big players can push it more easily.",
-        "Not much trading (about Rs 2.8 crore a day): it can be hard to sell quickly at a fair price.",
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2026-12-31",
-        "2027-01-21"
+        "2027-01-01",
+        "2027-01-22"
       ]
     },
     {
-      "symbol": "BEPL",
-      "close": 100.99,
-      "median_value_cr": 9.995599249,
-      "change_6m": 0.01862597121117404,
+      "symbol": "CANHLIFE",
+      "close": 120.38,
+      "median_value_cr": 8.287854059999999,
+      "change_6m": -0.104788418295364,
       "patterns": [],
-      "composite_pct": 0.99,
+      "composite_pct": 0.9900990099009901,
       "composite_rank": 3,
-      "composite_of": 200,
-      "stop": 94.75,
-      "shares": 49,
-      "per_position": 5000.0,
-      "risk_to_stop_rs": 305.76,
-      "why": [
-        "composite score ranks 3 of 200 funnel shares (unproven on cheap shares: EXP-16 failed)"
-      ],
-      "risks": [
-        "a stop is not guaranteed: gaps and circuit locks can skip it"
-      ],
-      "name": "Bhansali Engineering Polymers Limited",
-      "industry": null,
-      "plain_why": [
-        "Its price trend scores 3 out of 200 among the cheap shares checked today (steady rise, calmer swings)."
-      ],
-      "record": {
-        "kind": "score",
-        "what": "A 5-share list rebuilt every month from this trend score alone, 2019 to 2026, after Upstox charges (tested on Rs 20-100 shares)",
-        "per_year": 0.23046547486962288,
-        "worst_fall": -0.4268787696897428,
-        "nifty_per_year": 0.10985360545344558,
-        "nifty_worst_fall": -0.3633386348521366
-      },
-      "events": [],
-      "plain_risks": [
-        "A stop-loss is not guaranteed: the price can open far below it."
-      ],
-      "check_dates": [
-        "2026-12-31",
-        "2027-01-21"
-      ]
-    },
-    {
-      "symbol": "MUFIN",
-      "close": 121.29,
-      "median_value_cr": 11.914131333,
-      "change_6m": -0.06484194294525814,
-      "patterns": [],
-      "composite_pct": 0.985,
-      "composite_rank": 4,
-      "composite_of": 200,
-      "stop": 111.60000000000001,
+      "composite_of": 202,
+      "stop": 111.55000000000001,
       "shares": 41,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 397.29,
+      "risk_to_stop_rs": 362.03,
       "why": [
-        "composite score ranks 4 of 200 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "composite score ranks 3 of 202 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "a stop is not guaranteed: gaps and circuit locks can skip it"
       ],
-      "name": "Mufin Green Finance Limited",
-      "industry": null,
+      "name": "Canara HSBC Life Insurance Company Ltd.",
+      "industry": "Financial Services",
       "plain_why": [
-        "Its price trend scores 4 out of 200 among the cheap shares checked today (steady rise, calmer swings)."
+        "Its price trend scores 3 out of 202 among the cheap shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "score",
@@ -337,25 +242,66 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2026-12-31",
-        "2027-01-21"
+        "2027-01-01",
+        "2027-01-22"
+      ]
+    },
+    {
+      "symbol": "GHCLTEXTIL",
+      "close": 134.22,
+      "median_value_cr": 6.740296611,
+      "change_6m": 0.44961658926449943,
+      "patterns": [],
+      "composite_pct": 0.9851485148514851,
+      "composite_rank": 4,
+      "composite_of": 202,
+      "stop": 120.75,
+      "shares": 37,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 498.39,
+      "why": [
+        "composite score ranks 4 of 202 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "GHCL Textiles Limited",
+      "industry": null,
+      "plain_why": [
+        "Its price trend scores 4 out of 202 among the cheap shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "score",
+        "what": "A 5-share list rebuilt every month from this trend score alone, 2019 to 2026, after Upstox charges (tested on Rs 20-100 shares)",
+        "per_year": 0.23046547486962288,
+        "worst_fall": -0.4268787696897428,
+        "nifty_per_year": 0.10985360545344558,
+        "nifty_worst_fall": -0.3633386348521366
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-01",
+        "2027-01-22"
       ]
     },
     {
       "symbol": "TNPETRO",
-      "close": 100.59,
-      "median_value_cr": 4.005663719,
-      "change_6m": 0.04728277365317024,
+      "close": 99.49,
+      "median_value_cr": 4.004196017,
+      "change_6m": 0.07098234423515848,
       "patterns": [],
-      "composite_pct": 0.98,
+      "composite_pct": 0.9801980198019802,
       "composite_rank": 5,
-      "composite_of": 200,
-      "stop": 93.2,
-      "shares": 49,
+      "composite_of": 202,
+      "stop": 92.2,
+      "shares": 50,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 362.11,
+      "risk_to_stop_rs": 364.5,
       "why": [
-        "composite score ranks 5 of 200 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "composite score ranks 5 of 202 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "thin trading (Rs 4.0 cr a day)",
@@ -364,7 +310,7 @@
       "name": "Tamilnadu PetroProducts Limited",
       "industry": null,
       "plain_why": [
-        "Its price trend scores 5 out of 200 among the cheap shares checked today (steady rise, calmer swings)."
+        "Its price trend scores 5 out of 202 among the cheap shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "score",
@@ -380,33 +326,33 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2026-12-31",
-        "2027-01-21"
+        "2027-01-01",
+        "2027-01-22"
       ]
     },
     {
-      "symbol": "BLUSPRING",
-      "close": 136.25,
-      "median_value_cr": 5.163824156,
-      "change_6m": 0.1970655420839924,
+      "symbol": "MUFIN",
+      "close": 120.2,
+      "median_value_cr": 11.949698361,
+      "change_6m": -0.061670569867291136,
       "patterns": [],
-      "composite_pct": 0.975,
+      "composite_pct": 0.9752475247524752,
       "composite_rank": 6,
-      "composite_of": 200,
-      "stop": 122.60000000000001,
-      "shares": 36,
+      "composite_of": 202,
+      "stop": 110.5,
+      "shares": 41,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 491.4,
+      "risk_to_stop_rs": 397.7,
       "why": [
-        "composite score ranks 6 of 200 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "composite score ranks 6 of 202 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "a stop is not guaranteed: gaps and circuit locks can skip it"
       ],
-      "name": "Bluspring Enterprises Limited",
+      "name": "Mufin Green Finance Limited",
       "industry": null,
       "plain_why": [
-        "Its price trend scores 6 out of 200 among the cheap shares checked today (steady rise, calmer swings)."
+        "Its price trend scores 6 out of 202 among the cheap shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "score",
@@ -421,25 +367,25 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2026-12-31",
-        "2027-01-21"
+        "2027-01-01",
+        "2027-01-22"
       ]
     },
     {
       "symbol": "PNB",
-      "close": 142.62,
-      "median_value_cr": 175.374132371,
-      "change_6m": 0.3241110389007522,
+      "close": 142.49,
+      "median_value_cr": 181.496244682,
+      "change_6m": 0.32094187447853906,
       "patterns": [],
-      "composite_pct": 0.97,
-      "composite_rank": 7,
-      "composite_of": 200,
-      "stop": 133.95000000000002,
+      "composite_pct": 0.9653465346534653,
+      "composite_rank": 8,
+      "composite_of": 202,
+      "stop": 133.85,
       "shares": 35,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 303.45,
+      "risk_to_stop_rs": 302.4,
       "why": [
-        "composite score ranks 7 of 200 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "composite score ranks 8 of 202 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "a stop is not guaranteed: gaps and circuit locks can skip it"
@@ -447,7 +393,7 @@
       "name": "Punjab National Bank",
       "industry": "Financial Services",
       "plain_why": [
-        "Its price trend scores 7 out of 200 among the cheap shares checked today (steady rise, calmer swings)."
+        "Its price trend scores 8 out of 202 among the cheap shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "score",
@@ -462,13 +408,54 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2026-12-31",
-        "2027-01-21"
+        "2027-01-01",
+        "2027-01-22"
+      ]
+    },
+    {
+      "symbol": "BEPL",
+      "close": 100.42,
+      "median_value_cr": 9.995599249,
+      "change_6m": 0.04213464845258397,
+      "patterns": [],
+      "composite_pct": 0.9603960396039604,
+      "composite_rank": 9,
+      "composite_of": 202,
+      "stop": 94.2,
+      "shares": 49,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 304.78,
+      "why": [
+        "composite score ranks 9 of 202 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Bhansali Engineering Polymers Limited",
+      "industry": null,
+      "plain_why": [
+        "Its price trend scores 9 out of 202 among the cheap shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "score",
+        "what": "A 5-share list rebuilt every month from this trend score alone, 2019 to 2026, after Upstox charges (tested on Rs 20-100 shares)",
+        "per_year": 0.23046547486962288,
+        "worst_fall": -0.4268787696897428,
+        "nifty_per_year": 0.10985360545344558,
+        "nifty_worst_fall": -0.3633386348521366
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-01",
+        "2027-01-22"
       ]
     }
   ],
   "source": "NSE bhavcopy (end of day), rules from EXP-15/EXP-16",
-  "events_checked": "2026-12-24 01:36:54",
+  "events_checked": "2026-12-24 20:02:03",
   "events_error": null,
   "paper_only": "watch for at least 3 months before using money (HANDOFF 10.6)"
 }
