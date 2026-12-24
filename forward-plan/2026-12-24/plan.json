@@ -1,0 +1,77 @@
+{
+  "experiment": "EXP-25b",
+  "kind": "paper plan",
+  "day": "2026-12-24",
+  "made_ist": "2026-12-24 09:22:51",
+  "source": "forward-adaptive/2026-12-24 first file (made 2026-12-24 09:22:30)",
+  "account_before": 25041.32,
+  "weights": {
+    "coin": 0.7916,
+    "hist250": 0.1152,
+    "morn250": 0.0871,
+    "kronos": 0.0061
+  },
+  "info": {
+    "tier": "TEST",
+    "deploy_rupees": 7200.88,
+    "deploy_fraction": 0.2876,
+    "coin_weight": 0.7916,
+    "best_symbol": "ARFIN",
+    "best_chance": 0.4771,
+    "skipped": {
+      "RELIANCE": "chance below 45%",
+      "HDFCBANK": "chance below 45%",
+      "ICICIBANK": "chance below 45%",
+      "INFY": "chance below 45%",
+      "TCS": "chance below 45%",
+      "SBIN": "chance below 45%",
+      "ITC": "chance below 45%",
+      "LT": "chance below 45%",
+      "BHARTIARTL": "chance below 45%",
+      "SUNPHARMA": "chance below 45%",
+      "ONEPOINT": "chance below 45%",
+      "MANAKCOAT": "model's own guess is not above the price by enough (charges ~0.26%)",
+      "ARFIN": "model's own guess is not above the price by enough (charges ~0.26%)"
+    }
+  },
+  "picks": [],
+  "control": [
+    {
+      "symbol": "SUNPHARMA",
+      "price": 2153.4,
+      "units": 1
+    },
+    {
+      "symbol": "HDFCBANK",
+      "price": 859.4,
+      "units": 2
+    },
+    {
+      "symbol": "MANAKCOAT",
+      "price": 134.62,
+      "units": 17
+    }
+  ],
+  "watch": [
+    {
+      "symbol": "ARFIN",
+      "price": 116.7,
+      "predicted": 116.7,
+      "chance": 0.4771
+    },
+    {
+      "symbol": "MANAKCOAT",
+      "price": 134.62,
+      "predicted": 134.3,
+      "chance": 0.4766
+    },
+    {
+      "symbol": "INFY",
+      "price": 1103.9,
+      "predicted": 1100.5,
+      "chance": 0.4119
+    }
+  ],
+  "sell_at": "15:15",
+  "sha256": "5bcbc508ab884a237afc5a96927b056d97cab792829635df5cc79506e0b33faa"
+}
