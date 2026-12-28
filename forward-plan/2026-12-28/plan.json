@@ -1,0 +1,78 @@
+{
+  "experiment": "EXP-25b",
+  "kind": "paper plan",
+  "day": "2026-12-28",
+  "made_ist": "2026-12-28 09:23:10",
+  "source": "forward-adaptive/2026-12-28 first file (made 2026-12-28 09:22:45)",
+  "account_before": 25041.32,
+  "weights": {
+    "coin": 0.7941,
+    "hist250": 0.1097,
+    "morn250": 0.0902,
+    "kronos": 0.006
+  },
+  "info": {
+    "tier": "TEST",
+    "deploy_rupees": 7144.54,
+    "deploy_fraction": 0.2853,
+    "coin_weight": 0.7941,
+    "best_symbol": "ARFIN",
+    "best_chance": 0.4649,
+    "skipped": {
+      "RELIANCE": "chance below 45%",
+      "HDFCBANK": "chance below 45%",
+      "ICICIBANK": "chance below 45%",
+      "INFY": "chance below 45%",
+      "TCS": "chance below 45%",
+      "SBIN": "chance below 45%",
+      "ITC": "chance below 45%",
+      "LT": "chance below 45%",
+      "BHARTIARTL": "chance below 45%",
+      "SUNPHARMA": "chance below 45%",
+      "ONEPOINT": "chance below 45%",
+      "ARFIN": "model's own guess is not above the price by enough (charges ~0.26%)",
+      "IDFCFIRSTB": "chance below 45%",
+      "CANHLIFE": "chance below 45%"
+    }
+  },
+  "picks": [],
+  "control": [
+    {
+      "symbol": "LT",
+      "price": 4200.0,
+      "units": 1
+    },
+    {
+      "symbol": "TCS",
+      "price": 2473.8,
+      "units": 1
+    },
+    {
+      "symbol": "INFY",
+      "price": 1093.4,
+      "units": 2
+    }
+  ],
+  "watch": [
+    {
+      "symbol": "ARFIN",
+      "price": 115.57,
+      "predicted": 115.8,
+      "chance": 0.4649
+    },
+    {
+      "symbol": "IDFCFIRSTB",
+      "price": 79.07,
+      "predicted": 78.95,
+      "chance": 0.414
+    },
+    {
+      "symbol": "ONEPOINT",
+      "price": 92.76,
+      "predicted": 92.8,
+      "chance": 0.4092
+    }
+  ],
+  "sell_at": "15:15",
+  "sha256": "867340ef02f763584160bf3cf3fb44a07d7b4cd7a7792e0a7de856449c7e58e5"
+}
