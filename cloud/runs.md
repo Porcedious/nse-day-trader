@@ -667,3 +667,4 @@ One line per scheduled run, from any runner (GitHub Actions, the Mac, the master
 - 2026-12-28 15:20 IST | github-actions | close | graded 1 day(s): 2026-12-28 102 forecasts
 - 2026-12-28 15:50 IST | github-actions | close | graded 0 day(s): none due
 - 2026-12-28 17:12 IST | github-actions | premarket | invest-today check: OK TO CONSIDER
+- 2026-12-28 18:22 IST | mac | live note | 2026-12-28: Sensex rose 339.88 points (0.41%) to 82,519.08 and Nifty 110.25 (0.44%) to 25,390.65, recovering from early losses as IT

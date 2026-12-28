@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-28 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-28 18:22 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 287.78 -> Rs 289.08 at 15:15 (said 56% up); at 10:20 Rs 288.95 -> Rs 289.08 at 15:15 (said 59% up); at 11:20 Rs 289.48 -> Rs 289.08 at 15:15 (said 54% up); at 12:20 Rs 288.79 -> Rs 289.08 at 15:15 (said 56% up); at 13:20 Rs 289.00 -> Rs 289.08 at 15:15 (said 68% up); at 14:20 Rs 288.50 -> Rs 289.08 at 15:15 (said 61% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 4 of 5 made money after charges, net -Rs 615.70 (ONEPOINT -Rs 904.56; ARFIN +Rs 114.46; SOUTHBANK +Rs 58.13; IDFCFIRSTB +Rs 100.97; CANHLIFE +Rs 15.30).
 - Outside the 90% range: ONEPOINT from Rs 92.75 at 12:20 to Rs 75.92 (90% range Rs 91.60-Rs 96.25); ONEPOINT from Rs 92.52 at 13:20 to Rs 75.92 (90% range Rs 91.25-Rs 95.60); ONEPOINT from Rs 90.33 at 14:20 to Rs 75.92 (90% range Rs 89.15-Rs 92.70).
+- Market reason (noted 2026-12-28 18:22): Sensex rose 339.88 points (0.41%) to 82,519.08 and Nifty 110.25 (0.44%) to 25,390.65, recovering from early losses as IT, realty and banking shares gained, despite US-China chip-export tensions and high US bond yields; smallcaps lagged. (source: https://www.indiatoday.in/business/market/story/closing-bell-sensex-ends-296-points-higher-nifty-above-25300-yes-bank-up-8-3070072-2026-12-28)
 
 ### 2026-12-24 (Thursday)
 
