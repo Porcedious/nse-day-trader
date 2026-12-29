@@ -1,0 +1,78 @@
+{
+  "experiment": "EXP-25b",
+  "kind": "paper plan",
+  "day": "2026-12-29",
+  "made_ist": "2026-12-29 09:21:42",
+  "source": "forward-adaptive/2026-12-29 first file (made 2026-12-29 09:21:36)",
+  "account_before": 25041.32,
+  "weights": {
+    "coin": 0.8391,
+    "hist250": 0.0827,
+    "morn250": 0.0724,
+    "kronos": 0.0058
+  },
+  "info": {
+    "tier": "TEST",
+    "deploy_rupees": 6130.37,
+    "deploy_fraction": 0.2448,
+    "coin_weight": 0.8391,
+    "best_symbol": "GHCLTEXTIL",
+    "best_chance": 0.4412,
+    "skipped": {
+      "RELIANCE": "chance below 45%",
+      "HDFCBANK": "chance below 45%",
+      "ICICIBANK": "chance below 45%",
+      "INFY": "chance below 45%",
+      "TCS": "chance below 45%",
+      "SBIN": "chance below 45%",
+      "ITC": "chance below 45%",
+      "LT": "chance below 45%",
+      "BHARTIARTL": "chance below 45%",
+      "SUNPHARMA": "chance below 45%",
+      "ONEPOINT": "chance below 45%",
+      "TNPETRO": "chance below 45%",
+      "GHCLTEXTIL": "chance below 45%",
+      "SAIL": "chance below 45%"
+    }
+  },
+  "picks": [],
+  "control": [
+    {
+      "symbol": "SUNPHARMA",
+      "price": 2156.0,
+      "units": 1
+    },
+    {
+      "symbol": "LT",
+      "price": 4205.9,
+      "units": 1
+    },
+    {
+      "symbol": "ICICIBANK",
+      "price": 1651.0,
+      "units": 1
+    }
+  ],
+  "watch": [
+    {
+      "symbol": "GHCLTEXTIL",
+      "price": 131.78,
+      "predicted": 131.6,
+      "chance": 0.4412
+    },
+    {
+      "symbol": "SAIL",
+      "price": 149.88,
+      "predicted": 149.3,
+      "chance": 0.4408
+    },
+    {
+      "symbol": "TNPETRO",
+      "price": 99.24,
+      "predicted": 98.55,
+      "chance": 0.4295
+    }
+  ],
+  "sell_at": "15:15",
+  "sha256": "e51b94b2ccf747cf5a4487729f3a9a5387285f2e399d99a6fcf4b50dfb6d4a04"
+}
