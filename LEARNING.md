@@ -1,6 +1,6 @@
 # What the live forecasts have learned (EXP-18)
 
-Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-29 15:50 IST.
+Written by `python3 tools/live.py learn` from `forward/` (do not edit by hand: add the day's market reason with `python3 tools/live.py note`). Updated 2026-12-29 16:42 IST.
 
 ## How any agent continues this
 
@@ -85,6 +85,7 @@ Paper check, not a trade: at the day's FIRST run (just after the open), buy whol
 - NIFTYBEES: at 09:20 Rs 288.92 -> Rs 287.44 at 15:15 (said 56% up); at 10:20 Rs 288.90 -> Rs 287.44 at 15:15 (said 59% up); at 11:20 Rs 288.40 -> Rs 287.44 at 15:15 (said 53% up); at 12:20 Rs 287.70 -> Rs 287.44 at 15:15 (said 58% up); at 13:20 Rs 287.15 -> Rs 287.44 at 15:15 (said 68% up); at 14:20 Rs 287.08 -> Rs 287.44 at 15:15 (said 61% up).
 - Under-list shares bought at the 09:20 run and sold at 15:15: 1 of 5 made money after charges, net -Rs 821.98 (ONEPOINT -Rs 726.49; SOUTHBANK +Rs 57.40; TNPETRO -Rs 65.39; GHCLTEXTIL -Rs 27.28; SAIL -Rs 60.22).
 - Outside the 90% range: ONEPOINT from Rs 69.67 at 10:20 to Rs 62.81 (90% range Rs 67.90-Rs 72.20); ONEPOINT from Rs 73.31 at 09:20 to Rs 62.81 (90% range Rs 70.20-Rs 76.25); ONEPOINT from Rs 64.19 at 14:20 to Rs 62.81 (90% range Rs 63.35-Rs 65.85).
+- Market reason (noted 2026-12-29 16:42): Sensex fell 337 points (0.41%) to 82,181.98 and Nifty 115 (0.46%) to 25,274.85; banks and Reliance dragged. An analyst cited crude near USD 91, a weaker rupee, monthly F&O expiry swings and weak global cues. (source: https://www.business-standard.com/amp/markets/news/stock-market-live-december-29-nse-bse-sensex-today-nifty50-gift-nifty-us-cuba-deal-ipo-today-126122900058_1.html)
 
 ### 2026-12-28 (Monday)
 
