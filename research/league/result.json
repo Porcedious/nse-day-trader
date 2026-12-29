@@ -51,7 +51,8 @@
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-29"
       ],
       "models": [
         "coin",
@@ -399,6 +400,13 @@
             "took": 0,
             "day_net": 0,
             "benched": false
+          },
+          {
+            "day": "2026-12-29",
+            "capital": 25000.0,
+            "took": 0,
+            "day_net": 0,
+            "benched": false
           }
         ],
         "history": [
@@ -702,6 +710,13 @@
             "took": 38,
             "day_net": -4331.26,
             "benched": false
+          },
+          {
+            "day": "2026-12-29",
+            "capital": -4427.15,
+            "took": 0,
+            "day_net": 0,
+            "benched": true
           }
         ],
         "same_morning": [
@@ -1005,6 +1020,13 @@
             "took": 34,
             "day_net": -2789.88,
             "benched": false
+          },
+          {
+            "day": "2026-12-29",
+            "capital": -4398.65,
+            "took": 0,
+            "day_net": 0,
+            "benched": true
           }
         ]
       },
@@ -2394,9 +2416,10 @@
           "days": [
             "2026-12-23",
             "2026-12-24",
-            "2026-12-28"
+            "2026-12-28",
+            "2026-12-29"
           ],
-          "complete": false,
+          "complete": true,
           "table": [
             {
               "model": "coin",
@@ -2407,29 +2430,29 @@
               "trades_taken": 0,
               "win_rate": null,
               "stopped_on": null,
-              "weight_if_split_today": 0.3644
+              "weight_if_split_today": 0.3744
             },
             {
               "model": "same_morning",
               "plain": "Same kind of morning",
-              "capital": 16775.64,
-              "pnl": -8224.36,
-              "raw_pnl": -3655.27,
-              "trades_taken": 84,
-              "win_rate": 0.2976,
+              "capital": 12247.9,
+              "pnl": -12752.1,
+              "raw_pnl": -5667.6,
+              "trades_taken": 114,
+              "win_rate": 0.2544,
               "stopped_on": null,
-              "weight_if_split_today": 0.3265
+              "weight_if_split_today": 0.3159
             },
             {
               "model": "history",
               "plain": "Same time of day",
-              "capital": 12666.11,
-              "pnl": -12333.89,
-              "raw_pnl": -5481.73,
-              "trades_taken": 93,
-              "win_rate": 0.2796,
+              "capital": 10780.2,
+              "pnl": -14219.8,
+              "raw_pnl": -6319.91,
+              "trades_taken": 124,
+              "win_rate": 0.25,
               "stopped_on": null,
-              "weight_if_split_today": 0.3091
+              "weight_if_split_today": 0.3097
             }
           ],
           "curve": {
@@ -2450,6 +2473,13 @@
               },
               {
                 "day": "2026-12-28",
+                "capital": 25000.0,
+                "took": 0,
+                "day_net": 0,
+                "benched": false
+              },
+              {
+                "day": "2026-12-29",
                 "capital": 25000.0,
                 "took": 0,
                 "day_net": 0,
@@ -2477,6 +2507,13 @@
                 "took": 38,
                 "day_net": -4331.26,
                 "benched": false
+              },
+              {
+                "day": "2026-12-29",
+                "capital": 10780.2,
+                "took": 31,
+                "day_net": -838.18,
+                "benched": false
               }
             ],
             "same_morning": [
@@ -2499,6 +2536,13 @@
                 "capital": 16775.64,
                 "took": 34,
                 "day_net": -2789.88,
+                "benched": false
+              },
+              {
+                "day": "2026-12-29",
+                "capital": 12247.9,
+                "took": 30,
+                "day_net": -2012.33,
                 "benched": false
               }
             ]
