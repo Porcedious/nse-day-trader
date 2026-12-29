@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-29",
   "cap": null,
   "positions": 5,
   "budget": 25000.0,
@@ -28,8 +28,8 @@
     "SGMART",
     "GCSL",
     "NEOGEN",
-    "AGIIL",
     "SSWL",
+    "AGIIL",
     "FILATEX",
     "SETL",
     "SUDEEPPHRM",
@@ -41,25 +41,25 @@
   "picks": [
     {
       "symbol": "MANKIND",
-      "close": 2840.8,
-      "median_value_cr": 93.41696931,
-      "change_6m": 0.14271922767498002,
+      "close": 2828.0,
+      "median_value_cr": 90.40069298,
+      "change_6m": 0.1109365179132622,
       "patterns": [
         [
           "high52_breakout",
-          0
+          1
         ]
       ],
-      "composite_pct": 0.9661733615221987,
-      "composite_rank": 17,
-      "composite_of": 473,
-      "stop": 2732.65,
+      "composite_pct": 0.9641350210970464,
+      "composite_rank": 18,
+      "composite_of": 474,
+      "stop": 2722.3500000000004,
       "shares": 1,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 108.15,
+      "risk_to_stop_rs": 105.65,
       "why": [
-        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 17 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "high52_breakout 1 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 18 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "a stop is not guaranteed: gaps and circuit locks can skip it"
@@ -67,8 +67,8 @@
       "name": "Mankind Pharma Ltd.",
       "industry": "Healthcare",
       "plain_why": [
-        "Closed at its highest price in a year today.",
-        "Its price trend scores 17 out of 473 among the shares checked today (steady rise, calmer swings)."
+        "Closed at its highest price in a year yesterday.",
+        "Its price trend scores 18 out of 474 among the shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "pattern",
@@ -85,8 +85,8 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2027-01-04",
-        "2027-01-25"
+        "2027-01-05",
+        "2027-01-26"
       ],
       "news": [
         {
@@ -98,41 +98,51 @@
           "tags": [],
           "tone": 0,
           "important": false
+        },
+        {
+          "time": "2026-12-27 13:18",
+          "source": "scanx.trade",
+          "kind": "headline",
+          "title": "MANKIND Share Price Today - Mankind Pharma on NSE/BSE",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA5VVotRE52V2d4RFBZTFlxRHc5TDlqajBjdUx1Yk1BcVdrb3pGVWFvQ051X0g0bDJvZjg2dEJvZVpVc0dWbjZoZmN5Yy1RNENjZTJDOFZHRVUtZw?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
         }
       ],
-      "news_count": 1
+      "news_count": 2
     },
     {
       "symbol": "DIVISLAB",
-      "close": 12954.0,
-      "median_value_cr": 491.04608815,
-      "change_6m": 0.9835941375068289,
+      "close": 13253.0,
+      "median_value_cr": 493.3685525,
+      "change_6m": 1.0227468530767219,
       "patterns": [
         [
           "high52_breakout",
-          1
+          2
         ]
       ],
-      "composite_pct": 0.9619450317124736,
-      "composite_rank": 19,
-      "composite_of": 473,
-      "stop": 12346.85,
+      "composite_pct": 0.959915611814346,
+      "composite_rank": 20,
+      "composite_of": 474,
+      "stop": 12674.300000000001,
       "shares": 0,
       "per_position": 5000.0,
       "risk_to_stop_rs": 0.0,
       "why": [
-        "high52_breakout 1 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 19 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "high52_breakout 2 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 20 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
-        "up 98% in 6 months: late-stage runs reverse hard",
+        "up 102% in 6 months: late-stage runs reverse hard",
         "a stop is not guaranteed: gaps and circuit locks can skip it"
       ],
       "name": "Divi's Laboratories Ltd.",
       "industry": "Healthcare",
       "plain_why": [
-        "Closed at its highest price in a year yesterday.",
-        "Its price trend scores 19 out of 473 among the shares checked today (steady rise, calmer swings)."
+        "Closed at its highest price in a year 2 trading days ago.",
+        "Its price trend scores 20 out of 474 among the shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "pattern",
@@ -146,38 +156,328 @@
       },
       "events": [],
       "plain_risks": [
-        "One share costs Rs 12,954.00, more than the Rs 5,000 set aside per position: it needs a bigger budget slot.",
-        "Already up 98% in 6 months: shares that ran this far often fall back hard.",
+        "One share costs Rs 13,253.00, more than the Rs 5,000 set aside per position: it needs a bigger budget slot.",
+        "Already up 102% in 6 months: shares that ran this far often fall back hard.",
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2027-01-04",
-        "2027-01-25"
+        "2027-01-05",
+        "2027-01-26"
       ],
       "news": [],
       "news_count": 0
     },
     {
-      "symbol": "HONASA",
-      "close": 574.3,
-      "median_value_cr": 42.024266835000006,
-      "change_6m": 0.29437920050295197,
+      "symbol": "INDGN",
+      "close": 724.3,
+      "median_value_cr": 22.627006944999998,
+      "change_6m": 0.38462155294714706,
       "patterns": [
         [
           "high52_breakout",
-          2
+          3
         ]
       ],
-      "composite_pct": 0.8921775898520085,
-      "composite_rank": 52,
-      "composite_of": 473,
-      "stop": 534.5500000000001,
+      "composite_pct": 0.9156118143459916,
+      "composite_rank": 41,
+      "composite_of": 474,
+      "stop": 681.45,
+      "shares": 6,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 257.1,
+      "why": [
+        "high52_breakout 3 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 41 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Indegene Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year 3 trading days ago.",
+        "Its price trend scores 41 out of 474 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-05",
+        "2027-01-26"
+      ],
+      "news": [],
+      "news_count": 0
+    },
+    {
+      "symbol": "MEDANTA",
+      "close": 1606.4,
+      "median_value_cr": 30.49016362,
+      "change_6m": 0.22314635849696973,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.8734177215189873,
+      "composite_rank": 61,
+      "composite_of": 474,
+      "stop": 1498.8500000000001,
+      "shares": 3,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 322.65,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 61 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Global Health Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 61 out of 474 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-05",
+        "2027-01-26"
+      ],
+      "news": [
+        {
+          "time": "2026-12-29 19:36",
+          "source": "Business Standard",
+          "kind": "headline",
+          "title": "Parl panel seeks global health insurance portability under Heal in India",
+          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPbm9GOTBINGhLWnBfelExV3JyenBEMVlyMExPWlJyOW5sbzNMcncyYjlPUWhXUE5OUk10bEkweXNVY3Z4dUgxSGVxZWNyS1pEc0pXMzNXblJwTmxkWnpZbl9YalVCSkNlcVF1VFNPSjRVM3ZxS1N1cFBhRk5VeGxUU093R2psOTBuX3RFQ2tCa21KVVE4cjFoQ3FuNTY3V1JfNVJYdFp3dkQ0SkZpcjExX25TWlZJQnhoblU1a19fZVU3Y1NfMWhpMkJSYmF0eElpRUxveGI1Z9IB3AFBVV95cUxNSW5JTFItU1V0a2hHZndmVkJqYm55cFE2U3JSRjVwaHBUZ2IxT3BCRmc4aW1NSnZ5bTdycXRRemFUVUVpdTVqRXhldHZNb1JuYXpjVHVwZ3FzZVh5ckJQTGNhT01SLWxvRmMxeEhjV2FGMTQ0dHQzTEFPV0c2NVpPcDJHN1l5alpnaUg5UVBYRlE1aEtZWWlhaFZPTkhNa1B4ZFBLNHpuR3BldzA5N3E1MktCUUFzYVJVTDhHdktQVjJ0TWg3Yjd5elFBWFd5RWVlSm11ZTFRemZOX3Zf?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-29 15:40",
+          "source": "Yahoo News UK",
+          "kind": "headline",
+          "title": "Voices: Global health made great progress in 2026. We must not squander it",
+          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5Nb3Bob2ZsMlU5azI5Zi05eW5JaDlMREFNT1JOWFdOaEhtZUstcDc4RXdfMHlsc2I4cUg1MVp0RFdBaHNGTDJ4WG1xSGlhVVkyNzZ5WmhQUEtsRU9mUUVtZkI2WG1lTnE1Um5RdFBhN3dZYk95UnZBTl8yaVA?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-28 23:50",
+          "source": "fundsforNGOs",
+          "kind": "headline",
+          "title": "30 International Donors and Foundations Supporting Epidemic Preparedness and Global Health Security",
+          "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNZVFyTDZNakc3bXZMTUVIR0p6X3BmTGZzVDZNS0hpZkNrZzVmZllpUkJCdmxNZThraU9teWdoQnRPTlAxc3A4aE1jaXhFRHEtblllcWZ4SGRqNV80X0tSWHNTdDMyQm1MUG1UZ3VrbXhSYmZKYVZ4X1BNejhRMGR6cGVrVXlIMU5hZFNaQ1d5WFBVOEgyQmwwSDFaaVl2Y0s4TDFsUW9ELUVSQllBS2RQaVc2VEYwTUdhaTNpWnNZVEhmZU9GUFQ1VE9tRW94aUtMUG1VUVRCQTgtZGktTXBEOVlETkdZVDh4eUxTUVdvbjU0V1RyX0JtSTlNSdIBgAJBVV95cUxPQXZqX3RHbk9BNnJlejVpTkk5ZW9ZWDNuZHEtcjQ5LS10UXEzMHRDQWFyTDlwekVJZlFiMkd4Zk5wcWx1TGtVTURSRDFQYU1wRWlUSlV5WHVYWTcySHFNUS1BdjFYTVNsaUFDVEdzcHh6c1BPejlrLVVDeUhxQ0czQmY3NEtOUFRvYWdWeE41bHVhLWM0UTJpR0FIU1RKVE10ZVFTR0txWktKMW1jZENfZ0hNbnMycG5qdnphS1UwTDdrdDFKSjZuVDA4Z3pCdE1CZktzOG1fUnZFNTEtX2pIS0k1a3JVOVhra3dlbmJGS3NEVGZNQ3NoZ3F3cFRFVGNL?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-28 20:00",
+          "source": "YouTube",
+          "kind": "headline",
+          "title": "Reliance Industries, Paras Defence, Glenmark Pharma, Global Health, Raymond Share में क्या करें?",
+          "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9uV24tOWtGTWlhdWpQRGhzLTNEX3h4YVJlMkNwemFDcU9PNHJGdkx3VGtZb0NXX2dCOUE4OURhOUxQdw?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 13
+    },
+    {
+      "symbol": "AKUMS",
+      "close": 956.9,
+      "median_value_cr": 21.160071395,
+      "change_6m": 0.542846355514158,
+      "patterns": [
+        [
+          "high52_breakout",
+          4
+        ]
+      ],
+      "composite_pct": 0.869198312236287,
+      "composite_rank": 63,
+      "composite_of": 474,
+      "stop": 891.25,
+      "shares": 5,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 328.25,
+      "why": [
+        "high52_breakout 4 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 63 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Akums Drugs and Pharmaceuticals Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year 4 trading days ago.",
+        "Its price trend scores 63 out of 474 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-05",
+        "2027-01-26"
+      ],
+      "news": [],
+      "news_count": 0
+    },
+    {
+      "symbol": "SONACOMS",
+      "close": 1010.0,
+      "median_value_cr": 159.125542655,
+      "change_6m": 0.6292950475883208,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.8607594936708861,
+      "composite_rank": 67,
+      "composite_of": 474,
+      "stop": 959.3000000000001,
+      "shares": 4,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 202.8,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 67 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Sona BLW Precision Forgings Ltd.",
+      "industry": "Automobile and Auto Components",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 67 out of 474 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-05",
+        "2027-01-26"
+      ],
+      "news": [
+        {
+          "time": "2026-12-29 11:20",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "Copy of Newspaper Publication: Sona Blw Precision Forgings Limited has informed the Exchange about Copy of Newspaper Publication",
+          "link": "https://nsearchives.nseindia.in/corporate/SONACOMS_29122026111930_Newspaper_Advertisement.pdf",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-29 11:20",
+          "source": "Kalkine India",
+          "kind": "headline",
+          "title": "Sona BLW Precision (NSE:SONACOMS): What Does Its Postal Ballot Notice Dispatch Mean?",
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOWENwMnF5LUUwc1pRcV9yNjY5bXQ5MVRMWXU4UW1aOGMxSUdEX2h1OTkzd0tQT2Nyb3Q1XzBvVHpzWVhLOWt1N3ZqYV9lcDhhRmFSVVRSVXVsVms1aUVIX0dtMjhoSHhPWERFUGU2OHhtSjZMUVRjZFpQcHEzNXR6WFNGV3Nld1pyZ0NORC1tc0puOWNqNXVPNzk1akRPVThROEwwN2VNaDQ3dFlsVlBmMFNsSDdxNEN0TVN1WWN2YTVfWEpiTEE?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-28 19:06",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "Shareholders meeting: Sona Blw Precision Forgings Limited has informed the Exchange regarding Notice of Postal Ballot",
+          "link": "https://nsearchives.nseindia.in/corporate/SONACOMS_28122026190521_Postal_Ballot_Notice.pdf",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-28 15:00",
+          "source": "Upstox",
+          "kind": "headline",
+          "title": "Sona BLW Precision Forgings Share Price - Live NSE: SONACOMS Stock Price & Chart",
+          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBWMUROV1NvMmV6eTB2VXQ4aUp4UzByM1hDZDBqWW9QM0VFeTlQMjBrV2Q3Nm5aN0F1b3RveTd3OEtrRl8wMGgtSHdpQ3JhSjl0aFJlcUNHbzFkQ3A2d2U5VkoyV181V3JiVDF2UXNLc3drUQ?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 12
+    },
+    {
+      "symbol": "HONASA",
+      "close": 565.5,
+      "median_value_cr": 41.063964595,
+      "change_6m": 0.24267483125102274,
+      "patterns": [
+        [
+          "high52_breakout",
+          3
+        ]
+      ],
+      "composite_pct": 0.8037974683544304,
+      "composite_rank": 94,
+      "composite_of": 474,
+      "stop": 526.75,
       "shares": 8,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 318.0,
+      "risk_to_stop_rs": 310.0,
       "why": [
-        "high52_breakout 2 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 52 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "high52_breakout 3 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 94 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "a stop is not guaranteed: gaps and circuit locks can skip it"
@@ -185,8 +485,8 @@
       "name": "Honasa Consumer Ltd.",
       "industry": "Fast Moving Consumer Goods",
       "plain_why": [
-        "Closed at its highest price in a year 2 trading days ago.",
-        "Its price trend scores 52 out of 473 among the shares checked today (steady rise, calmer swings)."
+        "Closed at its highest price in a year 3 trading days ago.",
+        "Its price trend scores 94 out of 474 among the shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "pattern",
@@ -203,8 +503,8 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2027-01-04",
-        "2027-01-25"
+        "2027-01-05",
+        "2027-01-26"
       ],
       "news": [
         {
@@ -224,7 +524,7 @@
           "source": "CNBC TV18",
           "kind": "headline",
           "title": "Honasa Consumer gets ₹685 target from Elara Capital; analyst sees faster margin growth",
-          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdVBsRlFPOVJtdlZkTGNsX3d5VlRlT1JSYWVZNHBPWUkzcjRDa1RqcVAyeEtCRVduRFpzOW9kUWFGQjh2MHc5WGZMLXVuTkpQb1ZuM2JKWXd0N1cyX0ZiOFp3Q1c2SkY4VkdzMlEySkNKTll2bHZ4aUpucS1RdzE0bTBfV3F2d3ZqdzVUYmsyZmdWdW1zc3NuS3ZRbGIzREpaQzU3T1pwcjBQZFVmMDFBbFlYN0tCLTZEd1JJN2F3VdIBvwFBVV95cUxOdVBsRlFPOVJtdlZkTGNsX3d5VlRlT1JSYWVZNHBPWUkzcjRDa1RqcVAyeEtCRVduRFpzOW9kUWFGQjh2MHc5WGZMLXVuTkpQb1ZuM2JKWXd0N1cyX0ZiOFp3Q1c2SkY4VkdzMlEySkNKTll2bHZ4aUpucS1RdzE0bTBfV3F2d3ZqdzVUYmsyZmdWdW1zc3NuS3ZRbGIzREpaQzU3T1pwcjBQZFVmMDFBbFlYN0tCLTZEd1JJN2F3VQ?oc=5",
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQYlBnY3ZPVnRRWng5Skl0ZUM2U3NNaklYRTEtUUxfd3dPNXVHSklQZ21PVmstY1hSVHhpOVk3V1FXa1VOamp1bFZHUzUxWDNqR0RxY3JIbm04Tm5qOU9mWUlnM2p3M3pES2tRQjllNUtDZFpwdHd1MjFqWlc5RU1lNlBxQnV2Mmc3NTBwUVB5dkl0SVpCRUVXYXlfZHkwcTFEcWZ3dGI0THB6TXZmV1ZHWjNrWC1hR1ZDVVHSAb8BQVVfeXFMTnVQbEZRTzlSbXZWZExjbF93eVZUZU9SUmFlWTRwT1lJM3I0Q2tUanFQMnhLQkVXbkRaczlvZFFhRkI4djB3OVhmTC11bk5KUG9WbjNiSll3dDdXMl9GYjhad0NXNkpGOFZHczJRMkpDSk5Zdmx2eGlKbnEtUXcxNG0wX1dxdnd2anc1VGJrMmZnVnVtc3Nzbkt2UWxiM0RKWkM1N09acHIwUGRVZjAxQWxZWDdLQi02RHdSSTdhd1U?oc=5",
           "tags": [
             "results"
           ],
@@ -252,196 +552,29 @@
           "important": false
         }
       ],
-      "news_count": 6
+      "news_count": 5
     },
     {
-      "symbol": "ACUTAAS",
-      "close": 4490.2,
-      "median_value_cr": 114.93902635,
-      "change_6m": 0.25933487915922004,
-      "patterns": [
-        [
-          "high52_breakout",
-          4
-        ]
-      ],
-      "composite_pct": 0.8858350951374208,
-      "composite_rank": 55,
-      "composite_of": 473,
-      "stop": 4235.75,
-      "shares": 1,
-      "per_position": 5000.0,
-      "risk_to_stop_rs": 254.45,
-      "why": [
-        "high52_breakout 4 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 55 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
-      ],
-      "risks": [
-        "a stop is not guaranteed: gaps and circuit locks can skip it"
-      ],
-      "name": "Acutaas Chemicals Ltd.",
-      "industry": "Healthcare",
-      "plain_why": [
-        "Closed at its highest price in a year 4 trading days ago.",
-        "Its price trend scores 55 out of 473 among the shares checked today (steady rise, calmer swings)."
-      ],
-      "record": {
-        "kind": "pattern",
-        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
-        "count": 9016,
-        "made_money": 0.5748669032830523,
-        "typical": 0.03308446103593088,
-        "bad_case": -0.17650799863020394,
-        "worst": -0.7737623762376238,
-        "best": 8.233847600297834
-      },
-      "events": [],
-      "plain_risks": [
-        "A stop-loss is not guaranteed: the price can open far below it."
-      ],
-      "check_dates": [
-        "2027-01-04",
-        "2027-01-25"
-      ],
-      "news": [
-        {
-          "time": "2026-12-26 12:03",
-          "source": "MarketsMojo",
-          "kind": "headline",
-          "title": "Acutaas Chemicals Gains 7.03%: 5 Key Factors Driving the Week’s Momentum",
-          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQlJtRHJoYjZ6eHA2cXM2cUdEUUJVZU0wQlhIVFZ2YTNiU3JBM3VOSXpMOW9QRjRYVGNscWRTckN4YUZVN1dxUUVpcjlCZ2N2d1FPZklEM25jVjRVY3d2WjFuN0FOTDFiUDVfeVBMZzJ2NzlrZDN4dWdkc3ViQk53dWN3M3RyaEhmVlkzbzlkQlR1MG1Wb0FEc09UX0RncGMxRXRBZi16ZGcxcEEybkJURDJCZjI3c1R5dkkwc285QXp4M2pV?oc=5",
-          "tags": [],
-          "tone": 1,
-          "important": false
-        }
-      ],
-      "news_count": 1
-    },
-    {
-      "symbol": "INDGN",
-      "close": 711.05,
-      "median_value_cr": 21.709151495,
-      "change_6m": 0.38177805458252245,
+      "symbol": "STARHEALTH",
+      "close": 649.9,
+      "median_value_cr": 20.755746005000002,
+      "change_6m": 0.10348926054843344,
       "patterns": [
         [
           "high52_breakout",
           2
         ]
       ],
-      "composite_pct": 0.8773784355179703,
-      "composite_rank": 59,
-      "composite_of": 473,
-      "stop": 669.25,
+      "composite_pct": 0.8016877637130801,
+      "composite_rank": 95,
+      "composite_of": 474,
+      "stop": 609.85,
       "shares": 7,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 292.6,
+      "risk_to_stop_rs": 280.35,
       "why": [
         "high52_breakout 2 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 59 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
-      ],
-      "risks": [
-        "a stop is not guaranteed: gaps and circuit locks can skip it"
-      ],
-      "name": "Indegene Ltd.",
-      "industry": "Healthcare",
-      "plain_why": [
-        "Closed at its highest price in a year 2 trading days ago.",
-        "Its price trend scores 59 out of 473 among the shares checked today (steady rise, calmer swings)."
-      ],
-      "record": {
-        "kind": "pattern",
-        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
-        "count": 9016,
-        "made_money": 0.5748669032830523,
-        "typical": 0.03308446103593088,
-        "bad_case": -0.17650799863020394,
-        "worst": -0.7737623762376238,
-        "best": 8.233847600297834
-      },
-      "events": [],
-      "plain_risks": [
-        "A stop-loss is not guaranteed: the price can open far below it."
-      ],
-      "check_dates": [
-        "2027-01-04",
-        "2027-01-25"
-      ],
-      "news": [],
-      "news_count": 0
-    },
-    {
-      "symbol": "AKUMS",
-      "close": 934.65,
-      "median_value_cr": 20.733100685,
-      "change_6m": 0.5033530732446991,
-      "patterns": [
-        [
-          "high52_breakout",
-          3
-        ]
-      ],
-      "composite_pct": 0.813953488372093,
-      "composite_rank": 89,
-      "composite_of": 473,
-      "stop": 870.2,
-      "shares": 5,
-      "per_position": 5000.0,
-      "risk_to_stop_rs": 322.25,
-      "why": [
-        "high52_breakout 3 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 89 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
-      ],
-      "risks": [
-        "a stop is not guaranteed: gaps and circuit locks can skip it"
-      ],
-      "name": "Akums Drugs and Pharmaceuticals Ltd.",
-      "industry": "Healthcare",
-      "plain_why": [
-        "Closed at its highest price in a year 3 trading days ago.",
-        "Its price trend scores 89 out of 473 among the shares checked today (steady rise, calmer swings)."
-      ],
-      "record": {
-        "kind": "pattern",
-        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
-        "count": 9016,
-        "made_money": 0.5748669032830523,
-        "typical": 0.03308446103593088,
-        "bad_case": -0.17650799863020394,
-        "worst": -0.7737623762376238,
-        "best": 8.233847600297834
-      },
-      "events": [],
-      "plain_risks": [
-        "A stop-loss is not guaranteed: the price can open far below it."
-      ],
-      "check_dates": [
-        "2027-01-04",
-        "2027-01-25"
-      ],
-      "news": [],
-      "news_count": 0
-    },
-    {
-      "symbol": "STARHEALTH",
-      "close": 648.7,
-      "median_value_cr": 20.755746005000002,
-      "change_6m": 0.10936297563061137,
-      "patterns": [
-        [
-          "high52_breakout",
-          1
-        ]
-      ],
-      "composite_pct": 0.8033826638477801,
-      "composite_rank": 94,
-      "composite_of": 473,
-      "stop": 608.95,
-      "shares": 7,
-      "per_position": 5000.0,
-      "risk_to_stop_rs": 278.25,
-      "why": [
-        "high52_breakout 1 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 94 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "composite score ranks 95 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "a stop is not guaranteed: gaps and circuit locks can skip it"
@@ -449,8 +582,8 @@
       "name": "Star Health and Allied Insurance Company Ltd.",
       "industry": "Financial Services",
       "plain_why": [
-        "Closed at its highest price in a year yesterday.",
-        "Its price trend scores 94 out of 473 among the shares checked today (steady rise, calmer swings)."
+        "Closed at its highest price in a year 2 trading days ago.",
+        "Its price trend scores 95 out of 474 among the shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "pattern",
@@ -467,8 +600,8 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2027-01-04",
-        "2027-01-25"
+        "2027-01-05",
+        "2027-01-26"
       ],
       "news": [
         {
@@ -499,151 +632,26 @@
       "news_count": 2
     },
     {
-      "symbol": "SAMBHV",
-      "close": 182.29,
-      "median_value_cr": 22.464022501,
-      "change_6m": 0.6489371325192221,
+      "symbol": "GLENMARK",
+      "close": 3312.9,
+      "median_value_cr": 132.4259531,
+      "change_6m": 0.5044215478430556,
       "patterns": [
         [
           "high52_breakout",
           4
         ]
       ],
-      "composite_pct": 0.7864693446088795,
-      "composite_rank": 102,
-      "composite_of": 473,
-      "stop": 170.4,
-      "shares": 27,
-      "per_position": 5000.0,
-      "risk_to_stop_rs": 321.03,
-      "why": [
-        "high52_breakout 4 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 102 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
-      ],
-      "risks": [
-        "a stop is not guaranteed: gaps and circuit locks can skip it"
-      ],
-      "name": "Sambhv Steel Tubes Limited",
-      "industry": null,
-      "plain_why": [
-        "Closed at its highest price in a year 4 trading days ago.",
-        "Its price trend scores 102 out of 473 among the shares checked today (steady rise, calmer swings)."
-      ],
-      "record": {
-        "kind": "pattern",
-        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
-        "count": 9016,
-        "made_money": 0.5748669032830523,
-        "typical": 0.03308446103593088,
-        "bad_case": -0.17650799863020394,
-        "worst": -0.7737623762376238,
-        "best": 8.233847600297834
-      },
-      "events": [],
-      "plain_risks": [
-        "A stop-loss is not guaranteed: the price can open far below it."
-      ],
-      "check_dates": [
-        "2027-01-04",
-        "2027-01-25"
-      ],
-      "news": [],
-      "news_count": 0
-    },
-    {
-      "symbol": "AETHER",
-      "close": 2040.3,
-      "median_value_cr": 40.04288247,
-      "change_6m": 0.5201162270898525,
-      "patterns": [
-        [
-          "high52_breakout",
-          1
-        ]
-      ],
-      "composite_pct": 0.7378435517970401,
-      "composite_rank": 125,
-      "composite_of": 473,
-      "stop": 1894.25,
-      "shares": 2,
-      "per_position": 5000.0,
-      "risk_to_stop_rs": 292.1,
-      "why": [
-        "high52_breakout 1 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 125 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
-      ],
-      "risks": [
-        "a stop is not guaranteed: gaps and circuit locks can skip it"
-      ],
-      "name": "Aether Industries Ltd.",
-      "industry": "Chemicals",
-      "plain_why": [
-        "Closed at its highest price in a year yesterday.",
-        "Its price trend scores 125 out of 473 among the shares checked today (steady rise, calmer swings)."
-      ],
-      "record": {
-        "kind": "pattern",
-        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
-        "count": 9016,
-        "made_money": 0.5748669032830523,
-        "typical": 0.03308446103593088,
-        "bad_case": -0.17650799863020394,
-        "worst": -0.7737623762376238,
-        "best": 8.233847600297834
-      },
-      "events": [],
-      "plain_risks": [
-        "A stop-loss is not guaranteed: the price can open far below it."
-      ],
-      "check_dates": [
-        "2027-01-04",
-        "2027-01-25"
-      ],
-      "news": [
-        {
-          "time": "2026-12-28 05:00",
-          "source": "NDTV Profit",
-          "kind": "headline",
-          "title": "Six Stocks To Buy: Exide Industries, ABB India, Aether Industries, FirstCry & More",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMHdybkNSTEhodExqNUtFOHpXcWM0Z3lidnZyN1VpWk8zLS1OdHVMMmNKanFrUWlQVnhYbHhMYVg2UDVHVHloa3BrNmxzSkJIZjFEdHd0d1ZYQ2JYWUJHYVRxQlc2QkxXX0dQS0thQlg0M3FTaWN0a1ppVncwQW9FdWU0N0Nyc0RmZEx4SlRlZDk1RmJhc1c5UkxLeUNMOWtVTWlCUzluZFk4V3FlZlFkWm5Fc2xIZ0JqV0QyOdIBxAFBVV95cUxQYmNBRmhJTFN2c2dZejB4eXVSNm14SWFpTHpNVGI5VF85VGVwd0k3N0NnZktmU2thcGZycHV0bndCSjZ4TzF5bUNPSFZzS0tXOEtldFd4UHBST1libW1TSEhGUkp3eUFOS1RXTmJRZF9sSUlKNjVyLTUxaDU3eGROYi0wUVNrTFFUZW5Fd3RQWHRlU2VQNURrX3Q5cTkzaENUYnFQLTE0SEdsYWhQMDZMX2pHQUFhODlhUVZBZ0JhUjlMZWpz?oc=5",
-          "tags": [],
-          "tone": 0,
-          "important": false
-        },
-        {
-          "time": "2026-12-26 19:07",
-          "source": "scanx.trade",
-          "kind": "headline",
-          "title": "Aether Industries enters exclusive DRA supply pact with Baker Hughes",
-          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOeVpGeFVmaTcyRDBvSUtReFo4NHc2QUo1VlFia3AzZm9QN2Q2RUdZbWtWd1BPelp6MXd3QnlxVEJVTUxkdld0LUxjNUJoREJrVDVfdmZ1ZnVpSW14T0gtX2dteUpBMlgyS3Nid0p3RXIwYlNLbHlsZk5LcnRVNDQybzhoRWZRV291UzBiMWtxUi1jMDltcUh4YklIaU9mUWZqaVlrcHlSRWlNNVFJdThzNExDUnVnRnMyUTBoVTBn?oc=5",
-          "tags": [],
-          "tone": 0,
-          "important": false
-        }
-      ],
-      "news_count": 2
-    },
-    {
-      "symbol": "GLENMARK",
-      "close": 3271.3,
-      "median_value_cr": 132.4259531,
-      "change_6m": 0.49755557709486053,
-      "patterns": [
-        [
-          "high52_breakout",
-          3
-        ]
-      ],
-      "composite_pct": 0.7315010570824525,
-      "composite_rank": 128,
-      "composite_of": 473,
-      "stop": 3075.75,
+      "composite_pct": 0.79957805907173,
+      "composite_rank": 96,
+      "composite_of": 474,
+      "stop": 3115.4500000000003,
       "shares": 1,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 195.55,
+      "risk_to_stop_rs": 197.45,
       "why": [
-        "high52_breakout 3 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
-        "composite score ranks 128 of 473 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "high52_breakout 4 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 96 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "a stop is not guaranteed: gaps and circuit locks can skip it"
@@ -651,8 +659,8 @@
       "name": "Glenmark Pharmaceuticals Ltd.",
       "industry": "Healthcare",
       "plain_why": [
-        "Closed at its highest price in a year 3 trading days ago.",
-        "Its price trend scores 128 out of 473 among the shares checked today (steady rise, calmer swings)."
+        "Closed at its highest price in a year 4 trading days ago.",
+        "Its price trend scores 96 out of 474 among the shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "pattern",
@@ -669,10 +677,20 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2027-01-04",
-        "2027-01-25"
+        "2027-01-05",
+        "2027-01-26"
       ],
       "news": [
+        {
+          "time": "2026-12-29 07:06",
+          "source": "Indian Pharma Post",
+          "kind": "headline",
+          "title": "From Volume to Value – Shaping the Next Phase of Indian Pharma: Alok Malik - President and Business Head, India Formulations, Glenmark Pharmaceuticals",
+          "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxQbVgxQXNGYmVsSFJPRi1wbXAxa2F1LXlUY29UbFNsM0NwOEJ2dmVQaXRPdkl6dG5iY0tiNnZ3cFZFSHF1TGdBRUI1bVNRTlB0ZmZVZGFzY0VBUU5JQ3Z2RGtHcWZHNUVTSDltZXd2d3Y3SFMwY1VZQk5KNVlWRkd6cWF0MU9BcHNuUGRsRWhYVUt0cXEtdXBRRDhqUTNzbGFyVzVETVV0dUFEbmdxTUtvUHVaZU5WNXhsWHI0MHVWb1pVSTgxSERWVWNUcGpYYWlrOWxNLUMwWnhBamZZLUJjOHQyVVdKS0pNRWJ1N2psaTcxdGpGeFVnSUh2QlNjc3VSUVpGNG9tRWFvOFA3bEVZV0xjSzdjQUpTWEHSAaACQVVfeXFMTks4NmtxbVl5WjA0bUxXTndXNkhmcDhOd3pkcVpPZnJocGF1WHczQlM4MXNzR0VBT2NZdWxqNVdyN0N3S183Qm1MY3ZlZmYzZTdpM1ZEUlcxeHM1U2sxLUVGS2JwQ3dPYnJRMTF4RHBkbnYtTkljaXhaRkE1TUpWd3UtUGh4Z1NselBMNk5NSndfcVVHRWFZM0s3Ullkc3VCSGRhSnBSTnNSUGtld1BoVmplNS1fX2RPRUY4d1pTZzFYYkZKNm5zQjVQdklNdU9Wb0ZmLTVFZlJBOXRFWkxOdEVVM1VFNW0xU3otM3AwZ2pPQjVHRHhZbFdwVHE5SVo4R0tjbmdJRTdUdnN6ckhWV2twNjdvejBJVWpSZVNvX0tG?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
         {
           "time": "2026-12-27 10:10",
           "source": "MarketsMojo",
@@ -682,15 +700,78 @@
           "tags": [],
           "tone": 0,
           "important": false
-        },
+        }
+      ],
+      "news_count": 2
+    },
+    {
+      "symbol": "AETHER",
+      "close": 2097.0,
+      "median_value_cr": 40.04288247,
+      "change_6m": 0.5429328231918182,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.7805907172995781,
+      "composite_rank": 105,
+      "composite_of": 474,
+      "stop": 1948.65,
+      "shares": 2,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 296.7,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 105 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Aether Industries Ltd.",
+      "industry": "Chemicals",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 105 out of 474 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-05",
+        "2027-01-26"
+      ],
+      "news": [
         {
-          "time": "2026-12-26 16:00",
-          "source": "MarketsMojo",
+          "time": "2026-12-29 09:54",
+          "source": "Univest",
           "kind": "headline",
-          "title": "Glenmark Pharmaceuticals Gains 1.95%: 6 Key Factors Driving the Week’s Momentum",
-          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPQURlN0tNOHlLa2MyYTR4OWNlVkdISHNVQjFrNnZtdWpGOUxqaXEtYUtpbFhlNnptV01pOVZ2dmtQSWlHNFBFeW5qUlVoNE83N0pJT19IS01iTERRbUV2c3FZMF9SM2xaUFNxVmZqX2FVQncySDlDdkxsSW1idXI2b0tTaWRiNlpjNVItQ0FnSlRNU2dJWXhReUR4anNxNW1aMGpUbDVBN3lIWkFfdnNYNS1uOFRVQlU3TnVhVXBxMzB5UjE3cGNsdEY3YjhtQQ?oc=5",
+          "title": "Aether Industries Share Price Near All-Time High Analysis",
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNTV81RWoyN2NGVWd4Q3NLR1VFNDQ2VldYVU1GV2N6OW9UeTNBeXJZd1d5aGZBWU41cUJSOXllZ1ZxY05ON1Q3NHo4NGtLUXlXdXdKUlN5cTB4cjV3NW1jLVlVVnI1d3hoZlJSOXBacEhqNUtSa2Z3QTFpY3RRWUp1MlotckxQQXFnSEx1YXhyUm9kclo3WGRF?oc=5",
           "tags": [],
           "tone": 1,
+          "important": false
+        },
+        {
+          "time": "2026-12-28 05:00",
+          "source": "NDTV Profit",
+          "kind": "headline",
+          "title": "Six Stocks To Buy: Exide Industries, ABB India, Aether Industries, FirstCry & More",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMHdybkNSTEhodExqNUtFOHpXcWM0Z3lidnZyN1VpWk8zLS1OdHVMMmNKanFrUWlQVnhYbHhMYVg2UDVHVHloa3BrNmxzSkJIZjFEdHd0d1ZYQ2JYWUJHYVRxQlc2QkxXX0dQS0thQlg0M3FTaWN0a1ppVncwQW9FdWU0N0Nyc0RmZEx4SlRlZDk1RmJhc1c5UkxLeUNMOWtVTWlCUzluZFk4V3FlZlFkWm5Fc2xIZ0JqV0QyOdIBxAFBVV95cUxQYmNBRmhJTFN2c2dZejB4eXVSNm14SWFpTHpNVGI5VF85VGVwd0k3N0NnZktmU2thcGZycHV0bndCSjZ4TzF5bUNPSFZzS0tXOEtldFd4UHBST1libW1TSEhGUkp3eUFOS1RXTmJRZF9sSUlKNjVyLTUxaDU3eGROYi0wUVNrTFFUZW5Fd3RQWHRlU2VQNURrX3Q5cTkzaENUYnFQLTE0SEdsYWhQMDZMX2pHQUFhODlhUVZBZ0JhUjlMZWpz?oc=5",
+          "tags": [],
+          "tone": 0,
           "important": false
         }
       ],
@@ -698,7 +779,7 @@
     }
   ],
   "source": "NSE bhavcopy (end of day), rules from EXP-15/EXP-16",
-  "events_checked": "2026-12-29 05:26:15",
+  "events_checked": "2026-12-29 20:01:37",
   "events_error": null,
   "paper_only": "watch for at least 3 months before using money (HANDOFF 10.6)"
 }
