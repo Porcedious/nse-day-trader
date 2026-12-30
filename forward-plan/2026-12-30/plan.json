@@ -1,0 +1,78 @@
+{
+  "experiment": "EXP-25b",
+  "kind": "paper plan",
+  "day": "2026-12-30",
+  "made_ist": "2026-12-30 09:22:42",
+  "source": "forward-adaptive/2026-12-30 first file (made 2026-12-30 09:22:30)",
+  "account_before": 25041.32,
+  "weights": {
+    "coin": 0.7893,
+    "hist250": 0.1085,
+    "morn250": 0.0939,
+    "kronos": 0.0082
+  },
+  "info": {
+    "tier": "TEST",
+    "deploy_rupees": 7252.72,
+    "deploy_fraction": 0.2896,
+    "coin_weight": 0.7893,
+    "best_symbol": "GHCLTEXTIL",
+    "best_chance": 0.4523,
+    "skipped": {
+      "RELIANCE": "chance below 45%",
+      "HDFCBANK": "chance below 45%",
+      "ICICIBANK": "chance below 45%",
+      "INFY": "chance below 45%",
+      "TCS": "chance below 45%",
+      "SBIN": "chance below 45%",
+      "ITC": "chance below 45%",
+      "LT": "chance below 45%",
+      "BHARTIARTL": "chance below 45%",
+      "SUNPHARMA": "chance below 45%",
+      "ONEPOINT": "chance below 45%",
+      "GHCLTEXTIL": "model's own guess is not above the price by enough (charges ~0.26%)",
+      "TNPETRO": "chance below 45%",
+      "BEPL": "chance below 45%"
+    }
+  },
+  "picks": [],
+  "control": [
+    {
+      "symbol": "BEPL",
+      "price": 100.37,
+      "units": 24
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "price": 1953.9,
+      "units": 1
+    },
+    {
+      "symbol": "GHCLTEXTIL",
+      "price": 130.51,
+      "units": 18
+    }
+  ],
+  "watch": [
+    {
+      "symbol": "GHCLTEXTIL",
+      "price": 130.51,
+      "predicted": 130.35,
+      "chance": 0.4523
+    },
+    {
+      "symbol": "BEPL",
+      "price": 100.37,
+      "predicted": 100.45,
+      "chance": 0.4268
+    },
+    {
+      "symbol": "TNPETRO",
+      "price": 98.73,
+      "predicted": 98.05,
+      "chance": 0.4234
+    }
+  ],
+  "sell_at": "15:15",
+  "sha256": "c67a7f89e2e753c07e65b489439403067edd95f9d82e09b371e259ec7ed838d4"
+}
