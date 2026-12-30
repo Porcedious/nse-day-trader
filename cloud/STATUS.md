@@ -1,6 +1,6 @@
 # Latest status
 
-Updated 2026-12-31 02:21 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-31 02:25 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 ## Under Rs 150 list for the next session (close of 2026-12-30; research on paper, not buys)
 
@@ -22,7 +22,7 @@ Updated 2026-12-31 02:21 IST by github-actions (evening run). Measurements and r
 3. **MANKIND** Rs 2,775.00: Closed at its highest price in a year 2 trading days ago. Latest news: Mankind Pharma receives GST order imposing ₹81,81,768 penalty
 4. **SONACOMS** Rs 1,034.00: Closed at its highest price in a year yesterday. Latest news: Sona BLW Precision Forgings Ltd soars 1.14%, up for third straight session
 5. **INDGN** Rs 711.20: Closed at its highest price in a year 4 trading days ago. Latest news: Trading Window: Indegene Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015
-6. **SUNPHARMA** Rs 2,206.20: Closed at its highest price in a year today. Latest news: Broad-Based Technical Strength Lifts Sun Pharmaceutical Industries Ltd to 52-Week High of Rs 2205
+6. **SUNPHARMA** Rs 2,206.20: Closed at its highest price in a year today. Latest news: Sun Pharmaceutical Industries Share Price Today (NSE: SUNPHARMA): P/E & Financials
 7. **HONASA** Rs 572.95: Closed at its highest price in a year 4 trading days ago. Latest news: Honasa Consumer to acquire additional stake in Couch Commerce for ₹85 crore; shares jump 2%
 8. **MEDANTA** Rs 1,596.20: Closed at its highest price in a year yesterday. Latest news: PT Soho Global Health Reports Rp274,000,000,000 and Rp251,939,715,000 in 2026 Interim Dividend Income
 9. **AETHER** Rs 2,150.00: Closed at its highest price in a year yesterday. Latest news: Aether Industries Shares Hit Record High of ₹2,198
