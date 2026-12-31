@@ -1,0 +1,897 @@
+{
+  "as_of": "2026-12-31",
+  "cap": null,
+  "positions": 5,
+  "budget": 25000.0,
+  "per_position": 5000.0,
+  "universe": "the 500 most traded shares, any price from Rs 20",
+  "news_errors": [],
+  "funnel_size": 500,
+  "dropped_by_surveillance": [
+    "CUPID",
+    "ATHERENERG",
+    "LAURUSLABS",
+    "HFCL",
+    "WELCORP",
+    "TFCILTD",
+    "RATNAVEER",
+    "MTARTECH",
+    "SKYGOLD",
+    "AVALON",
+    "SHILPAMED",
+    "E2E",
+    "GREAVESCOT",
+    "EBGNG",
+    "RUBICON",
+    "MANINDS",
+    "SGMART",
+    "GCSL",
+    "SHANTIGOLD",
+    "NEOGEN",
+    "SSWL",
+    "AGIIL",
+    "SUDEEPPHRM",
+    "FILATEX",
+    "SETL",
+    "SBCL"
+  ],
+  "kept_patterns": [
+    "high52_breakout"
+  ],
+  "picks": [
+    {
+      "symbol": "DIVISLAB",
+      "close": 13080.0,
+      "median_value_cr": 506.6450759,
+      "change_6m": 0.9654228423987874,
+      "patterns": [
+        [
+          "high52_breakout",
+          4
+        ]
+      ],
+      "composite_pct": 0.989451476793249,
+      "composite_rank": 6,
+      "composite_of": 474,
+      "stop": 12482.2,
+      "shares": 0,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 0.0,
+      "why": [
+        "high52_breakout 4 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 6 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "up 97% in 6 months: late-stage runs reverse hard",
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Divi's Laboratories Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year 4 trading days ago.",
+        "Its price trend scores 6 out of 474 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "One share costs Rs 13,080.00, more than the Rs 5,000 set aside per position: it needs a bigger budget slot.",
+        "Already up 97% in 6 months: shares that ran this far often fall back hard.",
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-07",
+        "2027-01-28"
+      ],
+      "news": [
+        {
+          "time": "2026-12-31 08:46",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "Trading Window: Divi's Laboratories Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+          "link": "https://nsearchives.nseindia.in/corporate/DIVISLAB_31122026084600_Intimation_TradingWindowClosure_Q3.pdf",
+          "tags": [
+            "regulatory"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-30 11:03",
+          "source": "Upstox",
+          "kind": "headline",
+          "title": "Divis Laboratories Share Price - Live NSE: DIVISLAB Stock Price & Chart",
+          "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4xZ0Zxem94U0owZ3BVakFqa2pfNl9wTU9iY2JvM19RblREM3hTRFJoUEZjZzU2SnpsenJQLS1rUGlzWnpCUXdfbVhfUGVxVVdPWDJaQjRiSzR2VVQwbnlwMXR0SWozR0Q0ZXMyR0NUQQ?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 2
+    },
+    {
+      "symbol": "LENSKART",
+      "close": 721.0,
+      "median_value_cr": 269.277522755,
+      "change_6m": 0.3593514328808447,
+      "patterns": [
+        [
+          "high52_breakout",
+          1
+        ]
+      ],
+      "composite_pct": 0.9767932489451476,
+      "composite_rank": 12,
+      "composite_of": 474,
+      "stop": 686.0,
+      "shares": 6,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 210.0,
+      "why": [
+        "high52_breakout 1 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 12 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Lenskart Solutions Ltd.",
+      "industry": "Consumer Services",
+      "plain_why": [
+        "Closed at its highest price in a year yesterday.",
+        "Its price trend scores 12 out of 474 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-07",
+        "2027-01-28"
+      ],
+      "news": [
+        {
+          "time": "2026-12-31 15:00",
+          "source": "MarketsMojo",
+          "kind": "headline",
+          "title": "Lenskart Solutions Ltd Sees Sharp Open Interest Surge Amid Mixed Market Signals",
+          "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQVmF2NEZxX1NjWl9sZ0ktM3h2bTdKOHJKemVva3hDdFhNRDFVS3ZvLTl0MTVjWHVkTUUwWFdXMks4TGFiWWVvakRhRlZpbFlkRURfcUs1Y0tfWUl1UzFhQjhqTXdyQ2ZNUlJnM1NGX1ZOZGw3Ql8tYjh6OUtEX3NLdkd1aTJVYmdBbklwU203Y3ducTBIcU9ILTRNMXcwaXUzcUhGamdQS0U2T2xFanBDWlBrU1pHckw4NUdzYVcyeE01VkJqRGUxUUFvRU45RlRhRmNV?oc=5",
+          "tags": [],
+          "tone": 1,
+          "important": false
+        },
+        {
+          "time": "2026-12-31 09:38",
+          "source": "The Economic Times",
+          "kind": "headline",
+          "title": "Lenskart Solutions - Lenskart among 6 stocks flashing RSI Trending Up signal",
+          "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNaEctWkItRTBqdVJhSkJRcUtPOHVYMS04NVlqU0lCaXNjNUliZ3V2MDR3RVhJNTczcFJPcFM5ZlFCMUtvLTVTa1RRT1g1UjZ5VVhLTERpcTF5NGZqSDJ4ZG4xN0ZjQWdTYnhZY0VyOHU4UHpLVUFHUGhFOGlXYlBud0cwa3lrNG5KQ1dXZnlGV3lJckE2bXEwbUUyMjlMSzdIUVk2OFlNX0I2NjB0YVVITFVSQXhjR2lDQlRNYVVQQVR1LUdod1I2OGlBSjZ6alFWR2w3djFtcjJLTE9pdnNJ?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-28 21:28",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "Trading Window: Lenskart Solutions Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+          "link": "https://nsearchives.nseindia.in/corporate/LENSKART_28122026212731_Trading_Window_Closure_31122026.pdf",
+          "tags": [
+            "regulatory"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-28 21:28",
+          "source": "Kalkine India",
+          "kind": "headline",
+          "title": "Lenskart Solutions NSE:LENSKART Trading Window Closure Q3 FY27",
+          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxONXBydFNWQXpYdTVRVWRJTVFaajdwN0VZVkpqZnZnV1lzcnNjdlRVNTR0OTc1T2RHNzhSZDdzaG1TVk1CMU5ERGpRZW85WFJnM1BhMjdtN09PVU5ZTTZvaWxVZTNMVGFWVGVndzFudUlRZ3pXY3FoYmpWanljRW1QRTNocmxPN01lazFXWFBCZU83d1NmaE1lWTBFRk5NZDZCTGJFc05uUkNJMTFjbWJqb0IyZ29IdGxuREVjVGJuaTBURHVzQ21iMXpyWE5FazA?oc=5",
+          "tags": [
+            "results"
+          ],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 4
+    },
+    {
+      "symbol": "MANKIND",
+      "close": 2846.5,
+      "median_value_cr": 93.41696931,
+      "change_6m": 0.14459769190558514,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.959915611814346,
+      "composite_rank": 20,
+      "composite_of": 474,
+      "stop": 2732.3500000000004,
+      "shares": 1,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 114.15,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 20 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Mankind Pharma Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 20 out of 474 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-07",
+        "2027-01-28"
+      ],
+      "news": [
+        {
+          "time": "2026-12-31 13:07",
+          "source": "FourWeekMBA",
+          "kind": "headline",
+          "title": "Mankind Pharma (MANKIND) IPO Price ₹1,080; Now ₹2,775",
+          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAtb2x4VWlJMERFVXhBUGxXLUs3TkU2WFBVMmpveUN6V1pNRlJSS3V6bVB3MG9BXzlURXpUQkMwb3N1cms0MjNPdDlwN3B1U21YZUJUSmpSNUk4ZkEwV2s5SXhicTRKU1hH?oc=5",
+          "tags": [
+            "IPO"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-30 20:34",
+          "source": "Business Upturn",
+          "kind": "headline",
+          "title": "Mankind Pharma receives GST order imposing ₹81,81,768 penalty",
+          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOeFM2NGNPcTc4SHdoMWZsbFVYY1BQTXZCcFNZQk84UC12eVNLMlM5dXNZRzYzZUpfWTdJWWc5V1RUV2dvekZsdDRjMTFhWDNHVVB2djBuRVcyVVZUaV9qcVF4NmNvUjJhbUFyX0ZJQ1h3WDdaWkVCbzROX3VpbWpqUDBUb2pLZ3RVMlBLdW9NT184dEo3cGl6Mmlzb0o0WWNa?oc=5",
+          "tags": [
+            "regulatory"
+          ],
+          "tone": -1,
+          "important": false
+        },
+        {
+          "time": "2026-12-30 20:23",
+          "source": "NSE filing",
+          "kind": "filing",
+          "title": "General Updates: Mankind Pharma Limited has informed the Exchange about General Updates",
+          "link": "https://nsearchives.nseindia.in/corporate/MANKIND1_30122026202259_GSTIntimation.pdf",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 3
+    },
+    {
+      "symbol": "NYKAA",
+      "close": 385.6,
+      "median_value_cr": 152.80001799000001,
+      "change_6m": 0.22802547770700654,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.9451476793248945,
+      "composite_rank": 27,
+      "composite_of": 474,
+      "stop": 365.40000000000003,
+      "shares": 12,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 242.4,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 27 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "FSN E-Commerce Ventures Ltd.",
+      "industry": "Consumer Services",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 27 out of 474 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-07",
+        "2027-01-28"
+      ],
+      "news": [
+        {
+          "time": "2026-12-29 14:05",
+          "source": "Kalkine India",
+          "kind": "headline",
+          "title": "FSN E-Commerce Ventures Limited (NSE:NYKAA) Approves Dot & Key Founders Agreement",
+          "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOWjcwYlNZOW9CS2hqaURqWWpqQjJ6STVxNlhmUW5VdGNTaGtqMTBiWUxHMURFdXR6OFZSQzFuNGlqSlZhSkJqNTJqRGN1S2Y2amo4LVhMLUtEdXdNdHpHOHczTEVMd2dqWEtCSjRJZGdZTXpaNmoxYVFVdXFoNEotcTYyT0ZTNERCaVBVSWlYTlpZNDlVeGpseGJFdFZVZzNad3JETDM0OXlLMkRDeGZ5aXQyUXZPai13R0hXclVoc1cxY1h6TGV5MjZNVm01akZVNWRr?oc=5",
+          "tags": [],
+          "tone": 1,
+          "important": false
+        }
+      ],
+      "news_count": 1
+    },
+    {
+      "symbol": "MEESHO",
+      "close": 277.95,
+      "median_value_cr": 291.572256261,
+      "change_6m": 0.4556166535742341,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.9409282700421941,
+      "composite_rank": 29,
+      "composite_of": 474,
+      "stop": 256.7,
+      "shares": 17,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 361.25,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 29 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Meesho Ltd.",
+      "industry": "Consumer Services",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 29 out of 474 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-07",
+        "2027-01-28"
+      ],
+      "news": [
+        {
+          "time": "2026-12-31 17:15",
+          "source": "Upstox",
+          "kind": "headline",
+          "title": "MEESHO LIMITED Share Price",
+          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1naE1vQjdiUWJSS2xLZ2x6ZE41ZGd2T2UtTWFjTWFzZU5kQ2lBQ3gxOThkeUpJVXFOdWdHeTJnQ1JTUllPN2Qza1BnQ2xZXzhNVDhJUFd4RVh0Qm02UFJsMWtVWQ?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-31 09:36",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Meesho Share Price: Religare Intraday Pick, Levels, F&O Entry",
+          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOZmIxS3lsZ2w1enl2dUFvaFlLNUNmUFp5N2xPaXRxOVlTMzRJeUtyX0tEZ2xYVDAxQTlCT0M2LU5LNVhTT2drWThtZDlieTlySGU5cGk5UW9oNU9EeEZqWXdFWlVrb3BsWkNkOGlRTVRzSGFPNWhkaVVjc2VqZEJ4Z3hYTW1KLVJNTWVoZnROaXNVei1tQVFkSmFkSHdpNXF5c0w0ajVLRGx0dVpwUFdoWUUyX24tb0dlWXFCUkpiOWtmYm5ub25KN2lNSjFTQVU?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-31 08:41",
+          "source": "Livemint",
+          "kind": "headline",
+          "title": "Stock to buy today for intraday: Religare Broking picks Meesho; check target price, stop loss",
+          "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNSksyVDZHalFhMFVEZnRwS0h2TlJDUjN5cjR4TllicWt5UlgyRE95blNrOEtVdkFRVmJxWjZsbmZMVkZUVDBJcWM0UzhwcW5ueG5TUVpBT3FXRWdDUHhBb2hoTklTWE9HVmJ3WlQtak1vbWJZUUpScGtzVmhPTUxxODJZbS01SjJnZ2pBM1IxTmExZ3d1ZnpRTlFIc0dtYTVjcVZOR2dZMWtWU2RPQ0JZMkl2Mi1KRTZwX2p4Vk9nNHF1N3BRdWlHX3FVdDlUcHNQNDljNTU1aHhsZTAtZ1pzbXRkQ2dRS3pydHhFblIzU090d9IB9wFBVV95cUxQYzFzX2NzZkhVWEN4aW5XRHBKaE5YMUpscUZvaU1GRlo0QTFBc2NRcHFHSlRhaW16bHdGODlCbkVZZ2NRUXl0dXBkdHdIT0w5bGJMeVlPZzVxRXM3cFZrbFFUSTRFblBYd3pLNzdiVzFEQ3Vvdk4wMVhUNGp0Z21UVlVYazBoT2hGUU5pWGNOaHJjSGtUMHZMWklNZUo4Wm1xZWhIa3F1OXN1VW5fOTkzOWt2b0QzbWRiY1NJUkVIaS1hMC12MUVxNW1QY3ItOGJSbTdRVmRLNThZZFNIckcwd1JDclV4N1NLQ2pkbVNiblZfRXlOZHBJ?oc=5",
+          "tags": [
+            "analyst"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-30 17:33",
+          "source": "FourWeekMBA",
+          "kind": "headline",
+          "title": "Meesho (MEESHO) Sold Shares at ₹111 in IPO; Now ₹274.35",
+          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOVHUyRjZXbGhqUjgxVUZFbTJFNGRHOTNrUWZhLTlaR0ZBQzBkeXh2UVpzZy0xMm44c2dlM2ljc3BLY0ZzM3d2Nk54R1RMMzdZUHJsSFowNUx2QW5haW5HRGVsYmlWbkh6aFpTb3ctT01OT2JHTVpFaW9tcTg1ZXVQMzJyMThNR1pzTDU3UU1iS1hmbzA?oc=5",
+          "tags": [
+            "IPO"
+          ],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 9
+    },
+    {
+      "symbol": "SONACOMS",
+      "close": 1034.0,
+      "median_value_cr": 160.32522403,
+      "change_6m": 0.5612260304997736,
+      "patterns": [
+        [
+          "high52_breakout",
+          2
+        ]
+      ],
+      "composite_pct": 0.9388185654008439,
+      "composite_rank": 30,
+      "composite_of": 474,
+      "stop": 981.7,
+      "shares": 4,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 209.2,
+      "why": [
+        "high52_breakout 2 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 30 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Sona BLW Precision Forgings Ltd.",
+      "industry": "Automobile and Auto Components",
+      "plain_why": [
+        "Closed at its highest price in a year 2 trading days ago.",
+        "Its price trend scores 30 out of 474 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-07",
+        "2027-01-28"
+      ],
+      "news": [
+        {
+          "time": "2026-12-31 09:55",
+          "source": "Univest",
+          "kind": "headline",
+          "title": "Sona BLW Precision Forgings (SONACOMS) Share Price Near All-Time High as Stock Trades at Rs 1,014.95",
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPOWlyemQxZ2U1Z056Z04xYjF5SHhablY4c0FFZWt0RFg0R3B6WXFaWnpBYjJiT3hTSXhmSjNwZkprTm0xNWxneGNfdlZlV3R6c1phSEZKLWhzNWpZOXRMRGxhTWVudEtYdkFsb015NUdRWDVRYlBTYVREcmplMl9JcTFQS3B5RE5rTTVjRjBCb1h4VHhiaXc3VVFJZ1pCU3dTMWd4WA?oc=5",
+          "tags": [],
+          "tone": 1,
+          "important": false
+        },
+        {
+          "time": "2026-12-30 14:22",
+          "source": "Dailyhunt",
+          "kind": "headline",
+          "title": "Sona BLW Precision Forgings Ltd soars 1.14%, up for third straight session",
+          "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPdVE3VkVCM1h6UUt4TTNsM2tnZmxLUGdSbmptUUQtUHY4RnFFcnZ5RVAwM2RRT04wVl94dTVobzcxLTR4MmI4a0haTmVZbW9IMlhCQm5VYnB4WnQ1dTU1TDlwZjFkc1ZGSmMyenJQQl9KUmNVbjdzbS0xRGdFUWN4OWRWeUhoakJxVnNUbVFNOVRBQkJqUG05WGhtbDRhM1c2dU92VFp1eVdnN2k4cVN2OUswc05ONFM2M2lCZU9yaDVQOFNRdXJndC1QY1Y4TWR5V19tVlBMRXl0WjF1SzBTeWFzeklKeFlvTDM0WVZWcERWUQ?oc=5",
+          "tags": [],
+          "tone": 1,
+          "important": false
+        },
+        {
+          "time": "2026-12-30 12:31",
+          "source": "Multibagg AI",
+          "kind": "headline",
+          "title": "Sona BLW Precision Forgings Share Price Gains 113% on Capex",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxONDJWQV9tSmRibWRCTTRQdEIyRG1zWjZiNGJFbExOYTBOTFhTdS1ZeXpRSU9VMHh3QVJMT1Zzd3doaV9Ra2REclBhYTJhalQ5SWhrZFZfY3Q1TTBTNmMyeDJJcmVPVDUtN19GaDkxc0pGX0k0V1ZpV1NQOGlhaGwtaVRCOA?oc=5",
+          "tags": [],
+          "tone": 1,
+          "important": false
+        },
+        {
+          "time": "2026-12-30 10:31",
+          "source": "MarketsMojo",
+          "kind": "headline",
+          "title": "Broad-Based Technical Strength Lifts Sona BLW Precision Forgings Ltd to 52-Week High of Rs 1026.9",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNN2xEdF95cFFjMDEzd1ItV2xsTE42MG8xemp5eHR5SEEzRWxQZV9RMDN4c2g3Ym9QRlB1YUdtVS0tMWdJcXBJclJDZTFnNFJ2T2lwT1A0eGJYYkJDX2RWV2FLMWFXMm5YNGpiR3dyZUU0WFlLZnN4UnlXaXhXbEs1eGhYZ3IwTlZJb1pMWG9IZ28xZlBIaVRTRE9qWVp4RU1pVFNhVG9hZ3l2bWhiQnhWSGlrSE5STUF3VTFmTVpJWQ?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 9
+    },
+    {
+      "symbol": "INDHOTEL",
+      "close": 925.3,
+      "median_value_cr": 211.350460045,
+      "change_6m": 0.2838906618565282,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.9367088607594937,
+      "composite_rank": 31,
+      "composite_of": 474,
+      "stop": 876.5500000000001,
+      "shares": 5,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 243.75,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 31 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Indian Hotels Co. Ltd.",
+      "industry": "Consumer Services",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 31 out of 474 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-07",
+        "2027-01-28"
+      ],
+      "news": [
+        {
+          "time": "2026-12-30 13:12",
+          "source": "https://safariindia.com/",
+          "kind": "headline",
+          "title": "IHCL Reports Q2 FY2027 Financial Results",
+          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4tcERJTW01Wkdud0dndWVYZEtkYXdjSnZ6VFdELXF0QXg4c1laZUtEZkdzZHhPdlZVcXg4Um15dW5oVVFqei1RVC1fRlEzeFoyOEl0cF9oQ1pvVHJaQVJYc0VWelU4dXJ4blBiVTBvYkxheEU?oc=5",
+          "tags": [
+            "results"
+          ],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 1
+    },
+    {
+      "symbol": "EICHERMOT",
+      "close": 8485.5,
+      "median_value_cr": 312.1910968,
+      "change_6m": 0.18267021747411216,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.8839662447257384,
+      "composite_rank": 56,
+      "composite_of": 474,
+      "stop": 8177.85,
+      "shares": 0,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 0.0,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 56 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Eicher Motors Ltd.",
+      "industry": "Automobile and Auto Components",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 56 out of 474 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "One share costs Rs 8,485.50, more than the Rs 5,000 set aside per position: it needs a bigger budget slot.",
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-07",
+        "2027-01-28"
+      ],
+      "news": [
+        {
+          "time": "2026-12-31 16:07",
+          "source": "CNBC TV18",
+          "kind": "headline",
+          "title": "Market in 2026: Infosys, TCS and ITC struggle while BSE, BEL and Eicher Motors shine",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOallsZ3lJZzRBQnFjRzBJYlQ2QXNhRmhJVmZWOUxIdkVzUEVXSGU2RGI4UkNYWVpYWk5YbTlYclpwRmRBN05lTkZHUTZlOF9kUU1WWHQyYnNpS2dSWW5ObVktRTFqMGMwNWExN3JuVjRLeVo3eEtucTdyVkxfUUJqYnpWWVJqOTk4a1dTbEJMb2FnR0hpVEVRaDVyTkNpVjFZUmJGTFRDZUFvSVBKa0xRVtIBtgFBVV95cUxQbGVtSHJxZkxVcVBSemppUVVUZy1TejdDcFN5UDE0cXRQQ3VUY3g0S0lXMnpwa0pyRXpDSXdnRnpQVEZZamp2amNaWU9fTFFkRFYtZmlUUzNoLWs3N296YmpSRGM1S2xpNERsdmItTVg3Z0VCaXRaNV81X2F5TGNoZVpQMm5yamF3X2FleUhKb2dnSTdPNmphNjgwRGh6c2UtZ1k5SS0yeWxQZUtzTkNmRGNkS1lIZw?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-31 11:15",
+          "source": "The Economic Times",
+          "kind": "headline",
+          "title": "Eicher Motors Limited (Buy) - Will auto stocks accelerate in 2027 after a muted 2026? Here are Jefferies' top picks",
+          "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOa1huNHkwdnQtbDRkQUN1bjZWb2QyTkM0am9OMkN2aVliU3pqVXJzLUJIc0ZTb1hxRkRBOUJtb2h6aU1mdjVqWnRodFZOTWpnaGpBREVWd1BvWHFtMHZpaFNMX2UyV09rM01JSUtvcnJodlJHQzRLOXFhdk5Tc0pPMUtoSmVHemJvb1ltMzNoYWdlejBjTjdEVkloSENzYmV3NXJXTG02MXpuZW40VngzREdQS2FVQ1JaOWtaaUtfMzZTWjFsWG5OSldKbTNXNGlLUFVYakhRbjB1clZSUmp0MDNxd3BxNzFZSEM2bEFIeHVBVW14N3AyTUJYV0t3andqTVRfempzYVU1bl9lUGc?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-30 08:42",
+          "source": "NDTV Profit",
+          "kind": "headline",
+          "title": "BSE, Eicher Motors To RIL, TCS: Nifty Stocks Record Highest Analyst Target Misses In Four Years",
+          "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOV3huRnB2OVJ4ZE5FSGZ0SXJiV0JhMFp2MFhFUkFlbGY0X1Z0eXcwNUJwN1o4ZXNKZjdHX0habHZSN3JuU0gxQ2xkQ09MMEZ1ZGJNUmhkSU5sdEZ0Z3VZRzJlZnNIQ1pZQ0hkOWRXN0pVWHJ1RkFfQnJTc3BQbHQtZTB1M283WHZzamZvOEdJcVpNdVZjRnktQVJrbXZmWjhrRk5CU21FaDVTZ05DdGxyWVhXaXdrU0ZlSTdjaTVjMXZoZzBRNWNMQmFIUnpWNUlNOVNyT0g3VGNkdjlxemc0VW8xT3VERUnSAe8BQVVfeXFMTnYyOVRiZ25ib0djZWdGREtMWHV1c2VtSWpsVVlMUndHT3ZLTVVTSGx1RXY1dm1DaEZCbGc5OXNGRnAtaUJvaWM4UzRZbER5WmRuZXlFaE9aRmRLajlHNTFQQnFlOTRaRHo1bHQtbFJ0aHNUaWhadlRiNDFVWmNWaHZ0ZFJIT0FfZHJyTV9zM2NhVTRHT015QkZLYTVXYXZiSlk5Zlp5czA3WVJycTJUaV84LVNTSC11QURHS0dhTEMyeldOcFZtSE90ZEtJRWdWTGZpZW9BVkE4cDI5enBIdV8ySzlqaWZEV3hWQV9IdjQ?oc=5",
+          "tags": [
+            "macro"
+          ],
+          "tone": -1,
+          "important": false
+        },
+        {
+          "time": "2026-12-30 00:32",
+          "source": "scanx.trade",
+          "kind": "headline",
+          "title": "EICHERMOT Share Price Today - Eicher Motors on NSE/BSE",
+          "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBhSWhtZGlqcEFienFqeDRkbmtMbjJqb29JM3c3RjRxV1FrakR3VE5ucVdVM2dWX2JsVFFUX2E4aFpZZzRzLW53WGVNNkNyTGJCMVIyWjBtTy0?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 5
+    },
+    {
+      "symbol": "HONASA",
+      "close": 582.0,
+      "median_value_cr": 41.063964595,
+      "change_6m": 0.24733447134165076,
+      "patterns": [
+        [
+          "high52_breakout",
+          0
+        ]
+      ],
+      "composite_pct": 0.820675105485232,
+      "composite_rank": 86,
+      "composite_of": 474,
+      "stop": 541.7,
+      "shares": 8,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 322.4,
+      "why": [
+        "high52_breakout 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 86 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Honasa Consumer Ltd.",
+      "industry": "Fast Moving Consumer Goods",
+      "plain_why": [
+        "Closed at its highest price in a year today.",
+        "Its price trend scores 86 out of 474 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-07",
+        "2027-01-28"
+      ],
+      "news": [
+        {
+          "time": "2026-12-31 10:35",
+          "source": "BW Marketing World",
+          "kind": "headline",
+          "title": "Honasa Consumer To Make Fang Oral A Subsidiary With Rs 85 Cr Acquisition",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQbWhnOFdRdkRFQXpONDFWekdBaVhMZnlrRnlhdS1NazRHSXp6a3VFWTB1VVdiSTlHRUNIWDExLTRrdXpMUU93SElWcVlqa1RZVHFad3JJZkxhUjEtQlJ2aUdoNUlGOVBFdjJxTEFaeDR2WEdRU0I5VlQ4TWNiMHZ0MDgxWHlhY193bTlrelpfRkpuOWFxQVZ3RF9XYlAxWmZTYzNNRGU2VWRxMkFQN0xzazRaMlFWdDBrZkY0Sw?oc=5",
+          "tags": [
+            "deal"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-31 09:15",
+          "source": "Adgully",
+          "kind": "headline",
+          "title": "Honasa Consumer raises stake in Fang Oral to 51% with ₹85 crore buyout",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOeTBRZ19Gc3h5MHdraWR1b0o1UWRGYzdJNmdLZzZZSXV2OEFpNVhmeUcxSzJBbEJNUWEwSDN5bWNoV1llNkFvck15ZTZvUmI5TXNDamZlLUpzdkFGNUJXOTNfNDFoOVdfMk40ZjZQLTVmS1FVbW5WeURMU0l2d2Nfa2dOVTBQRVpCb1lTalpNV0ZxM001S2pRTzRNTU9qT1JselNqTlo3a0hvUQ?oc=5",
+          "tags": [
+            "deal"
+          ],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-30 20:42",
+          "source": "Dailyhunt",
+          "kind": "headline",
+          "title": "Honasa Consumer to acquire additional stake in Couch Commerce for ₹85 crore; shares jump 2%",
+          "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNNlJHZTNweU5FUll1dEFDVG9QU2FSYXIwY1VEX2JKYWNaWkhVMVVLZUFsRmRDYVVQVWRpdXRfY01sc1NoSWVFYzZYWS02YmE3S3pQR0xXcXpqNjFlcmdndHFOQlNuS0JPUE92c2xlMjhJYzZrSFlpeXhTQjZTeEdjWWJsdGJfTTJaOEFQWnFkY3pZdDIta0FxbHFkSm40WVVuc2RzdXNXV0pLTkhaQmR6SDdLalJldExORnBwQlhMS1RZQi1fMjVibk9YUkVjS28yS0psUGdEQVpGeUxCYURMd1lXUGRJVlRYTW12cHhidUlORnN1M3J4Y09CQXBvZw?oc=5",
+          "tags": [
+            "deal"
+          ],
+          "tone": 1,
+          "important": false
+        },
+        {
+          "time": "2026-12-30 19:56",
+          "source": "Howl.Link",
+          "kind": "headline",
+          "title": "Honasa Consumer Ltd to increase stake in Couch Commerce Pvt Ltd to 51% | EquityBulls",
+          "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE4wMW9sUGJYTjBtM1p3V25TYUNYYkJPbzdyM1lWRklhUkNuT0tLY19fQ2tBcExDUnczdnNN?oc=5",
+          "tags": [
+            "deal"
+          ],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 21
+    },
+    {
+      "symbol": "GLENMARK",
+      "close": 3361.3,
+      "median_value_cr": 133.1349389,
+      "change_6m": 0.5321696617096667,
+      "patterns": [
+        [
+          "high52_breakout",
+          1
+        ]
+      ],
+      "composite_pct": 0.8164556962025317,
+      "composite_rank": 88,
+      "composite_of": 474,
+      "stop": 3156.1000000000004,
+      "shares": 1,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 205.2,
+      "why": [
+        "high52_breakout 1 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -77%)",
+        "composite score ranks 88 of 474 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Glenmark Pharmaceuticals Ltd.",
+      "industry": "Healthcare",
+      "plain_why": [
+        "Closed at its highest price in a year yesterday.",
+        "Its price trend scores 88 out of 474 among the shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Shares of any price among the 500 most traded that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 9016,
+        "made_money": 0.5748669032830523,
+        "typical": 0.03308446103593088,
+        "bad_case": -0.17650799863020394,
+        "worst": -0.7737623762376238,
+        "best": 8.233847600297834
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-07",
+        "2027-01-28"
+      ],
+      "news": [
+        {
+          "time": "2026-12-30 14:37",
+          "source": "MarketsMojo",
+          "kind": "headline",
+          "title": "Broad-Based Technical Strength Lifts Glenmark Pharmaceuticals Ltd. to 52-Week High of Rs 3365",
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQeU9ickNuQkhYWE1hRlZlWjJnTzN3WlNWa3Y5VnVRekoyZzRWeS1UTkVQZ2pJRzYyWmVsREtLU09DcVlranZfeUw1Q3RuQVZHWHo1UTkzcmQycUp0WTgybmhIRF9UTjJRWWc1S1B1UUZCd01vQUFTN01lejVmdk5UZ0JUOERHUlk4Uks4a0xTMHU3VnVxQk5ZX3lJUmhFOEZZYXRSNEJpZkZTVjBNU0pVSVhmdmxaMlczMkE?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        },
+        {
+          "time": "2026-12-29 07:06",
+          "source": "Indian Pharma Post",
+          "kind": "headline",
+          "title": "From Volume to Value – Shaping the Next Phase of Indian Pharma: Alok Malik - President and Business Head, India Formulations, Glenmark Pharmaceuticals",
+          "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxQbVgxQXNGYmVsSFJPRi1wbXAxa2F1LXlUY29UbFNsM0NwOEJ2dmVQaXRPdkl6dG5iY0tiNnZ3cFZFSHF1TGdBRUI1bVNRTlB0ZmZVZGFzY0VBUU5JQ3Z2RGtHcWZHNUVTSDltZXd2d3Y3SFMwY1VZQk5KNVlWRkd6cWF0MU9BcHNuUGRsRWhYVUt0cXEtdXBRRDhqUTNzbGFyVzVETVV0dUFEbmdxTUtvUHVaZU5WNXhsWHI0MHVWb1pVSTgxSERWVWNUcGpYYWlrOWxNLUMwWnhBamZZLUJjOHQyVVdKS0pNRWJ1N2psaTcxdGpGeFVnSUh2QlNjc3VSUVpGNG9tRWFvOFA3bEVZV0xjSzdjQUpTWEHSAaACQVVfeXFMTks4NmtxbVl5WjA0bUxXTndXNkhmcDhOd3pkcVpPZnJocGF1WHczQlM4MXNzR0VBT2NZdWxqNVdyN0N3S183Qm1MY3ZlZmYzZTdpM1ZEUlcxeHM1U2sxLUVGS2JwQ3dPYnJRMTF4RHBkbnYtTkljaXhaRkE1TUpWd3UtUGh4Z1NselBMNk5NSndfcVVHRWFZM0s3Ullkc3VCSGRhSnBSTnNSUGtld1BoVmplNS1fX2RPRUY4d1pTZzFYYkZKNm5zQjVQdklNdU9Wb0ZmLTVFZlJBOXRFWkxOdEVVM1VFNW0xU3otM3AwZ2pPQjVHRHhZbFdwVHE5SVo4R0tjbmdJRTdUdnN6ckhWV2twNjdvejBJVWpSZVNvX0tG?oc=5",
+          "tags": [],
+          "tone": 0,
+          "important": false
+        }
+      ],
+      "news_count": 2
+    }
+  ],
+  "source": "NSE bhavcopy (end of day), rules from EXP-15/EXP-16",
+  "events_checked": "2026-12-31 20:02:05",
+  "events_error": null,
+  "paper_only": "watch for at least 3 months before using money (HANDOFF 10.6)"
+}

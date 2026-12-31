@@ -1,17 +1,32 @@
 # Latest status
 
-Updated 2026-12-31 16:38 IST by github-actions (premarket run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-31 20:00 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
 
-## Should I invest today? OK TO CONSIDER
+## Under Rs 150 list for the next session (close of 2026-12-31; research on paper, not buys)
 
-The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today. (checked 2026-12-31 16:38 IST)
+1. **IOC** Rs 147.30: Broke out of a 'cup and handle' shape today (a slow rounded dip, a short pause, then a jump).
+2. **SOUTHBANK** Rs 45.90: Its price trend scores 1 out of 207 among the cheap shares checked today (steady rise, calmer swings).
+3. **BEPL** Rs 101.49: Its price trend scores 2 out of 207 among the cheap shares checked today (steady rise, calmer swings).
+4. **GHCLTEXTIL** Rs 130.07: Its price trend scores 3 out of 207 among the cheap shares checked today (steady rise, calmer swings).
+5. **DWARKESH** Rs 42.94: Its price trend scores 4 out of 207 among the cheap shares checked today (steady rise, calmer swings).
+6. **TNPETRO** Rs 95.37: Its price trend scores 5 out of 207 among the cheap shares checked today (steady rise, calmer swings).
+7. **NHPC** Rs 77.50: Its price trend scores 6 out of 207 among the cheap shares checked today (steady rise, calmer swings).
+8. **CANHLIFE** Rs 120.17: Its price trend scores 7 out of 207 among the cheap shares checked today (steady rise, calmer swings).
+9. **IRISDOREME** Rs 52.16: Its price trend scores 8 out of 207 among the cheap shares checked today (steady rise, calmer swings).
+10. **NSLNISP** Rs 33.53: Its price trend scores 10 out of 207 among the cheap shares checked today (steady rise, calmer swings).
 
-- News mood (GDELT, 2026-12-30): tone -0.20, better than 36% of the past 250 days.
-- This morning's headlines: 79 (17 good-sounding, 12 bad-sounding); themes: rbi_rates 4, tariffs_trade 4, global_markets 2, rupee 2, oil 2.
-- Overnight: S&P 500 -0.8%, Nasdaq -0.8%, Nikkei 225 +0.5%, Hang Seng +0.2%, USD/INR -0.1%.
-- News tested (EXP-19): no reliable link to the next day found (but bigger swings).
+## All prices: the 500 most traded shares, any price (close of 2026-12-31; research on paper, not buys)
 
-Not advice: the trend rule is tested (EXP-11), the news part only as far as EXP-19 says.
+1. **DIVISLAB** Rs 13,080.00: Closed at its highest price in a year 4 trading days ago. Latest news: Trading Window: Divi's Laboratories Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015
+2. **LENSKART** Rs 721.00: Closed at its highest price in a year yesterday. Latest news: Lenskart Solutions Ltd Sees Sharp Open Interest Surge Amid Mixed Market Signals
+3. **MANKIND** Rs 2,846.50: Closed at its highest price in a year today. Latest news: Mankind Pharma (MANKIND) IPO Price ₹1,080; Now ₹2,775
+4. **NYKAA** Rs 385.60: Closed at its highest price in a year today. Latest news: FSN E-Commerce Ventures Limited (NSE:NYKAA) Approves Dot & Key Founders Agreement
+5. **MEESHO** Rs 277.95: Closed at its highest price in a year today. Latest news: MEESHO LIMITED Share Price
+6. **SONACOMS** Rs 1,034.00: Closed at its highest price in a year 2 trading days ago. Latest news: Sona BLW Precision Forgings (SONACOMS) Share Price Near All-Time High as Stock Trades at Rs 1,014.95
+7. **INDHOTEL** Rs 925.30: Closed at its highest price in a year today. Latest news: IHCL Reports Q2 FY2027 Financial Results
+8. **EICHERMOT** Rs 8,485.50: Closed at its highest price in a year today. Latest news: Market in 2026: Infosys, TCS and ITC struggle while BSE, BEL and Eicher Motors shine
+9. **HONASA** Rs 582.00: Closed at its highest price in a year today. Latest news: Honasa Consumer To Make Fang Oral A Subsidiary With Rs 85 Cr Acquisition
+10. **GLENMARK** Rs 3,361.30: Closed at its highest price in a year yesterday. Latest news: Broad-Based Technical Strength Lifts Glenmark Pharmaceuticals Ltd. to 52-Week High of Rs 3365
 
 ## What the forecasts have learned
 
