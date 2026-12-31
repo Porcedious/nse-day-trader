@@ -1,0 +1,78 @@
+{
+  "experiment": "EXP-25b",
+  "kind": "paper plan",
+  "day": "2026-12-31",
+  "made_ist": "2026-12-31 09:22:07",
+  "source": "forward-adaptive/2026-12-31 first file (made 2026-12-31 09:21:43)",
+  "account_before": 25041.32,
+  "weights": {
+    "coin": 0.7329,
+    "hist250": 0.1443,
+    "morn250": 0.1135,
+    "kronos": 0.0093
+  },
+  "info": {
+    "tier": "TEST",
+    "deploy_rupees": 8523.81,
+    "deploy_fraction": 0.3404,
+    "coin_weight": 0.7329,
+    "best_symbol": "GHCLTEXTIL",
+    "best_chance": 0.4516,
+    "skipped": {
+      "RELIANCE": "chance below 45%",
+      "HDFCBANK": "chance below 45%",
+      "ICICIBANK": "chance below 45%",
+      "INFY": "chance below 45%",
+      "TCS": "chance below 45%",
+      "SBIN": "chance below 45%",
+      "ITC": "chance below 45%",
+      "LT": "chance below 45%",
+      "BHARTIARTL": "chance below 45%",
+      "SUNPHARMA": "chance below 45%",
+      "ONEPOINT": "chance below 45%",
+      "GHCLTEXTIL": "model's own guess is not above the price by enough (charges ~0.26%)",
+      "CANHLIFE": "chance below 45%",
+      "IRISDOREME": "chance below 45%"
+    }
+  },
+  "picks": [],
+  "control": [
+    {
+      "symbol": "CANHLIFE",
+      "price": 117.1,
+      "units": 24
+    },
+    {
+      "symbol": "SBIN",
+      "price": 1076.1,
+      "units": 2
+    },
+    {
+      "symbol": "ONEPOINT",
+      "price": 50.85,
+      "units": 55
+    }
+  ],
+  "watch": [
+    {
+      "symbol": "GHCLTEXTIL",
+      "price": 125.94,
+      "predicted": 125.75,
+      "chance": 0.4516
+    },
+    {
+      "symbol": "IRISDOREME",
+      "price": 52.48,
+      "predicted": 52.6,
+      "chance": 0.4188
+    },
+    {
+      "symbol": "INFY",
+      "price": 1090.9,
+      "predicted": 1087.25,
+      "chance": 0.4065
+    }
+  ],
+  "sell_at": "15:15",
+  "sha256": "6b85883d396313549c12646e4c93a7fede2137c24170adf037f7f7a6c29b9ec4"
+}
