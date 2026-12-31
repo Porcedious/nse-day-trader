@@ -1,32 +1,37 @@
 # Latest status
 
-Updated 2026-12-31 02:58 IST by github-actions (evening run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2026-12-31 09:20 IST by github-actions (open run). Measurements and rule checks under test, not tips; nothing here places an order.
 
-## Under Rs 150 list for the next session (close of 2026-12-30; research on paper, not buys)
+## Should I invest today? OK TO CONSIDER
 
-1. **ONEPOINT** Rs 55.37: Closed at its highest price in a year 4 trading days ago.
-2. **GHCLTEXTIL** Rs 126.15: Its price trend scores 1 out of 212 among the cheap shares checked today (steady rise, calmer swings).
-3. **SOUTHBANK** Rs 46.55: Its price trend scores 2 out of 212 among the cheap shares checked today (steady rise, calmer swings).
-4. **CANHLIFE** Rs 117.58: Its price trend scores 3 out of 212 among the cheap shares checked today (steady rise, calmer swings).
-5. **IRISDOREME** Rs 52.85: Its price trend scores 4 out of 212 among the cheap shares checked today (steady rise, calmer swings).
-6. **JSWCEMENT** Rs 122.35: Its price trend scores 5 out of 212 among the cheap shares checked today (steady rise, calmer swings).
-7. **SAIL** Rs 140.50: Its price trend scores 6 out of 212 among the cheap shares checked today (steady rise, calmer swings).
-8. **NHPC** Rs 78.53: Its price trend scores 7 out of 212 among the cheap shares checked today (steady rise, calmer swings).
-9. **TNPETRO** Rs 95.24: Its price trend scores 8 out of 212 among the cheap shares checked today (steady rise, calmer swings).
-10. **IDFCFIRSTB** Rs 80.77: Its price trend scores 9 out of 212 among the cheap shares checked today (steady rise, calmer swings).
+The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today. (checked 2026-12-31 09:20 IST)
 
-## All prices: the 500 most traded shares, any price (close of 2026-12-30; research on paper, not buys)
+- News mood (GDELT, 2026-12-30): tone -0.20, better than 36% of the past 250 days.
+- This morning's headlines: 54 (3 good-sounding, 10 bad-sounding); themes: rbi_rates 6, global_markets 5, oil 3, rupee 2, inflation 1.
+- Overnight: S&P 500 -0.8%, Nasdaq -0.8%, Nikkei 225 +0.5%, Hang Seng -0.2%, USD/INR +0.3%.
+- News tested (EXP-19): no reliable link to the next day found (but bigger swings).
 
-1. **DIVISLAB** Rs 13,290.00: Closed at its highest price in a year 3 trading days ago. Latest news: Divis Laboratories Share Price - Live NSE: DIVISLAB Stock Price & Chart
-2. **LENSKART** Rs 745.00: Closed at its highest price in a year today. Latest news: Lenskart Solutions Announces Trading Window Closure From January 1, 2027
-3. **MANKIND** Rs 2,775.00: Closed at its highest price in a year 2 trading days ago. Latest news: Mankind Pharma receives GST order imposing ₹81,81,768 penalty
-4. **SONACOMS** Rs 1,034.00: Closed at its highest price in a year yesterday. Latest news: Sona BLW Precision Forgings Ltd soars 1.14%, up for third straight session
-5. **INDGN** Rs 711.20: Closed at its highest price in a year 4 trading days ago. Latest news: Trading Window: Indegene Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015
-6. **SUNPHARMA** Rs 2,206.20: Closed at its highest price in a year today. Latest news: Sun Pharmaceutical Industries Share Price Today (NSE: SUNPHARMA): P/E & Financials
-7. **HONASA** Rs 572.95: Closed at its highest price in a year 4 trading days ago. Latest news: Honasa Consumer to acquire additional stake in Couch Commerce for ₹85 crore; shares jump 2%
-8. **MEDANTA** Rs 1,596.20: Closed at its highest price in a year yesterday. Latest news: PT Soho Global Health Reports Rp274,000,000,000 and Rp251,939,715,000 in 2026 Interim Dividend Income
-9. **AETHER** Rs 2,150.00: Closed at its highest price in a year yesterday. Latest news: Aether Industries Shares Hit Record High of ₹2,198
-10. **GLENMARK** Rs 3,412.50: Closed at its highest price in a year today. Latest news: Broad-Based Technical Strength Lifts Glenmark Pharmaceuticals Ltd. to 52-Week High of Rs 3365
+Not advice: the trend rule is tested (EXP-11), the news part only as far as EXP-19 says.
+
+## Forecasts sealed at 09:20 IST (for the price at 15:15)
+
+- **NIFTYBEES** Rs 285.72 (-0.1% since 09:15): 56% chance above now at 15:15, likely Rs 284.60 to Rs 287.60; Rs 5,000 bought now makes money after charges in 47% of past days (needs Rs 286.52).
+- **BANKBEES** Rs 647.88 (+0.0% since 09:15): 54% chance above now at 15:15, likely Rs 644.70 to Rs 651.65; Rs 5,000 bought now makes money after charges in 36% of past days (needs Rs 649.68).
+- **RELIANCE** Rs 1,217.10 (-0.2% since 09:15): 46% chance above now at 15:15, likely Rs 1,207.55 to Rs 1,226.40; Rs 5,000 bought now makes money after charges in 39% of past days (needs Rs 1,220.45).
+- **HDFCBANK** Rs 838.00 (+0.1% since 09:15): 56% chance above now at 15:15, likely Rs 834.20 to Rs 845.90; Rs 5,000 bought now makes money after charges in 44% of past days (needs Rs 840.30).
+- **ICICIBANK** Rs 1,631.00 (+0.4% since 09:15): 58% chance above now at 15:15, likely Rs 1,617.65 to Rs 1,645.30; Rs 5,000 bought now makes money after charges in 44% of past days (needs Rs 1,635.45).
+- **INFY** Rs 1,090.90 (+0.5% since 09:15): 41% chance above now at 15:15, likely Rs 1,079.20 to Rs 1,097.75; Rs 5,000 bought now makes money after charges in 34% of past days (needs Rs 1,093.90).
+- **TCS** Rs 2,482.10 (+0.5% since 09:15): 47% chance above now at 15:15, likely Rs 2,459.40 to Rs 2,500.65; Rs 5,000 bought now makes money after charges in 32% of past days (needs Rs 2,488.90).
+- **SBIN** Rs 1,076.10 (+0.0% since 09:15): 53% chance above now at 15:15, likely Rs 1,069.20 to Rs 1,086.20; Rs 5,000 bought now makes money after charges in 41% of past days (needs Rs 1,079.05).
+- **ITC** Rs 294.25 (-0.2% since 09:15): 47% chance above now at 15:15, likely Rs 291.80 to Rs 297.50; Rs 5,000 bought now makes money after charges in 41% of past days (needs Rs 295.05).
+- **LT** Rs 4,167.00 (-1.1% since 09:15): 51% chance above now at 15:15, likely Rs 4,140.75 to Rs 4,198.45; Rs 5,000 bought now makes money after charges in 41% of past days (needs Rs 4,178.35).
+- **BHARTIARTL** Rs 1,942.20 (-0.7% since 09:15): 53% chance above now at 15:15, likely Rs 1,927.50 to Rs 1,954.50; Rs 5,000 bought now makes money after charges in 31% of past days (needs Rs 1,947.50).
+- **SUNPHARMA** Rs 2,151.50 (-0.8% since 09:15): 53% chance above now at 15:15, likely Rs 2,134.80 to Rs 2,167.00; Rs 5,000 bought now makes money after charges in 44% of past days (needs Rs 2,157.40).
+- **ONEPOINT** Rs 50.85 (-2.5% since 09:15): 47% chance above now at 15:15, likely Rs 50.30 to Rs 51.30; Rs 5,000 bought now makes money after charges in 39% of past days (needs Rs 51.00).
+- **GHCLTEXTIL** Rs 125.94 (-0.4% since 09:15): 49% chance above now at 15:15, likely Rs 124.55 to Rs 127.75; Rs 5,000 bought now makes money after charges in 44% of past days (needs Rs 126.29).
+- **SOUTHBANK** Rs 46.43 (-1.0% since 09:15): 44% chance above now at 15:15, likely Rs 45.75 to Rs 46.90; Rs 5,000 bought now makes money after charges in 39% of past days (needs Rs 46.58).
+- **CANHLIFE** Rs 117.10 (-1.2% since 09:15): 51% chance above now at 15:15, likely Rs 115.85 to Rs 117.70; Rs 5,000 bought now makes money after charges in 39% of past days (needs Rs 117.45).
+- **IRISDOREME** Rs 52.48 (-1.4% since 09:15): 56% chance above now at 15:15, likely Rs 51.90 to Rs 53.25; Rs 5,000 bought now makes money after charges in 46% of past days (needs Rs 52.63).
 
 ## What the forecasts have learned
 
@@ -34,6 +39,5 @@ Learning so far (45 days, 4586 forecasts): Brier coin 0.2500, same time of day 0
 
 Full record: [LEARNING.md](../LEARNING.md). Every run: [runs.md](runs.md).
 
-- note: NSE's file for 2026-12-31 is not stored yet (newest 2026-12-30): the list stays on that close; the next evening run catches up
 
 Education and tooling, not financial advice. Most people who day trade lose money.
