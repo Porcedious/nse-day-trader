@@ -10,9 +10,9 @@
   "dropped_by_surveillance": [
     "TFCILTD",
     "FILATEX",
-    "SYNCOMF",
     "STLNETWORK",
     "SJVN",
+    "ONEPOINT",
     "HUBTOWN",
     "COMSYN",
     "MANAKCOAT",
@@ -36,8 +36,8 @@
           0
         ]
       ],
-      "composite_pct": 0.8599033816425121,
-      "composite_rank": 30,
+      "composite_pct": 0.855072463768116,
+      "composite_rank": 31,
       "composite_of": 207,
       "stop": 142.05,
       "shares": 33,
@@ -45,7 +45,7 @@
       "risk_to_stop_rs": 173.25,
       "why": [
         "cup_handle 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -70%)",
-        "composite score ranks 30 of 207 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "composite score ranks 31 of 207 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "a stop is not guaranteed: gaps and circuit locks can skip it"
@@ -54,7 +54,7 @@
       "industry": "Oil Gas & Consumable Fuels",
       "plain_why": [
         "Broke out of a 'cup and handle' shape today (a slow rounded dip, a short pause, then a jump).",
-        "Its price trend scores 30 out of 207 among the cheap shares checked today (steady rise, calmer swings)."
+        "Its price trend scores 31 out of 207 among the cheap shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "pattern",
@@ -68,6 +68,60 @@
       },
       "events": [],
       "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-07",
+        "2027-01-28"
+      ]
+    },
+    {
+      "symbol": "SYNCOMF",
+      "close": 28.89,
+      "median_value_cr": 20.364488180000002,
+      "change_6m": 1.0373554576095412,
+      "patterns": [
+        [
+          "high52_breakout",
+          2
+        ]
+      ],
+      "composite_pct": 0.5797101449275363,
+      "composite_rank": 88,
+      "composite_of": 207,
+      "stop": 26.0,
+      "shares": 173,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 499.97,
+      "why": [
+        "high52_breakout 2 session(s) ago (EXP-15 kept; since 2019 beat the funnel 45% of the time over 60 sessions, worst -75%)",
+        "composite score ranks 88 of 207 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "under Rs 50: swings harder, operator risk",
+        "up 104% in 6 months: late-stage runs reverse hard",
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Syncom Formulations (India) Limited",
+      "industry": null,
+      "plain_why": [
+        "Closed at its highest price in a year 2 trading days ago.",
+        "Its price trend scores 88 out of 207 among the cheap shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "pattern",
+        "what": "Cheap shares (Rs 20-150) that hit a new 1-year high, 2019 to 2026, held about 3 months",
+        "count": 2023,
+        "made_money": 0.583292140385566,
+        "typical": 0.049090909090909074,
+        "bad_case": -0.19428226293537343,
+        "worst": -0.7508999280057596,
+        "best": 1.9785123966942146
+      },
+      "events": [],
+      "plain_risks": [
+        "Very cheap share: its price jumps around more, and big players can push it more easily.",
+        "Already up 104% in 6 months: shares that ran this far often fall back hard.",
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
@@ -410,53 +464,10 @@
         "2027-01-07",
         "2027-01-28"
       ]
-    },
-    {
-      "symbol": "NSLNISP",
-      "close": 33.53,
-      "median_value_cr": 12.024279486,
-      "change_6m": -0.23674026860915087,
-      "patterns": [],
-      "composite_pct": 0.9565217391304348,
-      "composite_rank": 10,
-      "composite_of": 207,
-      "stop": 32.2,
-      "shares": 149,
-      "per_position": 5000.0,
-      "risk_to_stop_rs": 198.17,
-      "why": [
-        "composite score ranks 10 of 207 funnel shares (unproven on cheap shares: EXP-16 failed)"
-      ],
-      "risks": [
-        "under Rs 50: swings harder, operator risk",
-        "a stop is not guaranteed: gaps and circuit locks can skip it"
-      ],
-      "name": "NMDC Steel Ltd.",
-      "industry": "Metals & Mining",
-      "plain_why": [
-        "Its price trend scores 10 out of 207 among the cheap shares checked today (steady rise, calmer swings)."
-      ],
-      "record": {
-        "kind": "score",
-        "what": "A 5-share list rebuilt every month from this trend score alone, 2019 to 2026, after Upstox charges (tested on Rs 20-100 shares)",
-        "per_year": 0.23046547486962288,
-        "worst_fall": -0.4268787696897428,
-        "nifty_per_year": 0.10985360545344558,
-        "nifty_worst_fall": -0.3633386348521366
-      },
-      "events": [],
-      "plain_risks": [
-        "Very cheap share: its price jumps around more, and big players can push it more easily.",
-        "A stop-loss is not guaranteed: the price can open far below it."
-      ],
-      "check_dates": [
-        "2027-01-07",
-        "2027-01-28"
-      ]
     }
   ],
   "source": "NSE bhavcopy (end of day), rules from EXP-15/EXP-16",
-  "events_checked": "2026-12-31 20:02:05",
+  "events_checked": "2027-01-01 02:30:51",
   "events_error": null,
   "paper_only": "watch for at least 3 months before using money (HANDOFF 10.6)"
 }
