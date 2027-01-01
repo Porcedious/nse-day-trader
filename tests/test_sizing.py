@@ -13,6 +13,9 @@ def pred(sym, p, price=100.0, call="no buy", group="panel", up=0.01):
             "members": {"hist250": 0.55, "morn250": 0.45, "kronos": 0.6}}
 
 
+STRICT = {"plan": {"min_edge": 0.003}}      # the profit rule; the live default is the looser paper "learning mode"
+
+
 class Sizing(unittest.TestCase):
     def test_more_confidence_gets_more_shares_and_totals_stay_in_budget(self):
         preds = [pred("A", 0.52), pred("B", 0.47), pred("C", 0.46)]
@@ -44,10 +47,14 @@ class Sizing(unittest.TestCase):
 
     def test_guess_down_or_flat_or_under_charges_means_no_buy(self):
         for up in (-0.003, 0.0, 0.002):                         # down, flat, up but less than the ~0.26% charges
-            picks, info = sizing.size_picks([pred("A", 0.60, up=up)], 0.8, 25000)
+            picks, info = sizing.size_picks([pred("A", 0.60, up=up)], 0.8, 25000, STRICT)
             self.assertEqual(picks, [], up)
             self.assertIn("A", info["skipped"])
-        picks, _ = sizing.size_picks([pred("A", 0.60, up=0.004)], 0.8, 25000)         # up 0.4%: clears the charges
+        picks, _ = sizing.size_picks([pred("A", 0.60, up=0.004)], 0.8, 25000, STRICT)         # up 0.4%: clears the charges
+        self.assertEqual([p["symbol"] for p in picks], ["A"])
+
+    def test_learning_mode_buys_flat_guesses_but_not_clearly_down_ones(self):
+        picks, _ = sizing.size_picks([pred("A", 0.50, up=0.0), pred("B", 0.50, up=-0.01)], 0.8, 25000)
         self.assertEqual([p["symbol"] for p in picks], ["A"])
 
     def test_a_good_guess_with_a_low_chance_is_also_no_buy(self):

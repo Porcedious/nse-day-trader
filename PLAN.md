@@ -71,6 +71,16 @@ the model has no tradeable edge today. The plan will say NO TRADE until that cha
 picks are still graded every night, so the evidence keeps building. To trade anyway for learning, set
 `"plan": {"min_edge": 0.0}` in config.json (that restores flat-guess trades; expect it to lose about the charges).
 
+## EXP-25d — practice (learning) mode, 1 Jan 2027
+
+After 9 no-trade days in a row the owner asked for trades to watch. `min_edge` is now -0.004: buy when chance >= 45% and the
+guess is not more than 0.4% below the price (strict profit rule = 0.003, set `"plan": {"min_edge": 0.003}` to restore it).
+Replay over the 32 graded days (Nov 17 - Jan 1, with slippage): strict 0 trades, Rs 25,000; practice mode 28 trades, 11 wins,
+Rs 24,855 (22 of 32 days traded); chance-only 37 trades, Rs 24,805. Expected cost of practice mode is about the charges.
+Trades do not teach the model (it learns from all ~17 graded forecasts a day either way); they give results to watch.
+Live evidence so far: shares with chance >= 45% averaged +0.43% vs -0.40% for the rest (n 46 vs 113, 95% range -0.03% to +1.7%),
+driven by 4 shares; the price guess carries no information (direction hit 49%).
+
 ## EXP-27 — hold 1–5 days instead of until 15:15 (research/multiday, same 12 shares × 1,212 days)
 
 16 tests (4 signals × holds of 1/2/3/5 days). Most consistent finding: 20-day reversal (recent losers beat recent

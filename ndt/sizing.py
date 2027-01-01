@@ -28,7 +28,7 @@ PLAN = {
     "max_one": 0.20,           # never more than a fifth of the account in one share
     "max_picks": 3,           # fewer trades: every trade costs about Rs 13 for sure
     "probe_floor": 0.45,       # below this chance of profit: no trade at all (was 0.40)
-    "min_edge": 0.003,         # the guess must beat today's price by more than 0.3% (charges are about 0.26%)
+    "min_edge": -0.004,        # LEARNING MODE (paper money): guess may be at most 0.4% below the price. Strict profit rule = 0.003 (guess beats the ~0.26% charges)
     "max_repeat": 2,           # same share picked this many days in a row: skip it unless the signal is clearly stronger
     "repeat_chance": 0.55,     # ... "clearly stronger" = chance at least this ...
     "repeat_edge": 0.006,      # ... AND guess at least this far above the price

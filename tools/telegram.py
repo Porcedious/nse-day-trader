@@ -183,6 +183,11 @@ def _guess(x, price=None):
     return t
 
 
+def sizing_settings(cfg):
+    from ndt import sizing
+    return sizing.settings(cfg)
+
+
 def morning_text(today, write=False):
     """Plain-English morning message: which shares, how many, the model's price guess. No jargon."""
     preds, made = first_runs(today)
@@ -208,8 +213,9 @@ def morning_text(today, write=False):
         L.append("More confident = more shares. I sell everything at 3:15 PM.")
     else:
         L.append("NO TRADE TODAY. I invest Rs 0.")
-        L.append("Rule: I only buy when the model's own price guess is above today's price by more than the charges "
-                 "(about 0.3%) AND the chance of profit is 45% or more.")
+        me = sizing_settings(_cfg())["min_edge"]
+        L.append("Rule: I buy only when the chance of profit is 45%% or more AND the model's guess is %s." % (
+            "above today's price by more than the charges (about 0.3%)" if me > 0 else "not more than %.1f%% below today's price (practice mode)" % (-100 * me)))
         best = (doc.get("info") or {}).get("best_symbol")
         bp = next((x for x in preds if x["symbol"] == best), None)
         if bp and bp.get("median"):
