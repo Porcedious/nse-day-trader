@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-01",
   "cap": 150.0,
   "positions": 5,
   "budget": 25000.0,
   "per_position": 5000.0,
   "universe": "Rs 20-150 funnel",
   "news_errors": null,
-  "funnel_size": 218,
+  "funnel_size": 217,
   "dropped_by_surveillance": [
     "TFCILTD",
     "FILATEX",
@@ -27,25 +27,25 @@
   "picks": [
     {
       "symbol": "IOC",
-      "close": 147.3,
+      "close": 144.71,
       "median_value_cr": 129.48363380499998,
-      "change_6m": 0.0712394784466277,
+      "change_6m": 0.052849759206344826,
       "patterns": [
         [
           "cup_handle",
-          0
+          1
         ]
       ],
-      "composite_pct": 0.855072463768116,
-      "composite_rank": 31,
-      "composite_of": 207,
-      "stop": 142.05,
-      "shares": 33,
+      "composite_pct": 0.8495145631067962,
+      "composite_rank": 32,
+      "composite_of": 206,
+      "stop": 139.25,
+      "shares": 34,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 173.25,
+      "risk_to_stop_rs": 185.64,
       "why": [
-        "cup_handle 0 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -70%)",
-        "composite score ranks 31 of 207 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "cup_handle 1 session(s) ago (EXP-15 kept; since 2019 beat the funnel 47% of the time over 60 sessions, worst -70%)",
+        "composite score ranks 32 of 206 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "a stop is not guaranteed: gaps and circuit locks can skip it"
@@ -53,8 +53,8 @@
       "name": "Indian Oil Corporation Ltd.",
       "industry": "Oil Gas & Consumable Fuels",
       "plain_why": [
-        "Broke out of a 'cup and handle' shape today (a slow rounded dip, a short pause, then a jump).",
-        "Its price trend scores 31 out of 207 among the cheap shares checked today (steady rise, calmer swings)."
+        "Broke out of a 'cup and handle' shape yesterday (a slow rounded dip, a short pause, then a jump).",
+        "Its price trend scores 32 out of 206 among the cheap shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "pattern",
@@ -71,42 +71,42 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2027-01-07",
-        "2027-01-28"
+        "2027-01-08",
+        "2027-01-29"
       ]
     },
     {
       "symbol": "SYNCOMF",
-      "close": 28.89,
-      "median_value_cr": 20.364488180000002,
-      "change_6m": 1.0373554576095412,
+      "close": 31.11,
+      "median_value_cr": 20.639871971,
+      "change_6m": 1.1954530359218465,
       "patterns": [
         [
           "high52_breakout",
-          2
+          3
         ]
       ],
-      "composite_pct": 0.5797101449275363,
+      "composite_pct": 0.5776699029126213,
       "composite_rank": 88,
-      "composite_of": 207,
-      "stop": 26.0,
-      "shares": 173,
+      "composite_of": 206,
+      "stop": 27.950000000000003,
+      "shares": 160,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 499.97,
+      "risk_to_stop_rs": 505.6,
       "why": [
-        "high52_breakout 2 session(s) ago (EXP-15 kept; since 2019 beat the funnel 45% of the time over 60 sessions, worst -75%)",
-        "composite score ranks 88 of 207 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "high52_breakout 3 session(s) ago (EXP-15 kept; since 2019 beat the funnel 45% of the time over 60 sessions, worst -75%)",
+        "composite score ranks 88 of 206 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "under Rs 50: swings harder, operator risk",
-        "up 104% in 6 months: late-stage runs reverse hard",
+        "up 120% in 6 months: late-stage runs reverse hard",
         "a stop is not guaranteed: gaps and circuit locks can skip it"
       ],
       "name": "Syncom Formulations (India) Limited",
       "industry": null,
       "plain_why": [
-        "Closed at its highest price in a year 2 trading days ago.",
-        "Its price trend scores 88 out of 207 among the cheap shares checked today (steady rise, calmer swings)."
+        "Closed at its highest price in a year 3 trading days ago.",
+        "Its price trend scores 88 out of 206 among the cheap shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "pattern",
@@ -121,29 +121,70 @@
       "events": [],
       "plain_risks": [
         "Very cheap share: its price jumps around more, and big players can push it more easily.",
-        "Already up 104% in 6 months: shares that ran this far often fall back hard.",
+        "Already up 120% in 6 months: shares that ran this far often fall back hard.",
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2027-01-07",
-        "2027-01-28"
+        "2027-01-08",
+        "2027-01-29"
+      ]
+    },
+    {
+      "symbol": "BEPL",
+      "close": 100.09,
+      "median_value_cr": 9.995599249,
+      "change_6m": -7.121165795642703e-05,
+      "patterns": [],
+      "composite_pct": 1.0,
+      "composite_rank": 1,
+      "composite_of": 206,
+      "stop": 94.25,
+      "shares": 49,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 286.16,
+      "why": [
+        "composite score ranks 1 of 206 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Bhansali Engineering Polymers Limited",
+      "industry": null,
+      "plain_why": [
+        "Its price trend scores 1 out of 206 among the cheap shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "score",
+        "what": "A 5-share list rebuilt every month from this trend score alone, 2019 to 2026, after Upstox charges (tested on Rs 20-100 shares)",
+        "per_year": 0.23046547486962288,
+        "worst_fall": -0.4268787696897428,
+        "nifty_per_year": 0.10985360545344558,
+        "nifty_worst_fall": -0.3633386348521366
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-08",
+        "2027-01-29"
       ]
     },
     {
       "symbol": "SOUTHBANK",
-      "close": 45.9,
-      "median_value_cr": 60.325442757000005,
-      "change_6m": 0.017814627355716484,
+      "close": 46.12,
+      "median_value_cr": 60.1421764,
+      "change_6m": 0.010269872421619475,
       "patterns": [],
-      "composite_pct": 1.0,
-      "composite_rank": 1,
-      "composite_of": 207,
-      "stop": 41.75,
+      "composite_pct": 0.9951456310679612,
+      "composite_rank": 2,
+      "composite_of": 206,
+      "stop": 42.300000000000004,
       "shares": 108,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 448.2,
+      "risk_to_stop_rs": 412.56,
       "why": [
-        "composite score ranks 1 of 207 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "composite score ranks 2 of 206 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "under Rs 50: swings harder, operator risk",
@@ -152,7 +193,7 @@
       "name": "South Indian Bank Ltd.",
       "industry": "Financial Services",
       "plain_why": [
-        "Its price trend scores 1 out of 207 among the cheap shares checked today (steady rise, calmer swings)."
+        "Its price trend scores 2 out of 206 among the cheap shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "score",
@@ -168,107 +209,25 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2027-01-07",
-        "2027-01-28"
-      ]
-    },
-    {
-      "symbol": "BEPL",
-      "close": 101.49,
-      "median_value_cr": 9.995599249,
-      "change_6m": 0.01856982507114724,
-      "patterns": [],
-      "composite_pct": 0.9951690821256038,
-      "composite_rank": 2,
-      "composite_of": 207,
-      "stop": 95.60000000000001,
-      "shares": 49,
-      "per_position": 5000.0,
-      "risk_to_stop_rs": 288.61,
-      "why": [
-        "composite score ranks 2 of 207 funnel shares (unproven on cheap shares: EXP-16 failed)"
-      ],
-      "risks": [
-        "a stop is not guaranteed: gaps and circuit locks can skip it"
-      ],
-      "name": "Bhansali Engineering Polymers Limited",
-      "industry": null,
-      "plain_why": [
-        "Its price trend scores 2 out of 207 among the cheap shares checked today (steady rise, calmer swings)."
-      ],
-      "record": {
-        "kind": "score",
-        "what": "A 5-share list rebuilt every month from this trend score alone, 2019 to 2026, after Upstox charges (tested on Rs 20-100 shares)",
-        "per_year": 0.23046547486962288,
-        "worst_fall": -0.4268787696897428,
-        "nifty_per_year": 0.10985360545344558,
-        "nifty_worst_fall": -0.3633386348521366
-      },
-      "events": [],
-      "plain_risks": [
-        "A stop-loss is not guaranteed: the price can open far below it."
-      ],
-      "check_dates": [
-        "2027-01-07",
-        "2027-01-28"
-      ]
-    },
-    {
-      "symbol": "GHCLTEXTIL",
-      "close": 130.07,
-      "median_value_cr": 6.740296611,
-      "change_6m": 0.24995195079761667,
-      "patterns": [],
-      "composite_pct": 0.9903381642512077,
-      "composite_rank": 3,
-      "composite_of": 207,
-      "stop": 117.05000000000001,
-      "shares": 38,
-      "per_position": 5000.0,
-      "risk_to_stop_rs": 494.76,
-      "why": [
-        "composite score ranks 3 of 207 funnel shares (unproven on cheap shares: EXP-16 failed)"
-      ],
-      "risks": [
-        "a stop is not guaranteed: gaps and circuit locks can skip it"
-      ],
-      "name": "GHCL Textiles Limited",
-      "industry": null,
-      "plain_why": [
-        "Its price trend scores 3 out of 207 among the cheap shares checked today (steady rise, calmer swings)."
-      ],
-      "record": {
-        "kind": "score",
-        "what": "A 5-share list rebuilt every month from this trend score alone, 2019 to 2026, after Upstox charges (tested on Rs 20-100 shares)",
-        "per_year": 0.23046547486962288,
-        "worst_fall": -0.4268787696897428,
-        "nifty_per_year": 0.10985360545344558,
-        "nifty_worst_fall": -0.3633386348521366
-      },
-      "events": [],
-      "plain_risks": [
-        "A stop-loss is not guaranteed: the price can open far below it."
-      ],
-      "check_dates": [
-        "2027-01-07",
-        "2027-01-28"
+        "2027-01-08",
+        "2027-01-29"
       ]
     },
     {
       "symbol": "DWARKESH",
-      "close": 42.94,
+      "close": 42.53,
       "median_value_cr": 6.382140153,
-      "change_6m": -0.018840060322828256,
+      "change_6m": -0.03327553029156538,
       "patterns": [],
-      "composite_pct": 0.9855072463768116,
-      "composite_rank": 4,
-      "composite_of": 207,
-      "stop": 39.050000000000004,
-      "shares": 116,
+      "composite_pct": 0.9902912621359223,
+      "composite_rank": 3,
+      "composite_of": 206,
+      "stop": 38.85,
+      "shares": 117,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 451.24,
+      "risk_to_stop_rs": 430.56,
       "why": [
-        "composite score ranks 4 of 207 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "composite score ranks 3 of 206 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "under Rs 50: swings harder, operator risk",
@@ -277,7 +236,7 @@
       "name": "Dwarikesh Sugar Industries Limited",
       "industry": null,
       "plain_why": [
-        "Its price trend scores 4 out of 207 among the cheap shares checked today (steady rise, calmer swings)."
+        "Its price trend scores 3 out of 206 among the cheap shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "score",
@@ -293,25 +252,107 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2027-01-07",
-        "2027-01-28"
+        "2027-01-08",
+        "2027-01-29"
+      ]
+    },
+    {
+      "symbol": "GHCLTEXTIL",
+      "close": 134.5,
+      "median_value_cr": 6.697499982,
+      "change_6m": 0.2599531615925059,
+      "patterns": [],
+      "composite_pct": 0.9854368932038835,
+      "composite_rank": 4,
+      "composite_of": 206,
+      "stop": 121.05000000000001,
+      "shares": 37,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 497.65,
+      "why": [
+        "composite score ranks 4 of 206 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "GHCL Textiles Limited",
+      "industry": null,
+      "plain_why": [
+        "Its price trend scores 4 out of 206 among the cheap shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "score",
+        "what": "A 5-share list rebuilt every month from this trend score alone, 2019 to 2026, after Upstox charges (tested on Rs 20-100 shares)",
+        "per_year": 0.23046547486962288,
+        "worst_fall": -0.4268787696897428,
+        "nifty_per_year": 0.10985360545344558,
+        "nifty_worst_fall": -0.3633386348521366
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-08",
+        "2027-01-29"
+      ]
+    },
+    {
+      "symbol": "CANHLIFE",
+      "close": 118.42,
+      "median_value_cr": 7.869959381999999,
+      "change_6m": -0.16524082561661368,
+      "patterns": [],
+      "composite_pct": 0.9805825242718447,
+      "composite_rank": 5,
+      "composite_of": 206,
+      "stop": 109.65,
+      "shares": 42,
+      "per_position": 5000.0,
+      "risk_to_stop_rs": 368.34,
+      "why": [
+        "composite score ranks 5 of 206 funnel shares (unproven on cheap shares: EXP-16 failed)"
+      ],
+      "risks": [
+        "a stop is not guaranteed: gaps and circuit locks can skip it"
+      ],
+      "name": "Canara HSBC Life Insurance Company Ltd.",
+      "industry": "Financial Services",
+      "plain_why": [
+        "Its price trend scores 5 out of 206 among the cheap shares checked today (steady rise, calmer swings)."
+      ],
+      "record": {
+        "kind": "score",
+        "what": "A 5-share list rebuilt every month from this trend score alone, 2019 to 2026, after Upstox charges (tested on Rs 20-100 shares)",
+        "per_year": 0.23046547486962288,
+        "worst_fall": -0.4268787696897428,
+        "nifty_per_year": 0.10985360545344558,
+        "nifty_worst_fall": -0.3633386348521366
+      },
+      "events": [],
+      "plain_risks": [
+        "A stop-loss is not guaranteed: the price can open far below it."
+      ],
+      "check_dates": [
+        "2027-01-08",
+        "2027-01-29"
       ]
     },
     {
       "symbol": "TNPETRO",
-      "close": 95.37,
+      "close": 99.32,
       "median_value_cr": 4.004196017,
-      "change_6m": -0.015573005931960093,
+      "change_6m": 0.03533862239680308,
       "patterns": [],
-      "composite_pct": 0.9806763285024155,
-      "composite_rank": 5,
-      "composite_of": 207,
-      "stop": 88.5,
-      "shares": 52,
+      "composite_pct": 0.9757281553398058,
+      "composite_rank": 6,
+      "composite_of": 206,
+      "stop": 91.80000000000001,
+      "shares": 50,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 357.24,
+      "risk_to_stop_rs": 376.0,
       "why": [
-        "composite score ranks 5 of 207 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "composite score ranks 6 of 206 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "thin trading (Rs 4.0 cr a day)",
@@ -320,7 +361,7 @@
       "name": "Tamilnadu PetroProducts Limited",
       "industry": null,
       "plain_why": [
-        "Its price trend scores 5 out of 207 among the cheap shares checked today (steady rise, calmer swings)."
+        "Its price trend scores 6 out of 206 among the cheap shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "score",
@@ -336,25 +377,25 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2027-01-07",
-        "2027-01-28"
+        "2027-01-08",
+        "2027-01-29"
       ]
     },
     {
       "symbol": "NHPC",
-      "close": 77.5,
-      "median_value_cr": 66.14296457799999,
-      "change_6m": -0.035710637178253624,
+      "close": 76.73,
+      "median_value_cr": 65.145700466,
+      "change_6m": -0.04457999956698122,
       "patterns": [],
-      "composite_pct": 0.9758454106280193,
-      "composite_rank": 6,
-      "composite_of": 207,
-      "stop": 74.5,
-      "shares": 64,
+      "composite_pct": 0.970873786407767,
+      "composite_rank": 7,
+      "composite_of": 206,
+      "stop": 73.85000000000001,
+      "shares": 65,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 192.0,
+      "risk_to_stop_rs": 187.2,
       "why": [
-        "composite score ranks 6 of 207 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "composite score ranks 7 of 206 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
         "a stop is not guaranteed: gaps and circuit locks can skip it"
@@ -362,7 +403,7 @@
       "name": "NHPC Ltd.",
       "industry": "Power",
       "plain_why": [
-        "Its price trend scores 6 out of 207 among the cheap shares checked today (steady rise, calmer swings)."
+        "Its price trend scores 7 out of 206 among the cheap shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "score",
@@ -377,75 +418,35 @@
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2027-01-07",
-        "2027-01-28"
+        "2027-01-08",
+        "2027-01-29"
       ]
     },
     {
-      "symbol": "CANHLIFE",
-      "close": 120.17,
-      "median_value_cr": 7.8977586010000005,
-      "change_6m": -0.15039615762340075,
+      "symbol": "DHANBANK",
+      "close": 37.94,
+      "median_value_cr": 4.449999707,
+      "change_6m": 0.11293634496919891,
       "patterns": [],
-      "composite_pct": 0.9710144927536232,
-      "composite_rank": 7,
-      "composite_of": 207,
-      "stop": 111.25,
-      "shares": 41,
-      "per_position": 5000.0,
-      "risk_to_stop_rs": 365.72,
-      "why": [
-        "composite score ranks 7 of 207 funnel shares (unproven on cheap shares: EXP-16 failed)"
-      ],
-      "risks": [
-        "a stop is not guaranteed: gaps and circuit locks can skip it"
-      ],
-      "name": "Canara HSBC Life Insurance Company Ltd.",
-      "industry": "Financial Services",
-      "plain_why": [
-        "Its price trend scores 7 out of 207 among the cheap shares checked today (steady rise, calmer swings)."
-      ],
-      "record": {
-        "kind": "score",
-        "what": "A 5-share list rebuilt every month from this trend score alone, 2019 to 2026, after Upstox charges (tested on Rs 20-100 shares)",
-        "per_year": 0.23046547486962288,
-        "worst_fall": -0.4268787696897428,
-        "nifty_per_year": 0.10985360545344558,
-        "nifty_worst_fall": -0.3633386348521366
-      },
-      "events": [],
-      "plain_risks": [
-        "A stop-loss is not guaranteed: the price can open far below it."
-      ],
-      "check_dates": [
-        "2027-01-07",
-        "2027-01-28"
-      ]
-    },
-    {
-      "symbol": "IRISDOREME",
-      "close": 52.16,
-      "median_value_cr": 2.067108131,
-      "change_6m": 0.21726954492415396,
-      "patterns": [],
-      "composite_pct": 0.966183574879227,
+      "composite_pct": 0.9660194174757282,
       "composite_rank": 8,
-      "composite_of": 207,
-      "stop": 47.1,
-      "shares": 95,
+      "composite_of": 206,
+      "stop": 34.1,
+      "shares": 131,
       "per_position": 5000.0,
-      "risk_to_stop_rs": 480.7,
+      "risk_to_stop_rs": 503.04,
       "why": [
-        "composite score ranks 8 of 207 funnel shares (unproven on cheap shares: EXP-16 failed)"
+        "composite score ranks 8 of 206 funnel shares (unproven on cheap shares: EXP-16 failed)"
       ],
       "risks": [
-        "thin trading (Rs 2.1 cr a day)",
+        "under Rs 50: swings harder, operator risk",
+        "thin trading (Rs 4.4 cr a day)",
         "a stop is not guaranteed: gaps and circuit locks can skip it"
       ],
-      "name": "Iris Clothings Limited",
+      "name": "Dhanlaxmi Bank Limited",
       "industry": null,
       "plain_why": [
-        "Its price trend scores 8 out of 207 among the cheap shares checked today (steady rise, calmer swings)."
+        "Its price trend scores 8 out of 206 among the cheap shares checked today (steady rise, calmer swings)."
       ],
       "record": {
         "kind": "score",
@@ -457,17 +458,18 @@
       },
       "events": [],
       "plain_risks": [
-        "Not much trading (about Rs 2.1 crore a day): it can be hard to sell quickly at a fair price.",
+        "Very cheap share: its price jumps around more, and big players can push it more easily.",
+        "Not much trading (about Rs 4.4 crore a day): it can be hard to sell quickly at a fair price.",
         "A stop-loss is not guaranteed: the price can open far below it."
       ],
       "check_dates": [
-        "2027-01-07",
-        "2027-01-28"
+        "2027-01-08",
+        "2027-01-29"
       ]
     }
   ],
   "source": "NSE bhavcopy (end of day), rules from EXP-15/EXP-16",
-  "events_checked": "2027-01-01 02:30:51",
+  "events_checked": "2027-01-01 20:02:01",
   "events_error": null,
   "paper_only": "watch for at least 3 months before using money (HANDOFF 10.6)"
 }
