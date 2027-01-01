@@ -30,7 +30,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import _boot  # noqa: F401
 import live as L
-from ndt import gitsync, yahoo
+from ndt import gitsync, sizing, yahoo
 from ndt.clock import now_ist
 from ndt.util import NDTError, ROOT, read_json, write_json
 
@@ -41,7 +41,8 @@ TIMES = ("0920", "0935", "0940", "0945", "1020")
 SLOTS = (0, 3, 4, 5, 12)                       # slot 0 is the 09:15 bar, which closes at 09:20
 FIELDS = ["open", "prev_close", "c0920", "c0935", "c0940", "c0945", "c1020", "end", "vol_0920_0945"]
 AFTER = datetime.time(15, 40)
-COST = 0.0026
+CHARGES = 0.0026                                 # about Rs 13 per Rs 5,000 round trip
+COST = CHARGES + 2 * sizing.PLAN["slippage_pct"] / 100.0   # plus slippage on both sides: the same fills the paper plan uses (~0.40%)
 
 
 def _say(*a):
