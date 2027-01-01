@@ -53,6 +53,7 @@ class Broad(unittest.TestCase):
         hit = [r for r in broad.test()["tests"] if r["signal"] == "gap" and r["time"] == "0920" and r["group"] == "above Rs 150" or
                r["signal"] == "gap" and r["time"] == "0920" and r["group"] == "under Rs 150"]
         self.assertTrue(any(r["linked"] and r["ic_first_half"] < 0 for r in hit), hit)
+        self.assertTrue(all("top3_net_pct" in r and "top3_minus_random_t" in r for r in broad.test()["tests"]))
         for f in os.listdir(self.tmp):
             if f[:4].isdigit():
                 os.remove(os.path.join(self.tmp, f))

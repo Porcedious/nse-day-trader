@@ -193,7 +193,8 @@ def test(days=None, min_shares=30, min_price=50.0):
                     ics.append(_corr(_rank(xs), _rank([y - m for y in ys])))
                     k = max(3, len(xs) // 5)
                     order = sorted(range(len(xs)), key=lambda i: xs[i])
-                    fifth.append((sum(ys[i] for i in order[:k]) / k, sum(ys[i] for i in order[-k:]) / k))
+                    fifth.append((sum(ys[i] for i in order[:k]) / k, sum(ys[i] for i in order[-k:]) / k,
+                                  sum(ys[i] for i in order[:3]) / 3, sum(ys[i] for i in order[-3:]) / 3, m))
                 a = [x for x in ics[:half] if x is not None]
                 b = [x for x in ics[half:] if x is not None]
                 al = [x for x in ics if x is not None]
@@ -203,15 +204,22 @@ def test(days=None, min_shares=30, min_price=50.0):
                 side = 0 if ma < 0 else 1                           # chosen from the FIRST half only: 0 = buy the lowest fifth
                 later = [f[side] for f in fifth[half:] if f]
                 net = (sum(later) / len(later) - COST) * 100 if later else None
+                top3 = [f[2 + side] for f in fifth[half:] if f]                  # the best 3 on the chosen side, each day
+                rand = [f[4] for f in fifth[half:] if f]                         # a random 3 earns the day's average on average
+                exc = [t - r for t, r in zip(top3, rand)]
+                top3_net = (sum(top3) / len(top3) - COST) * 100 if top3 else None
                 res["tests"].append({"group": gname, "time": tname, "signal": sname, "days": len(al),
                                      "ic_first_half": round(ma, 4), "ic_second_half": round(mb, 4), "t_all": round(_t(al), 2),
                                      "buy_side": "lowest fifth" if side == 0 else "highest fifth",
                                      "second_half_net_pct": None if net is None else round(net, 3),
+                                     "top3_net_pct": None if top3_net is None else round(top3_net, 3),
+                                     "top3_minus_random_t": round(_t(exc), 2),
                                      "linked": bool(ma * mb > 0 and abs(_t(al)) >= 2)})
     for r in res["tests"]:
-        _say("%-12s %s %-16s IC %+.3f / %+.3f  t %+5.1f  buy %-13s 2nd-half net %s%%  %s" % (
+        _say("%-12s %s %-16s IC %+.3f / %+.3f  t %+5.1f  buy %-13s 2nd-half net %s%%  top3 net %s%% (vs random t %+.1f)  %s" % (
             r["group"], r["time"], r["signal"], r["ic_first_half"], r["ic_second_half"], r["t_all"], r["buy_side"],
-            "n/a" if r["second_half_net_pct"] is None else "%+.2f" % r["second_half_net_pct"], "LINKED" if r["linked"] else ""))
+            "n/a" if r["second_half_net_pct"] is None else "%+.2f" % r["second_half_net_pct"],
+            "n/a" if r["top3_net_pct"] is None else "%+.2f" % r["top3_net_pct"], r["top3_minus_random_t"], "LINKED" if r["linked"] else ""))
     return res
 
 

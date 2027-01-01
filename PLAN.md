@@ -113,3 +113,9 @@ first half then measured net of 0.26% charges in the second half. Measurement on
 
 Two price guesses: guess 1 = the share's own history (`median`); guess 2 = `guess_chance`, the price implied by the combined
 models' chance. Both are stored in new sealed files; the weekly Telegram shows which is right more often and closer.
+
+## EXP-30: cost-aware checks (after an outside review, 1 Jan 2027)
+
+- 30a `research/ppcal/ppcal.py`: is `p_profit_adj` better than a plain base rate? 543 graded rows, 32 days, fit on the first half, scored on the second. Brier bot 0.2298 vs base rate 0.2296 (t -0.05); Platt scaling 0.2325. Calibration on average is fine (said 37% -> won 38%; said 43% -> won 37%) but it adds nothing over "about 41% of buys make money". Verdict: the chance number is not information yet.
+- 30b `tools/broad.py test` now charges 0.26% + 0.07% slippage per side (0.40%), the same fills as the paper plan, and reports the best-3 basket net of cost and its t against a random 3 (the day's average).
+- Not done / judged low value: predicting net return as a new target (no new inputs, so no new signal), Nifty-relative gap (cross-sectional ranking already removes the market move), speed-ups (the bot is network-bound).
