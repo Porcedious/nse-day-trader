@@ -1,36 +1,36 @@
 # Latest status
 
-Updated 2027-01-01 12:20 IST by github-actions (hourly run). Measurements and rule checks under test, not tips; nothing here places an order.
+Updated 2027-01-01 13:20 IST by github-actions (hourly run). Measurements and rule checks under test, not tips; nothing here places an order.
 
 ## Should I invest today? OK TO CONSIDER
 
-The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today. (checked 2027-01-01 12:20 IST)
+The market's trend rule is IN (NIFTY above its 10-month average): the tested rule allows investing. That is a monthly trend rule, not a promise for today. (checked 2027-01-01 13:20 IST)
 
-- This morning's headlines: 75 (16 good-sounding, 4 bad-sounding); themes: rbi_rates 7, global_markets 4, oil 3, earnings 2, rupee 2.
-- Overnight: S&P 500 -0.9%, Nasdaq -1.0%, Nikkei 225 +0.5%, Hang Seng +0.2%, USD/INR -0.1%.
+- This morning's headlines: 77 (17 good-sounding, 4 bad-sounding); themes: rbi_rates 5, oil 3, global_markets 3, earnings 2, rupee 2.
+- Overnight: S&P 500 -0.9%, Nasdaq -1.0%, Nikkei 225 +0.5%, Hang Seng +0.2%, USD/INR -0.0%.
 - News tested (EXP-19): no reliable link to the next day found (but bigger swings).
 
 Not advice: the trend rule is tested (EXP-11), the news part only as far as EXP-19 says.
 
-## Forecasts sealed at 12:20 IST (for the price at 15:15)
+## Forecasts sealed at 13:20 IST (for the price at 15:15)
 
-- **NIFTYBEES** Rs 289.15 (+0.7% since 09:15): 58% chance above now at 15:15, likely Rs 288.60 to Rs 290.15; Rs 5,000 bought now makes money after charges in 37% of past days (needs Rs 289.95).
-- **BANKBEES** Rs 652.06 (+0.8% since 09:15): 53% chance above now at 15:15, likely Rs 650.70 to Rs 654.75; Rs 5,000 bought now makes money after charges in 36% of past days (needs Rs 653.86).
-- **RELIANCE** Rs 1,222.50 (-0.0% since 09:15): 53% chance above now at 15:15, likely Rs 1,218.80 to Rs 1,228.05; Rs 5,000 bought now makes money after charges in 32% of past days (needs Rs 1,225.85).
-- **HDFCBANK** Rs 845.20 (+0.3% since 09:15): 68% chance above now at 15:15, likely Rs 842.75 to Rs 850.25; Rs 5,000 bought now makes money after charges in 46% of past days (needs Rs 847.50).
-- **ICICIBANK** Rs 1,637.90 (+0.7% since 09:15): 58% chance above now at 15:15, likely Rs 1,632.55 to Rs 1,645.55; Rs 5,000 bought now makes money after charges in 39% of past days (needs Rs 1,642.40).
-- **INFY** Rs 1,082.00 (-0.8% since 09:15): 53% chance above now at 15:15, likely Rs 1,077.70 to Rs 1,088.15; Rs 5,000 bought now makes money after charges in 41% of past days (needs Rs 1,084.95).
-- **TCS** Rs 2,511.00 (-0.2% since 09:15): 51% chance above now at 15:15, likely Rs 2,501.10 to Rs 2,521.05; Rs 5,000 bought now makes money after charges in 34% of past days (needs Rs 2,517.85).
-- **SBIN** Rs 1,070.50 (-0.7% since 09:15): 54% chance above now at 15:15, likely Rs 1,067.15 to Rs 1,076.90; Rs 5,000 bought now makes money after charges in 44% of past days (needs Rs 1,073.45).
-- **ITC** Rs 296.80 (+0.6% since 09:15): 58% chance above now at 15:15, likely Rs 296.25 to Rs 298.25; Rs 5,000 bought now makes money after charges in 41% of past days (needs Rs 297.65).
-- **LT** Rs 4,212.40 (+0.9% since 09:15): 41% chance above now at 15:15, likely Rs 4,195.45 to Rs 4,224.00; Rs 5,000 bought now makes money after charges in 25% of past days (needs Rs 4,223.85).
-- **BHARTIARTL** Rs 1,974.10 (+1.0% since 09:15): 58% chance above now at 15:15, likely Rs 1,966.80 to Rs 1,983.75; Rs 5,000 bought now makes money after charges in 39% of past days (needs Rs 1,979.50).
-- **SUNPHARMA** Rs 2,129.30 (-0.5% since 09:15): 44% chance above now at 15:15, likely Rs 2,123.85 to Rs 2,138.50; Rs 5,000 bought now makes money after charges in 32% of past days (needs Rs 2,135.10).
-- **IOC** Rs 144.75 (-0.7% since 09:15): 51% chance above now at 15:15, likely Rs 144.50 to Rs 145.45; Rs 5,000 bought now makes money after charges in 37% of past days (needs Rs 145.15).
-- **SYNCOMF** Rs 29.56 (+1.7% since 09:15): 46% chance above now at 15:15, likely Rs 29.25 to Rs 29.75; Rs 5,000 bought now makes money after charges in 36% of past days (needs Rs 29.66).
-- **SOUTHBANK** Rs 45.99 (+0.9% since 09:15): 49% chance above now at 15:15, likely Rs 45.70 to Rs 46.25; Rs 5,000 bought now makes money after charges in 39% of past days (needs Rs 46.14).
-- **BEPL** Rs 100.81 (+0.6% since 09:15): 47% chance above now at 15:15, likely Rs 100.25 to Rs 101.35; Rs 5,000 bought now makes money after charges in 42% of past days (needs Rs 101.11).
-- **GHCLTEXTIL** Rs 133.02 (+3.4% since 09:15): 58% chance above now at 15:15, likely Rs 132.20 to Rs 134.30; Rs 5,000 bought now makes money after charges in 46% of past days (needs Rs 133.42).
+- **NIFTYBEES** Rs 289.29 (+0.8% since 09:15): 68% chance above now at 15:15, likely Rs 289.00 to Rs 290.10; Rs 5,000 bought now makes money after charges in 25% of past days (needs Rs 290.09).
+- **BANKBEES** Rs 652.09 (+0.8% since 09:15): 59% chance above now at 15:15, likely Rs 651.05 to Rs 653.75; Rs 5,000 bought now makes money after charges in 25% of past days (needs Rs 653.89).
+- **RELIANCE** Rs 1,221.00 (-0.2% since 09:15): 54% chance above now at 15:15, likely Rs 1,218.20 to Rs 1,226.25; Rs 5,000 bought now makes money after charges in 34% of past days (needs Rs 1,224.35).
+- **HDFCBANK** Rs 845.75 (+0.3% since 09:15): 59% chance above now at 15:15, likely Rs 844.65 to Rs 849.25; Rs 5,000 bought now makes money after charges in 42% of past days (needs Rs 848.10).
+- **ICICIBANK** Rs 1,638.00 (+0.7% since 09:15): 61% chance above now at 15:15, likely Rs 1,634.35 to Rs 1,643.65; Rs 5,000 bought now makes money after charges in 32% of past days (needs Rs 1,642.50).
+- **INFY** Rs 1,079.30 (-1.0% since 09:15): 59% chance above now at 15:15, likely Rs 1,077.65 to Rs 1,083.85; Rs 5,000 bought now makes money after charges in 37% of past days (needs Rs 1,082.25).
+- **TCS** Rs 2,506.40 (-0.4% since 09:15): 58% chance above now at 15:15, likely Rs 2,501.90 to Rs 2,514.55; Rs 5,000 bought now makes money after charges in 32% of past days (needs Rs 2,513.25).
+- **SBIN** Rs 1,069.80 (-0.7% since 09:15): 61% chance above now at 15:15, likely Rs 1,067.40 to Rs 1,074.50; Rs 5,000 bought now makes money after charges in 39% of past days (needs Rs 1,072.75).
+- **ITC** Rs 298.15 (+1.0% since 09:15): 51% chance above now at 15:15, likely Rs 297.55 to Rs 299.10; Rs 5,000 bought now makes money after charges in 27% of past days (needs Rs 299.00).
+- **LT** Rs 4,219.30 (+1.1% since 09:15): 47% chance above now at 15:15, likely Rs 4,209.80 to Rs 4,231.70; Rs 5,000 bought now makes money after charges in 25% of past days (needs Rs 4,230.80).
+- **BHARTIARTL** Rs 1,974.90 (+1.0% since 09:15): 58% chance above now at 15:15, likely Rs 1,970.70 to Rs 1,982.15; Rs 5,000 bought now makes money after charges in 34% of past days (needs Rs 1,980.30).
+- **SUNPHARMA** Rs 2,123.90 (-0.7% since 09:15): 46% chance above now at 15:15, likely Rs 2,118.35 to Rs 2,132.25; Rs 5,000 bought now makes money after charges in 32% of past days (needs Rs 2,129.70).
+- **IOC** Rs 145.04 (-0.5% since 09:15): 56% chance above now at 15:15, likely Rs 144.80 to Rs 145.60; Rs 5,000 bought now makes money after charges in 32% of past days (needs Rs 145.44).
+- **SYNCOMF** Rs 30.34 (+4.4% since 09:15): 49% chance above now at 15:15, likely Rs 30.10 to Rs 30.55; Rs 5,000 bought now makes money after charges in 37% of past days (needs Rs 30.44).
+- **SOUTHBANK** Rs 46.00 (+0.9% since 09:15): 53% chance above now at 15:15, likely Rs 45.80 to Rs 46.25; Rs 5,000 bought now makes money after charges in 41% of past days (needs Rs 46.15).
+- **BEPL** Rs 101.20 (+1.0% since 09:15): 58% chance above now at 15:15, likely Rs 100.80 to Rs 102.00; Rs 5,000 bought now makes money after charges in 49% of past days (needs Rs 101.50).
+- **GHCLTEXTIL** Rs 134.15 (+4.3% since 09:15): 53% chance above now at 15:15, likely Rs 133.25 to Rs 135.40; Rs 5,000 bought now makes money after charges in 44% of past days (needs Rs 134.55).
 
 ## What the forecasts have learned
 
