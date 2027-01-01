@@ -81,6 +81,16 @@ Trades do not teach the model (it learns from all ~17 graded forecasts a day eit
 Live evidence so far: shares with chance >= 45% averaged +0.43% vs -0.40% for the rest (n 46 vs 113, 95% range -0.03% to +1.7%),
 driven by 4 shares; the price guess carries no information (direction hit 49%).
 
+## EXP-28 - morning-to-close replay on ~1,000 shares x 7 years (research/opendaily, 1 Jan 2027)
+
+Daily archive, open -> close, liquid shares (avg traded value >= Rs 5 cr, price >= Rs 50), dev <= 2024-12-31, held later.
+Gap (open vs yesterday's close) reverses with a huge, stable link (IC about -0.14 to -0.17, t -27 to -80, same sign in both
+periods; small shares 209,709 share-days, big 1,178,164). But it is an opening-print effect: buying the gap-down fifth AT THE
+OPEN earns +0.20% raw = -0.05% after the 0.26% charges, so it does not pay, and the bot buys at 09:20, not at the open.
+At 09:20 on the bot's own live rows the sign is the OPPOSITE (small shares, n=117: corr +0.29, t +3.3; big shares n=310: -0.07,
+t -1.3; 32 days, so not trusted). EXP-26 also found no gap link at 09:20 on the 12 large shares. Conclusion: no tradeable edge
+found; the fix for "too little data" is more same-time (09:20) forecasts per day, not more past years.
+
 ## EXP-27 — hold 1–5 days instead of until 15:15 (research/multiday, same 12 shares × 1,212 days)
 
 16 tests (4 signals × holds of 1/2/3/5 days). Most consistent finding: 20-day reversal (recent losers beat recent
