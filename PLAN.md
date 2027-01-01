@@ -125,3 +125,9 @@ models' chance. Both are stored in new sealed files; the weekly Telegram shows w
 - Above Rs 150 (~360 a day): the gap reversal is LINKED at 09:20, 09:35, 09:40, 09:45 (IC -0.03 to -0.04, t -2.6 to -3.6, same sign in both halves). It fades with time: best-3 basket net +0.37% at 09:20 (vs random t +1.7), +0.12% at 09:35, +0.04% at 09:40, -0.04% at 09:45. The whole fifth loses 0.43-0.46% net at every time. Not tradable yet: the basket t stays below 2, and 59 days is one market regime (30 Dec alone was -1.8%).
 - Momentum after the open (09:20 -> 09:35/40/45) shows no link. Waiting 15-20 minutes removes the gap effect rather than sharpening it.
 - Kept for follow-up: re-run as days accumulate; the next check is at ~100 days.
+
+### EXP-30c corrections after a second outside review (1 Jan 2027)
+- Confirmed: 2026-12-23 BOSCHLTD shows a -75.3% "gap" (split/bonus), RATNAVEER and CYIENTDLM sit at the 20% circuit. `tools/broad.py` now drops share-days with |gap| > 15%.
+- Confirmed: `linked` used the t over all days; the standard is the HELD-OUT half. Fixed (`t_held_out`); `t_all` still printed.
+- Re-graded result (59 days): only "above Rs 150, gap, 09:20" stays LINKED (held-out t -2.7, same sign both halves). Every later time fails the held-out t (-1.8 to -1.9). Its buy-lowest-fifth basket still loses 0.45% net; the best-3 basket nets +0.26% at 09:20 (vs random t +1.6, below 2). No pass.
+- Still open from that review: corporate-action table (proper prev close), equal-weight vs confidence sizing benchmark, volatility forecast (claimed MAE -2.4%, t 3.48 on 10 shares; not re-run here), per-bar volume recording for relative-volume tests.

@@ -16,7 +16,7 @@ bar of the day before, about 15:10, not the official close. Good enough for a ga
 
 The test (same standard as EXP-19/26): each day, rank the shares by a signal measured at a snapshot time and correlate the ranks
 with the move from that time to 15:15, minus the day's average. A signal counts as linked only if its average daily correlation has
-the same sign in the first and second half of the days AND |t| >= 2 over all days. '2nd-half net' picks the side (buy high or buy
+the same sign in the first and second half of the days AND |t| >= 2 over the HELD-OUT (second) half alone. '2nd-half net' picks the side (buy high or buy
 low scores) from the FIRST half only, then measures that buy-only fifth in the SECOND half, after 0.26% charges.
 Not advice. Exit code 0 on success, 1 on an error.
 """
@@ -42,6 +42,7 @@ SLOTS = (0, 3, 4, 5, 12)                       # slot 0 is the 09:15 bar, which 
 FIELDS = ["open", "prev_close", "c0920", "c0935", "c0940", "c0945", "c1020", "end", "vol_0920_0945"]
 AFTER = datetime.time(15, 40)
 CHARGES = 0.0026                                 # about Rs 13 per Rs 5,000 round trip
+MAX_GAP = 0.15                                   # a bigger 'gap' is a split/bonus/demerger (BOSCHLTD -75% on 23 Dec) or a circuit-locked share: not a tradable move
 COST = CHARGES + 2 * sizing.PLAN["slippage_pct"] / 100.0   # plus slippage on both sides: the same fills the paper plan uses (~0.40%)
 
 
@@ -183,6 +184,8 @@ def test(days=None, min_shares=15, min_price=50.0):
                         c = r[2 + ti]
                         if c is None or r[7] is None or not r[0] or not r[1] or not (lo < c <= hi):
                             continue
+                        if abs(r[0] / r[1] - 1) > MAX_GAP:
+                            continue
                         xs.append(r[0] / r[1] - 1 if sname == "gap" else c / r[0] - 1)
                         ys.append(r[7] / c - 1)
                     if len(xs) < min_shares:
@@ -214,10 +217,11 @@ def test(days=None, min_shares=15, min_price=50.0):
                                      "second_half_net_pct": None if net is None else round(net, 3),
                                      "top3_net_pct": None if top3_net is None else round(top3_net, 3),
                                      "top3_minus_random_t": round(_t(exc), 2),
-                                     "linked": bool(ma * mb > 0 and abs(_t(al)) >= 2)})
+                                     "t_held_out": round(_t(b), 2),
+                                     "linked": bool(ma * mb > 0 and abs(_t(b)) >= 2)})
     for r in res["tests"]:
-        _say("%-12s %s %-16s IC %+.3f / %+.3f  t %+5.1f  buy %-13s 2nd-half net %s%%  top3 net %s%% (vs random t %+.1f)  %s" % (
-            r["group"], r["time"], r["signal"], r["ic_first_half"], r["ic_second_half"], r["t_all"], r["buy_side"],
+        _say("%-12s %s %-16s IC %+.3f / %+.3f  t_all %+5.1f  held-out t %+5.1f  buy %-13s 2nd-half net %s%%  top3 net %s%% (vs random t %+.1f)  %s" % (
+            r["group"], r["time"], r["signal"], r["ic_first_half"], r["ic_second_half"], r["t_all"], r["t_held_out"], r["buy_side"],
             "n/a" if r["second_half_net_pct"] is None else "%+.2f" % r["second_half_net_pct"],
             "n/a" if r["top3_net_pct"] is None else "%+.2f" % r["top3_net_pct"], r["top3_minus_random_t"], "LINKED" if r["linked"] else ""))
     return res
