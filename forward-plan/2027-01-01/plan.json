@@ -1,0 +1,77 @@
+{
+  "experiment": "EXP-25b",
+  "kind": "paper plan",
+  "day": "2027-01-01",
+  "made_ist": "2027-01-01 09:22:44",
+  "source": "forward-adaptive/2027-01-01 first file (made 2027-01-01 09:22:22)",
+  "account_before": 25041.32,
+  "weights": {
+    "coin": 0.7871,
+    "hist250": 0.1118,
+    "morn250": 0.0949,
+    "kronos": 0.0062
+  },
+  "info": {
+    "tier": "TEST",
+    "deploy_rupees": 7302.3,
+    "deploy_fraction": 0.2916,
+    "coin_weight": 0.7871,
+    "best_symbol": "GHCLTEXTIL",
+    "best_chance": 0.4424,
+    "skipped": {
+      "RELIANCE": "chance below 45%",
+      "HDFCBANK": "chance below 45%",
+      "ICICIBANK": "chance below 45%",
+      "INFY": "chance below 45%",
+      "TCS": "chance below 45%",
+      "SBIN": "chance below 45%",
+      "ITC": "chance below 45%",
+      "LT": "chance below 45%",
+      "BHARTIARTL": "chance below 45%",
+      "SUNPHARMA": "chance below 45%",
+      "IOC": "chance below 45%",
+      "BEPL": "chance below 45%",
+      "GHCLTEXTIL": "chance below 45%"
+    }
+  },
+  "picks": [],
+  "control": [
+    {
+      "symbol": "TCS",
+      "price": 2510.0,
+      "units": 1
+    },
+    {
+      "symbol": "IOC",
+      "price": 145.2,
+      "units": 16
+    },
+    {
+      "symbol": "LT",
+      "price": 4180.0,
+      "units": 1
+    }
+  ],
+  "watch": [
+    {
+      "symbol": "GHCLTEXTIL",
+      "price": 129.29,
+      "predicted": 129.3,
+      "chance": 0.4424
+    },
+    {
+      "symbol": "BEPL",
+      "price": 100.27,
+      "predicted": 100.4,
+      "chance": 0.4287
+    },
+    {
+      "symbol": "INFY",
+      "price": 1087.3,
+      "predicted": 1083.65,
+      "chance": 0.4115
+    }
+  ],
+  "sell_at": "15:15",
+  "sha256": "060cd69b807ef5e9428705a8ee3cf73a31c28388f559856514fa29551936e110"
+}
