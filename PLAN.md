@@ -119,3 +119,9 @@ models' chance. Both are stored in new sealed files; the weekly Telegram shows w
 - 30a `research/ppcal/ppcal.py`: is `p_profit_adj` better than a plain base rate? 543 graded rows, 32 days, fit on the first half, scored on the second. Brier bot 0.2298 vs base rate 0.2296 (t -0.05); Platt scaling 0.2325. Calibration on average is fine (said 37% -> won 38%; said 43% -> won 37%) but it adds nothing over "about 41% of buys make money". Verdict: the chance number is not information yet.
 - 30b `tools/broad.py test` now charges 0.26% + 0.07% slippage per side (0.40%), the same fills as the paper plan, and reports the best-3 basket net of cost and its t against a random 3 (the day's average).
 - Not done / judged low value: predicting net return as a new target (no new inputs, so no new signal), Nifty-relative gap (cross-sectional ranking already removes the market move), speed-ups (the bot is network-bound).
+
+### EXP-30b first real result (59 days, 2026-10-07 .. 2027-01-01, 400 shares, cost 0.40%)
+- Under Rs 150 (~30 shares a day): nothing linked at any time (|t| <= 0.7). Every buy-side basket loses about the cost or more. Too few shares a day to say much.
+- Above Rs 150 (~360 a day): the gap reversal is LINKED at 09:20, 09:35, 09:40, 09:45 (IC -0.03 to -0.04, t -2.6 to -3.6, same sign in both halves). It fades with time: best-3 basket net +0.37% at 09:20 (vs random t +1.7), +0.12% at 09:35, +0.04% at 09:40, -0.04% at 09:45. The whole fifth loses 0.43-0.46% net at every time. Not tradable yet: the basket t stays below 2, and 59 days is one market regime (30 Dec alone was -1.8%).
+- Momentum after the open (09:20 -> 09:35/40/45) shows no link. Waiting 15-20 minutes removes the gap effect rather than sharpening it.
+- Kept for follow-up: re-run as days accumulate; the next check is at ~100 days.

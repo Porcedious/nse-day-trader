@@ -166,7 +166,7 @@ def load_all():
     return out
 
 
-def test(days=None, min_shares=30, min_price=50.0):
+def test(days=None, min_shares=15, min_price=50.0):
     days = days if days is not None else load_all()
     res = {"days": len(days), "tests": []}
     if len(days) < 8:
