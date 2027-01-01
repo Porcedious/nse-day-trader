@@ -213,7 +213,7 @@ def morning_text(today, write=False):
         best = (doc.get("info") or {}).get("best_symbol")
         bp = next((x for x in preds if x["symbol"] == best), None)
         if bp and bp.get("median"):
-            L.append("Closest was %s: guess %s, chance %d%%. Not enough." % (best, _guess(bp["median"], bp["price"]), round(100 * (bp.get("p_profit_adj") or 0))))
+            L.append("Closest was %s: guess %s, chance %d%%. Not enough." % (best, _guess(bp["median"], bp["price"]), round(100 * ((doc.get("info") or {}).get("best_chance") or 0))))
     if watch:
         L += ["", "BEST OF THE REST (not bought):"]
         for w in watch:
