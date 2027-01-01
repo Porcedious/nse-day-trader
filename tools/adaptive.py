@@ -17,6 +17,7 @@ import datetime
 import json
 import math
 import os
+import statistics
 import sys
 
 import _boot  # noqa: F401
@@ -153,13 +154,18 @@ def predict(now=None, fetch=L.yahoo_bars, symbols=None, force=False, state=None,
         _, b50, b90 = A.apply_range(price, f["logs"], 1.0, 1.0)
         pp = R.p_profit(f["logs"], price)
         pp_adj = min(1.0, max(0.0, pp + (p - f["p_hist"])))
+        # Two independent price guesses (graded side by side to see which one is closer and points the right way):
+        #   guess A = "median": the share's own history, the middle of what this time of day usually does by 15:15;
+        #   guess B = "guess_chance": what the combined models' chance of an up move implies: sigma * z(p) from today's odds.
+        sd = statistics.pstdev(f["logs"]) if len(f["logs"]) > 1 else 0.0
+        guess_chance = R.tick_round(price * math.exp(sd * statistics.NormalDist().inv_cdf(min(0.99, max(0.01, p)))))
         th = state.get("threshold")
         bar_t = mine[max(used)]["t"]
         preds.append({"symbol": sym, "group": grp, "slot": k, "price": round(price, 2), "open": round(op, 2),
                       "price_time": (bar_t + datetime.timedelta(seconds=L.STEP_S)).strftime("%H:%M"),
                       "p": round(p, 4), "members": members, "weights_used": {m: round(w, 4) for m, w in
                                                                               state["weights"].items()},
-                      "m90_used": round(m90, 4), "m50_used": round(m50, 4), "median": median,
+                      "m90_used": round(m90, 4), "m50_used": round(m50, 4), "median": median, "guess_chance": guess_chance,
                       "band50": band50, "band90": band90, "band50_base": b50, "band90_base": b90,
                       "qty": R.qty_for(price), "p_profit": round(pp, 4), "p_profit_adj": round(pp_adj, 4),
                       "threshold_used": th, "call": "buy" if th is not None and pp_adj >= th else "no buy",
@@ -234,7 +240,7 @@ def grade_day(day, fetch=L.yahoo_bars, now=None):
             rows.append({"day": d.isoformat(), "file": os.path.basename(path), "made": made, "symbol": sym,
                          "group": p["group"], "price": p["price"], "end": round(end, 2), "up": up, "p": probs,
                          "brier": {m: round((v - up) ** 2, 5) for m, v in probs.items()},
-                         "median": p["median"], "band50": p["band50"], "band90": p["band90"],
+                         "median": p["median"], "guess_chance": p.get("guess_chance"), "band50": p["band50"], "band90": p["band90"],
                          "in50": p["band50"][0] <= end <= p["band50"][1],
                          "in90": p["band90"][0] <= end <= p["band90"][1],
                          "in50_base": p["band50_base"][0] <= end <= p["band50_base"][1],

@@ -163,6 +163,27 @@ def direction_day(g):
     return {"n": n, "hits": hit}
 
 
+def scoreboard():
+    """Guess A (share's own history median) vs guess B (implied by the combined models' chance): over every graded
+    non-market forecast that carries both, how often each pointed the right way and how far each was from the real 15:15 price."""
+    out = {"n": 0, "hit_a": 0, "hit_b": 0, "err_a": 0.0, "err_b": 0.0, "days": 0}
+    for f in sorted(glob.glob(os.path.join(ROOT, "forward-adaptive", "*", "grade.json"))):
+        g = read_json(f, "adaptive grade", required=False) or {}
+        used = False
+        for r in g.get("rows", []):
+            a, b, px, end = r.get("median"), r.get("guess_chance"), r.get("price"), r.get("end")
+            if not (r.get("first_run") and a and b and px and end) or r.get("group") == "market" or end == px:
+                continue
+            out["n"] += 1
+            used = True
+            out["hit_a"] += (a >= px) == (end > px)
+            out["hit_b"] += (b >= px) == (end > px)
+            out["err_a"] += abs(a - end) / px
+            out["err_b"] += abs(b - end) / px
+        out["days"] += used
+    return out
+
+
 def record(cfg=None):
     """Everything the weekly message needs, from the graded plan files: days, model vs random, direction hit rate."""
     out = {"days": [], "model": 0.0, "control": 0.0, "trades": 0, "wins": 0, "dir_n": 0, "dir_hits": 0}

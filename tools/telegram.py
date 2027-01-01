@@ -205,7 +205,8 @@ def morning_text(today, write=False):
         for i, p in enumerate(picks, 1):
             L += ["%d) %s" % (i, p["symbol"]),
                   "   Price now: Rs %s" % _r(p["price"]),
-                  "   Model's guess for 3:15 PM: %s" % _guess(p.get("predicted"), p["price"]),
+                  "   Guess 1 (its own history) for 3:15 PM: %s" % _guess(p.get("predicted"), p["price"]),
+                  "   Guess 2 (from today's odds): %s" % _guess(p.get("guess_chance"), p["price"]),
                   "   Chance of profit: %d%% (%s confidence)" % (round(100 * p["chance"]), _conf(p["chance"])),
                   "   I buy: %s = %s" % (_sh(p["units"]), _inr(p["amount"])), ""]
         used = sum(p["amount"] for p in picks)
@@ -262,7 +263,7 @@ def evening_text(today, write=False):
             inv += r["amount"]
             L.append(r["symbol"])
             L.append("  Invested: %s (%s at Rs %s)" % (_inr(r["amount"]), _sh(r["units"]), _r(r["price"])))
-            L.append("  Model's guess: %s" % _guess(r.get("predicted"), r["price"]))
+            L.append("  Guess 1 (history): %s | Guess 2 (odds): %s" % (_guess(r.get("predicted"), r["price"]), _guess(r.get("guess_chance"), r["price"])))
             if r.get("net") is None:
                 L += ["  Actual: not available yet", ""]
                 continue
@@ -306,6 +307,12 @@ def weekly_text(today):
           "  Dice picks: %s" % _signed(rec["control"])]
     if rec["dir_n"]:
         L.append("  Price guess pointed the right way: %d of %d (%d%%; coin flip is 50%%)" % (rec["dir_hits"], rec["dir_n"], round(100 * rec["dir_hits"] / rec["dir_n"])))
+    sb = PLANTOOL.scoreboard()
+    if sb["n"]:
+        L += ["", "WHICH PRICE GUESS IS BETTER? (%d forecasts over %d days)" % (sb["n"], sb["days"]),
+              "  Guess 1 (share's own history): right direction %d%%, average miss %.2f%%" % (round(100 * sb["hit_a"] / sb["n"]), 100 * sb["err_a"] / sb["n"]),
+              "  Guess 2 (from today's odds):   right direction %d%%, average miss %.2f%%" % (round(100 * sb["hit_b"] / sb["n"]), 100 * sb["err_b"] / sb["n"]),
+              "  (coin flip = 50%; smaller miss = closer)"]
     if len(days) < 20:
         verdict = "TOO EARLY to judge (need about 20 days with trades; have %d days)." % len(days)
     elif rec["model"] > rec["control"] and rec["dir_n"] and rec["dir_hits"] / rec["dir_n"] > 0.52:

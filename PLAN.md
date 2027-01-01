@@ -101,3 +101,15 @@ delivery round trip that costs more than the 0.26% intraday one (hurdle used: 0.
 switched on. Worth re-checking as the archive grows; it is the only price-based pattern that kept its sign in both periods.
 Not built, on purpose: a "big-move days only" filter (it predicts size, not direction, so it cannot create an edge) and
 mid-cap shares (needs a new price archive).
+
+## EXP-29: broad morning record (400 shares) + two price guesses
+
+Why: 17 shares a day is too few forecasts to see a small edge (543 forecasts ~ 32 independent days). `tools/broad.py collect`
+runs after the close (live.yml) and stores `cloud/broad/<day>.json` for the 400 most traded shares: open, previous close,
+price at 09:20 / 09:35 / 09:40 / 09:45 / 10:20, price at 15:15. First run backfills ~60 days from Yahoo's 5-minute bars.
+`tools/broad.py test` checks gap and first-minutes-move signals at 09:20 vs 09:35 vs 09:40 (the "start later, the open is noisy"
+idea), split under/above Rs 150, with the same rule as before: same sign in both halves, |t| >= 2, and the buy-side picked on the
+first half then measured net of 0.26% charges in the second half. Measurement only; no order, no sealed file touched.
+
+Two price guesses: guess 1 = the share's own history (`median`); guess 2 = `guess_chance`, the price implied by the combined
+models' chance. Both are stored in new sealed files; the weekly Telegram shows which is right more often and closer.

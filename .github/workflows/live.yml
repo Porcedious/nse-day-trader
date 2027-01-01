@@ -84,6 +84,10 @@ jobs:
         if: always()
         continue-on-error: true
         run: python3 tools/stocknews.py collect
+      - name: Broad morning record, 400 shares (EXP-29; measurement only, never stops the run)
+        if: always()
+        continue-on-error: true
+        run: python3 tools/broad.py collect
       - name: Telegram update (once each morning and evening; does nothing until the two secrets are set)
         if: always()
         env:
